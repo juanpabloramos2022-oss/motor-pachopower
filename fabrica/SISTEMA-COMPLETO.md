@@ -1,5 +1,10 @@
 # SISTEMA COMPLETO — Fábrica «Ahora ya lo sabes» (2026-12-18)
 
+> **Corrección fechada 2026-12-18 (auditoría externa):** ver `AUDITORIA-2026-12-18.md`.
+> Manda sobre este documento en: umbrales de afinamiento (§6, ahora v2 en
+> `afinamiento/README.md`), validador (spec 1.1.0), ventanas de medición (§3/§6:
+> lectura por slot a T+24/T+72 exactos), bóveda (fuente Metricool) y render (§4.7).
+
 Documento maestro para auditoría externa. Si otro documento del ZIP contradice
 una sección marcada LEY aquí o el MANUAL-EQUIPO-UNICO con corrección fechada
 más reciente, manda la corrección fechada. Los umbrales canónicos de

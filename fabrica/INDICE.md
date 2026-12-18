@@ -63,3 +63,11 @@ Leer en orden: MENSAJE-PARA-CLAUDE-SISTEMA.md → SISTEMA-COMPLETO.md → INDICE
 - `validador/schedule_config.neon-propuesta.json` (16216 bytes)
 - `validador/test_pipeline_qa.py` (17523 bytes)
 - `validador/validator_spec.json` (12528 bytes)
+
+## Añadido por la auditoría 2026-12-18 (rama claude/quirky-edison-wtpts0)
+- `AUDITORIA-2026-12-18.md` — veredicto, fallas P0/P1/P2, parches, plan de afinamiento, agentes, qué no tocar, la mejora única.
+- `auditoria/correr_todo.sh` — todas las pruebas (afinamiento, validador, bóveda, subtítulos, render, simulación).
+- `auditoria/simulacion_afinamiento.py` + `evidencia-simulacion-afinamiento.json` — v1 vs v2 con datos sintéticos y semilla día 1.
+- `auditoria/v1/` — engine y validador originales congelados para comparar.
+- `auditoria/muestras/subtitulo-viaje-vs-fundido-camara-lenta.mp4` (0,2 MB) — decisión de pablo.
+- Pruebas nuevas: `afinamiento/tests/test_engine_v2.py`, `validador/test_auditoria_validador.py`, `boveda/test_boveda.py`, `kit-visual/test-caption-zone.mjs`, `pipeline/test_capture.sh`.

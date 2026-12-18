@@ -29,8 +29,8 @@ sigue siendo el único signoff.
    pre-registrados antes de publicar. Exploración rota entre slots. Probador Meta
    es el carril de experimento de envoltorio; estratega el de contenido.
 5. **Memoria de reglas** — toda corrección aprendida nace **hipótesis**, pasa a
-   probando y solo se vuelve **vigente** con ≥6 aplicaciones, ≥4 ganando contra
-   su mediana y en ≥2 redes. Contraevidencia repetida la degrada; sin
+   probando y solo se vuelve **vigente** con ≥8 videos distintos, P(azar) ≤0,10
+   contra control concurrente y en ≥2 redes (v2; v1 «≥6/≥4» promovía reglas nulas). Contraevidencia repetida la degrada; sin
    recuperación se retira. Ledger `ledger.jsonl`: cada decisión con fecha,
    evidencia, dueño y rollback. Las reglas de pablo no entran al ciclo: son ley.
 
@@ -41,14 +41,27 @@ sigue siendo el único signoff.
 - **Callback + bucle**: penúltima frase de valor → «ahora ya sabes que...» →
   primera línea completa. Escalera: un payoff cada ~12–15 s, ninguno huérfano.
 
-## Umbrales canónicos v1 (única fuente; skills/crons referencian, no copian)
-Hit índice vistas ≥2,0 + ≥2 señales fuertes; hit fuerte ≥3x (repetidor);
-superhit ≥5x; flop índice <0,4 **y** retención mala; débil <0,7 o rojo;
-joya <0,7 con retención verde y tasa ≥1,5; falso hit ≥2x con retención roja.
-Graduación Trial ≥1,5x es del carril Probador, no redefine hit. Serie 70/30
-techo; subir a 40% solo semana de prueba con propuesta a pablo.
-Visto/deslizado: rojo <50, verde ≥65, fuerte ≥75. % visto ~60s: rojo <55,
-verde ≥70 (comparar solo dentro de banda de duración).
+## Umbrales canónicos v2 (2026-12-18, auditoría; única fuente = `engine.UMBRALES`, `estado-afinamiento.json` se verifica por test)
+Hit índice vistas ≥2,0 contra su régimen **y** ≥2,0 contra la mediana reciente 7 d de la red
+(si no, «prometedor»: el canal crece, no es hit) + ≥2 señales fuertes; hit fuerte ≥3x;
+superhit ≥5x; flop <0,4 **y** retención roja; débil <0,7 o roja; joya <0,7 con retención
+verde y tasa ≥1,5; falso hit ≥2x con retención roja.
+Retención (una sola definición para hit/flop/joya/score):
+- Visto/deslizado (absoluto): rojo <50, verde ≥65, fuerte ≥75.
+- % visto: **relativo a la mediana propia** del régimen (misma banda de duración, base ≥7):
+  rojo <0,80×mediana, verde ≥1,10×, fuerte ≥1,25×. Sin base solo vale el piso de catástrofe
+  absoluto <15%. (v1 usaba rojo <55/verde ≥70 absoluto: el día 1 real, 26,7% y 34,4%,
+  salía rojo al 100% y ningún hit podía existir; ver auditoria/evidencia-simulacion-afinamiento.json.)
+Base: as-of (solo días anteriores, sin el propio video), ventana móvil 21 d; si red×slot <7,
+cae a red sin slot (declarado en `nivel_base`). Lectura con `edad_h`: 24h = 22–27 h, 72h = 68–78 h;
+fuera de tolerancia esa ventana no existe.
+Unidad = video: veredicto de video exige ≥2 redes; serie/repetidor/largo solo con hit
+**confirmado a 72 h** en ≥2 redes. Mundo probado/agotado cuenta videos, no publicaciones.
+Reglas aprendidas: vigente con ≥8 videos distintos, P(azar) ≤0,10 (binomial una cola),
+ganando en ≥2 redes, y «ganó» = supera la mediana del **control concurrente** (videos sin la
+regla, misma red y semana ISO). Degrada si en los últimos 10 videos gana ≤5.
+Graduación Trial ≥1,5x es del carril Probador, no redefine hit. Serie 70/30 techo; subir a
+40% solo semana de prueba con propuesta a pablo. Mezcla: sin hit confirmado, explotar = 0.
 
 ## Diccionario de métricas (no mezclar definiciones)
 - Instagram visto/deslizado = 100 − skip_rate (proxy declarado).
@@ -92,7 +105,7 @@ paralelos; pieza pachopower que se ve mal se apaga en esa escena con motivo y
 entra al ledger como hipótesis de motor, no como gusto suelto.
 
 ## Archivos
-- `engine.py` motor determinista · `tests/test_engine.py` 19 pruebas adversariales
+- `engine.py` motor determinista v2 · `tests/test_engine.py` 19 + `tests/test_engine_v2.py` 19 regresiones de auditoría
 - `estado-afinamiento.json` reglas vivas + fase + mezcla · `ledger.jsonl` decisiones
 - `registros-semilla-2026-12-17.json` día 1 (lecturas tempranas, NO ventana 24h)
 - Plan adaptativo completo: `../plan-seccion-adaptativo.md` (17 escenarios)
