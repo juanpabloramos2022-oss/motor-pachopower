@@ -27,7 +27,7 @@ Cada pieza: `id`, `familia`, `mundo`, `estilos` (pieles en las que existe), `mod
 | letra | qué exige | cómo se comprueba |
 |---|---|---|
 | a | identidad en verde | la escena de la pieza pasa `check-identidad` (puerta de la tanda 4) |
-| b | hoja de muestras de su familia | el archivo de `muestra` existe |
+| b | hoja de muestras de su familia | el archivo de `muestra` existe (en el ZIP de código, sin `muestras/`, queda «no verificable», no falla) |
 | c | test determinista | el test declarado existe; los del catálogo verifican MD5 idéntico en dos renders |
 | d | registrada | `modulo` existe y exporta `funcion` |
 | e | veto de subtítulo / tercio inferior | va dentro de (a): la misma puerta veta subtítulo y tercio inferior |

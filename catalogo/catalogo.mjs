@@ -39,7 +39,10 @@ export async function contrato(p, { identidad = false, correr = null } = {}) {
   const faltan = CAMPOS.filter((k) => p[k] == null); const malos = (p.estilos || []).filter((e) => !ESTILOS.includes(e));
   const ex = await exporta(p);
   r.d = !faltan.length && !malos.length && ex.ok; if (!r.d) r.notas.push([faltan.length && `faltan ${faltan}`, malos.length && `estilos inválidos ${malos}`, ex.nota].filter(Boolean).join('; '));
-  r.b = p.muestra ? p.muestra.split('|').every((m) => fs.existsSync(path.join(RAIZ, m))) : false; if (!r.b) r.notas.push(p.muestra ? 'falta la muestra en disco' : 'sin muestra');
+  // las muestras viajan aparte de codigo-*.zip: sin carpeta muestras/ no se puede verificar (b = null), no es un fallo
+  const sinMuestras = !fs.existsSync(path.join(RAIZ, 'muestras')) && p.muestra && p.muestra.split('|').every((m) => m.startsWith('muestras/'));
+  r.b = sinMuestras ? null : p.muestra ? p.muestra.split('|').every((m) => fs.existsSync(path.join(RAIZ, m))) : false;
+  if (r.b === false) r.notas.push(p.muestra ? 'falta la muestra en disco' : 'sin muestra'); else if (r.b === null) r.notas.push('muestra aparte (no va en el ZIP de código)');
   if (p.test) { const [f, nombre] = p.test.split('::'); const ff = path.join(RAIZ, f); r.c = fs.existsSync(ff) && (!nombre || fs.readFileSync(ff, 'utf8').includes(nombre)); if (!r.c) r.notas.push('test declarado no encontrado'); }
   else { r.c = false; r.notas.push('sin test'); }
   if (identidad && p.escena && correr) {
@@ -47,7 +50,7 @@ export async function contrato(p, { identidad = false, correr = null } = {}) {
     for (const piel of p.pieles || ['stick']) res.push(await correr({ page: `catalogo.html?${p.escena}&piel=${piel}`, paso: 1 }));
     r.a = res.every((x) => x.veredicto !== 'FAIL'); if (!r.a) r.notas.push('identidad: ' + res.flatMap((x) => x.fails).slice(0, 2).join(' | '));
   } else r.a = p.escena || SIN_IDENTIDAD.has(p.familia) ? null : (p.origen.startsWith('produccion') ? null : false);
-  const completo = r.b && r.c && r.d && r.a !== false;
+  const completo = r.b !== false && r.c && r.d && r.a !== false;
   r.contrato = p.estado === 'propuesta' ? 'propuesta' : completo ? 'completo' : p.origen.startsWith('produccion') && r.d ? 'heredado' : 'incompleto';
   return r;
 }
