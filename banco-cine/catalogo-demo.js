@@ -12,13 +12,15 @@ import { nocheCanal, interiorIO } from './core/fondos.js';
 import { contactShadow } from './core/fx.js';
 import { impacto } from './core/skills-motion.js';
 import { instrumentarOP, abrirBloque, cerrarBloque } from './core/identidad.js';
+import { cohete, rover, brazoRover, estelas, telescopio, planeta, sol, agujeroNegro, meteorito, galaxia, sonda, destello, fondoEspacio, fondoMarte, fondoPlataforma, PIEZAS_ESPACIO, FONDOS_ESPACIO, halo } from './core/espacio.js';
+import { eio, clamp } from './core/lib.js';
 
 const Q = new URLSearchParams(location.search), PIEL = Q.get('piel') === 'insideOut' ? 'insideOut' : 'stick';
 const cv = document.getElementById('cv'), RS = +(Q.get('rs') || 1);
 if (RS !== 1) { cv.width = Math.round(1080 * RS); cv.height = Math.round(1920 * RS); }
 const g = cv.getContext('2d', { willReadFrequently: true }); setCtx(g);
 await document.fonts.load('900 100px Inter');
-const ESCENA = Q.get('escena'), HOJA = Q.get('hoja'), ACC = Q.get('accion');
+const ESCENA = Q.get('escena'), HOJA = Q.get('hoja'), ACC = Q.get('accion'), PERF = Q.get('perf');
 
 // ---------- subtítulo de producción (marcador: palabra clave en tinta sobre caja amarilla) ----------
 function subtitulo(t, chunks, cy = 1360) {
@@ -110,10 +112,141 @@ function secundarios() {
   g.fillText('SECUNDARIOS · escala + un rasgo', W / 2, 300); g.font = '700 34px Inter'; g.fillText(`rasgos aprobados: ${RASGOS.join(' · ')} — sin accesorios`, W / 2, 360); g.restore();
 }
 
-const draw = ESCENA === 'patada' ? patada : ESCENA === 'director' ? director : ESCENA === 'fallback' ? fallback : HOJA === 'secundarios' ? secundarios : HOJA ? hoja : una;
-const DUR = ESCENA === 'patada' ? DUR_PATADA : ESCENA === 'director' ? 5.2 : ESCENA === 'fallback' ? 3 : HOJA ? 1 : (ACCIONES[ACC]?.dur || 2) * 2;
+// =============================================================================================
+// FASE 2 · ESPACIO
+// =============================================================================================
+const io = PIEL === 'insideOut';
+// ---------- hoja de la familia ESPACIO: todas las piezas en su celda, misma piel ----------
+function hojaEspacio(t = 1.3) {
+  g.setTransform(RS, 0, 0, RS, 0, 0); fondoEspacio(0.5, { piel: PIEL });
+  const celdas = [
+    ['cohete', () => cohete(t, { x: 0, y: 55, s: 0.36, piel: PIEL, fuego: 0.8, humo: 0.2 })],
+    ['rover', () => rover(t, { x: -10, y: 105, s: 0.44, piel: PIEL, brazo: 1, avance: 40, mirar: 0.4 })],
+    ['telescopio', () => telescopio(t, { x: -30, y: 110, s: 0.52, piel: PIEL })],
+    ['tierra', () => planeta(t, { x: 0, y: 0, r: 120, piel: PIEL, tipo: 'tierra' })],
+    ['media luna', () => planeta(t, { x: 0, y: 0, r: 120, piel: PIEL, tipo: 'luna', fase: 0.75 })],
+    ['marte', () => planeta(t, { x: 0, y: 0, r: 120, piel: PIEL, tipo: 'marte' })],
+    ['saturno', () => planeta(t, { x: 0, y: 0, r: 80, piel: PIEL, tipo: 'saturno' })],
+    ['sol', () => sol(t, { x: 0, y: 0, r: 85, piel: PIEL })],
+    ['agujero negro', () => agujeroNegro(t, { x: 0, y: 0, r: 42, piel: PIEL })],
+    ['meteorito', () => meteorito(t, { x: 20, y: 10, s: 0.36, piel: PIEL, ang: 2.5 })],
+    ['galaxia', () => galaxia(t, { x: 0, y: 0, r: 140, piel: PIEL })],
+    ['sonda', () => sonda(t, { x: 0, y: 0, s: 0.42, piel: PIEL, propulsor: 0.7 })],
+    ['destello', () => destello(t, { x: 0, y: 0, r: 110, t0: t - 0.2, piel: PIEL })],
+    ['fondo marte', () => { g.save(); g.scale(0.3, 0.3); g.translate(-540, -1060); fondoMarte(t, { piel: PIEL }); rover(t, { x: 560, y: 1260, s: 0.9, piel: PIEL, dir: -1 }); g.restore(); }, true],
+    ['fondo plataforma', () => { g.save(); g.scale(0.3, 0.3); g.translate(-540, -900); fondoPlataforma(t, { piel: PIEL }); cohete(t, { x: 540, y: 1200, s: 0.9, piel: PIEL }); g.restore(); }, true],
+  ];
+  const cols = 3, cw = W / cols, ch = (H - 130) / 5;
+  celdas.forEach(([nom, fn, recorte], i) => {
+    const x0 = (i % cols) * cw, y0 = 130 + Math.floor(i / cols) * ch;
+    g.save(); g.beginPath(); g.roundRect(x0 + 8, y0 + 8, cw - 16, ch - 16, 18); g.clip();
+    if (recorte) { g.fillStyle = '#000'; g.fillRect(x0, y0, cw, ch); }
+    g.translate(x0 + cw / 2, y0 + ch * 0.46); fn(); g.restore();
+    g.save(); g.strokeStyle = 'rgba(255,246,222,0.16)'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0 + 8, y0 + 8, cw - 16, ch - 16, 18); g.stroke();
+    g.font = '800 30px Inter'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = '#0C1428'; g.strokeText(nom, x0 + cw / 2, y0 + ch - 28); g.fillStyle = '#FFF6DE'; g.fillText(nom, x0 + cw / 2, y0 + ch - 28); g.restore();
+  });
+  g.save(); g.font = '900 50px Inter'; g.textAlign = 'center'; g.fillStyle = '#FFD43B'; g.fillText(`ESPACIO · ${io ? 'INSIDE OUT' : 'STICK'}`, W / 2, 82); g.restore();
+}
+// ---------- medidor de CPU: UNA pieza sola sobre fondo liso (contrato f) ----------
+function perf(t) {
+  g.setTransform(RS, 0, 0, RS, 0, 0); g.fillStyle = '#14213D'; g.fillRect(0, 0, W, H);
+  if (FONDOS_ESPACIO[PERF]) return FONDOS_ESPACIO[PERF](t, { piel: PIEL });
+  const fn = PIEZAS_ESPACIO[PERF];
+  if (PERF === 'vacio' || !fn) return;
+  // tamaño de PROTAGONISTA (el más caro con que se usa en escena)
+  const o = { 'espacio.cohete': { y: 1300, s: 1, fuego: 1, humo: 1 }, 'espacio.rover': { y: 1200, s: 1.3, taladro: 1 }, 'espacio.telescopio': { y: 1200, s: 1.2 }, 'espacio.planeta': { r: 300 }, 'espacio.sol': { r: 170 }, 'espacio.agujero-negro': { r: 110 }, 'espacio.galaxia': { r: 380 }, 'espacio.sonda': { s: 1.2 }, 'espacio.meteorito': { s: 1.2 }, 'espacio.destello': { r: 200 } }[PERF] || {};
+  fn(t, { x: 540, y: 900, piel: PIEL, protagonista: true, ...o });
+}
+// ---------- ESCENA COHETE: ignición → despegue → la cámara lo sigue hasta el espacio (4,8 s) ----------
+const DUR_COHETE = 4.8, CH_COH = [bloque('*Ignición', 0, 1.0), bloque('y *despega', 1.0, 2.4), bloque('al *espacio.', 2.4, DUR_COHETE)];
+const subeCoh = (t) => 1060 * Math.pow(Math.max(0, (t - 1.0) / 1.4), 2.2);         // el cohete acelera (sin tope)
+const camCoh = (t) => { const k = 110, v = (subeCoh(t) - 430) / k; return v > 30 ? subeCoh(t) - 430 : k * Math.log1p(Math.exp(v)) - k * Math.log1p(Math.exp(-430 / k)); };   // la cámara lo sigue (suave)
+const tCam = (c) => { for (let t = 0; t < DUR_COHETE; t += 1 / 120) if (camCoh(t) >= c) return t; return DUR_COHETE; };
+const COH_T_A = tCam(6), COH_T_B = tCam(300);                                   // ventana de la transición cielo → espacio
+function escenaCohete(t) {
+  g.setTransform(RS, 0, 0, RS, 0, 0); g.globalAlpha = 1;
+  const sube = subeCoh(t), cam = camCoh(t), fade = clamp(cam / 300);
+  escenaProd(() => {
+    fondoEspacio(t, { piel: PIEL, cam: [0, -cam] });
+    if (fade < 1) { g.save(); g.globalAlpha = 1 - fade; g.translate(0, cam); fondoPlataforma(t, { piel: PIEL }); g.restore(); }
+    estelas(t, (camCoh(t + 1 / 60) - cam) * 60);
+    const tierraY = 2950 - 820 * eio(clamp((t - 2.5) / 2.1));                    // el borde de la Tierra asoma abajo
+    if (t > 2.5) planeta(t, { x: 540, y: tierraY, r: 980, piel: PIEL, tipo: 'tierra', giro: 0.02 });
+    g.save(); g.translate(0, cam);
+    if (fade < 1) { g.globalAlpha = 1 - fade;
+      const p = accion('señalar', clamp(t - 0.4, 0, 0.8)); contactShadow(880, 1248, 180, 0.3);
+      if (io) insideOutPose(p, { x: 880, y: 1240, s: 0.55, dir: -1, t, luz: { x: 540, y: 1100, color: '#FFE6B0' } }); else stickPose(p, { x: 880, y: 1240, h: 400, dir: -1 });
+      g.globalAlpha = 1; }
+    const tem = t > 0.6 && t < 2.2 ? Math.sin(t * 70) * 3 * clamp((t - 0.6) * 2) : 0;   // vibración del despegue
+    cohete(t, { x: 540 + tem, y: 1200 - sube, s: 0.85, piel: PIEL, fuego: clamp((t - 0.45) / 0.4), humo: clamp((t - 0.5) / 0.6) * (1 - clamp((t - 1.9) / 0.6)), ang: 0.05 * clamp((t - 2.6) / 1.5), protagonista: true });
+    if (t > 1.0 && t < 1.5) halo(540, 1220, 380, 'rgba(255,217,138,0.9)', 0.7 * (1 - (t - 1.0) / 0.5), 'despegue');
+    g.restore();
+  });
+  subtitulo(t, CH_COH);
+}
+// ---------- ESCENA ROVER: entra, mira, extiende el brazo, taladra, destello en la muestra (5 s) ----------
+const DUR_ROVER = 5.0, CH_ROV = [bloque('Un *rover', 0, 2.0), bloque('explora *Marte', 2.0, 3.4), bloque('y *taladra rocas.', 3.4, DUR_ROVER)];
+const ROVER_X = 590, ROVER_S = 1.3, ROVER_X0 = 980, MANO = brazoRover(1).mun, ROCA_X = ROVER_X - MANO[0] * ROVER_S;
+function escenaRover(t) {
+  g.setTransform(RS, 0, 0, RS, 0, 0); g.globalAlpha = 1;
+  const llega = eio(clamp(t / 2.0)), x = lerp(ROVER_X0, ROVER_X, llega);          // frame 0: el rover ya asoma (es el gancho)
+  escenaProd(() => {
+    fondoMarte(t, { piel: PIEL });
+    contactShadow(x, 1206, 660, 0.3);
+    g.fillStyle = io ? '#A44E2A' : '#3E1C14'; g.beginPath(); g.ellipse(ROCA_X, 1196, 84, 40, 0, 0, Math.PI * 2); g.fill();     // la roca a taladrar
+    g.fillStyle = io ? '#C96A3E' : '#5E2E20'; g.beginPath(); g.ellipse(ROCA_X - 14, 1184, 54, 22, 0, 0, Math.PI * 2); g.fill();
+    rover(t, { x, y: 1200, s: ROVER_S, piel: PIEL, dir: -1, avance: (x - ROVER_X) / ROVER_S, mirar: Math.sin(clamp((t - 2.0) / 0.8) * Math.PI) * 0.9, brazo: clamp((t - 2.6) / 0.8), taladro: t > 3.4 && t < 4.4 ? 1 : 0, protagonista: true });
+    destello(t, { x: ROCA_X, y: 1170, r: 130, t0: 4.35, dur: 0.6, piel: PIEL });
+  });
+  subtitulo(t, CH_ROV);
+}
+// ---------- ESCENA DE PIEZA: cada pieza sola como protagonista, con subtítulo (su muestra para la puerta de identidad) ----------
+const PIEZA_ID = Q.get('id'), DUR_PIEZA = 2.4;
+const NOMBRE_PIEZA = { 'espacio.telescopio': 'El *telescopio', 'espacio.sol': 'El *Sol', 'espacio.agujero-negro': 'Agujero *negro', 'espacio.meteorito': 'Un *meteorito', 'espacio.galaxia': 'Una *galaxia',
+  'espacio.sonda': 'Una *sonda', 'espacio.planeta': 'La *Tierra', 'espacio.destello': 'Un *destello', 'espacio.cohete': 'El *cohete', 'espacio.rover': 'El *rover' };
+const POS_PIEZA = { 'espacio.telescopio': { y: 1180, s: 1.3 }, 'espacio.sol': { y: 760, r: 190 }, 'espacio.agujero-negro': { y: 760, r: 130 }, 'espacio.meteorito': { y: 700, s: 1.3, ang: 2.5 },
+  'espacio.galaxia': { y: 760, r: 400 }, 'espacio.sonda': { y: 760, s: 1.25, propulsor: 0.7 }, 'espacio.planeta': { y: 760, r: 330 }, 'espacio.destello': { y: 760, r: 260 }, 'espacio.cohete': { y: 1200 }, 'espacio.rover': { y: 1180, s: 1.3 } };
+function escenaPieza(t) {
+  g.setTransform(RS, 0, 0, RS, 0, 0); g.globalAlpha = 1;
+  escenaProd(() => {
+    fondoEspacio(t, { piel: PIEL });
+    if (PIEZA_ID === 'espacio.telescopio' || PIEZA_ID === 'espacio.rover') suelo(1240);
+    const fn = PIEZAS_ESPACIO[PIEZA_ID]; if (fn) fn(t, { x: 540, piel: PIEL, protagonista: true, ...POS_PIEZA[PIEZA_ID], ...(PIEZA_ID === 'espacio.destello' ? { t0: 0.3, dur: 1.8 } : {}) });
+  });
+  subtitulo(t, [bloque(NOMBRE_PIEZA[PIEZA_ID] || PIEZA_ID, 0, DUR_PIEZA)]);
+}
+// ---------- PROPUESTA (no aprobada): casco burbuja de astronauta sobre el héroe del canal ----------
+function cascoBurbuja(cx, cy, r) {
+  const B = abrirBloque('prop', { id: 'accesorio.casco-burbuja', propuesta: true });
+  g.save(); g.fillStyle = 'rgba(159,211,236,0.07)'; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+  g.lineWidth = r * 0.06; g.strokeStyle = 'rgba(255,246,222,0.85)'; g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.ellipse(cx - r * 0.42, cy - r * 0.45, r * 0.2, r * 0.09, -0.7, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#E9EEF2'; g.beginPath(); g.roundRect(cx - r * 0.75, cy + r * 0.82, r * 1.5, r * 0.3, r * 0.12); g.fill();   // aro del cuello
+  g.restore(); cerrarBloque(B);
+}
+function hojaCasco() {
+  g.setTransform(RS, 0, 0, RS, 0, 0); fondoEspacio(0.5, { piel: 'stick' });
+  planeta(1, { x: 880, y: 470, r: 150, piel: 'stick', tipo: 'luna', fase: 0.7 });
+  const pose = { ...REPOSO, mood: 'happy' };
+  // Stick: cabeza de person() en (x, y − 0,8876·h), r = 0,105·h
+  for (const [x, casco] of [[170, false], [390, true]]) { const h = 520; stickPose(pose, { x, y: 1300, h, dir: 1 }); if (casco) cascoBurbuja(x + h * 0.105 * 0.08, 1300 - h * 0.8876, h * 0.105 * 1.75); }
+  for (const [x, casco] of [[650, false], [900, true]]) { const J = insideOutPose(pose, { x, y: 1300, s: 0.6, dir: 1, t: 1 }); if (casco && J) cascoBurbuja(J.head.c[0], J.head.c[1], J.head.r * 1.6); }
+  g.save(); g.textAlign = 'center'; g.fillStyle = '#FFD43B'; g.font = '900 54px Inter'; g.fillText('PROPUESTA · casco burbuja', W / 2, 150);
+  g.font = '700 34px Inter'; g.fillStyle = '#FFF6DE'; g.fillText('sin aprobar: hoy la puerta lo veta (FAIL)', W / 2, 210); g.fillText('decide Pablo: sin casco (hoy) · con casco', W / 2, 1420);
+  g.font = '800 32px Inter'; for (const [x, l] of [[170, 'stick'], [390, 'stick + casco'], [650, 'inside out'], [900, 'IO + casco']]) g.fillText(l, x, 1360); g.restore();
+}
+
+const draw = ESCENA === 'pieza' ? escenaPieza : ESCENA === 'cohete' ? escenaCohete : ESCENA === 'rover' ? escenaRover : PERF ? perf : HOJA === 'espacio' ? () => hojaEspacio() : HOJA === 'casco' ? hojaCasco : ESCENA === 'patada' ? patada : ESCENA === 'director' ? director : ESCENA === 'fallback' ? fallback : HOJA === 'secundarios' ? secundarios : HOJA ? hoja : una;
+const DUR = ESCENA === 'pieza' ? DUR_PIEZA : ESCENA === 'cohete' ? DUR_COHETE : ESCENA === 'rover' ? DUR_ROVER : PERF ? 2 : ESCENA === 'patada' ? DUR_PATADA : ESCENA === 'director' ? 5.2 : ESCENA === 'fallback' ? 3 : HOJA ? 1 : (ACCIONES[ACC]?.dur || 2) * 2;
 window.OP = { ready: true, duration: () => DUR, draw, frame: (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); },
   fase: (t) => ({ a: faseEn('patear', t - T0), b: faseEn('recibir-patada', t - T0) }),
-  decl: () => ({ video: `catalogo-${ESCENA || ACC}-${PIEL}`, formato: PIEL, subtitulo: { estilo: 'marcador', zona: 'bottom' }, frame0: { clave: { patada: 'patea', director: 'director', fallback: '16' }[ESCENA] || ACC },
-    escenas: [{ id: 'S1', t0: 0, t1: DUR, formato: PIEL, piel: PIEL, protagonista: 'persona', mundo: PIEL === 'stick' || ESCENA === 'fallback' ? 'oscuro' : 'claro' }] }) };
+  decl: () => ({ video: `catalogo-${ESCENA || ACC}-${PIEL}`, formato: PIEL, subtitulo: { estilo: 'marcador', zona: 'bottom' }, frame0: { clave: { patada: 'patea', director: 'director', fallback: '16', cohete: 'Ignición', rover: 'rover', pieza: (NOMBRE_PIEZA[PIEZA_ID] || '').split('*')[1] }[ESCENA] || ACC },
+    escenas: ESCENAS_DECL() }) };
+function ESCENAS_DECL() {
+  const e = (id, t0, t1, protagonista, mundo) => ({ id, t0, t1, formato: PIEL, piel: PIEL, protagonista, mundo });
+  if (ESCENA === 'cohete') return io ? [e('S1', 0, COH_T_A, 'objeto', 'claro'), e('S2', COH_T_A, COH_T_B + 0.15, 'objeto', 'transicion'), e('S3', COH_T_B + 0.15, DUR, 'objeto', 'oscuro')] : [e('S1', 0, DUR, 'objeto', 'oscuro')];
+  if (ESCENA === 'rover') return [e('S1', 0, DUR, 'objeto', io ? 'claro' : 'oscuro')];
+  if (ESCENA === 'pieza') return [e('S1', 0, DUR, 'objeto', 'oscuro')];
+  return [e('S1', 0, DUR, 'persona', PIEL === 'stick' || ESCENA === 'fallback' ? 'oscuro' : 'claro')];
+}
 instrumentarOP(window.OP, draw, cv);

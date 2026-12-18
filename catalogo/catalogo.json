@@ -1,5 +1,5 @@
 {
- "version": "catalogo-v0-2026-12-18",
+ "version": "catalogo-v2-2026-12-18",
  "regla": "pieza sin contrato = no existe para producción. Estados: aprobada (producción u OK de Pablo con muestra), sombra (construida y probada, espera OK), propuesta (bloqueada: decide Pablo)",
  "familias": [
   "personajes",
@@ -114,7 +114,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "stickPose|insideOutPose",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "secundario",
@@ -134,7 +134,8 @@
    "muestra": "muestras/catalogo/hoja-secundarios-stick-720x1280.jpg|muestras/catalogo/hoja-secundarios-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::secundarios",
    "nota": "un rol histórico (emperador, marinero) es un secundario con rasgo: NUNCA ropa ni accesorio sin OK de Pablo",
-   "escena": "escena=patada"
+   "escena": "escena=patada",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.patear",
@@ -146,7 +147,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('patear')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "patear",
@@ -160,7 +161,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=patear"
+   "escena": "accion=patear",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.recibir-patada",
@@ -172,7 +174,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('recibir-patada')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "recibir-patada",
@@ -186,7 +188,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=recibir-patada"
+   "escena": "accion=recibir-patada",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.caer-espaldas",
@@ -198,7 +201,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('caer-espaldas')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "caer-espaldas",
@@ -213,7 +216,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=caer-espaldas"
+   "escena": "accion=caer-espaldas",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.caer-frente",
@@ -225,7 +229,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('caer-frente')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "caer-frente",
@@ -239,7 +243,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=caer-frente"
+   "escena": "accion=caer-frente",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.resbalar",
@@ -251,7 +256,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('resbalar')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "resbalar",
@@ -265,7 +270,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=resbalar"
+   "escena": "accion=resbalar",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.empujar",
@@ -277,7 +283,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('empujar')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "empujar",
@@ -290,7 +296,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=empujar"
+   "escena": "accion=empujar",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.ser-empujado",
@@ -302,7 +309,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('ser-empujado')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "ser-empujado",
@@ -315,7 +322,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=ser-empujado"
+   "escena": "accion=ser-empujado",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.cargar",
@@ -327,7 +335,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('cargar')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "cargar",
@@ -342,7 +350,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=cargar"
+   "escena": "accion=cargar",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.señalar",
@@ -354,7 +363,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('señalar')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "señalar",
@@ -368,7 +377,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=señalar"
+   "escena": "accion=señalar",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.nadar",
@@ -380,7 +390,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('nadar')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "nadar",
@@ -394,7 +404,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=nadar"
+   "escena": "accion=nadar",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.volar",
@@ -406,7 +417,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('volar')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "volar",
@@ -421,7 +432,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=volar"
+   "escena": "accion=volar",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.saltar",
@@ -433,7 +445,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('saltar')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "saltar",
@@ -447,7 +459,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=saltar"
+   "escena": "accion=saltar",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.correr",
@@ -459,7 +472,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('correr')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "correr",
@@ -473,7 +486,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=correr"
+   "escena": "accion=correr",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.sentarse",
@@ -485,7 +499,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('sentarse')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "sentarse",
@@ -499,7 +513,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=sentarse"
+   "escena": "accion=sentarse",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.dormir",
@@ -511,7 +526,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('dormir')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "dormir",
@@ -526,7 +541,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=dormir"
+   "escena": "accion=dormir",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.comer",
@@ -538,7 +554,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('comer')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "comer",
@@ -552,7 +568,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=comer"
+   "escena": "accion=comer",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.beber",
@@ -564,7 +581,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('beber')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "beber",
@@ -578,7 +595,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=beber"
+   "escena": "accion=beber",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.escribir",
@@ -590,7 +608,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('escribir')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "escribir",
@@ -604,7 +622,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=escribir"
+   "escena": "accion=escribir",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.mirar-telescopio",
@@ -616,7 +635,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('mirar-telescopio')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "mirar-telescopio",
@@ -630,7 +649,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=mirar-telescopio"
+   "escena": "accion=mirar-telescopio",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "accion.mirar-microscopio",
@@ -642,7 +662,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "accion('mirar-microscopio')",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "mirar-microscopio",
@@ -656,7 +676,8 @@
    ],
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
-   "escena": "accion=mirar-microscopio"
+   "escena": "accion=mirar-microscopio",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "emocion.neutro",
@@ -1073,7 +1094,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "PROPS_MANO.caja",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "caja",
@@ -1086,7 +1107,8 @@
    "pieles": [
     "stick",
     "insideOut"
-   ]
+   ],
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "prop.mano.pan",
@@ -1098,7 +1120,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "PROPS_MANO.pan",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "pan",
@@ -1111,7 +1133,8 @@
    "pieles": [
     "stick",
     "insideOut"
-   ]
+   ],
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "prop.mano.taza",
@@ -1123,7 +1146,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "PROPS_MANO.taza",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "taza",
@@ -1136,7 +1159,8 @@
    "pieles": [
     "stick",
     "insideOut"
-   ]
+   ],
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "prop.mano.lapiz",
@@ -1148,7 +1172,7 @@
    ],
    "modulo": "kit-visual/acciones.js",
    "funcion": "PROPS_MANO.lapiz",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 1",
    "alias": [
     "lápiz",
@@ -1161,7 +1185,8 @@
    "pieles": [
     "stick",
     "insideOut"
-   ]
+   ],
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "prop.cuerpo.corazon",
@@ -1257,7 +1282,7 @@
    ],
    "modulo": "kit-visual/fondos.js",
    "funcion": "nocheCanal",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "produccion: shots.js del video 3 (NIGHT + stars + columns + ground), empaquetado",
    "alias": [
     "noche",
@@ -1270,7 +1295,8 @@
    "escena": "escena=patada",
    "pieles": [
     "stick"
-   ]
+   ],
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "fondo.interiorIO",
@@ -1281,7 +1307,7 @@
    ],
    "modulo": "kit-visual/fondos.js",
    "funcion": "interiorIO",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "banco de actuación (fx de producción)",
    "alias": [
     "interior",
@@ -1294,7 +1320,8 @@
    "escena": "escena=patada",
    "pieles": [
     "insideOut"
-   ]
+   ],
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "fondo.dato",
@@ -1307,7 +1334,7 @@
    ],
    "modulo": "kit-visual/fondos.js",
    "funcion": "fondoDato",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 0",
    "alias": [
     "dato",
@@ -1321,7 +1348,8 @@
    "pieles": [
     "stick",
     "insideOut"
-   ]
+   ],
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "grafico.stepCard",
@@ -1536,7 +1564,7 @@
    ],
    "modulo": "kit-visual/fallback.js",
    "funcion": "fallbackBonito",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 0",
    "alias": [
     "fallback",
@@ -1551,7 +1579,8 @@
    "pieles": [
     "stick",
     "insideOut"
-   ]
+   ],
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
   },
   {
    "id": "transicion.fade",
@@ -1780,7 +1809,8 @@
    "familia": "accesorios",
    "mundo": "espacio",
    "estilos": [
-    "stick"
+    "stick",
+    "insideOut"
    ],
    "modulo": "-",
    "funcion": "-",
@@ -1793,7 +1823,8 @@
     "escafandra"
    ],
    "parametros": "",
-   "nota": "cambia la silueta del palito: FAIL hasta muestra aprobada por Pablo"
+   "nota": "propuesta con muestra (fase 2): decide Pablo; mientras tanto la puerta lo veta",
+   "muestra": "muestras/catalogo/espacio/propuesta-casco-burbuja-720x1280.jpg"
   },
   {
    "id": "accesorio.gorro-corona-casco",
@@ -1815,6 +1846,371 @@
    ],
    "parametros": "",
    "nota": "ninguno aprobado (Pablo, 18-dic)"
+  },
+  {
+   "id": "espacio.cohete",
+   "familia": "props",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "cohete",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "cohete",
+    "despegue",
+    "estela"
+   ],
+   "parametros": "x, y (boca de la tobera), s, fuego 0..1, humo 0..1, ang",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg|muestras/catalogo/espacio/cohete-stick-720x1280-60.mp4|muestras/catalogo/espacio/cohete-insideout-720x1280-60.mp4",
+   "test": "tests/espacio.test.mjs::espacio.cohete",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.cohete",
+   "escena": "escena=cohete"
+  },
+  {
+   "id": "espacio.rover",
+   "familia": "props",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "rover",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "rover",
+    "perseverance",
+    "curiosity",
+    "vehículo marciano"
+   ],
+   "parametros": "x, y (suelo), s, dir, avance (px → giro de ruedas), brazo 0..1, mirar -1..1, taladro 0..1",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg|muestras/catalogo/espacio/rover-stick-720x1280-60.mp4|muestras/catalogo/espacio/rover-insideout-720x1280-60.mp4",
+   "test": "tests/espacio.test.mjs::espacio.rover",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.rover",
+   "escena": "escena=rover"
+  },
+  {
+   "id": "espacio.telescopio",
+   "familia": "props",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "telescopio",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "telescopio",
+    "observatorio"
+   ],
+   "parametros": "x, y (suelo), s, ang, dir",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg",
+   "test": "tests/espacio.test.mjs::espacio.telescopio",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.telescopio",
+   "escena": "escena=pieza&id=espacio.telescopio"
+  },
+  {
+   "id": "espacio.planeta",
+   "familia": "props",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "planeta",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "planeta",
+    "tierra",
+    "luna",
+    "marte",
+    "media luna",
+    "saturno",
+    "luna llena"
+   ],
+   "parametros": "x, y, r, tipo tierra|luna|marte|saturno, giro, fase 0..1 (media luna)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg",
+   "test": "tests/espacio.test.mjs::espacio.planeta",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.planeta",
+   "escena": "escena=cohete"
+  },
+  {
+   "id": "espacio.sol",
+   "familia": "props",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "sol",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "sol",
+    "estrella"
+   ],
+   "parametros": "x, y, r",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg",
+   "test": "tests/espacio.test.mjs::espacio.sol",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.sol",
+   "escena": "escena=pieza&id=espacio.sol"
+  },
+  {
+   "id": "espacio.agujero-negro",
+   "familia": "props",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "agujeroNegro",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "agujero negro",
+    "disco de acreción"
+   ],
+   "parametros": "x, y, r",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg",
+   "test": "tests/espacio.test.mjs::espacio.agujero-negro",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.agujero-negro",
+   "escena": "escena=pieza&id=espacio.agujero-negro"
+  },
+  {
+   "id": "espacio.meteorito",
+   "familia": "props",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "meteorito",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "meteorito",
+    "asteroide",
+    "bólido"
+   ],
+   "parametros": "x, y, s, ang, cola 0..1",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg",
+   "test": "tests/espacio.test.mjs::espacio.meteorito",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.meteorito",
+   "escena": "escena=pieza&id=espacio.meteorito"
+  },
+  {
+   "id": "espacio.galaxia",
+   "familia": "props",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "galaxia",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "galaxia",
+    "vía láctea"
+   ],
+   "parametros": "x, y, r, inclina",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg",
+   "test": "tests/espacio.test.mjs::espacio.galaxia",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.galaxia",
+   "escena": "escena=pieza&id=espacio.galaxia"
+  },
+  {
+   "id": "espacio.sonda",
+   "familia": "props",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "sonda",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "nave",
+    "sonda",
+    "osiris-apex",
+    "satélite"
+   ],
+   "parametros": "x, y, s, ang, propulsor 0..1",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg",
+   "test": "tests/espacio.test.mjs::espacio.sonda",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.sonda",
+   "escena": "escena=pieza&id=espacio.sonda"
+  },
+  {
+   "id": "espacio.destello",
+   "familia": "efectos",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "destello",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "destello",
+    "brillo solar"
+   ],
+   "parametros": "x, y, r, t0, dur",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg",
+   "test": "tests/espacio.test.mjs::espacio.destello",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=espacio.destello",
+   "escena": "escena=rover"
+  },
+  {
+   "id": "fondo.espacio",
+   "familia": "fondos",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "fondoEspacio",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "espacio",
+    "cielo profundo"
+   ],
+   "parametros": "cam [dx, dy] (paralaje; sube sin fin)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg",
+   "test": "tests/espacio.test.mjs::fondo.espacio",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=fondo.espacio",
+   "escena": "escena=cohete"
+  },
+  {
+   "id": "fondo.marte",
+   "familia": "fondos",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "fondoMarte",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "marte superficie",
+    "suelo marciano",
+    "superficie de marte",
+    "cráter"
+   ],
+   "parametros": "stick = atardecer oscuro, insideOut = día claro",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg|muestras/catalogo/espacio/rover-stick-720x1280-60.mp4|muestras/catalogo/espacio/rover-insideout-720x1280-60.mp4",
+   "test": "tests/espacio.test.mjs::fondo.marte",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=fondo.marte",
+   "escena": "escena=rover"
+  },
+  {
+   "id": "fondo.plataforma",
+   "familia": "fondos",
+   "mundo": "espacio",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/espacio.js",
+   "funcion": "fondoPlataforma",
+   "estado": "sombra",
+   "origen": "catálogo fase 2 (espacio)",
+   "alias": [
+    "plataforma de lanzamiento",
+    "base de lanzamiento",
+    "torre de lanzamiento"
+   ],
+   "parametros": "torre + plataforma; stick noche, insideOut atardecer",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/espacio/hoja-espacio-stick-720x1280.jpg|muestras/catalogo/espacio/hoja-espacio-insideout-720x1280.jpg|muestras/catalogo/espacio/cohete-stick-720x1280-60.mp4|muestras/catalogo/espacio/cohete-insideout-720x1280-60.mp4",
+   "test": "tests/espacio.test.mjs::fondo.plataforma",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=fondo.plataforma",
+   "escena": "escena=cohete"
   }
  ]
 }

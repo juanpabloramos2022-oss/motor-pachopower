@@ -172,6 +172,7 @@ const CARA_IO = { calm: {}, happy: { smile: 0.85, brow: 0.2 }, scared: { brow: 1
   determined: { brow: -0.6, smile: -0.35 }, sleepy: { lid: 0.85, smile: 0.1 } };
 /** INSIDE OUT: la MISMA pose del rig con la piel rayos X. o: { x, y, s (escala del esqueleto), dir, rasgo, luz, t } */
 export function insideOutPose(pose, o) {
+  let salida;
   const g = ctx, { x, y, s = 0.78, dir = 1, rasgo = null, t = 0 } = o, h = 692 * s;
   if (rasgo && !RASGOS.includes(rasgo)) throw new Error(`rasgo «${rasgo}» no aprobado`);
   const Pp = PROP;
@@ -190,7 +191,9 @@ export function insideOutPose(pose, o) {
       if (rasgo) rasgoIO(g, rasgo, J, s);
       if (pose.hold && PROPS_MANO[pose.hold]) { const w = J.arms[kd].wr, pb = abrirBloque('prop', { id: 'mano.' + pose.hold }); g.save(); g.translate(w[0], w[1]); PROPS_MANO[pose.hold](g, s / 0.78); g.restore(); cerrarBloque(pb); }
     }
+    salida = J;
   });
+  return salida;   // esqueleto (cabeza, manos…) para colocar props; undefined si el héroe está oculto
 }
 function rasgoIO(g, rasgo, J, s) {
   const B = abrirBloque('heroe', { piel: 'insideOut', rasgo }), { c } = J.head, R = PROP.cabeza * s;

@@ -1,0 +1,13 @@
+{
+ "guion": "PLANTILLA rover en Marte (forma típica del video de Perseverance/Curiosity; el guion real no está en el repo)",
+ "formato": "insideOut",
+ "mundo": "espacio",
+ "escenas": [
+  {"id": "S1", "lineas": [1], "protagonista": {"tipo": "objeto", "pieza": "rover"}, "fondo": "superficie de marte"},
+  {"id": "S2", "lineas": [2, 3], "protagonista": {"tipo": "objeto", "pieza": "cohete"}, "fondo": "plataforma de lanzamiento"},
+  {"id": "S3", "lineas": [4], "protagonista": {"tipo": "objeto", "pieza": "marte"}, "props": ["tierra"], "fondo": "espacio"},
+  {"id": "S4", "lineas": [5, 6], "protagonista": {"tipo": "objeto", "pieza": "rover"}, "efectos": ["destello"], "fondo": "suelo marciano"},
+  {"id": "S5", "lineas": [7], "protagonista": {"tipo": "persona"}, "accion": "señalar", "props": ["rover"], "fondo": "interior"},
+  {"id": "S6", "lineas": [8], "protagonista": {"tipo": "persona"}, "accion": "mirar-telescopio", "props": ["telescopio"], "fondo": "interior"}
+ ]
+}

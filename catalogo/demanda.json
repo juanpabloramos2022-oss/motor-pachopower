@@ -17,7 +17,7 @@
   {
    "fase": 2,
    "nombre": "espacio",
-   "fecha_dura": "2026-12-23 Curiosity (FIJO)",
+   "fecha_dura": "2026-12-19 Perseverance y 2026-12-23 Curiosity (FIJAS)",
    "piezas": [
     [
      "espacio.cohete",
@@ -170,6 +170,35 @@
      [
       "espacio",
       "cielo profundo"
+     ]
+    ],
+    [
+     "fondo.marte",
+     "fondos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "marte superficie",
+      "suelo marciano",
+      "superficie de marte",
+      "cráter"
+     ]
+    ],
+    [
+     "fondo.plataforma",
+     "fondos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "plataforma de lanzamiento",
+      "base de lanzamiento",
+      "torre de lanzamiento"
      ]
     ]
    ]
