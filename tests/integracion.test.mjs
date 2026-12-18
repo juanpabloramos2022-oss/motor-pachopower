@@ -83,19 +83,34 @@ idx,plan=c.cargar(${JSON.stringify(path.join(d, 'cat.json'))}, ${JSON.stringify(
   fs.rmSync(d, { recursive: true, force: true });
 });
 
-test('ADOPCIÓN por capas: respeta dependencias, copia con md5 y detecta cualquier desincronización en producción', () => {
+test('ADOPCIÓN por capas: respeta dependencias, copia con md5 y respaldo, detecta la desincronización y DESHACE sin git', () => {
   const d = tmp(), run = (...a) => spawnSync('node', [path.join(RAIZ, 'catalogo', 'adoptar.mjs'), ...a], { encoding: 'utf8' });
   assert.notEqual(run('copiar', '2', d, '--aplicar').status, 0, 'sin las capas 0 y 1 no se puede adoptar espacio');
-  assert.notEqual(run('copiar', '5', d, '--aplicar').status, 0, 'historia (en sombra) no está lista');
+  fs.mkdirSync(path.join(d, 'src', 'core'), { recursive: true }); fs.writeFileSync(path.join(d, 'src', 'core', 'lib.js'), '// lib.js de producción (simulado)\n');
   for (const k of ['0', '1', '2', '3', '4']) assert.equal(run('copiar', k, d, '--aplicar').status, 0, `capa ${k}`);
   assert.equal(run('verificar', d).status, 0);
   fs.appendFileSync(path.join(d, 'src', 'core', 'animales.js'), '\n// tocado a mano\n');
   const v = run('verificar', d); assert.equal(v.status, 1); assert.match(v.stdout, /DESINCRONIZADO capa 4: src\/core\/animales\.js/);
+  assert.equal(run('deshacer', '4', d).status, 0); assert.ok(!fs.existsSync(path.join(d, 'src', 'core', 'animales.js')), 'la capa 4 se retiró (no existía antes)');
+  assert.equal(run('verificar', d).status, 0, 'tras deshacer, producción = lo adoptado');
+  assert.equal(run('deshacer', '0', d).status, 0); assert.equal(fs.readFileSync(path.join(d, 'src', 'core', 'lib.js'), 'utf8'), '// lib.js de producción (simulado)\n', 'deshacer devuelve el archivo que la capa pisó');
   fs.rmSync(d, { recursive: true, force: true });
 });
 
-test('PEDIDOS del plan: cada pedido dice quién, para cuándo y qué sale si no llega', () => {
-  const r = spawnSync('python3', ['-I', path.join(RAIZ, 'catalogo', 'cobertura.py'), '--plan', path.join(RAIZ, 'tests', 'datos', 'cobertura', 'plan'), '--hoy=2026-12-18', '--json'], { encoding: 'utf8' });
-  const ps = JSON.parse(r.stdout); assert.ok(ps.length > 0);
-  for (const p of ps) { assert.ok(p.quien && p.limite && p.si_no_llega && p.primera_fecha, p.pieza); assert.ok(p.limite < p.primera_fecha, p.pieza); }
+test('INTEGRAR en Muse: por defecto solo las capas con OK de adopción (0,1,2,3,4,6), en orden, verificando byte a byte', () => {
+  const d = tmp(), r = spawnSync('node', [path.join(RAIZ, 'catalogo', 'adoptar.mjs'), 'integrar', d, '--aplicar', '--sin-pruebas'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /capas 0 → 1 → 2 → 3 → 4 → 6/); assert.match(r.stdout, /requisitos OK/); assert.match(r.stdout, /sello OK/);
+  const man = JSON.parse(fs.readFileSync(path.join(d, 'catalogo-adoptado.json'), 'utf8')); assert.deepEqual(Object.keys(man.capas).sort(), ['0', '1', '2', '3', '4', '6']);
+  assert.ok(!fs.existsSync(path.join(d, 'src', 'core', 'historia.js')), 'historia (capa 5) espera su OK de adopción');
+  fs.rmSync(d, { recursive: true, force: true });
+});
+
+test('PEDIDOS del plan: un tema que pide una pieza que no existe genera el pedido con quién, para cuándo y qué sale si no llega', () => {
+  const d = tmp();
+  fs.writeFileSync(path.join(d, 'jirafa.escenas.json'), JSON.stringify({ guion: 'jirafa (prueba)', fecha: '2027-01-10', formato: 'insideOut', mundo: 'animales',
+    escenas: [{ id: 'S1', lineas: [1], protagonista: { tipo: 'animal', pieza: 'jirafa' }, fondo: 'campo' }, { id: 'S2', lineas: [2], protagonista: { tipo: 'animal', pieza: 'pulpo' }, fondo: 'agua' }] }));
+  const r = spawnSync('python3', ['-I', path.join(RAIZ, 'catalogo', 'cobertura.py'), '--plan', d, '--hoy=2027-01-01', '--json'], { encoding: 'utf8' });
+  const ps = JSON.parse(r.stdout); assert.equal(ps.length, 1); const p = ps[0];
+  assert.equal(p.pedido, 'jirafa'); assert.equal(p.estado, 'hueco'); assert.equal(p.limite, '2027-01-07'); assert.match(p.quien, /Claude construye en sombra/); assert.match(p.si_no_llega, /FALLBACK BONITO/);
+  fs.rmSync(d, { recursive: true, force: true });
 });

@@ -88,13 +88,13 @@ test('determinista: la hoja de acciones da el mismo MD5 en dos renders', () => {
 // ---------- anti-hueco sobre 3 guiones reales del día 1 ----------
 const cob = (g) => { const r = spawnSync('python3', ['-I', path.join(RAIZ, 'catalogo', 'cobertura.py'), path.join(RAIZ, 'tests', 'datos', 'cobertura', `${g}.escenas.json`), '--json'], { encoding: 'utf8' }); return { code: r.status, ...JSON.parse(r.stdout) }; };
 const item = (r, esc, pedido) => r.escenas.find((e) => e.id === esc).items.find((i) => i.pedido === pedido);
-test('cobertura ESPACIO (océanos, Stick): espacio aprobado → 9 escenas CUBIERTAS; las «olas» ya existen en sombra (fase 5); el casco va porque es espacio', () => {
-  const r = cob('oceanos'); assert.equal(r.veredicto, 'PARCIAL'); assert.equal(r.code, 0);
+test('cobertura ESPACIO (océanos, Stick): con el catálogo cerrado, las 10 escenas quedan CUBIERTAS (las «olas» = planeta.mar aprobado; el casco va porque es espacio)', () => {
+  const r = cob('oceanos'); assert.equal(r.veredicto, 'CUBIERTO'); assert.equal(r.code, 0);
   assert.equal(item(r, 'S1', 'tierra').estado, 'cubierto'); assert.equal(item(r, 'S1', 'tierra').pieza, 'espacio.planeta');
   assert.equal(item(r, 'S5', 'casco de astronauta').estado, 'cubierto');          // aprobado por Pablo SOLO para espacio
   assert.equal(item(r, 'S9', 'telescopio').estado, 'cubierto'); assert.equal(item(r, 'S9', 'mirar-telescopio').estado, 'cubierto');
-  assert.equal(item(r, 'S7', 'olas').estado, 'parcial'); assert.equal(item(r, 'S7', 'olas').pieza, 'planeta.mar');
-  assert.equal(r.resumen.cubierto, 9);
+  assert.equal(item(r, 'S7', 'olas').estado, 'cubierto'); assert.equal(item(r, 'S7', 'olas').pieza, 'planeta.mar');
+  assert.equal(r.resumen.cubierto, 10);
 });
 test('cobertura CUERPO (piloto corazón, Inside Out): corazón y puño cubiertos; cerebro y chispas cubiertos (fase 3 aprobada); bandeja sale con fallback', () => {
   const r = cob('piloto-corazon');

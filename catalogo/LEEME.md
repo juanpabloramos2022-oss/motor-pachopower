@@ -1,7 +1,7 @@
 # Catálogo de piezas — LEEME por familia
 
-Nada va a producción sin el OK de Pablo a la hoja de su familia. Fases 0–4 **aprobadas** (18-dic), y las 8 emociones.
-Fase 5 (historia y planeta + receta de especies + pedidos del plan): **en sombra**, espera veredicto. El flujo diario está en «Integración».
+**Catálogo cerrado (18-dic):** fases 0–5 **aprobadas**, con las 8 emociones, la receta de especies y los pedidos del plan.
+OK de adopción: capas 0–4 y 6. Integración en Muse probada por capas: PLAN-CATALOGO.md, «Cierre». Nada nuevo entra sin el OK de Pablo a su hoja.
 
 ## Cómo se usa
 
@@ -24,8 +24,8 @@ node banco-cine/catalogo.mjs video "escena=patada&piel=stick" out.mp4          #
 Cada pieza: `id`, `familia`, `mundo`, `estilos` (pieles en las que existe), `modulo` + `funcion` (dónde vive en el código),
 `estado` (`aprobada` · `sombra` · `propuesta`), `origen`, `alias` (palabras con que la pide un guion), `parametros`,
 `escena` (query de `banco-cine/catalogo.html` que la muestra), `muestra`, `test`.
-152 piezas. Aprobadas (124): producción tal cual, fases 0–4, las 8 emociones y el casco burbuja solo para espacio.
-En sombra (27): las 15 de historia y planeta, 3 especies de la receta, 5 piezas pedidas por el plan y 4 piezas del motor. Propuesta (1).
+152 piezas. Aprobadas (149): producción tal cual, fases 0–5, las 8 emociones, receta y pedidos, director de actuación y puerta de
+identidad, y el casco burbuja solo para espacio. En sombra (2): motor.mapa y motor.portada (tanda 3). Propuesta (1): gorro/corona/casco genérico.
 Estados: `aprobada` · `sombra` · `propuesta` · `retirada` (rompió un video: la cobertura la trata como hueco y sale el fallback).
 
 ## Contrato de pieza («pieza sin contrato = no existe para producción»)
@@ -133,7 +133,7 @@ Inside Out (taxonomía); en Stick los órganos van como **objeto dentro de una l
 - Escenas de muestra: `escena=pulpo` (entra nadando → lupa con sus tres corazones), `escena=ratatopo` (avanza por el túnel y cava
   con los dientes) y `escena=pieza&id=animal.…` para cada animal en su hábitat. Hoja: `hoja=animales`.
 
-### historia y planeta (`kit-visual/historia.js`, fase 5, sombra)
+### historia y planeta (`kit-visual/historia.js`, fase 5, APROBADA 18-dic)
 - historia: `barco` (dromón con remos, vela y sifón de fuego griego), `muralla` (bandera que ondea), `piramide`, `templo`,
   `letrina` romana (el agua corre), `daga` (brillo que la recorre), `calendarioMaya` (el anillo de 52 gira), `ciudadSumergida`,
   `panPompeya` (carbonizado, puede humear).
@@ -178,7 +178,7 @@ antes; si no llega, ese día sale el FALLBACK BONITO. El tema nunca se descarta 
 |---|---|
 | sellar lo aprobado / ver si cambió | `node catalogo/catalogo.mjs lock` · `node catalogo/catalogo.mjs verificar` |
 | sacar una pieza que rompió un video / devolverla | `node catalogo/catalogo.mjs retirar <id> --motivo="…"` · `reponer <id>` · `restaurar <módulo>` |
-| adoptar a producción por capas | `node catalogo/adoptar.mjs plan` · `copiar <capa> <destino> [--aplicar]` · `verificar <destino>` |
+| adoptar a producción por capas | `node catalogo/adoptar.mjs plan` · `integrar <motor> [--aplicar] [--capas=…]` (prueba cada capa y solo entonces copia) · `verificar <motor>` · `deshacer <capa> <motor>` |
 | dónde va la acción de cada pieza | `node catalogo/zonas.mjs` → `kit-visual/zonas-datos.js`; uso: `kit-visual/zonas.js` (`cajaPieza`, `zonaSubtitulo`, `encajar`) |
 | sonido diegético por pieza | `python3 -I sonido/diegeticos.py lista · render <receta> out.wav · pieza <id>` (campo `sonido` / `sonidos`) |
 | costo real de una escena completa | `node banco-cine/perf.mjs "escena=estres&piel=insideOut"` (tope 1,5 × la patada IO) |

@@ -1,10 +1,11 @@
 {
  "fecha": "2026-12-18",
- "commit": "fe826390bb6b4cdd2a367bc342cbb3816e572d8c",
- "catalogo": "catalogo-v6-2026-12-18",
+ "commit": "1ae3f0c702cf8166eb79766ca773b878ffb9bbc7",
+ "catalogo": "catalogo-v7-cierre-2026-12-18",
  "modulos": {
   "kit-visual/accesorios.js": "29ce0815a0ba49a473ca87b4068c8aeb",
   "kit-visual/acciones.js": "eaf5e111a09162ca57b2f4ef68508950",
+  "kit-visual/actuacion.js": "4cae3f58964cc55dd090e65e51636a1b",
   "kit-visual/animales.js": "b67fb53a0d8add8214690903091c078f",
   "kit-visual/caption-zone.js": "2ecae330ebdaae460c5e5399135248e0",
   "kit-visual/captions.js": "a3de15dd01044e5d9d767d4292573d59",
@@ -16,10 +17,13 @@
   "kit-visual/figura.js": "7f11bb9a41caa3726cf34cc05da7e72a",
   "kit-visual/fondos.js": "10758815759c44beac44fde2a5292e3b",
   "kit-visual/fx.js": "dbddc33d47eef9926efa045bfd3c4a04",
+  "kit-visual/historia.js": "1a9c6b64b0dc162204e3cd4638f6f836",
   "kit-visual/identidad.js": "a9b61d61b9a5288056a9994ae15854c6",
   "kit-visual/kit-stick.js": "75e9101032b648fb8e1c1fd37a56661f",
   "kit-visual/lib.js": "023f122494a37603f2cff4db1781062b",
   "kit-visual/motion.js": "4dfb3bd363ccf46b795f4afa38c265b2",
+  "kit-visual/objetos.js": "2cf1fa66ab40edd14e3e2eadd10f86f0",
+  "kit-visual/receta-especie.js": "55806b4234cad378a4702bb14ab88c36",
   "kit-visual/zonas-datos.js": "234ecde48c7289aba64d66490fbe2309",
   "kit-visual/zonas.js": "f5a990523f8abb531d09a4fb43fac165"
  },
@@ -332,6 +336,14 @@
    "version": 1,
    "modulo": "kit-visual/enfoque.js"
   },
+  "motor.identidad": {
+   "version": 1,
+   "modulo": "kit-visual/identidad.js"
+  },
+  "motor.actuacion": {
+   "version": 1,
+   "modulo": "kit-visual/actuacion.js"
+  },
   "accesorio.casco-burbuja": {
    "version": 1,
    "modulo": "kit-visual/accesorios.js"
@@ -519,6 +531,98 @@
   "prop.camara-lab": {
    "version": 1,
    "modulo": "kit-visual/animales.js"
+  },
+  "historia.barco": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "historia.muralla": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "historia.piramide": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "historia.templo": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "historia.letrina": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "historia.daga": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "historia.calendario-maya": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "historia.ciudad-sumergida": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "historia.pan-pompeya": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "planeta.mar": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "planeta.desierto": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "planeta.volcan": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "planeta.ciudad-noche": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "planeta.bosque": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "planeta.tunel": {
+   "version": 1,
+   "modulo": "kit-visual/historia.js"
+  },
+  "animal.ornitorrinco": {
+   "version": 1,
+   "modulo": "kit-visual/receta-especie.js"
+  },
+  "animal.rana": {
+   "version": 1,
+   "modulo": "kit-visual/receta-especie.js"
+  },
+  "animal.medusa": {
+   "version": 1,
+   "modulo": "kit-visual/receta-especie.js"
+  },
+  "objeto.huevo": {
+   "version": 1,
+   "modulo": "kit-visual/objetos.js"
+  },
+  "objeto.reloj-arena": {
+   "version": 1,
+   "modulo": "kit-visual/objetos.js"
+  },
+  "efecto.cristales-hielo": {
+   "version": 1,
+   "modulo": "kit-visual/objetos.js"
+  },
+  "efecto.arcoiris": {
+   "version": 1,
+   "modulo": "kit-visual/objetos.js"
+  },
+  "fondo.rio": {
+   "version": 1,
+   "modulo": "kit-visual/objetos.js"
   }
  }
 }

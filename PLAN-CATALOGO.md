@@ -1,7 +1,8 @@
 # Catálogo — plan y entregas por fase (2026-12-18)
 
-**Estado:** fases 0–4 APROBADAS por Pablo (18-dic), y las 8 emociones. Fase 5 (historia y planeta) entregada en sombra con la
-integración al flujo diario (ver «Integración»): espera veredicto. El ZIP de código final reúne todas las fases.
+**Estado: CATÁLOGO CERRADO (18-dic).** Fases 0–5 APROBADAS por Pablo, con las 8 emociones, la receta de especies y los pedidos del plan.
+OK de adopción a producción: capas 0–4 (en ese orden, espacio primero por Perseverance y Curiosity) y capa 6 (director de actuación).
+El paquete final se integra en Muse **probado por capas** (ver «Cierre: integración en Muse»).
 
 Pedido de Pablo: que el motor encaje distintas escenas y ampliar el catálogo, cubriendo **todos los estilos y tipos de protagonista**
 (Inside Out y Stick por defecto; Paper Atlas y Map Shorts cuando el tema lo pide). Todo en sombra.
@@ -15,7 +16,7 @@ Pedido de Pablo: que el motor encaje distintas escenas y ampliar el catálogo, c
 | 2 | espacio: cohete, rover, telescopio, planeta, sol, agujero negro, meteorito, galaxia, sonda, destello, fondos espacio / Marte / plataforma — **fechas duras: Perseverance 19-dic, Curiosity 23-dic** | **aprobada (18-dic)** |
 | 3 | cuerpo: cerebro, amígdala, pulmones, corazón (Stick), estómago, intestino, ojo, piel, hueso, bacteria, célula, glándula, microscopio + chispas, lupa, fondo cuerpo | **aprobada (18-dic)** |
 | 4 | animales de la serie: pulpo, ajolote, tardígrado, camarón mantis, reno, abeja, pez, fósil, rata topo, ratón + flechas, cámara de laboratorio + fondos agua, laboratorio, campo, madriguera, nieve | **aprobada (18-dic)** |
-| 5 | historia y planeta: dromón, muralla, pirámide, templo, letrina, daga, calendario maya, ciudad sumergida, pan de Pompeya + mar, desierto, volcán, ciudad de noche, bosque, túnel; y lo que pidió el plan (ornitorrinco, rana, medusa, huevo, reloj de arena, hielo, arcoíris, río) | **entregada en sombra: espera veredicto** |
+| 5 | historia y planeta: dromón, muralla, pirámide, templo, letrina, daga, calendario maya, ciudad sumergida, pan de Pompeya + mar, desierto, volcán, ciudad de noche, bosque, túnel; y lo que pidió el plan (ornitorrinco, rana, medusa, huevo, reloj de arena, hielo, arcoíris, río) | **aprobada (18-dic)** |
 
 Cada fase termina con su hoja de muestras para veredicto de Pablo antes de seguir con la siguiente.
 
@@ -265,7 +266,14 @@ código (`receta-especie.js`) para que toda especie nueva salga igual.
 
 ---
 
-# Fase 5 · HISTORIA Y PLANETA (entregada en sombra, 18-dic)
+# Fase 5 · HISTORIA Y PLANETA (APROBADA el 18-dic)
+
+Decisiones de Pablo: las 15 piezas de historia y planeta y las escenas de Pompeya y del dromón aprobadas; ornitorrinco, rana y medusa
+aprobados; huevo, reloj de arena, cristales de hielo, arcoíris y fondo de río aprobados; ajuste del casco en Stick aprobado (sin velo, sin
+aro de cuello, borde abierto en el cuello, solo en escenas de espacio); pulpo y rata topo asomando desde el primer cuadro, aprobado;
+OK de adopción del director de actuación; OK para adoptar las capas 0 a 4 en ese orden.
+
+## Lo que se entregó en la fase 5
 
 ## Qué hay
 - `kit-visual/historia.js`: 9 piezas de historia (dromón con fuego griego, muralla, pirámide, templo, letrina romana, daga, calendario
@@ -350,8 +358,8 @@ una capa exige antes las capas de las que depende por imports):
 - **Capa 0** núcleo y puerta (identidad, zonas, `captions.js` con el arreglo del frame 0 aprobado) — no cambia ningún video por sí sola.
 - **Capa 1** rig de acciones, secundarios, fondos base, fallback (lib.js y kit-stick.js son byte a byte los de producción).
 - **Capa 2** espacio + casco (lista: Perseverance 19-dic, Curiosity 23-dic). **Capa 3** cuerpo. **Capa 4** animales.
-- **Capa 5** historia y planeta y **capa 7** receta y pedidos: esperan el OK de esta hoja.
-- **Capa 6** director de actuación: las 8 emociones están aprobadas, pero el módulo `motor.actuacion` (tanda 3) sigue en sombra.
+- **Capa 5** historia y planeta y **capa 7** receta y pedidos: piezas aprobadas; su adopción espera el OK de adopción de Pablo.
+- **Capa 6** director de actuación: OK de adopción de Pablo (18-dic).
 `copiar <capa> <producción>` simula; con `--aplicar` copia a `src/core/` y deja el manifiesto con md5.
 
 ## Pruebas finales
@@ -360,7 +368,7 @@ una capa exige antes las capas de las que depende por imports):
 - Contrato: completo 114 · heredado 37 · propuesta 1 · incompleto 0. `catalogo.mjs verificar`: lo aprobado está byte a byte como se aprobó.
 - `node --test` corre los archivos en paralelo: las pruebas de CPU repiten la medición hasta 3 veces si la carga ajena las infla.
 
-## Decisiones para Pablo (fase 5 e integración)
+## Decisiones que se pidieron a Pablo (fase 5 e integración; respondidas arriba)
 1. Hoja de historia y planeta (Stick e Inside Out): ¿aprobadas las 15 piezas? ¿Pompeya y dromón aprobados?
 2. **Receta de especies**: ¿aprobados ornitorrinco, rana y medusa? El ornitorrinco sale el 23-dic: **su OK antes del 21-dic**.
 3. **Pedidos del plan**: ¿aprobados huevo, reloj de arena, cristales de hielo, arcoíris y fondo río? (río y huevo también antes del 21-dic).
@@ -369,3 +377,45 @@ una capa exige antes las capas de las que depende por imports):
 5. **Frame 0**: el pulpo y la rata topo ahora asoman desde el primer cuadro (antes entraban desde fuera). ¿De acuerdo?
 6. **Capa 6**: ¿OK de adopción del director de actuación (`motor.actuacion`), que mueve las emociones ya aprobadas?
 7. ¿OK de adopción a producción de las capas 0–4 en ese orden (espacio primero por Perseverance)?
+
+
+---
+
+# CIERRE: integración en Muse, probada por capas
+
+## Qué se entrega
+- `codigo-catalogo-final.zip`: TODO el código de todas las fases, sin ningún .md (kit-visual, catalogo, banco-cine, sonido, tests y datos,
+  pipeline y motores de las tandas anteriores). Incluye `catalogo/aprobado.lock.json` (sello: md5 de cada módulo con piezas aprobadas).
+- `documentos-catalogo-final.zip`: este plan, los LEEME, el README y el manifiesto archivo por archivo de los dos ZIP.
+- Registro: 152 piezas, **149 aprobadas**. Siguen fuera de producción: `motor.mapa` y `motor.portada` (tanda 3, en sombra, sin OK)
+  y gorro/corona/casco genérico (propuesta vetada). El casco burbuja vale solo en escenas de espacio.
+
+## Paso a paso en Muse (CPU pura, sin GPU)
+1. Requisitos de la máquina: Node ≥ 20, Playwright con su Chromium, ffmpeg y python3 (los mismos que ya usa el motor). El paso 3 los
+   comprueba y se detiene si falta alguno.
+2. Descomprimir el ZIP en una carpeta aparte (por ejemplo `~/catalogo-final`), **no** encima del motor.
+3. Ensayo sin tocar nada (corre las pruebas de cada capa en Muse y muestra qué copiaría):
+   `node catalogo/adoptar.mjs integrar <carpeta-del-motor>`
+4. Integración real, capa por capa en orden 0 → 1 → 2 → 3 → 4 → 6:
+   `node catalogo/adoptar.mjs integrar <carpeta-del-motor> --aplicar`
+   - antes de copiar una capa corre SUS pruebas en Muse (identidad, contrato, puerta, CPU relativa a la patada aprobada, MD5);
+   - si pasan, la copia a `<motor>/src/core/`, guarda respaldo de lo que pisa y deja `catalogo-adoptado.json` con md5 y OK de adopción;
+   - verifica byte a byte que producción = lo probado;
+   - si una capa falla, se detiene ahí: esa capa no se copia y las anteriores quedan adoptadas y verificadas.
+5. Cuando Pablo dé el OK de adopción de historia y planeta (capa 5) y de receta y pedidos (capa 7):
+   `node catalogo/adoptar.mjs integrar <carpeta-del-motor> --aplicar --capas=5,7`
+6. Día a día: `node catalogo/adoptar.mjs verificar <carpeta-del-motor>` (¿alguien tocó algo?) y
+   `python3 -I catalogo/cobertura.py --plan <carpeta de guiones>` (pedidos de los próximos videos).
+7. Vuelta atrás sin git: `node catalogo/adoptar.mjs deshacer <capa> <carpeta-del-motor>` devuelve los archivos que esa capa pisó.
+   Si una pieza rompe un video: `node catalogo/catalogo.mjs retirar <id> --motivo="…"` → ese video sale con fallback hasta que se arregle.
+
+## Qué hay que conectar en el motor (una vez)
+- `captions.js` de la capa 0 ya trae el arreglo del frame 0 aprobado (gancho a tamaño completo).
+- Para que la puerta valide cada render: en el `main.js` del motor, `import { instrumentarOP } from './core/identidad.js'` y
+  `instrumentarOP(window.OP, draw, cv)` (2 líneas; ver la cabecera de `identidad.js`), y cada escena declara formato, protagonista,
+  mundo y tema (`OP.decl`). Las escenas de `banco-cine/catalogo-demo.js` sirven de plantilla de uso de cada pieza.
+- Los módulos usan `./lib.js`, `./figura.js`, `./identidad.js`… en `src/core/`: van todos juntos por capas.
+
+## Pruebas del cierre
+- En el repo, con los MP4 reales: ver el informe de entrega. Desde el ZIP final extraído (como en Muse): misma suite, y además
+  `integrar --aplicar` completo (con las pruebas de cada capa) sobre una carpeta de motor de prueba.

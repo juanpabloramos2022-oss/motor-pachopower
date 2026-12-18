@@ -20,9 +20,9 @@ const NUEVAS = ['animal.ornitorrinco', 'animal.rana', 'animal.medusa', 'objeto.h
 const TODAS = [...HIST, ...PLANETA, ...NUEVAS, 'fondo.rio'];
 const P = (id) => CATALOGO.piezas.find((p) => p.id === id);
 
-test('registro: las 23 piezas de la fase 5 (historia, planeta, receta de especies y pedidos del plan) están en SOMBRA, dos pieles, con muestra, escena, test, medidor y sonido', async () => {
+test('registro: las 23 piezas de la fase 5 (historia, planeta, receta de especies y pedidos del plan) están APROBADAS (Pablo, 18-dic), dos pieles, con muestra, escena, test, medidor y sonido', async () => {
   for (const id of TODAS) {
-    const p = P(id); assert.ok(p, `falta ${id}`); assert.equal(p.estado, 'sombra', id); assert.deepEqual(p.pieles, ['stick', 'insideOut'], id); assert.ok(p.cpu && p.escena && p.sonido, id);
+    const p = P(id); assert.ok(p, `falta ${id}`); assert.equal(p.estado, 'aprobada', id); assert.deepEqual(p.pieles, ['stick', 'insideOut'], id); assert.ok(p.cpu && p.escena && p.sonido, id);
     const r = await contrato(p); assert.equal(r.d, true, `${id}: ${r.notas}`); assert.notEqual(r.b, false, `${id}: sin muestra`); assert.equal(r.c, true, `${id}: sin test`);
   }
 });
@@ -64,9 +64,7 @@ test('receta de especies: una especie nueva se arma con la receta y queda con la
   for (const id of ['animal.ornitorrinco', 'animal.rana', 'animal.medusa']) { assert.equal(typeof R.ESPECIES_RECETA[id], 'function', id); const k = id.split('.')[1]; assert.ok(A.ESPECIE[k]?.acento && A.ESPECIE[k]?.io, `${id}: colores de la receta`); assert.ok(A.HABITAT[id], `${id}: hábitat`); }
 });
 
-test('anti-hueco del PLAN: los próximos episodios de la serie ya no tienen huecos — todo PARCIAL (falta solo el OK) y con fecha límite', () => {
+test('anti-hueco del PLAN: con todo aprobado, los próximos episodios de la serie (21 al 31-dic) quedan CUBIERTOS: no hay pedidos pendientes', () => {
   const r = spawnSync('python3', ['-I', path.join(RAIZ, 'catalogo', 'cobertura.py'), '--plan', path.join(RAIZ, 'tests', 'datos', 'cobertura', 'plan'), '--hoy=2026-12-18', '--json'], { encoding: 'utf8' });
-  const ps = JSON.parse(r.stdout);
-  assert.equal(ps.filter((p) => p.estado === 'hueco').length, 0, JSON.stringify(ps.filter((p) => p.estado === 'hueco').map((p) => p.pieza)));
-  const orn = ps.find((p) => p.pieza === 'animal.ornitorrinco'); assert.equal(orn.primera_fecha, '2026-12-23'); assert.equal(orn.limite, '2026-12-21'); assert.match(orn.quien, /Pablo/); assert.match(orn.si_no_llega, /FALLBACK BONITO/);
+  assert.deepEqual(JSON.parse(r.stdout).map((p) => `${p.pieza} ${p.estado}`), []);
 });

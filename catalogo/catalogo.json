@@ -1,5 +1,5 @@
 {
- "version": "catalogo-v6-2026-12-18",
+ "version": "catalogo-v7-cierre-2026-12-18",
  "regla": "pieza sin contrato = no existe para producción. Estados: aprobada (producción u OK de Pablo con muestra), sombra (construida y probada, espera OK), propuesta (bloqueada: decide Pablo)",
  "familias": [
   "personajes",
@@ -1849,7 +1849,7 @@
    ],
    "modulo": "kit-visual/identidad.js",
    "funcion": "*",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 4",
    "alias": [
     "veto identidad"
@@ -1857,7 +1857,8 @@
    "parametros": "",
    "muestra": "muestras/hoja-veredicto-pablo-stick.jpg",
    "test": "tests/identidad.test.mjs",
-   "version": 1
+   "version": 1,
+   "aprobacion": "Pablo 2026-12-18 (OK de adopción de la capa 0: núcleo y puerta)"
   },
   {
    "id": "motor.mapa",
@@ -1916,7 +1917,7 @@
    ],
    "modulo": "kit-visual/actuacion.js",
    "funcion": "*",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 3",
    "alias": [
     "actuación"
@@ -1924,7 +1925,8 @@
    "parametros": "",
    "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
-   "version": 1
+   "version": 1,
+   "aprobacion": "Pablo 2026-12-18 (OK de adopción del director de actuación)"
   },
   {
    "id": "accesorio.casco-burbuja",
@@ -1955,7 +1957,7 @@
     "insideOut"
    ],
    "test": "tests/espacio.test.mjs::casco burbuja",
-   "aprobacion": "Pablo 2026-12-18: SOLO escenas de espacio, en las dos pieles; en cualquier otro tema sigue vetado",
+   "aprobacion": "Pablo 2026-12-18: SOLO escenas de espacio, en las dos pieles; en cualquier otro tema sigue vetado; ajuste Stick (sin velo, sin aro de cuello, borde abierto en el cuello) aprobado 2026-12-18, solo en escenas de espacio",
    "version": 1,
    "sonido": "respiracion"
   },
@@ -3400,7 +3402,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "barco",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "barco antiguo",
@@ -3422,7 +3424,8 @@
    "sonidos": {
     "rema": "remos",
     "fuego": "fuego"
-   }
+   },
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "historia.muralla",
@@ -3434,7 +3437,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "muralla",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "muralla"
@@ -3450,7 +3453,8 @@
    "cpu": "perf=historia.muralla",
    "escena": "escena=pieza&id=historia.muralla",
    "version": 1,
-   "sonido": "piedra"
+   "sonido": "piedra",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "historia.piramide",
@@ -3462,7 +3466,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "piramide",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "pirámide"
@@ -3478,7 +3482,8 @@
    "cpu": "perf=historia.piramide",
    "escena": "escena=pieza&id=historia.piramide",
    "version": 1,
-   "sonido": "viento"
+   "sonido": "viento",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "historia.templo",
@@ -3490,7 +3495,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "templo",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "templo",
@@ -3507,7 +3512,8 @@
    "cpu": "perf=historia.templo",
    "escena": "escena=pieza&id=historia.templo",
    "version": 1,
-   "sonido": "piedra"
+   "sonido": "piedra",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "historia.letrina",
@@ -3519,7 +3525,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "letrina",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "letrina romana"
@@ -3535,7 +3541,8 @@
    "cpu": "perf=historia.letrina",
    "escena": "escena=pieza&id=historia.letrina",
    "version": 1,
-   "sonido": "oleaje"
+   "sonido": "oleaje",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "historia.daga",
@@ -3547,7 +3554,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "daga",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "daga"
@@ -3563,7 +3570,8 @@
    "cpu": "perf=historia.daga",
    "escena": "escena=pieza&id=historia.daga",
    "version": 1,
-   "sonido": "metal"
+   "sonido": "metal",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "historia.calendario-maya",
@@ -3575,7 +3583,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "calendarioMaya",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "calendario maya"
@@ -3591,7 +3599,8 @@
    "cpu": "perf=historia.calendario-maya",
    "escena": "escena=pieza&id=historia.calendario-maya",
    "version": 1,
-   "sonido": "engranaje"
+   "sonido": "engranaje",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "historia.ciudad-sumergida",
@@ -3603,7 +3612,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "ciudadSumergida",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "ciudad sumergida"
@@ -3619,7 +3628,8 @@
    "cpu": "perf=historia.ciudad-sumergida",
    "escena": "escena=pieza&id=historia.ciudad-sumergida",
    "version": 1,
-   "sonido": "burbujas"
+   "sonido": "burbujas",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "historia.pan-pompeya",
@@ -3631,7 +3641,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "panPompeya",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "pan de pompeya"
@@ -3647,7 +3657,8 @@
    "cpu": "perf=historia.pan-pompeya",
    "escena": "escena=pieza&id=historia.pan-pompeya",
    "version": 1,
-   "sonido": "fuego"
+   "sonido": "fuego",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "planeta.mar",
@@ -3659,7 +3670,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "fondoMar",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "mar",
@@ -3677,7 +3688,8 @@
    "cpu": "perf=planeta.mar",
    "escena": "escena=dromon",
    "version": 1,
-   "sonido": "oleaje"
+   "sonido": "oleaje",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "planeta.desierto",
@@ -3689,7 +3701,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "fondoDesierto",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "desierto"
@@ -3705,7 +3717,8 @@
    "cpu": "perf=planeta.desierto",
    "escena": "escena=pieza&id=historia.piramide",
    "version": 1,
-   "sonido": "viento"
+   "sonido": "viento",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "planeta.volcan",
@@ -3717,7 +3730,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "fondoVolcan",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "volcán"
@@ -3733,7 +3746,8 @@
    "cpu": "perf=planeta.volcan",
    "escena": "escena=pompeya",
    "version": 1,
-   "sonido": "volcan"
+   "sonido": "volcan",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "planeta.ciudad-noche",
@@ -3745,7 +3759,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "fondoCiudadNoche",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "ciudad de noche"
@@ -3761,7 +3775,8 @@
    "cpu": "perf=planeta.ciudad-noche",
    "escena": "escena=pieza&id=historia.templo",
    "version": 1,
-   "sonido": "ciudad"
+   "sonido": "ciudad",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "planeta.bosque",
@@ -3773,7 +3788,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "fondoBosque",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "bosque"
@@ -3789,7 +3804,8 @@
    "cpu": "perf=planeta.bosque",
    "escena": "escena=pieza&id=historia.muralla",
    "version": 1,
-   "sonido": "viento"
+   "sonido": "viento",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "planeta.tunel",
@@ -3801,7 +3817,7 @@
    ],
    "modulo": "kit-visual/historia.js",
    "funcion": "fondoTunel",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 5 (historia y planeta)",
    "alias": [
     "túnel",
@@ -3818,7 +3834,8 @@
    "cpu": "perf=planeta.tunel",
    "escena": "escena=pieza&id=historia.daga",
    "version": 1,
-   "sonido": "viento"
+   "sonido": "viento",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "animal.ornitorrinco",
@@ -3830,7 +3847,7 @@
    ],
    "modulo": "kit-visual/receta-especie.js",
    "funcion": "ornitorrinco",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "receta de especies (pedido del plan de la serie)",
    "alias": [
     "ornitorrinco",
@@ -3847,7 +3864,8 @@
    "cpu": "perf=animal.ornitorrinco",
    "escena": "escena=pieza&id=animal.ornitorrinco",
    "version": 1,
-   "sonido": "burbujas"
+   "sonido": "burbujas",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "animal.rana",
@@ -3859,7 +3877,7 @@
    ],
    "modulo": "kit-visual/receta-especie.js",
    "funcion": "rana",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "receta de especies (pedido del plan de la serie)",
    "alias": [
     "rana",
@@ -3877,7 +3895,8 @@
    "cpu": "perf=animal.rana",
    "escena": "escena=pieza&id=animal.rana",
    "version": 1,
-   "sonido": "viento"
+   "sonido": "viento",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "animal.medusa",
@@ -3889,7 +3908,7 @@
    ],
    "modulo": "kit-visual/receta-especie.js",
    "funcion": "medusa",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "receta de especies (pedido del plan de la serie)",
    "alias": [
     "medusa",
@@ -3908,7 +3927,8 @@
    "cpu": "perf=animal.medusa",
    "escena": "escena=pieza&id=animal.medusa",
    "version": 1,
-   "sonido": "burbujas"
+   "sonido": "burbujas",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "objeto.huevo",
@@ -3920,7 +3940,7 @@
    ],
    "modulo": "kit-visual/objetos.js",
    "funcion": "huevo",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
    "alias": [
     "huevo",
@@ -3938,7 +3958,8 @@
    "cpu": "perf=objeto.huevo",
    "escena": "escena=pieza&id=objeto.huevo",
    "version": 1,
-   "sonido": "pop"
+   "sonido": "pop",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "objeto.reloj-arena",
@@ -3950,7 +3971,7 @@
    ],
    "modulo": "kit-visual/objetos.js",
    "funcion": "relojArena",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
    "alias": [
     "reloj de arena",
@@ -3968,7 +3989,8 @@
    "cpu": "perf=objeto.reloj-arena",
    "escena": "escena=pieza&id=objeto.reloj-arena",
    "version": 1,
-   "sonido": "engranaje"
+   "sonido": "engranaje",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "efecto.cristales-hielo",
@@ -3980,7 +4002,7 @@
    ],
    "modulo": "kit-visual/objetos.js",
    "funcion": "cristalesHielo",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
    "alias": [
     "cristales de hielo",
@@ -3999,7 +4021,8 @@
    "cpu": "perf=efecto.cristales-hielo",
    "escena": "escena=pieza&id=efecto.cristales-hielo",
    "version": 1,
-   "sonido": "chispa"
+   "sonido": "chispa",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "efecto.arcoiris",
@@ -4011,7 +4034,7 @@
    ],
    "modulo": "kit-visual/objetos.js",
    "funcion": "arcoiris",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
    "alias": [
     "arcoíris",
@@ -4029,7 +4052,8 @@
    "cpu": "perf=efecto.arcoiris",
    "escena": "escena=pieza&id=efecto.arcoiris",
    "version": 1,
-   "sonido": "destello"
+   "sonido": "destello",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   },
   {
    "id": "fondo.rio",
@@ -4041,7 +4065,7 @@
    ],
    "modulo": "kit-visual/objetos.js",
    "funcion": "fondoRio",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
    "alias": [
     "río",
@@ -4059,7 +4083,8 @@
    "cpu": "perf=fondo.rio",
    "escena": "escena=pieza&id=objeto.huevo",
    "version": 1,
-   "sonido": "oleaje"
+   "sonido": "oleaje",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 5: historia y planeta, receta de especies y pedidos del plan)"
   }
  ],
  "estados": [
