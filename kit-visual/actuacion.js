@@ -38,9 +38,9 @@ export const EMOCIONES = {
   duda: { cara: { brow: -0.3, cejaAsim: -0.65, ojo: -0.08, lid: 0.22, smile: -0.2 }, cabeza: { headTilt: -0.09, headRot: -0.08 },
     cuerpo: { hombros: 14, inclina: -0.015 }, manos: 'encoge', ataque: { dur: 0.45, ease: 'inOutCubic', antic: 0.1 }, suelta: 0.55, cadena: 1.1 },
   susto: { cara: { brow: 0.95, ojo: 0.26, pupila: -0.4, bocaO: 0.55, smile: -0.65 }, cabeza: { headDY: -12, headTilt: -0.04 },
-    cuerpo: { hombros: 26, lift: 22, inclina: -0.05 }, manos: 'cubre', ataque: { dur: 0.13, ease: 'outExpo', antic: 0 }, suelta: 0.8, cadena: 0.3, temblor: 0.6 },
+    cuerpo: { hombros: 26, lift: 22, inclina: -0.05 }, manos: 'defensa', ataque: { dur: 0.13, ease: 'outExpo', antic: 0 }, suelta: 0.8, cadena: 0.3, temblor: 0.6 },
   asombro: { cara: { brow: 1.0, ojo: 0.22, pupila: 0.38, bocaO: 0.72, smile: -0.05 }, cabeza: { headDY: -9 },
-    cuerpo: { hombros: 12, lift: 10, inclina: -0.02 }, manos: 'cabeza', ataque: { dur: 0.38, ease: 'outBack', antic: 0.22, over: 1.9 }, suelta: 0.9, cadena: 1 },
+    cuerpo: { hombros: 12, lift: 10, inclina: -0.02 }, manos: 'abiertas', ataque: { dur: 0.38, ease: 'outBack', antic: 0.22, over: 1.9 }, suelta: 0.9, cadena: 1 },
   alivio: { cara: { brow: 0.18, lid: 0.42, smile: 0.42, ojo: -0.05 }, cabeza: { headTilt: 0.05, headDY: 6 },
     cuerpo: { hombros: -12, hipDrop: 22, respira: 1.0 }, manos: 'pecho', ataque: { dur: 0.62, ease: 'outCubic', antic: 0.12 }, suelta: 0.8, cadena: 1.3 },
   euforia: { cara: { brow: 0.7, ojo: 0.1, pupila: 0.25, bocaO: 0.45, smile: 0.75 }, cabeza: { headDY: -6, headTilt: 0.05 },
@@ -54,8 +54,9 @@ export const POSTURAS = {
   erguido: { hombros: -6, headDY: -3 }, encogido: { hombros: 18, hipDrop: 26, headDY: 8 },
   inclinado: { inclina: 0.05 }, atras: { inclina: -0.04, headDY: -8 },
 };
-const MANOS_DE = { señala: 'señala', muestra: 'abierta', cabeza: 'abierta', cubre: 'abierta', pecho: 'abierta', barbilla: 'puño', arriba: 'puño', encoge: 'abierta', cadera: 'puño', aparta: 'abierta', reposo: 'abierta' };
-const SIMETRICAS = new Set(['muestra', 'cabeza', 'cubre', 'arriba', 'encoge', 'cadera']);
+const MANOS_DE = { señala: 'señala', muestra: 'abierta', defensa: 'abierta', abiertas: 'abierta', suelta: 'abierta', cabeza: 'abierta', cubre: 'abierta', pecho: 'abierta', barbilla: 'puño', arriba: 'puño', encoge: 'abierta', cadera: 'puño', aparta: 'abierta', reposo: 'abierta' };
+const ALIAS_GESTO = { cabeza: 'abiertas', cubre: 'defensa' };   // nombres viejos (tanda 3) → gesto que no cruza la cara
+const SIMETRICAS = new Set(['muestra', 'defensa', 'abiertas', 'suelta', 'cabeza', 'cubre', 'arriba', 'encoge', 'cadera']);
 // valores neutros de los canales (los de poseBase de figura.js; ojo/pupila son multiplicadores)
 const NEUTRO = { brow: 0, cejaAsim: 0, ojo: 1, pupila: 1, lid: 0.12, smile: 0.25, bocaO: 0, headTilt: 0, headRot: 0, headDY: 0, hombros: 0, hipDrop: 0, lift: 0, lean: 0 };
 const CANALES_CARA = ['brow', 'cejaAsim', 'ojo', 'pupila', 'lid', 'smile', 'bocaO'];
@@ -75,7 +76,8 @@ export const PERFILES = {
   insideOut: { cara: 1, cabeza: 1, cuerpo: 1, manos: 1, durK: 1, holdVida: 1, sobreimpulso: 1,
     caraPermitida: null },
   stick: { cara: 0.6, cabeza: 1.35, cuerpo: 1.45, manos: 1.15, durK: 0.8, holdVida: 0.45, sobreimpulso: 1.25,
-    caraPermitida: new Set(['ojo', 'lid', 'bocaO', 'smile']) },
+    caraPermitida: new Set(['ojo', 'lid', 'bocaO', 'smile']),
+    manosSustituye: { pecho: 'suelta', barbilla: 'cadera' } },   // en Stick un brazo de tinta cruzando torso o cara se lee roto: alivio = brazos sueltos, curiosidad = manos en la cadera
 };
 
 // =============================================================================================
@@ -119,7 +121,8 @@ export function compilar(beats, { wordTime = null, perfil = 'insideOut', lineSta
     if (at == null && b.linea != null && lineStart) at = lineStart(b.linea);
     if (typeof at !== 'number' || !isFinite(at)) throw new Error(`actuacion: beat ${i} sin momento (@w:palabra o @segundos)`);
     const E = EMOCIONES[b.emocion], dur = E.ataque.dur * P.durK, k = b.intensidad;
-    const seg = { i, id: b.id ?? `b${i}`, ...b, at, E, dur, k, perfil, t0: at - LEAD, manosModo: b.manos ?? E.manos };
+    const m0 = ALIAS_GESTO[b.manos ?? E.manos] || (b.manos ?? E.manos), manosModo = P.manosSustituye?.[m0] || m0;
+    const seg = { i, id: b.id ?? `b${i}`, ...b, at, E, dur, k, perfil, t0: at - LEAD, manosModo };
     // timing → dónde empieza el ataque y qué pasa antes
     if (b.timing === 'pausa') { seg.pausa = [at - PAUSA, at]; seg.t0 = at - 0.02; seg.golpe = true; seg.dur = dur * 0.7; }
     else if (b.timing === 'retrasada') seg.t0 = at + RETRASO;
@@ -346,16 +349,25 @@ export function checkActuacion(S, { perfil = null, payoffs = null, duracion = nu
 /** veto de la POSE que sale (correr sobre fotogramas): solo campos de la lista blanca y sin saltos.
  *  saltoMax en px de articulación por fotograma a 60 fps, salvo en golpes declarados (pausa→golpe, toma). */
 export function checkPoseSalida(poseFn, ts, { esqueleto = null, x = 540, y = 1500, s = 1, golpes = [], saltoMax = 38 } = {}) {
-  const out = []; let prev = null;
+  const out = [], cruces = []; let prev = null;
   for (const t of ts) {
     const p = poseFn(t);
     for (const k of Object.keys(p)) if (!CAMPOS_POSE.has(k) && !(k in NEUTRO) && !['sway', 'breath', 'gaze', 'look', 'feet', 'talk', 't', 'blinkSeed'].includes(k)) out.push({ nivel: 'FAIL', msg: `t=${t.toFixed(3)}: campo de pose fuera de lista blanca «${k}»` });
     if (esqueleto) {
       const J = esqueleto(x, y, s, p), pts = [J.hip, J.neck, J.head.c, ...J.arms.map((a) => a.wr), ...J.legs.map((l) => l.knee)];
+      // tanda 4: ningún brazo cruza la cara ni el cuello (salvo los gestos que van a la cara a propósito)
+      J.arms.forEach((a, k) => {
+        const A = k ? p.armR : p.armL, modo = A?.modo, aLaCara = ['boca', 'barbilla'].includes(modo) || ['boca', 'barbilla'].includes(A?.de);
+        if (aLaCara || A?.target) return;
+        const R = J.head.r, dCara = Math.min(distSeg(J.head.c, a.el, a.wr), distSeg(J.head.c, a.sh, a.el)), dCuello = distSeg(J.neck, a.el, a.wr);
+        if (dCara < R * 0.95 || dCuello < R * 0.3) cruces.push({ t, lado: k ? 'R' : 'L', modo: modo || '-', d: Math.round(Math.min(dCara / R, dCuello / R) * 100) / 100 });
+      });
       if (prev) { const d = Math.max(...pts.map((q, i) => Math.hypot(q[0] - prev[i][0], q[1] - prev[i][1])));
         if (d > saltoMax && !golpes.some((g) => t > g - 0.05 && t < g + 0.45)) out.push({ nivel: 'ALERTA', msg: `t=${t.toFixed(3)}: salto de ${d.toFixed(0)} px en un fotograma fuera de un golpe declarado` }); }
       prev = pts;
     }
   }
+  if (cruces.length) out.push({ nivel: 'FAIL', msg: `brazo cruzando la cara o el cuello en ${cruces.length} fotogramas (desde t=${cruces[0].t.toFixed(2)}, gesto «${cruces[0].modo}»)`, cruces: cruces.slice(0, 5) });
   return out;
 }
+function distSeg(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)); return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy); }

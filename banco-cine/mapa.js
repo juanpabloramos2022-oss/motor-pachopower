@@ -6,7 +6,8 @@
 // Recorrido de PRUEBA (sin narración ni dato que verificar): mundo → Argentina → Parque Talampaya → Madrid → mundo.
 import { setCtx, ctx } from './core/lib.js';
 import { cargarCapa, compilarCamara, camaraEn, dibujarMapa, arcoGeodesico, dibujarRuta, dibujarPin, colocarEtiquetas,
-  dibujarEtiqueta, proyectarLL, checkMapa, MAPA } from './core/mapa.js';
+  dibujarEtiqueta, proyectarLL, checkMapa, MAPA, ajustarTexto } from './core/mapa.js';
+import { instrumentarOP, abrirBloque, cerrarBloque } from './core/identidad.js';
 import { compilar, actuarProp } from './core/actuacion.js';
 import { captionBox } from './core/caption-zone.js';
 
@@ -63,9 +64,17 @@ function etiquetasEn(t, cam) {
   }
   return out;
 }
-function subtitulo() {   // un subtítulo fijo en la zona de arriba, solo para que el veto tenga algo real que respetar
+// título en la zona de subtítulos (firma base: Inter 900 blanco + contorno tinta), SIEMPRE dentro de su caja.
+// ?titulo=viejo reproduce el defecto de la tanda 3 (112 px fijos: se salía por los bordes).
+const TITULO = 'DE AQUÍ A ALLÁ', VIEJO = Q.get('titulo') === 'viejo';
+function subtitulo() {
+  const B = abrirBloque('subtitulo', { estilo: 'mapa' });
   g.save(); g.fillStyle = 'rgba(17,22,34,0.74)'; g.beginPath(); g.roundRect(CAP.x, CAP.y + 20, CAP.w, CAP.h - 40, 40); g.fill();
-  g.fillStyle = '#fff'; g.font = '900 112px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('DE AQUÍ A ALLÁ', CAP.x + CAP.w / 2, CAP.y + CAP.h / 2 + 4); g.restore();
+  const aj = VIEJO ? { lineas: [TITULO], size: 112 } : ajustarTexto(TITULO, CAP, medir, { sizeMin: 96 }), cx = CAP.x + CAP.w / 2;
+  g.font = `900 ${aj.size}px Inter`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  aj.lineas.forEach((l, i) => { const y = CAP.y + CAP.h / 2 + 4 + (i - (aj.lineas.length - 1) / 2) * aj.size * 1.05;
+    g.strokeStyle = '#1B2230'; g.lineWidth = aj.size * 0.2; g.strokeText(l, cx, y); g.fillStyle = '#fff'; g.fillText(l, cx, y); });
+  g.restore(); cerrarBloque(B);
 }
 let ultimo = null;
 function draw(t, etiquetas = true) {
@@ -88,7 +97,11 @@ function draw(t, etiquetas = true) {
   return ultimo;
 }
 const ts = []; for (let k = 0; k < Math.round(DUR * 60); k++) ts.push(k / 60);
-window.OP = { ready: true, duration: () => DUR, frame: (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); } };
+window.OP = { ready: true, duration: () => DUR, draw: (t) => draw(t), frame: (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); },
+  decl: () => ({ video: 'mapa-' + V, formato: 'mapa', subtitulo: { estilo: 'mapa' }, frame0: {},
+    escenas: [{ id: 'S1', t0: 0, t1: 1.2, mundo: 'oscuro', heroe: false }, { id: 'S2', t0: 1.2, t1: 3.0, mundo: 'transicion', heroe: false },
+      { id: 'S3', t0: 3.0, t1: 14.2, mundo: 'claro', heroe: false }, { id: 'S4', t0: 14.2, t1: DUR, mundo: 'transicion', heroe: false }] }) };
+instrumentarOP(window.OP, (t) => draw(t), cv);
 window.BENCH = {
   draw: (t) => draw(t),
   checks: () => {

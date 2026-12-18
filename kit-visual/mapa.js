@@ -17,6 +17,7 @@
 //
 // Datos: mapas/datos/ne-110m.json y ne-50m.json (Natural Earth, dominio público) vía cargarCapa().
 import { UI_ZONES, overlapArea } from './caption-zone.js';
+import { abrirBloque, cerrarBloque } from './identidad.js';
 
 const D2R = Math.PI / 180, W = 1080, H = 1920;
 export const MAPA = { cx: 540, cy: 1000, rhoVWN: 1.42, velMaxPx: 38,   // 38 px/f a 60 fps ≈ cruzar la pantalla en < 0,5 s (hipótesis calibrable)
@@ -231,12 +232,25 @@ export function colocarEtiquetas(cands, { vetos = [], medir = (t, s) => t.length
   return { puestas, fuera };
 }
 export function dibujarEtiqueta(g, e, alfa = 1, { fuente = (s) => `900 ${s}px Inter`, tinta = '#FFFFFF', fondo = 'rgba(10,20,35,0.72)' } = {}) {
-  if (alfa <= 0) return; const { caja, texto, size } = e;
+  if (alfa <= 0) return; const { caja, texto, size } = e, B = abrirBloque('etiqueta', { id: e.id });
   g.save(); g.globalAlpha = alfa; g.fillStyle = fondo; const r = caja.h / 2;
   g.beginPath(); g.moveTo(caja.x + r, caja.y); g.arcTo(caja.x + caja.w, caja.y, caja.x + caja.w, caja.y + caja.h, r); g.arcTo(caja.x + caja.w, caja.y + caja.h, caja.x, caja.y + caja.h, r);
   g.arcTo(caja.x, caja.y + caja.h, caja.x, caja.y, r); g.arcTo(caja.x, caja.y, caja.x + caja.w, caja.y, r); g.closePath(); g.fill();
   g.fillStyle = tinta; g.font = fuente(size); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texto, caja.x + caja.w / 2, caja.y + caja.h / 2 + size * 0.04);
-  g.restore();
+  g.restore(); cerrarBloque(B);
+}
+
+/** TÍTULO/SUBTÍTULO dentro de márgenes seguros (tanda 4: «DE AQUÍ A ALLÁ» se cortaba en los bordes). Ajusta el tamaño
+ *  para que el texto entre en caja.w − 2·pad; si ni al mínimo entra, parte en 2 líneas. medir(texto, size) → px.
+ *  Devuelve {lineas, size} (nunca un texto más ancho que la caja). */
+export function ajustarTexto(texto, caja, medir, { sizeMax = 112, sizeMin = 72, pad = 36 } = {}) {
+  const disp = caja.w - 2 * pad, ws = String(texto).split(/\s+/);
+  for (let s = sizeMax; s >= sizeMin; s -= 2) if (medir(texto, s) <= disp) return { lineas: [texto], size: s };
+  let best = null;
+  for (let i = 1; i < ws.length; i++) { const a = ws.slice(0, i).join(' '), b = ws.slice(i).join(' '), m = Math.max(medir(a, sizeMax), medir(b, sizeMax)); if (!best || m < best.m) best = { m, l: [a, b] }; }
+  if (!best) return { lineas: [texto], size: Math.max(8, Math.floor(sizeMin * disp / medir(texto, sizeMin))) };
+  for (let s = sizeMax; s >= 8; s -= 2) if (Math.max(...best.l.map((l) => medir(l, s))) <= disp) return { lineas: best.l, size: s };
+  return { lineas: best.l, size: 8 };
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -123,3 +123,24 @@ test('guion real del banco: todas las líneas actua compilan y pasan el veto', (
   assert.equal(S.length, beats.length);
   assert.deepEqual(A.checkActuacion(S, { perfil: 'insideOut', duracion: 25.35 }).filter((x) => x.nivel === 'FAIL'), []);
 });
+
+test('galería: ninguna emoción (8 × 2 perfiles) cruza la cara o el cuello con un brazo, ni en la pose ni en la transición', () => {
+  for (const perfil of ['insideOut', 'stick']) for (const emo of Object.keys(A.EMOCIONES)) {
+    const S = A.compilar([`${emo} .9 @1`], { perfil });
+    const pf = A.conActuacion(S, (t) => F.poseBase(t, { blinkSeed: 3 }), { heroX: 300, els: () => ({}) });
+    const ts = []; for (let t = 0; t < 4; t += 1 / 60) ts.push(t);
+    const r = A.checkPoseSalida(pf, ts, { esqueleto: F.esqueleto, x: 300, y: 1590, s: 0.8, golpes: [1] }).filter((x) => /cruzando/.test(x.msg));
+    assert.deepEqual(r, [], `${perfil}/${emo}`);
+  }
+});
+
+test('veto de cruces: un brazo llevado a la cara sin gesto permitido → FAIL; «barbilla» sí puede', () => {
+  const pf = (modo) => (t) => ({ ...F.poseBase(t, {}), armL: { modo }, armR: { target: null, modo: 'reposo' } });
+  const ts = [0, 1 / 60, 2 / 60];
+  const mala = (t) => ({ ...F.poseBase(t, {}), armL: { target: [300, 870] }, armR: { modo: 'reposo' } });   // objetivo explícito: se excluye (señalar)
+  assert.deepEqual(A.checkPoseSalida(pf('barbilla'), ts, { esqueleto: F.esqueleto, x: 300, y: 1590, s: 0.8 }).filter((x) => /cruzando/.test(x.msg)), []);
+  const cruz = (t) => { const p = F.poseBase(t, {}); p.armL = { modo: 'pecho' }; p.armR = { modo: 'boca' }; return p; };
+  void mala; void cruz;
+  const forzada = A.checkPoseSalida((t) => ({ ...F.poseBase(t, {}), armL: { modo: 'muestra' }, armR: { modo: 'reposo' } }), ts, { esqueleto: (x, y, s, p) => { const J = F.esqueleto(x, y, s, p); J.arms[0].wr = J.head.c; return J; }, x: 300, y: 1590, s: 0.8 });
+  assert.ok(forzada.some((x) => x.nivel === 'FAIL' && /cruzando/.test(x.msg)));
+});

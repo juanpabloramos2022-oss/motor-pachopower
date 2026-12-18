@@ -12,6 +12,7 @@
 import { ctx, C, TAU, clamp, lerp, rnd } from './lib.js';
 import { talkMouth } from './fx.js';
 import { EASE, pulseAt } from './motion.js';
+import { abrirBloque, cerrarBloque, cajaEsqueleto, OCULTAR, PRUEBA } from './identidad.js';
 
 // =============================================================================================
 // 0 · utilidades
@@ -93,7 +94,12 @@ export function esqueleto(x, y, s, p) {
       if (A.p != null) { const de = Array.isArray(A.de) ? W2L(A.de[0], A.de[1]) : modoMano(A.de || 'reposo', sh, sd, shX, shY, p, A); tgt = [lerp(de[0], tgt[0], A.p), lerp(de[1], tgt[1], A.p)]; }   // actuación: mezcla de modo a modo
     }
     const bend = A.target ? (k ? -1 : 1) : (CODO_ADENTRO.has(A.modo) ? -sd : sd);   // pecho: codo abajo y la mano cruza al centro   // señalando: codo ABAJO (nada de «ala de pollo»); en reposo: hacia afuera
-    const r = ik2(sh[0], sh[1], tgt[0], tgt[1], P.brazo, P.antebrazo, bend);
+    let r = ik2(sh[0], sh[1], tgt[0], tgt[1], P.brazo, P.antebrazo, bend);
+    if (!A.target) {   // tanda 4: el codo SIEMPRE hacia afuera del cuerpo (si se voltea adentro, el brazo cruza la cara)
+      const r2 = ik2(sh[0], sh[1], tgt[0], tgt[1], P.brazo, P.antebrazo, -bend);
+      const mejor = CODO_ABAJO.has(ALIAS_MANO[A.modo] || A.modo) ? r2.ey > r.ey + 0.5 : (r2.ex - shX) * sd > (r.ex - shX) * sd + 0.5;   // defensa/abiertas/pecho: codo abajo (manos arriba sin «pose de músculo»; mano al pecho sin subir el codo al cuello)
+      if (mejor) r = r2;
+    }
     let ang = r.a2; if (A.target) { const [tx, ty] = W2L(A.target[0], A.target[1]); ang = Math.atan2(ty - r.hy, tx - r.hx); }
     return { sh: L(...sh), el: L(r.ex, r.ey), wr: L(r.hx, r.hy), ang, sd, mano: k ? p.handR : p.handL };
   });
@@ -102,17 +108,27 @@ export function esqueleto(x, y, s, p) {
 }
 function restHand(sh, sd, p) { return [sh[0] + sd * (22 + Math.sin((p.t || 0) * 0.8 + sd) * 4), sh[1] + 268]; }
 /** objetivo de la mano por MODO (coords locales). Los modos nuevos son los gestos del director de actuación
- *  (actuacion.js): cabeza (manos a las sienes), cubre (defensa ante la cara), muestra (enseña un tamaño: A.abre =
- *  media distancia entre manos), pecho (alivio), barbilla (piensa), arriba (celebra), encoge (palmas arriba). */
-const CODO_ADENTRO = new Set(['pecho']);
-export const MODOS_MANO = ['reposo', 'cadera', 'saluda', 'boca', 'cabeza', 'cubre', 'muestra', 'pecho', 'barbilla', 'arriba', 'encoge', 'aparta'];
+ *  (actuacion.js). Regla de lectura (tanda 4): ningún gesto de emoción cruza la cara ni el cuello; las manos
+ *  quedan FUERA de la silueta de la cabeza para que se lean en miniatura y en Stick (brazos de tinta finos).
+ *    defensa  (susto)    palmas afuera a la altura del hombro, a los lados del pecho
+ *    abiertas (asombro)  brazos abiertos y un poco arriba, palmas abiertas («¡wow!»)
+ *    suelta   (alivio)   brazos caídos y separados del cuerpo, hombros abajo («uf»)
+ *    muestra (A.abre = media distancia entre manos) · pecho (alivio Inside Out) · barbilla (piensa)
+ *    arriba (celebra) · encoge (palmas arriba) · aparta (palma afuera)
+ *  'cabeza' y 'cubre' quedan como alias viejos de 'abiertas' y 'defensa' (los guiones viejos no se rompen). */
+const CODO_ADENTRO = new Set(['pecho']), CODO_ABAJO = new Set(['defensa', 'abiertas', 'pecho']);
+export const MODOS_MANO = ['reposo', 'cadera', 'saluda', 'boca', 'defensa', 'abiertas', 'suelta', 'muestra', 'pecho', 'barbilla', 'arriba', 'encoge', 'aparta'];
+export const ALIAS_MANO = { cabeza: 'abiertas', cubre: 'defensa' };
+/** gestos que SÍ llevan la mano a la cara a propósito (el veto de pose los deja pasar) */
+export const MANO_A_LA_CARA = new Set(['boca', 'barbilla']);
 function modoMano(modo, sh, sd, shX, shY, p, A = {}) {
-  switch (modo) {
+  switch (ALIAS_MANO[modo] || modo) {
     case 'cadera': return [sh[0] + sd * 60, sh[1] + 230];
     case 'saluda': return [sh[0] + sd * 120, sh[1] - 200 + Math.sin((p.t || 0) * 9) * 16];
     case 'boca': return [shX + sd * 26, shY - 105];
-    case 'cabeza': return [shX + sd * 128, shY - 92];
-    case 'cubre': return [shX + sd * 58, shY - 70];
+    case 'defensa': return [shX + sd * 205, shY - 25];
+    case 'abiertas': return [shX + sd * 285, shY - 120];
+    case 'suelta': return [shX + sd * 150, shY + 228];
     case 'muestra': return [shX + sd * clamp(A.abre ?? 95, 30, 230), shY + 95];
     case 'pecho': return [shX - sd * 12, shY + 96];
     case 'barbilla': return [shX + sd * 46, shY + 18];   // muñeca bajo el mentón: el antebrazo sube y los nudillos tocan la barbilla
@@ -198,6 +214,9 @@ export function heroeInsideOut(t, x, y, s, poseFn, o = {}) {
   if (o.mirada) { const eye = [x, y - (P.pie + P.muslo + P.canilla + P.torso + P.cuello + P.cabeza) * s]; const m = cadenaMirada(t, o.mirada, eye);
     p.look = m.look; p.headRot = (p.headRot || 0) + m.headRot; p.headDY = (p.headDY || 0) + m.headDY; p.headTilt += m.headTilt; p.lean += m.lean; }
   const J = esqueleto(x, y, s, p);
+  // identidad (tanda 4): la piel se anuncia al registro; con OCULTAR.heroe solo queda el órgano (es el dato, no el héroe)
+  if (OCULTAR.heroe) { if (o.organo) o.organo(J.chest[0], J.chest[1], s); return J; }
+  const BLOQ = abrirBloque('heroe', { piel: 'insideOut' });
   // secundario: diferencia de la pose con su propio pasado (determinista)
   const pp = poseFn(t - 0.11), lagRot = ((p.headRot || 0) - (pp.headRot || 0)), lagLift = (p.lift || 0) - (pp.lift || 0), lagDrop = (p.hipDrop || 0) - (pp.hipDrop || 0);
   const lx = o.luz ? Math.sign(o.luz.x - x) || 1 : 1;                 // lado de la luz (+1 derecha)
@@ -225,7 +244,7 @@ export function heroeInsideOut(t, x, y, s, poseFn, o = {}) {
   const cs = costillas(), ccx = (J.sh[0][0] + J.sh[1][0]) / 2, ccy = J.sh[0][1] - 10 * s;
   g.save(); g.translate(ccx, ccy); g.rotate(J.lean); g.scale(s * 0.98, s * (0.95 + 0.012 * (p.breath || 0))); g.drawImage(cs, -cs.width / 2, 0); g.restore();
   g.restore();
-  if (o.organo) o.organo(J.chest[0], J.chest[1], s);
+  if (o.organo) { const ob = abrirBloque('prop', { id: 'organo' }); o.organo(J.chest[0], J.chest[1], s); cerrarBloque(ob); }
   g.save(); torsoPath(g, J, P); g.strokeStyle = rgba(o.luz?.color || '#BFE3FF', 0.55); g.lineWidth = 7 * s; g.clip();
   const rimg = g.createLinearGradient(J.hip[0] - lx * 200 * s, 0, J.hip[0] + lx * 200 * s, 0); rimg.addColorStop(0, rgba(o.luz?.color || '#BFE3FF', 0)); rimg.addColorStop(0.7, rgba(o.luz?.color || '#BFE3FF', 0)); rimg.addColorStop(1, rgba(o.luz?.color || '#BFE3FF', 0.75));
   g.strokeStyle = rimg; g.lineWidth = 16 * s; torsoPath(g, J, P); g.stroke(); g.restore();
@@ -247,6 +266,7 @@ export function heroeInsideOut(t, x, y, s, poseFn, o = {}) {
     mano(g, A.mano, s * 1.08); g.restore();
   }
   cabezaIO(g, J, p, s, lx, lagRot, lagLift, t);
+  cerrarBloque(BLOQ, { caja: cajaEsqueleto(J) });
   return J;
 }
 function cabezaIO(g, J, p, s, lx, lagRot, lagLift, t) {
@@ -319,7 +339,10 @@ export function heroeStick(t, x, y, s, poseFn, o = {}) {
   const P = PROP, p = poseFn(t); p.t = t;
   if (o.mirada) { const eye = [x, y - (P.pie + P.muslo + P.canilla + P.torso + P.cuello + P.cabeza) * s]; const m = cadenaMirada(t, o.mirada, eye);
     p.look = m.look; p.headRot = (p.headRot || 0) + m.headRot; p.headTilt += m.headTilt; p.lean += m.lean; }
-  const J = esqueleto(x, y, s, p), g = ctx, ink = o.tinta || C.ink, W0 = 20 * s;
+  if (PRUEBA.diferir && !o.__diferido) { const T = ctx.getTransform(), a = ctx.globalAlpha; PRUEBA.diferidos.push(() => { ctx.save(); ctx.setTransform(T); ctx.globalAlpha = a; heroeStick(t, x, y, s, poseFn, { ...o, __diferido: true }); ctx.restore(); }); return esqueleto(x, y, s, poseFn(t)); }
+  const J = esqueleto(x, y, s, p), g = ctx, ink = PRUEBA.magenta ? '#FF00FF' : o.tinta || C.ink, W0 = 20 * s;
+  if (OCULTAR.heroe) return J;
+  const BLOQ = abrirBloque('heroe', { piel: 'stick', accesorio: o.accesorio || null });
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = ink; g.fillStyle = ink;
   const limb = (a, b, c, w1, w2) => { tube(g, a[0], a[1], w1 / 2, b[0], b[1], (w1 + w2) / 4); g.fill(); tube(g, b[0], b[1], (w1 + w2) / 4, c[0], c[1], w2 / 2); g.fill(); };
   g.save(); g.translate(x, y + 4 * s); g.scale(1, 0.2); g.fillStyle = 'rgba(20,16,12,0.25)'; g.beginPath(); g.arc(0, 0, 130 * s * (1 - clamp((p.lift || 0) / 260) * 0.5), 0, TAU); g.fill(); g.restore();
@@ -346,7 +369,48 @@ export function heroeStick(t, x, y, s, poseFn, o = {}) {
     if (A.mano === 'señala') { tube(g, 0, 0, 13 * s, 40 * s, 0, 7 * s); g.fill(); } else { g.beginPath(); g.arc(4 * s, 0, 15 * s, 0, TAU); g.fill(); }
     g.restore();
   }
+  if (o.accesorio) accesorioStick(g, J, o.accesorio, s, R);
+  cerrarBloque(BLOQ, { caja: cajaEsqueleto(J) });
   return J;
+}
+
+/** ACCESORIO HISTÓRICO del Stick (tanda 4): la época se dice con UN objeto en tinta + dorado, nunca vistiendo al
+ *  palito. Catálogo cerrado (identidad.js CONTRATO.formatos.stick.accesorios). Colores: tinta, oro, bronce, papel. */
+export const ACCESORIOS_STICK = ['casco-griego', 'casco-bizantino', 'casco-vikingo', 'corona', 'gorro-marinero', 'escudo', 'laurel', 'sombrero-explorador'];
+const ORO = '#E0A526', ORO2 = '#FFD43B', BRONCE = '#8A5A1E';
+function accesorioStick(g, J, tipo, s, R) {
+  const { c, tilt } = J.head, ink = C.ink;
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  if (tipo === 'escudo') {                       // escudo redondo en el antebrazo izquierdo
+    const a = J.arms[0], m = [(a.el[0] + a.wr[0]) / 2, (a.el[1] + a.wr[1]) / 2], r = 62 * s;
+    g.fillStyle = ORO; g.strokeStyle = ink; g.lineWidth = 9 * s; g.beginPath(); g.arc(m[0], m[1], r, 0, TAU); g.fill(); g.stroke();
+    g.fillStyle = BRONCE; g.beginPath(); g.arc(m[0], m[1], r * 0.28, 0, TAU); g.fill(); g.stroke();
+    g.restore(); return;
+  }
+  g.translate(c[0], c[1] + 20 * s); g.rotate(tilt); g.strokeStyle = ink; g.lineWidth = 9 * s;
+  const casquete = () => { g.beginPath(); g.arc(0, 0, R * 1.04, Math.PI * 1.02, Math.PI * 1.98); g.closePath(); };
+  if (tipo === 'casco-griego' || tipo === 'casco-bizantino') {
+    casquete(); g.fillStyle = ORO; g.fill(); g.stroke();
+    g.fillStyle = BRONCE; g.beginPath(); g.rect(-R * 1.08, -R * 0.12, R * 2.16, R * 0.16); g.fill(); g.stroke();      // ala
+    if (tipo === 'casco-griego') { g.fillStyle = ink; g.beginPath(); g.moveTo(-R * 0.9, -R * 0.95); g.quadraticCurveTo(0, -R * 1.75, R * 0.95, -R * 0.85); g.quadraticCurveTo(0, -R * 1.25, -R * 0.9, -R * 0.95); g.fill(); }   // cimera
+    else { g.fillStyle = ORO2; g.beginPath(); g.moveTo(0, -R * 1.05); g.lineTo(-R * 0.14, -R * 1.45); g.lineTo(0, -R * 1.62); g.lineTo(R * 0.14, -R * 1.45); g.closePath(); g.fill(); g.stroke(); }   // remate bizantino
+  } else if (tipo === 'casco-vikingo') {
+    casquete(); g.fillStyle = BRONCE; g.fill(); g.stroke();
+    for (const sd of [-1, 1]) { g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(sd * R * 0.8, -R * 0.45); g.quadraticCurveTo(sd * R * 1.6, -R * 0.7, sd * R * 1.35, -R * 1.45); g.quadraticCurveTo(sd * R * 1.15, -R * 0.85, sd * R * 0.6, -R * 0.75); g.closePath(); g.fill(); g.stroke(); }
+  } else if (tipo === 'corona') {
+    g.fillStyle = ORO; g.beginPath(); g.moveTo(-R * 0.7, -R * 0.78); for (let i = 0; i <= 4; i++) { const x = -R * 0.7 + i * R * 0.35; g.lineTo(x, -R * (i % 2 ? 1.2 : 1.42)); } g.lineTo(R * 0.7, -R * 0.78); g.closePath(); g.fill(); g.stroke();
+  } else if (tipo === 'gorro-marinero') {
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(-R * 0.8, -R * 0.62); g.quadraticCurveTo(-R * 0.85, -R * 1.25, 0, -R * 1.28); g.quadraticCurveTo(R * 0.85, -R * 1.25, R * 0.8, -R * 0.62); g.closePath(); g.fill(); g.stroke();   // copa blanca SOBRE la cabeza
+    g.fillStyle = ink; g.beginPath(); g.roundRect(-R * 0.86, -R * 0.74, R * 1.72, R * 0.2, R * 0.05); g.fill();   // cinta negra
+    g.beginPath(); g.moveTo(R * 0.55, -R * 0.6); g.lineTo(R * 0.75, -R * 0.25); g.lineTo(R * 0.86, -R * 0.62); g.fill();   // cintas sueltas
+  } else if (tipo === 'laurel') {
+    g.fillStyle = ORO; for (const sd of [-1, 1]) for (let i = 0; i < 5; i++) { const a = Math.PI * (1.15 + i * 0.09) * (sd < 0 ? 1 : 1); const x = Math.cos(sd < 0 ? a : Math.PI * 3 - a) * R * 1.02, y = Math.sin(a) * R * 1.02;
+      g.beginPath(); g.ellipse(x, y, R * 0.13, R * 0.06, a, 0, TAU); g.fill(); g.stroke(); }
+  } else if (tipo === 'sombrero-explorador') {
+    g.fillStyle = BRONCE; g.beginPath(); g.ellipse(0, -R * 0.72, R * 1.5, R * 0.22, 0, 0, TAU); g.fill(); g.stroke();
+    g.beginPath(); g.arc(0, -R * 0.72, R * 0.75, Math.PI, TAU); g.closePath(); g.fill(); g.stroke();
+  }
+  g.restore();
 }
 
 // =============================================================================================

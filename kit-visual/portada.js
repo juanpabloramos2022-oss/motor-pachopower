@@ -46,10 +46,11 @@ export const ALTO_HEROE = 960;   // px de la cabeza (con pelo y manos a la cabez
 
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.%\s-]/g, ' ').replace(/\s+/g, ' ').trim();
 const pals = (s) => String(s || '').trim().split(/\s+/).filter(Boolean);
-/** prefijo verbatim de la línea 1 que termina en la palabra clave + `extra` palabras (su unidad: «100.000 VECES»). */
-export function textoGancho(gancho, clave, { extra = 1 } = {}) {
+/** prefijo verbatim de la línea 1 que termina en la palabra clave (+ su unidad si la clave es una cifra: «100.000 VECES»). */
+export function textoGancho(gancho, clave, { extra = null } = {}) {
   const ws = pals(String(gancho || '').replace(/[.…]+$/, '')), i = ws.findIndex((w) => norm(w) === norm(clave));
   if (i < 0) return null;
+  if (extra == null) extra = /\d/.test(clave) ? 1 : 0;   // la «unidad» solo acompaña a una cifra (100.000 VECES); una palabra va sola
   return ws.slice(0, Math.min(ws.length, i + 1 + extra, F0.maxPalabras)).join(' ');
 }
 export const medirEstimado = (txt, size) => txt.length * size * 0.56;   // Anton/Inter 900 condensado ~0,52–0,6 em
@@ -82,7 +83,7 @@ function equilibrar(ws, n, ancho) {
 
 export function planFrame0(spec) {
   const comp = COMPOSICIONES[spec.composicion || 'escala']; if (!comp) throw new Error('frame0: composición desconocida ' + spec.composicion);
-  const texto = (spec.texto || textoGancho(spec.gancho, spec.clave, { extra: spec.extra ?? 1 }) || String(spec.gancho || '')).replace(/[.…,;:]+$/, '').trim();
+  const texto = (spec.texto || textoGancho(spec.gancho, spec.clave, { extra: spec.extra }) || String(spec.gancho || '')).replace(/[.…,;:]+$/, '').trim();
   const partido = partirTexto(texto, { medir: spec.medir || medirEstimado, clave: spec.clave, claveK: comp.textoClave, altoMax: comp.textoHasta - F0.top });
   const plan = { composicion: spec.composicion || 'escala', texto, clave: spec.clave || null, claveK: comp.textoClave, comp, ok: !!partido };
   if (!partido) return { ...plan, lineas: [], size: 0, caja: null };
@@ -189,6 +190,7 @@ export function dibujarTextoFrame0(g, plan, a = 1, { soloGlifos = false, fuente 
     ws.forEach((w, i) => {
       g.font = fuente(sz(w)); const wx = x + g.measureText(w).width / 2, esC = norm(w) === ck;
       if (esC && !soloGlifos) { g.fillStyle = 'rgba(255,212,59,0.35)'; g.fillRect(x - 6, y + sz(w) * 0.22, g.measureText(w).width + 12, sz(w) * 0.16); }   // marcador
+      if (!soloGlifos) { g.strokeStyle = '#1B2230'; g.lineWidth = sz(w) * 0.16; g.lineJoin = 'round'; g.strokeText(w, wx, y); }   // firma base: contorno tinta
       g.fillStyle = soloGlifos ? '#FFFFFF' : esC ? oro : tinta; g.fillText(w, wx, y); x += ancho[i];
     });
     y += hl / 2;

@@ -13,6 +13,8 @@ import { captionYAt, captionAlphaAt } from './core/caption-zone.js';
 import { heroeInsideOut, heroeStick, poseBase, corazon, puno, esqueleto } from './core/figura.js';
 import { makeFoco, focoAt } from './core/enfoque.js';
 import { compilar, conActuacion, miradaCon, cuesActuacion, checkActuacion, checkPoseSalida } from './core/actuacion.js';
+import { instrumentarOP, abrirBloque, cerrarBloque } from './core/identidad.js';
+import { planFrame0, dibujarTextoFrame0 } from './core/portada.js';
 
 const Q = new URLSearchParams(location.search);
 const cv = document.getElementById('cv'), RS = +(Q.get('rs') || 1);
@@ -51,8 +53,23 @@ function cerebro(x, y, r, a, corte) {
   ctx.beginPath(); ctx.moveTo(0, r * 0.8 + 60 + 24 * corte); ctx.lineTo(0, r * 0.8 + 120); ctx.stroke();
   ctx.restore();
 }
+// tercio inferior VIVO (tanda 4): el veto de identidad cazó el suelo vacío del banco de la tanda 3 (?tercio=vacio lo
+// reproduce). Arreglo diegético: un monitor de ECG que late con el mismo corazón, a lo ancho del tercio inferior.
+const TERCIO_VIVO = Q.get('tercio') !== 'vacio';
+function monitorECG(t) {
+  const x0 = 470, x1 = 1030, y0 = 1330, y1 = 1500, ym = (y0 + y1) / 2;
+  ctx.save(); ctx.fillStyle = '#1D2B3A'; ctx.beginPath(); ctx.roundRect(x0, y0, x1 - x0, y1 - y0, 26); ctx.fill();
+  ctx.strokeStyle = 'rgba(120,255,170,0.18)'; ctx.lineWidth = 2; for (let x = x0 + 30; x < x1; x += 40) { ctx.beginPath(); ctx.moveTo(x, y0 + 14); ctx.lineTo(x, y1 - 14); ctx.stroke(); }
+  ctx.beginPath(); ctx.rect(x0 + 12, y0 + 10, x1 - x0 - 24, y1 - y0 - 20); ctx.clip();
+  ctx.strokeStyle = '#7CFFB0'; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.beginPath();
+  for (let x = x0 + 12; x < x1 - 12; x += 3) { const tt = t - (x1 - x) / 600, p = (tt * 1.17) % 1, q = p < 0 ? p + 1 : p;
+    const y = ym - 60 * Math.exp(-Math.pow((q - 0.08) / 0.012, 2)) + 22 * Math.exp(-Math.pow((q - 0.11) / 0.012, 2)) - 14 * Math.exp(-Math.pow((q - 0.32) / 0.04, 2));
+    x === x0 + 12 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+  ctx.stroke(); ctx.restore();
+}
 function escena(t) {
   room();
+  if (TERCIO_VIVO) monitorECG(t);
   const E = els(t), h = E.corazon, lb = beat(t);
   // bandeja (fuera del cuerpo) y red eléctrica (suministro propio): entran con su frase
   if (t >= vis.bandeja) { const a = clamp((t - vis.bandeja) / 0.4) * salida(t); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#B9C3CF'; ctx.beginPath(); ctx.ellipse(h.x, h.y + 175, 230, 46, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#E7ECF1'; ctx.beginPath(); ctx.ellipse(h.x, h.y + 163, 214, 34, 0, 0, TAU); ctx.fill(); ctx.restore(); }
@@ -88,7 +105,7 @@ function heroe(t, v) {
   return heroeInsideOut(t, HX, HY, HS, pf, { mirada: mir, luz, organo });
 }
 
-let CAPS = [];
+let CAPS = [], PLAN0 = null, FIN_GANCHO = 0;
 function galeria() {     // ?galeria=1 · cada emoción a intensidad 0,9, sostenida: evidencia de que cada gesto se lee
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F3E8D4'); g.addColorStop(1, '#E2D2B4'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const em = ['neutro', 'curiosidad', 'duda', 'susto', 'asombro', 'alivio', 'euforia', 'asco', 'señala'];
@@ -109,7 +126,9 @@ function draw(t, v = V) {
   escena(t); heroe(t, v);
   ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1;
   if (FX.tint) channelTint(); vinetaRapida(FX.vignette); grain(FX.grain, 7);
-  ctx.globalAlpha = captionAlphaAt(t, CAPS); drawCaption(t, captionYAt(t, CAPS)); ctx.globalAlpha = 1;
+  // frame 0 = plantilla de canal (tanda 4): el gancho con la anomalía arriba desde el fotograma 0 hasta que se dice
+  if (PLAN0 && t < FIN_GANCHO) { const b = abrirBloque('subtitulo', { gancho: true }); dibujarTextoFrame0(ctx, PLAN0, 1, { pill: 'rgba(0,0,0,0)' }); cerrarBloque(b); }
+  else { ctx.globalAlpha = captionAlphaAt(t, CAPS); drawCaption(t, captionYAt(t, CAPS)); ctx.globalAlpha = 1; }
   if (Q.get('etiqueta') !== '0') { ctx.fillStyle = 'rgba(11,18,32,0.78)'; ctx.fillRect(0, H - 120, W, 120); ctx.fillStyle = '#fff'; ctx.font = '800 50px Inter'; ctx.textAlign = 'center';
     ctx.fillText(v === 'A' ? 'A · HOY (se mueve)' : `B · DIRECTOR DE ACTUACIÓN${PERFIL === 'stick' ? ' · STICK' : ''}`, W / 2, H - 45); }
 }
@@ -121,6 +140,8 @@ function ampDe(vals) { return vals; }
     await loadTiming();
     const amp = await fetch('./data/amp.json').then((r) => r.json()); setAmpData(amp);
     buildCaptions({ lines: SCRIPT.lines });
+    PLAN0 = planFrame0({ gancho: SCRIPT.lines[0].text, clave: '100.000', composicion: 'reaccion', objeto: { palabra: 'corazón' }, medir: (tx, sz) => { ctx.font = `900 ${sz}px Anton, Inter`; return ctx.measureText(tx).width; } });
+    FIN_GANCHO = Wd('veces', 0) + 0.3;
     const wt = (w, line) => Wd(w, line);
     vis.puno = Wd('tamaño', 1) - 0.1; vis.punoFin = L(2) + 0.6; vis.cerebro = Wd('nadie', 4) - 0.05; vis.bandeja = Wd('fuera', 5) - 0.1; vis.red = Wd('suministro', 6) - 0.1; vis.cierre = L(7) - 0.1;
     // subtítulos: el héroe abajo-izquierda y el corazón al centro-derecha → zona de arriba (veto con cajas declaradas)
@@ -137,6 +158,10 @@ function ampDe(vals) { return vals; }
     miraB = miradaCon(S_B, focoMirada, c);
     const payoffs = SCRIPT.lines.flatMap((ln, i) => ln.payoff_w ? [Wd(ln.payoff_w, i)] : []);
     OP.duration = () => T.dur; OP.draw = draw;
+    // identidad (tanda 4): declaración del video y registro para kit-visual/check-identidad.mjs
+    OP.decl = () => ({ video: 'banco-cine-' + PERFIL, formato: PERFIL, subtitulo: { estilo: 'versus' }, frame0: { gancho: SCRIPT.lines[0].text, clave: '100.000' },
+      escenas: [{ id: 'S1', t0: 0, t1: T.dur, formato: PERFIL, piel: PERFIL, mundo: 'claro', heroe: true, heroeCaja: { x: HX - 200, y: HY - 760, w: 400, h: 780 } }] });
+    instrumentarOP(OP, (t) => draw(t), cv);
     OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
     // guion para la puerta de entrega: texto verbatim + tiempos + cajas protegidas (check-captions.mjs)
     OP.script = () => ({ lines: SCRIPT.lines.map((ln, i) => ({ id: CAPS[i].id, text: ln.text, caption: ln.text, start: T.lines[i].start, end: T.lines[i].end, hero: CAPS[i].hero, dataBox: CAPS[i].dataBox, capZone: CAPS[i].capZone })) });
