@@ -1,0 +1,93 @@
+{
+ "actuacion": [
+  {
+   "tipo": "toma",
+   "t": 1.421
+  },
+  {
+   "tipo": "reaccion",
+   "t": 1.421,
+   "emocion": "asombro"
+  },
+  {
+   "tipo": "pausa",
+   "t0": 13.809,
+   "t1": 14.129
+  },
+  {
+   "tipo": "golpe",
+   "t": 14.129,
+   "emocion": "asombro"
+  },
+  {
+   "tipo": "reaccion",
+   "t": 18.007,
+   "emocion": "susto"
+  },
+  {
+   "tipo": "reaccion",
+   "t": 21.277,
+   "emocion": "euforia"
+  }
+ ],
+ "lineas": [
+  {
+   "i": 0,
+   "rol": "gancho",
+   "start": 0.25,
+   "end": 3.647,
+   "payoff_t": null
+  },
+  {
+   "i": 1,
+   "rol": "micro_payoff",
+   "start": 3.827,
+   "end": 6.271,
+   "payoff_t": null
+  },
+  {
+   "i": 2,
+   "rol": "micro_payoff",
+   "start": 6.441,
+   "end": 10.44,
+   "payoff_t": null
+  },
+  {
+   "i": 3,
+   "rol": "regancho",
+   "start": 10.7,
+   "end": 13.411,
+   "payoff_t": null
+  },
+  {
+   "i": 4,
+   "rol": "payoff",
+   "start": 13.731,
+   "end": 16.116,
+   "payoff_t": 14.129
+  },
+  {
+   "i": 5,
+   "rol": "payoff",
+   "start": 16.296,
+   "end": 19.152,
+   "payoff_t": null
+  },
+  {
+   "i": 6,
+   "rol": "payoff",
+   "start": 19.332,
+   "end": 23.385,
+   "payoff_t": 21.397
+  },
+  {
+   "i": 7,
+   "rol": "cierre",
+   "start": 23.805,
+   "end": 25.003,
+   "payoff_t": null
+  }
+ ],
+ "mundo": "cuerpo",
+ "duracion": 25.353
+}

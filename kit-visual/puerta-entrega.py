@@ -2,7 +2,8 @@
 """Puerta prueba-antes-de-entregar (2026-12-18, orden pablo tras Opus).
 Nada llega a pablo sin pasar esto. Uso:
   puerta-entrega.py video.mp4 [--script script.json] [--fps 60] [--sheet hoja.jpg]
-Checks: ffprobe fps/resolucion/audio/duracion, audio no mudo, sincronia
+Checks: ffprobe fps/resolucion/audio/duracion, audio no mudo, loudness -14 LUFS
+y true peak (ebur128, tanda 3 sonido), sincronia
 duracion audio vs video, subtitulos (veto zonas via check-captions.mjs si
 script trae hero; verbatim y cortes alineados a frase si trae start/end),
 fotogramas extraidos a hoja para ojo propio. Exit 1 = FAIL, no entregar.
@@ -21,6 +22,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("--script"); ap.add_argument("--fps",type=float,default=60)
     ap.add_argument("--sheet"); ap.add_argument("--min-dur",type=float,default=5)
+    ap.add_argument("--lufs",type=float,default=-14.0); ap.add_argument("--tp",type=float,default=-1.5)
+    ap.add_argument("--stems",help="carpeta de stems de sonido/mezcla.py: corre sonido/verificar_audio.py (voz sobre fondo, silencio disenado, costura)")
     a = ap.parse_args(); fails=[]; warns=[]; info={}
     if not os.path.exists(a.video): print("FAIL no existe",a.video); return 1
     p = probe(a.video); streams=p.get("streams",[])
@@ -44,6 +47,29 @@ def main():
             if "mean_volume" in line:
                 mv=float(line.split(":")[-1].replace("dB","")); info["mean_volume_db"]=mv
                 if mv<-40: fails.append(f"audio casi mudo mean_volume {mv} dB")
+    # Loudness y true peak sobre el archivo FINAL (tras AAC): FAIL |I-objetivo|>1 o TP>-1.0; alerta TP>objetivo
+    if au:
+        r=run(["ffmpeg","-nostdin","-hide_banner","-i",a.video,"-af","ebur128=peak=true:framelog=quiet","-f","null","-"])
+        txt=r.stderr[r.stderr.rfind("Summary:"):]
+        import re
+        mi=re.search(r"I:\s+(-?[\d.]+) LUFS",txt); mp=re.search(r"Peak:\s+(-?[\d.]+) dBFS",txt,re.S)
+        if mi:
+            I=float(mi.group(1)); info["lufs"]=I
+            if abs(I-a.lufs)>1.0: fails.append(f"loudness {I} LUFS fuera de {a.lufs}+-1")
+            elif abs(I-a.lufs)>0.5: warns.append(f"loudness {I} LUFS a mas de 0,5 LU de {a.lufs}")
+        if mp:
+            TP=float(mp.group(1)); info["true_peak_dbtp"]=TP
+            if TP>-1.0: fails.append(f"true peak {TP} dBTP > -1.0")
+            elif TP>a.tp: warns.append(f"true peak {TP} dBTP > {a.tp}")
+    if a.stems:
+        here=os.path.dirname(os.path.abspath(__file__))
+        va=next((c for c in [os.path.join(here,"..","sonido","verificar_audio.py"),os.path.join(here,"verificar_audio.py")] if os.path.exists(c)),None)
+        if not va: fails.append("--stems sin sonido/verificar_audio.py")
+        else:
+            r=run([sys.executable,"-I",va,a.video,"--stems",a.stems,"--lufs",str(a.lufs),"--tp",str(a.tp)])
+            try:
+                va_res=json.loads(r.stdout); info["sonido"]=va_res["medidas"]; warns+=va_res["alertas"]; fails+=["sonido: "+f for f in va_res["fails"]]
+            except Exception: fails.append("verificar_audio sin salida legible")
     # Subtitulos / sincronia de frases
     if a.script and os.path.exists(a.script):
         script=json.load(open(a.script)); lines=script.get("lines") or script.get("scenes") or []

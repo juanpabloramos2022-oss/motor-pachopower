@@ -1,3 +1,8 @@
 banco-motion/out/
 node_modules/
 *.md5.txt
+banco-cine/out/
+banco-portada/out/
+banco-mapas/out/
+__pycache__/
+.pytest_cache/

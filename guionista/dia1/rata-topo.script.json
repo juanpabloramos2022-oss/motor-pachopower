@@ -1,0 +1,132 @@
+{
+ "title": "Respira por la piel, pero es un mamífero",
+ "video_id": "rata topo desnuda (semilla serie)",
+ "_reconstruccion": "RECONSTRUCCION desde dia1/*.md (v2 del bucle 2026-12-17): lineas 1-18 del .md + «ahora ya sabes que...». rol solo donde el .md lo anota (re-gancho/payoff/callback); el resto se infiere. tts de cifras escrito por el reconstructor cuando el .md no lo trae. gap_ms reconstruido de las pausas declaradas (160 continuidad / 290 giro-payoff / 420 pre-cierre), no medido. anomalia declarada por el reconstructor a partir de la ficha (no por el autor). Sin lines.json real: tiempos estimados.",
+ "duracion_real_s": 61.36,
+ "lead": 0.25,
+ "outro": 0.35,
+ "ficha": {
+  "frase_citable": "Su piel también estaba exhalando gases",
+  "arco": "paradoja"
+ },
+ "lines": [
+  {
+   "text": "Respira por la piel, pero sigue siendo mamífero.",
+   "tts": "Respira por la piel, pero sigue siendo mamífero.",
+   "caps": "RESPIRA POR LA PIEL, PERO SIGUE SIENDO MAMÍFERO.",
+   "gap_ms": 160,
+   "anomalia": "Respira por la piel"
+  },
+  {
+   "text": "Vive sin pelo, escondido en una madriguera subterránea.",
+   "tts": "Vive sin pelo, escondido en una madriguera subterránea.",
+   "caps": "VIVE SIN PELO, ESCONDIDO EN UNA MADRIGUERA SUBTERRÁNEA.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Ahí todo su aire debería entrar por los pulmones.",
+   "tts": "Ahí todo su aire debería entrar por los pulmones.",
+   "caps": "AHÍ TODO SU AIRE DEBERÍA ENTRAR POR LOS PULMONES.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero una parte cruza directo por su piel.",
+   "tts": "Pero una parte cruza directo por su piel.",
+   "caps": "PERO UNA PARTE CRUZA DIRECTO POR SU PIEL.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Entonces, ¿cómo separas una respiración de la otra?",
+   "tts": "Entonces, ¿cómo separas una respiración de la otra?",
+   "caps": "ENTONCES, ¿CÓMO SEPARAS UNA RESPIRACIÓN DE LA OTRA?",
+   "gap_ms": 160
+  },
+  {
+   "text": "Los científicos dividieron su cabeza y cuerpo en cámaras.",
+   "tts": "Los científicos dividieron su cabeza y cuerpo en cámaras.",
+   "caps": "LOS CIENTÍFICOS DIVIDIERON SU CABEZA Y CUERPO EN CÁMARAS.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Una cámara para cabeza, otra para cuerpo.",
+   "tts": "Una cámara para cabeza, otra para cuerpo.",
+   "caps": "UNA CÁMARA PARA CABEZA, OTRA PARA CUERPO.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Por eso pudieron seguir cada gas por separado.",
+   "tts": "Por eso pudieron seguir cada gas por separado.",
+   "caps": "POR ESO PUDIERON SEGUIR CADA GAS POR SEPARADO.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero espera: su piel también estaba exhalando gases.",
+   "tts": "Pero espera: su piel también estaba exhalando gases.",
+   "caps": "PERO ESPERA: SU PIEL TAMBIÉN ESTABA EXHALANDO GASES.",
+   "gap_ms": 290,
+   "rol": "regancho"
+  },
+  {
+   "text": "En aire normal, la piel sacó 5,3% del CO₂.",
+   "tts": "En aire normal, la piel sacó cinco coma tres por ciento del ce o dos.",
+   "caps": "EN AIRE NORMAL, LA PIEL SACÓ 5,3% DEL CO₂.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Un solo animal expulsó 18,4% de CO₂.",
+   "tts": "Un solo animal expulsó dieciocho coma cuatro por ciento de ce o dos.",
+   "caps": "UN SOLO ANIMAL EXPULSÓ 18,4% DE CO₂.",
+   "gap_ms": 160
+  },
+  {
+   "text": "De adulto, superaba el 1% del intercambio total.",
+   "tts": "De adulto, superaba el uno por ciento del intercambio total.",
+   "caps": "DE ADULTO, SUPERABA EL 1% DEL INTERCAMBIO TOTAL.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero con el oxígeno pasaba algo todavía más raro.",
+   "tts": "Pero con el oxígeno pasaba algo todavía más raro.",
+   "caps": "PERO CON EL OXÍGENO PASABA ALGO TODAVÍA MÁS RARO.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Solo los recién nacidos absorbían oxígeno por la piel.",
+   "tts": "Solo los recién nacidos absorbían oxígeno por la piel.",
+   "caps": "SOLO LOS RECIÉN NACIDOS ABSORBÍAN OXÍGENO POR LA PIEL.",
+   "gap_ms": 160
+  },
+  {
+   "text": "En promedio, entraba 2,4% por esa ruta pequeña.",
+   "tts": "En promedio, entraba dos coma cuatro por ciento por esa ruta pequeña.",
+   "caps": "EN PROMEDIO, ENTRABA 2,4% POR ESA RUTA PEQUEÑA.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero un bebé llegó hasta 23,7% por piel.",
+   "tts": "Pero un bebé llegó hasta veintitrés coma siete por ciento por piel.",
+   "caps": "PERO UN BEBÉ LLEGÓ HASTA 23,7% POR PIEL.",
+   "gap_ms": 290,
+   "rol": "payoff"
+  },
+  {
+   "text": "Con poco oxígeno o mucho CO₂, ayudaba menos.",
+   "tts": "Con poco oxígeno o mucho ce o dos, ayudaba menos.",
+   "caps": "CON POCO OXÍGENO O MUCHO CO₂, AYUDABA MENOS.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Por eso respira también con todo su cuerpo.",
+   "tts": "Por eso respira también con todo su cuerpo.",
+   "caps": "POR ESO RESPIRA TAMBIÉN CON TODO SU CUERPO.",
+   "gap_ms": 420,
+   "rol": "callback"
+  },
+  {
+   "text": "ahora ya sabes que...",
+   "tts": "ahora ya sabes que...",
+   "caps": "AHORA YA SABES QUE...",
+   "gap_ms": 0
+  }
+ ]
+}

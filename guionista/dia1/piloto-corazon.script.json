@@ -1,0 +1,116 @@
+{
+ "title": "Tu corazón late unas 100.000 veces al día",
+ "video_id": "piloto-corazon (no publicado)",
+ "_reconstruccion": "Tabla text/tts/caps literal de ejemplo-piloto/guion-y-fuentes.md; rol solo donde la tabla anota RE-GANCHO/PAYOFF/CALLBACK; voice/lead/outro/gap del script.json descrito en el .md. Sin lines.json real: tiempos estimados.",
+ "voice": "voz3",
+ "speed": 1.0,
+ "lead": 0.25,
+ "outro": 0.35,
+ "gap": 0.18,
+ "music": "bed",
+ "duracion_real_s": 60.71,
+ "ficha": {
+  "frase_citable": "Nadie le ordena latir: se dispara solo.",
+  "arco": "paradoja"
+ },
+ "lines": [
+  {
+   "text": "Late unas 100.000 veces diarias tu corazón incansable.",
+   "tts": "Late unas cien mil veces diarias tu corazón incansable.",
+   "caps": "LATE UNAS | *100.000 VECES | DIARIAS TU CORAZÓN | INCANSABLE"
+  },
+  {
+   "text": "Pero apenas supera el tamaño de tu puño.",
+   "tts": "Pero apenas supera el tamaño de tu puño.",
+   "caps": "PERO APENAS SUPERA | EL TAMAÑO | DE TU *PUÑO"
+  },
+  {
+   "text": "Pesa entre 200 y 425 gramos solamente.",
+   "tts": "Pesa entre doscientos y cuatrocientos veinticinco gramos solamente.",
+   "caps": "PESA ENTRE | *200 Y 425 | GRAMOS SOLAMENTE"
+  },
+  {
+   "text": "Por eso cada golpe empuja sangre sin descanso.",
+   "tts": "Por eso cada golpe empuja sangre sin descanso.",
+   "caps": "POR ESO CADA | *GOLPE EMPUJA SANGRE | SIN DESCANSO"
+  },
+  {
+   "text": "Cada minuto mueve casi 5,7 litros completos.",
+   "tts": "Cada minuto mueve casi cinco coma siete litros completos.",
+   "caps": "CADA MINUTO MUEVE | CASI *5,7 LITROS | COMPLETOS"
+  },
+  {
+   "text": "Al cerrar el día supera 7.500 litros bombeados.",
+   "tts": "Al cerrar el día supera siete mil quinientos litros bombeados.",
+   "caps": "AL CERRAR EL DÍA | SUPERA *7.500 LITROS | BOMBEADOS"
+  },
+  {
+   "text": "Imagina llenar tinas enteras solo con tu pecho.",
+   "tts": "Imagina llenar tinas enteras solo con tu pecho.",
+   "caps": "IMAGINA LLENAR | *TINAS ENTERAS | SOLO CON TU PECHO"
+  },
+  {
+   "text": "Pero lo imposible no es cuánto bombea diario.",
+   "tts": "Pero lo imposible no es cuánto bombea diario.",
+   "caps": "PERO LO *IMPOSIBLE | NO ES CUÁNTO | BOMBEA DIARIO",
+   "rol": "regancho"
+  },
+  {
+   "text": "Es que nadie le ordena latir cada vez.",
+   "tts": "Es que nadie le ordena latir cada vez.",
+   "caps": "ES QUE *NADIE | LE ORDENA LATIR | CADA VEZ"
+  },
+  {
+   "text": "Su nodo sinusal dispara la chispa eléctrica inicial.",
+   "tts": "Su nodo sinusal dispara la chispa eléctrica inicial.",
+   "caps": "SU *NODO SINUSAL | DISPARA LA CHISPA | ELÉCTRICA INICIAL"
+  },
+  {
+   "text": "Esa chispa recorre el músculo y lo contrae.",
+   "tts": "Esa chispa recorre el músculo y lo contrae.",
+   "caps": "ESA *CHISPA RECORRE | EL MÚSCULO | Y LO CONTRAE"
+  },
+  {
+   "text": "Por eso puede seguir latiendo fuera del cuerpo.",
+   "tts": "Por eso puede seguir latiendo fuera del cuerpo.",
+   "caps": "POR ESO PUEDE | SEGUIR *LATIENDO FUERA | DEL CUERPO"
+  },
+  {
+   "text": "Separado, aún conserva su propio suministro eléctrico interno.",
+   "tts": "Separado, aún conserva su propio suministro eléctrico interno.",
+   "caps": "SEPARADO, AÚN CONSERVA | SU PROPIO *SUMINISTRO | ELÉCTRICO INTERNO",
+   "rol": "payoff"
+  },
+  {
+   "text": "En promedio, tu sangre da una vuelta cada minuto.",
+   "tts": "En promedio, tu sangre da una vuelta cada minuto.",
+   "caps": "EN PROMEDIO, TU SANGRE | DA UNA *VUELTA | CADA MINUTO"
+  },
+  {
+   "text": "Sale, reparte oxígeno y regresa buscando otra carga.",
+   "tts": "Sale, reparte oxígeno y regresa buscando otra carga.",
+   "caps": "SALE, REPARTE *OXÍGENO | Y REGRESA BUSCANDO | OTRA CARGA"
+  },
+  {
+   "text": "Mientras duermes, ese motor jamás apaga su ritmo.",
+   "tts": "Mientras duermes, ese motor jamás apaga su ritmo.",
+   "caps": "MIENTRAS *DUERMES, | ESE MOTOR JAMÁS | APAGA SU RITMO"
+  },
+  {
+   "text": "En una vida supera 2.600 millones de latidos.",
+   "tts": "En una vida supera dos mil seiscientos millones de latidos.",
+   "caps": "EN UNA VIDA SUPERA | *2.600 MILLONES | DE LATIDOS"
+  },
+  {
+   "text": "Y todo empieza otra vez con un golpe.",
+   "tts": "Y todo empieza otra vez con un golpe.",
+   "caps": "Y TODO EMPIEZA | OTRA VEZ | CON UN *GOLPE",
+   "rol": "callback"
+  },
+  {
+   "text": "ahora ya sabes que...",
+   "tts": "ahora ya sabes que...",
+   "caps": "AHORA YA | *SABES QUE..."
+  }
+ ]
+}

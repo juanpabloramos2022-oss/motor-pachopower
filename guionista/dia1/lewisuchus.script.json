@@ -1,0 +1,132 @@
+{
+ "title": "El abuelo dinosaurio medía un metro",
+ "video_id": "Lewisuchus",
+ "_reconstruccion": "RECONSTRUCCION desde dia1/*.md (v2 del bucle 2026-12-17): lineas 1-18 del .md + «ahora ya sabes que...». rol solo donde el .md lo anota (re-gancho/payoff/callback); el resto se infiere. tts de cifras escrito por el reconstructor cuando el .md no lo trae. gap_ms reconstruido de las pausas declaradas (160 continuidad / 290 giro-payoff / 420 pre-cierre), no medido. anomalia declarada por el reconstructor a partir de la ficha (no por el autor). Sin lines.json real: tiempos estimados.",
+ "duracion_real_s": 60.97,
+ "lead": 0.25,
+ "outro": 0.35,
+ "ficha": {
+  "frase_citable": "El gigante era solo su sombra",
+  "arco": "escala"
+ },
+ "lines": [
+  {
+   "text": "El abuelo dinosaurio medía apenas un metro de largo.",
+   "tts": "El abuelo dinosaurio medía apenas un metro de largo.",
+   "caps": "EL ABUELO DINOSAURIO MEDÍA APENAS UN METRO DE LARGO.",
+   "gap_ms": 160,
+   "anomalia": "abuelo dinosaurio"
+  },
+  {
+   "text": "Pero su sombra parecía de un gigante temible.",
+   "tts": "Pero su sombra parecía de un gigante temible.",
+   "caps": "PERO SU SOMBRA PARECÍA DE UN GIGANTE TEMIBLE.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Por eso todos esperaban ver un monstruo enorme.",
+   "tts": "Por eso todos esperaban ver un monstruo enorme.",
+   "caps": "POR ESO TODOS ESPERABAN VER UN MONSTRUO ENORME.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero el fósil cabía junto a una regla común.",
+   "tts": "Pero el fósil cabía junto a una regla común.",
+   "caps": "PERO EL FÓSIL CABÍA JUNTO A UNA REGLA COMÚN.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Se llama Lewisuchus, de Talampaya, en Argentina.",
+   "tts": "Se llama Lewisuchus, de Talampaya, en Argentina.",
+   "caps": "SE LLAMA LEWISUCHUS, DE TALAMPAYA, EN ARGENTINA.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Vivió hace unos 236 millones de años.",
+   "tts": "Vivió hace unos doscientos treinta y seis millones de años.",
+   "caps": "VIVIÓ HACE UNOS 236 MILLONES DE AÑOS.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero entonces todavía no existían los dinosaurios verdaderos.",
+   "tts": "Pero entonces todavía no existían los dinosaurios verdaderos.",
+   "caps": "PERO ENTONCES TODAVÍA NO EXISTÍAN LOS DINOSAURIOS VERDADEROS.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Por eso su apodo de abuelo engaña bastante.",
+   "tts": "Por eso su apodo de abuelo engaña bastante.",
+   "caps": "POR ESO SU APODO DE ABUELO ENGAÑA BASTANTE.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero espera: su cabeza era rarísima de verdad.",
+   "tts": "Pero espera: su cabeza era rarísima de verdad.",
+   "caps": "PERO ESPERA: SU CABEZA ERA RARÍSIMA DE VERDAD.",
+   "gap_ms": 290,
+   "rol": "regancho"
+  },
+  {
+   "text": "Su cráneo medía 14,8 centímetros de largo exacto.",
+   "tts": "Su cráneo medía catorce coma ocho centímetros de largo exacto.",
+   "caps": "SU CRÁNEO MEDÍA 14,8 CENTÍMETROS DE LARGO EXACTO.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero era más largo que su propio fémur.",
+   "tts": "Pero era más largo que su propio fémur.",
+   "caps": "PERO ERA MÁS LARGO QUE SU PROPIO FÉMUR.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Por eso su cabeza mandaba en todo su cuerpo.",
+   "tts": "Por eso su cabeza mandaba en todo su cuerpo.",
+   "caps": "POR ESO SU CABEZA MANDABA EN TODO SU CUERPO.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero nadie había visto antes una mano suya.",
+   "tts": "Pero nadie había visto antes una mano suya.",
+   "caps": "PERO NADIE HABÍA VISTO ANTES UNA MANO SUYA.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Ni tampoco su cráneo completo en tres dimensiones.",
+   "tts": "Ni tampoco su cráneo completo en tres dimensiones.",
+   "caps": "NI TAMPOCO SU CRÁNEO COMPLETO EN TRES DIMENSIONES.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Por eso juntaron fósiles de varios ejemplares distintos.",
+   "tts": "Por eso juntaron fósiles de varios ejemplares distintos.",
+   "caps": "POR ESO JUNTARON FÓSILES DE VARIOS EJEMPLARES DISTINTOS.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Así armaron por fin su esqueleto casi completo.",
+   "tts": "Así armaron por fin su esqueleto casi completo.",
+   "caps": "ASÍ ARMARON POR FIN SU ESQUELETO CASI COMPLETO.",
+   "gap_ms": 160
+  },
+  {
+   "text": "No era dinosaurio: era su pariente más cercano conocido.",
+   "tts": "No era dinosaurio: era su pariente más cercano conocido.",
+   "caps": "NO ERA DINOSAURIO: ERA SU PARIENTE MÁS CERCANO CONOCIDO.",
+   "gap_ms": 290,
+   "rol": "payoff"
+  },
+  {
+   "text": "El gigante era solo su sombra, nada más.",
+   "tts": "El gigante era solo su sombra, nada más.",
+   "caps": "EL GIGANTE ERA SOLO SU SOMBRA, NADA MÁS.",
+   "gap_ms": 420,
+   "rol": "callback"
+  },
+  {
+   "text": "ahora ya sabes que...",
+   "tts": "ahora ya sabes que...",
+   "caps": "AHORA YA SABES QUE...",
+   "gap_ms": 0
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "title": "Nuestros océanos nos delataron",
+ "video_id": "oceanos OSIRIS-APEX",
+ "_reconstruccion": "RECONSTRUCCION desde dia1/*.md (v2 del bucle 2026-12-17): lineas 1-18 del .md + «ahora ya sabes que...». rol solo donde el .md lo anota (re-gancho/payoff/callback); el resto se infiere. tts de cifras escrito por el reconstructor cuando el .md no lo trae. gap_ms reconstruido de las pausas declaradas (160 continuidad / 290 giro-payoff / 420 pre-cierre), no medido. anomalia declarada por el reconstructor a partir de la ficha (no por el autor). Sin lines.json real: tiempos estimados.",
+ "duracion_real_s": 63.47,
+ "lead": 0.25,
+ "outro": 0.35,
+ "ficha": {
+  "frase_citable": "Un punto azul nos delató: eran océanos",
+  "arco": "paradoja"
+ },
+ "lines": [
+  {
+   "text": "Nuestros océanos nos delataron desde muy, muy lejos.",
+   "tts": "Nuestros océanos nos delataron desde muy, muy lejos.",
+   "caps": "NUESTROS OCÉANOS NOS DELATARON DESDE MUY, MUY LEJOS.",
+   "gap_ms": 160,
+   "anomalia": "océanos nos delataron"
+  },
+  {
+   "text": "Una nave viajaba rumbo al asteroide Apophis.",
+   "tts": "Una nave viajaba rumbo al asteroide Apophis.",
+   "caps": "UNA NAVE VIAJABA RUMBO AL ASTEROIDE APOPHIS.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero de paso miró hacia atrás un momento.",
+   "tts": "Pero de paso miró hacia atrás un momento.",
+   "caps": "PERO DE PASO MIRÓ HACIA ATRÁS UN MOMENTO.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Por eso vio la Tierra como un punto.",
+   "tts": "Por eso vio la Tierra como un punto.",
+   "caps": "POR ESO VIO LA TIERRA COMO UN PUNTO.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Ese punto llenaba apenas el uno por ciento del encuadre.",
+   "tts": "Ese punto llenaba apenas el uno por ciento del encuadre.",
+   "caps": "ESE PUNTO LLENABA APENAS EL UNO POR CIENTO DEL ENCUADRE.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Estaba a dieciséis millones de kilómetros de casa.",
+   "tts": "Estaba a dieciséis millones de kilómetros de casa.",
+   "caps": "ESTABA A DIECISÉIS MILLONES DE KILÓMETROS DE CASA.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero en ese punto brillaba algo azul y parpadeante.",
+   "tts": "Pero en ese punto brillaba algo azul y parpadeante.",
+   "caps": "PERO EN ESE PUNTO BRILLABA ALGO AZUL Y PARPADEANTE.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Las cámaras también confirmaron ese brillo tan extraño.",
+   "tts": "Las cámaras también confirmaron ese brillo tan extraño.",
+   "caps": "LAS CÁMARAS TAMBIÉN CONFIRMARON ESE BRILLO TAN EXTRAÑO.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Su espectrómetro captó claramente un destello solar.",
+   "tts": "Su espectrómetro captó claramente un destello solar.",
+   "caps": "SU ESPECTRÓMETRO CAPTÓ CLARAMENTE UN DESTELLO SOLAR.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Pero espera: ¿de dónde salía ese destello?",
+   "tts": "Pero espera: ¿de dónde salía ese destello?",
+   "caps": "PERO ESPERA: ¿DE DÓNDE SALÍA ESE DESTELLO?",
+   "gap_ms": 300,
+   "rol": "regancho"
+  },
+  {
+   "text": "La Tierra estaba justo entre el Sol y la nave.",
+   "tts": "La Tierra estaba justo entre el Sol y la nave.",
+   "caps": "LA TIERRA ESTABA JUSTO ENTRE EL SOL Y LA NAVE.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Por eso se veía como media luna lejana.",
+   "tts": "Por eso se veía como media luna lejana.",
+   "caps": "POR ESO SE VEÍA COMO MEDIA LUNA LEJANA.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Como las olas reflejan el Sol al atardecer.",
+   "tts": "Como las olas reflejan el Sol al atardecer.",
+   "caps": "COMO LAS OLAS REFLEJAN EL SOL AL ATARDECER.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Así mismo rebota la luz sobre el agua.",
+   "tts": "Así mismo rebota la luz sobre el agua.",
+   "caps": "ASÍ MISMO REBOTA LA LUZ SOBRE EL AGUA.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Ese destello era esto: nuestros océanos brillando.",
+   "tts": "Ese destello era esto: nuestros océanos brillando.",
+   "caps": "ESE DESTELLO ERA ESTO: NUESTROS OCÉANOS BRILLANDO.",
+   "gap_ms": 300,
+   "rol": "payoff"
+  },
+  {
+   "text": "Pero nadie descubrió vida en otro planeta.",
+   "tts": "Pero nadie descubrió vida en otro planeta.",
+   "caps": "PERO NADIE DESCUBRIÓ VIDA EN OTRO PLANETA.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Así practicamos buscar mundos habitables muy lejanos.",
+   "tts": "Así practicamos buscar mundos habitables muy lejanos.",
+   "caps": "ASÍ PRACTICAMOS BUSCAR MUNDOS HABITABLES MUY LEJANOS.",
+   "gap_ms": 160
+  },
+  {
+   "text": "Un punto azul nos delató: eran océanos.",
+   "tts": "Un punto azul nos delató: eran océanos.",
+   "caps": "UN PUNTO AZUL NOS DELATÓ: ERAN OCÉANOS.",
+   "gap_ms": 420,
+   "rol": "callback"
+  },
+  {
+   "text": "ahora ya sabes que...",
+   "tts": "ahora ya sabes que...",
+   "caps": "AHORA YA SABES QUE...",
+   "gap_ms": 0
+  }
+ ]
+}

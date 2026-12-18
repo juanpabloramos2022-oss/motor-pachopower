@@ -1,0 +1,25 @@
+{
+ "titulo": "banco cine · corazón (frases verificadas del piloto Inside Out)",
+ "nota": "Texto y cifras tomados tal cual del piloto verificado (ejemplo-piloto/guion-y-fuentes.md: Cleveland Clinic, AHA, PMC8555057). Voz de BANCO: espeak-ng local, NO es Voz 3.",
+ "estilo": "inside-out",
+ "mundo": "cuerpo",
+ "lead": 0.25, "outro": 0.35,
+ "lines": [
+  {"text": "Late unas 100.000 veces diarias tu corazón incansable.", "tts": "Late unas cien mil veces diarias tu corazón incansable.", "caps": "LATE UNAS | *100.000 VECES | DIARIAS TU CORAZÓN | INCANSABLE", "rol": "gancho", "gap_ms": 180,
+   "actua": ["neutro .5 @0.0 mira:corazon", "asombro .8 @w:100.000 mira:corazon manos:cabeza timing:doble-toma"]},
+  {"text": "Pero apenas supera el tamaño de tu puño.", "tts": "Pero apenas supera el tamaño de tu puño.", "caps": "PERO APENAS SUPERA | EL TAMAÑO | DE TU *PUÑO", "rol": "micro_payoff", "gap_ms": 170,
+   "actua": ["curiosidad .6 @w:tamaño mira:puno manos:muestra/80"]},
+  {"text": "Pesa entre 200 y 425 gramos solamente.", "tts": "Pesa entre doscientos y cuatrocientos veinticinco gramos solamente.", "caps": "PESA ENTRE | *200 Y 425 | GRAMOS SOLAMENTE", "rol": "micro_payoff", "gap_ms": 260,
+   "actua": ["duda .55 @w:200 mira:corazon manos:encoge timing:retrasada"]},
+  {"text": "Pero lo imposible no es cuánto bombea diario.", "tts": "Pero lo imposible no es cuánto bombea diario.", "caps": "PERO LO *IMPOSIBLE | NO ES CUÁNTO | BOMBEA DIARIO", "rol": "regancho", "gap_ms": 320,
+   "actua": ["curiosidad .7 @w:imposible mira:camara manos:barbilla postura:inclinado"]},
+  {"text": "Es que nadie le ordena latir cada vez.", "tts": "Es que nadie le ordena latir cada vez.", "caps": "ES QUE *NADIE | LE ORDENA LATIR | CADA VEZ", "rol": "payoff", "payoff_w": "nadie", "gap_ms": 180,
+   "actua": ["asombro .85 @w:nadie mira:corazon manos:señala timing:pausa"]},
+  {"text": "Por eso puede seguir latiendo fuera del cuerpo.", "tts": "Por eso puede seguir latiendo fuera del cuerpo.", "caps": "POR ESO PUEDE | SEGUIR *LATIENDO FUERA | DEL CUERPO", "rol": "payoff", "gap_ms": 180,
+   "actua": ["susto .7 @w:fuera mira:corazon manos:cubre"]},
+  {"text": "Separado, aún conserva su propio suministro eléctrico interno.", "tts": "Separado, aún conserva su propio suministro eléctrico interno.", "caps": "SEPARADO, AÚN CONSERVA | SU PROPIO *SUMINISTRO | ELÉCTRICO INTERNO", "rol": "payoff", "payoff_w": "suministro", "gap_ms": 420,
+   "actua": ["euforia .6 @w:suministro mira:camara timing:remate"]},
+  {"text": "ahora ya sabes que...", "tts": "ahora ya sabes que...", "caps": "AHORA YA | *SABES QUE...", "rol": "cierre", "gap_ms": 0,
+   "actua": ["neutro .5 @w:ahora mira:corazon dura:0.2"]}
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "duration": 25.353,
+ "voice": "espeak-banco",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Late unas 100.000 veces diarias tu corazón incansable.",
+   "start": 0.25,
+   "end": 3.647
+  },
+  {
+   "i": 1,
+   "text": "Pero apenas supera el tamaño de tu puño.",
+   "start": 3.827,
+   "end": 6.271
+  },
+  {
+   "i": 2,
+   "text": "Pesa entre 200 y 425 gramos solamente.",
+   "start": 6.441,
+   "end": 10.44
+  },
+  {
+   "i": 3,
+   "text": "Pero lo imposible no es cuánto bombea diario.",
+   "start": 10.7,
+   "end": 13.411
+  },
+  {
+   "i": 4,
+   "text": "Es que nadie le ordena latir cada vez.",
+   "start": 13.731,
+   "end": 16.116
+  },
+  {
+   "i": 5,
+   "text": "Por eso puede seguir latiendo fuera del cuerpo.",
+   "start": 16.296,
+   "end": 19.152
+  },
+  {
+   "i": 6,
+   "text": "Separado, aún conserva su propio suministro eléctrico interno.",
+   "start": 19.332,
+   "end": 23.385
+  },
+  {
+   "i": 7,
+   "text": "ahora ya sabes que...",
+   "start": 23.805,
+   "end": 25.003
+  }
+ ]
+}

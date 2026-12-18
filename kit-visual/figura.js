@@ -68,7 +68,8 @@ export function esqueleto(x, y, s, p) {
   const lean = p.lean || 0;
   const breathUp = (p.breath || 0) * 3.2;
   const shY = hipY - P.torso - breathUp, shX = hx + Math.sin(lean) * P.torso;
-  const J = { s, lean, hip: L(hx, hipY), neck: L(shX, shY - 6), sh: [L(shX - P.hombro, shY + 14), L(shX + P.hombro, shY + 14)] };
+  const hom = p.hombros || 0;                                     // actuación: hombros arriba (+) / caídos (−), solo la línea de hombros
+  const J = { s, lean, hip: L(hx, hipY), neck: L(shX, shY - 6), sh: [L(shX - P.hombro, shY + 14 - hom), L(shX + P.hombro, shY + 14 - hom)] };
   // piernas: pies clavados, rodillas por IK (dobla hacia afuera)
   J.legs = [0, 1].map((k) => {
     const sd = k ? 1 : -1, hp = [hx + sd * P.cadera, hipY], ft = [p.feet[k], ankY];
@@ -80,18 +81,18 @@ export function esqueleto(x, y, s, p) {
   J.head = { c: L(shX + Math.sin(tilt) * 40, shY - P.cuello - P.cabeza + (p.headDY || 0)), rot: hr, tilt, r: P.cabeza * s };
   // brazos: objetivo de mano en mundo (modo 'apunta' / 'agarra') o pose (reposo, cadera, saluda, boca)
   J.arms = [0, 1].map((k) => {
-    const sd = k ? 1 : -1, sh = [shX + sd * P.hombro, shY + 14], A = k ? p.armR : p.armL;
+    const sd = k ? 1 : -1, sh = [shX + sd * P.hombro, shY + 14 - hom], A = k ? p.armR : p.armL;
     let tgt;
     if (A.target) {
       const [tx, ty] = W2L(A.target[0], A.target[1]), dx = tx - sh[0], dy = ty - sh[1], d = Math.hypot(dx, dy) || 1;
       const reach = Math.min(d - P.mano * 0.9 - (A.stop || 0) / s, (P.brazo + P.antebrazo) * 0.97);   // stop: se detiene ANTES del objeto
       tgt = [sh[0] + dx / d * reach, sh[1] + dy / d * reach];
-      if (A.p != null) { const rest = restHand(sh, sd, p); tgt = [lerp(rest[0], tgt[0], A.p), lerp(rest[1], tgt[1], A.p)]; }
-    } else if (A.modo === 'cadera') tgt = [sh[0] + sd * 60, sh[1] + 230];
-    else if (A.modo === 'saluda') tgt = [sh[0] + sd * 120, sh[1] - 200 + Math.sin(p.t * 9) * 16];
-    else if (A.modo === 'boca') tgt = [shX + sd * 26, shY - 105];
-    else tgt = restHand(sh, sd, p);
-    const bend = A.target ? (k ? -1 : 1) : sd;   // señalando: codo ABAJO (nada de «ala de pollo»); en reposo: hacia afuera
+      if (A.p != null) { const rest = Array.isArray(A.de) ? W2L(A.de[0], A.de[1]) : modoMano(A.de || 'reposo', sh, sd, shX, shY, p, A); tgt = [lerp(rest[0], tgt[0], A.p), lerp(rest[1], tgt[1], A.p)]; }
+    } else {
+      tgt = modoMano(A.modo, sh, sd, shX, shY, p, A);
+      if (A.p != null) { const de = Array.isArray(A.de) ? W2L(A.de[0], A.de[1]) : modoMano(A.de || 'reposo', sh, sd, shX, shY, p, A); tgt = [lerp(de[0], tgt[0], A.p), lerp(de[1], tgt[1], A.p)]; }   // actuación: mezcla de modo a modo
+    }
+    const bend = A.target ? (k ? -1 : 1) : (CODO_ADENTRO.has(A.modo) ? -sd : sd);   // pecho: codo abajo y la mano cruza al centro   // señalando: codo ABAJO (nada de «ala de pollo»); en reposo: hacia afuera
     const r = ik2(sh[0], sh[1], tgt[0], tgt[1], P.brazo, P.antebrazo, bend);
     let ang = r.a2; if (A.target) { const [tx, ty] = W2L(A.target[0], A.target[1]); ang = Math.atan2(ty - r.hy, tx - r.hx); }
     return { sh: L(...sh), el: L(r.ex, r.ey), wr: L(r.hx, r.hy), ang, sd, mano: k ? p.handR : p.handL };
@@ -100,6 +101,27 @@ export function esqueleto(x, y, s, p) {
   return J;
 }
 function restHand(sh, sd, p) { return [sh[0] + sd * (22 + Math.sin((p.t || 0) * 0.8 + sd) * 4), sh[1] + 268]; }
+/** objetivo de la mano por MODO (coords locales). Los modos nuevos son los gestos del director de actuación
+ *  (actuacion.js): cabeza (manos a las sienes), cubre (defensa ante la cara), muestra (enseña un tamaño: A.abre =
+ *  media distancia entre manos), pecho (alivio), barbilla (piensa), arriba (celebra), encoge (palmas arriba). */
+const CODO_ADENTRO = new Set(['pecho']);
+export const MODOS_MANO = ['reposo', 'cadera', 'saluda', 'boca', 'cabeza', 'cubre', 'muestra', 'pecho', 'barbilla', 'arriba', 'encoge', 'aparta'];
+function modoMano(modo, sh, sd, shX, shY, p, A = {}) {
+  switch (modo) {
+    case 'cadera': return [sh[0] + sd * 60, sh[1] + 230];
+    case 'saluda': return [sh[0] + sd * 120, sh[1] - 200 + Math.sin((p.t || 0) * 9) * 16];
+    case 'boca': return [shX + sd * 26, shY - 105];
+    case 'cabeza': return [shX + sd * 128, shY - 92];
+    case 'cubre': return [shX + sd * 58, shY - 70];
+    case 'muestra': return [shX + sd * clamp(A.abre ?? 95, 30, 230), shY + 95];
+    case 'pecho': return [shX - sd * 12, shY + 96];
+    case 'barbilla': return [shX + sd * 46, shY + 18];   // muñeca bajo el mentón: el antebrazo sube y los nudillos tocan la barbilla
+    case 'arriba': return [shX + sd * 185, shY - 245];
+    case 'encoge': return [shX + sd * 165, shY + 140];
+    case 'aparta': return [shX + sd * 175, shY + 10];    // palma afuera: «aléjalo de mí»
+    default: return restHand(sh, sd, p);
+  }
+}
 
 /** mirada en cadena: ojos llegan primero, cabeza +90 ms, torso +200 ms (solapamiento de acción).
  *  targetFn(t) → [x,y] mundo o null. eye = centro de ojos en mundo. Devuelve deltas para la pose. */
@@ -245,11 +267,11 @@ function cabezaIO(g, J, p, s, lx, lagRot, lagLift, t) {
   // ojos: esclerótica, iris, pupila que sigue la mirada, brillo; párpado continuo
   const blink = parpadeo(t, p.blinkSeed || 0, p.saccades || []), lid = clamp(Math.max(p.lid || 0, blink));
   for (const sd of [-1, 1]) {
-    const ex = (sd * 0.38 + fx) * R, ey = -0.08 * R, rx = 0.17 * R * (1 - Math.abs(fx) * 0.25 * (sd * Math.sign(fx) < 0 ? 1 : -0.2)), ry = 0.21 * R;
+    const ex = (sd * 0.38 + fx) * R, ey = -0.08 * R, rx = 0.17 * R * (1 - Math.abs(fx) * 0.25 * (sd * Math.sign(fx) < 0 ? 1 : -0.2)), ry = 0.21 * R * clamp(p.ojo ?? 1, 0.6, 1.35);
     g.save(); g.beginPath(); g.ellipse(ex, ey, rx, ry, 0, 0, TAU); g.fillStyle = '#FFFFFF'; g.fill(); g.clip();
     const px = ex + clamp(p.look[0], -1, 1) * rx * 0.48, py = ey + clamp(p.look[1], -1, 1) * ry * 0.4;
     g.fillStyle = '#5B3A24'; g.beginPath(); g.arc(px, py, ry * 0.62, 0, TAU); g.fill();
-    g.fillStyle = '#111'; g.beginPath(); g.arc(px, py, ry * 0.34, 0, TAU); g.fill();
+    g.fillStyle = '#111'; g.beginPath(); g.arc(px, py, ry * 0.34 * clamp(p.pupila ?? 1, 0.45, 1.6), 0, TAU); g.fill();
     g.fillStyle = '#FFF'; g.beginPath(); g.arc(px - ry * 0.18, py - ry * 0.22, ry * 0.15, 0, TAU); g.fill();
     // párpado superior que baja (no "ojo cerrado" de golpe): forma de piel desde arriba
     if (lid > 0.02) { g.fillStyle = shade(C.skin, -0.05); g.fillRect(ex - rx - 2, ey - ry - 2, rx * 2 + 4, (ry * 2 + 4) * lid); g.strokeStyle = C.ink; g.lineWidth = 4.5 * s;
@@ -257,14 +279,14 @@ function cabezaIO(g, J, p, s, lx, lagRot, lagLift, t) {
     g.restore();
     g.strokeStyle = C.ink; g.lineWidth = 4 * s; g.beginPath(); g.ellipse(ex, ey, rx, ry, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
     // ceja: sube con brow, se inclina hacia adentro con preocupación (brow<0)
-    const by = ey - ry - 0.15 * R - (p.brow || 0) * 0.13 * R, inner = (p.brow || 0) < 0 ? -(p.brow) * 0.1 * R : 0;
+    const by = ey - ry - 0.15 * R - (p.brow || 0) * 0.13 * R - sd * (p.cejaAsim || 0) * 0.07 * R, inner = (p.brow || 0) < 0 ? -(p.brow) * 0.1 * R : 0;
     g.strokeStyle = C.hair; g.lineWidth = 11 * s; g.lineCap = 'round';
     g.beginPath(); g.moveTo(ex - sd * rx * 1.05, by + inner); g.quadraticCurveTo(ex, by - 0.06 * R, ex + sd * rx * 1.05, by + 0.02 * R); g.stroke();
   }
   // nariz
   g.strokeStyle = shade(C.skin, -0.22); g.lineWidth = 5 * s; g.lineCap = 'round';
   g.beginPath(); g.moveTo((0.02 + fx * 1.15) * R, 0.1 * R); g.quadraticCurveTo((0.1 + fx * 1.2) * R, 0.24 * R, (-0.03 + fx * 1.15) * R, 0.27 * R); g.stroke();
-  talkMouth((fx * 1.05) * R, 0.52 * R, p.talk || 0, s * 0.95, p.smile ?? 0.25);
+  talkMouth((fx * 1.05) * R, 0.52 * R, Math.max(p.talk || 0, p.bocaO || 0), s * 0.95, p.smile ?? 0.25);
   // pelo: casco + mechones con retraso (follow-through del giro y del salto)
   const hairLag = clamp(-lagRot * 2.2 - lagLift * 0.0025, -0.45, 0.45);
   g.fillStyle = C.hair;
@@ -305,12 +327,6 @@ export function heroeStick(t, x, y, s, poseFn, o = {}) {
   for (const lg of J.legs) { limb(lg.hip, lg.knee, lg.ankle, W0 * 1.1, W0 * 0.8); g.beginPath(); g.ellipse(lg.ankle[0] + lg.sd * 14 * s, lg.ankle[1] + 6 * s, 26 * s, 11 * s, 0, 0, TAU); g.fill(); }
   const top = [(J.sh[0][0] + J.sh[1][0]) / 2, J.sh[0][1] - 6 * s];
   tube(g, J.hip[0], J.hip[1], W0 * 0.55, top[0], top[1], W0 * 0.65); g.fill();
-  for (const A of J.arms) {
-    limb(top, A.el, A.wr, W0 * 0.95, W0 * 0.7);
-    g.save(); g.translate(A.wr[0], A.wr[1]); g.rotate(A.ang);
-    if (A.mano === 'señala') { tube(g, 0, 0, 13 * s, 40 * s, 0, 7 * s); g.fill(); } else { g.beginPath(); g.arc(4 * s, 0, 15 * s, 0, TAU); g.fill(); }
-    g.restore();
-  }
   // cabeza: círculo con contorno + cara mínima que mira (sin carita flotante que cambia de expresión)
   const { c, rot, tilt } = J.head, R = P.cabeza * s * 0.82, fx = Math.sin(rot) * 0.4;
   g.save(); g.translate(c[0], c[1] + 20 * s); g.rotate(tilt);
@@ -318,9 +334,18 @@ export function heroeStick(t, x, y, s, poseFn, o = {}) {
   const lid = parpadeo(t, p.blinkSeed || 0, p.saccades || []);
   g.fillStyle = ink;
   for (const sd of [-1, 1]) { const ex = (sd * 0.33 + fx) * R + p.look[0] * 8 * s, ey = -0.08 * R + p.look[1] * 6 * s;
-    g.beginPath(); g.ellipse(ex, ey, 0.1 * R, 0.13 * R * (1 - lid * 0.9) + 1, 0, 0, TAU); g.fill(); }
-  talkMouth(fx * R, 0.38 * R, p.talk || 0, s * 0.7, p.smile ?? 0.25);
+    g.beginPath(); g.ellipse(ex, ey, 0.1 * R * clamp(p.ojo ?? 1, 0.7, 1.3), 0.13 * R * clamp(p.ojo ?? 1, 0.6, 1.35) * (1 - Math.max(lid, p.lid > 0.3 ? p.lid - 0.2 : 0) * 0.9) + 1, 0, 0, TAU); g.fill(); }
+  talkMouth(fx * R, 0.38 * R, Math.max(p.talk || 0, p.bocaO || 0), s * 0.7, p.smile ?? 0.25);
   g.restore();
+  // brazos DESPUÉS de la cabeza: en Stick la emoción va en el cuerpo, y un gesto a la cara (cubre, cabeza,
+  // barbilla) no puede quedar escondido detrás del círculo
+  g.fillStyle = ink;
+  for (const A of J.arms) {
+    limb(top, A.el, A.wr, W0 * 0.95, W0 * 0.7);
+    g.save(); g.translate(A.wr[0], A.wr[1]); g.rotate(A.ang);
+    if (A.mano === 'señala') { tube(g, 0, 0, 13 * s, 40 * s, 0, 7 * s); g.fill(); } else { g.beginPath(); g.arc(4 * s, 0, 15 * s, 0, TAU); g.fill(); }
+    g.restore();
+  }
   return J;
 }
 

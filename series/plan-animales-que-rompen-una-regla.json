@@ -1,0 +1,1082 @@
+{
+  "anti_plantilla": {
+    "alertas": [
+      "sin guiones escritos: la similitud de guion (≥0,78 veto / ≥0,72 alerta) se corre al escribirlos"
+    ],
+    "fallos": [],
+    "pares_gancho": [
+      {
+        "a": 1,
+        "b": 2,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 1,
+        "b": 4,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 1,
+        "b": 6,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "jaccard_4": 0.1429
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 2,
+        "b": 6,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 3,
+        "b": 4,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 3,
+        "b": 6,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 3,
+        "b": 7,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 4,
+        "b": 5,
+        "jaccard_4": 0.1429
+      },
+      {
+        "a": 4,
+        "b": 6,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 4,
+        "b": 7,
+        "jaccard_4": 0.1429
+      },
+      {
+        "a": 5,
+        "b": 6,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 5,
+        "b": 7,
+        "jaccard_4": 0.0
+      },
+      {
+        "a": 6,
+        "b": 7,
+        "jaccard_4": 0.0
+      }
+    ],
+    "prefijos": {
+      "envejecer no": [
+        5
+      ],
+      "pone huevos": [
+        3
+      ],
+      "respira por": [
+        1
+      ],
+      "su corazon": [
+        6
+      ],
+      "tres corazones": [
+        2
+      ],
+      "tu no": [
+        4
+      ],
+      "ve colores": [
+        7
+      ]
+    },
+    "similitud_guiones": [],
+    "veredicto": "PASS"
+  },
+  "arco": {
+    "certificado_exacto": {
+      "haz_alcanza_optimo": true,
+      "nodos": 267436,
+      "puntaje_exacto": 1.5
+    },
+    "curva_cumple": true,
+    "curva_objetivo": {
+      "2": 3.0,
+      "3": 3.5,
+      "4": 5.0,
+      "5": 4.5,
+      "6": 3.5,
+      "7": 4.5
+    },
+    "episodios": [
+      {
+        "arco": "paradoja",
+        "corte_subterraneo": true,
+        "episodio": 1,
+        "escala": "humana",
+        "estilo": "inside-out",
+        "familia_regla": "respiracion",
+        "id": "rata-topo",
+        "intensidad": null,
+        "protagonista": "rata topo desnuda",
+        "tipo_gancho": "anomalia",
+        "verificado": false
+      },
+      {
+        "arco": "escala",
+        "corte_subterraneo": false,
+        "episodio": 2,
+        "escala": "micro",
+        "estilo": "inside-out",
+        "familia_regla": "circulacion",
+        "id": "pulpo",
+        "intensidad": 3,
+        "protagonista": "pulpo",
+        "tipo_gancho": "cifra_imposible",
+        "verificado": false
+      },
+      {
+        "arco": "ranking",
+        "corte_subterraneo": false,
+        "episodio": 3,
+        "escala": "humana",
+        "estilo": "stick-story",
+        "familia_regla": "reproduccion",
+        "id": "ornitorrinco",
+        "intensidad": 3,
+        "protagonista": "ornitorrinco",
+        "tipo_gancho": "anomalia",
+        "verificado": false
+      },
+      {
+        "arco": "escala",
+        "corte_subterraneo": false,
+        "episodio": 4,
+        "escala": "planeta",
+        "estilo": "inside-out",
+        "familia_regla": "supervivencia_extrema",
+        "id": "tardigrado",
+        "intensidad": 5,
+        "protagonista": "tardígrado",
+        "tipo_gancho": "pregunta_pov",
+        "verificado": false
+      },
+      {
+        "arco": "paradoja",
+        "corte_subterraneo": false,
+        "episodio": 5,
+        "escala": "micro",
+        "estilo": "stick-story",
+        "familia_regla": "envejecimiento",
+        "id": "medusa-turritopsis",
+        "intensidad": 4,
+        "protagonista": "medusa Turritopsis",
+        "tipo_gancho": "mito_roto",
+        "verificado": false
+      },
+      {
+        "arco": "pov_dilema",
+        "corte_subterraneo": false,
+        "episodio": 6,
+        "escala": "humana",
+        "estilo": "inside-out",
+        "familia_regla": "temperatura",
+        "id": "rana-de-bosque",
+        "intensidad": 4,
+        "protagonista": "rana de bosque",
+        "tipo_gancho": "anomalia",
+        "verificado": false
+      },
+      {
+        "arco": "versus",
+        "corte_subterraneo": false,
+        "episodio": 7,
+        "escala": "micro",
+        "estilo": "inside-out",
+        "familia_regla": "sentidos",
+        "id": "camaron-mantis",
+        "intensidad": 4,
+        "protagonista": "camarón mantis",
+        "tipo_gancho": "contraste",
+        "verificado": false
+      }
+    ],
+    "espacio_estimado": 310855356,
+    "estado": "provisional (candidatos sin fuente)",
+    "modo_busqueda": "haz(600)",
+    "n": 7,
+    "nodos_evaluados": 50212,
+    "picos": [
+      4,
+      5
+    ],
+    "puntaje": 1.5,
+    "verificacion": []
+  },
+  "calendario": {
+    "entradas": [
+      {
+        "dia": "lun",
+        "episodio": 2,
+        "fecha": "2026-12-21",
+        "instagram": "feed",
+        "slot": "12:30"
+      },
+      {
+        "dia": "mié",
+        "episodio": 3,
+        "fecha": "2026-12-23",
+        "instagram": "trial",
+        "slot": "16:30"
+      },
+      {
+        "dia": "vie",
+        "episodio": 4,
+        "fecha": "2026-12-25",
+        "instagram": "feed",
+        "slot": "12:30"
+      },
+      {
+        "dia": "dom",
+        "episodio": 5,
+        "fecha": "2026-12-27",
+        "instagram": "feed",
+        "slot": "19:00"
+      },
+      {
+        "dia": "mar",
+        "episodio": 6,
+        "fecha": "2026-12-29",
+        "instagram": "trial",
+        "slot": "16:30"
+      },
+      {
+        "dia": "jue",
+        "episodio": 7,
+        "fecha": "2026-12-31",
+        "instagram": "feed",
+        "slot": "19:00"
+      }
+    ],
+    "estado": "HIPOTETICO_no_programar",
+    "fallos": [],
+    "mezcla_engine": {
+      "aviso": [
+        "2026-W52: la serie usa 4 de 4 cupos «apuesta» de la fase aprendizaje"
+      ],
+      "cupo_semanal_fase": 4,
+      "episodios_por_semana": {
+        "2026-W52": 4,
+        "2026-W53": 2
+      },
+      "etiqueta_episodios": "apuesta",
+      "fase": "aprendizaje"
+    },
+    "ok": true,
+    "politica_trial_ig": "IG 16:30 es Trial Reel por ley de Pablo y no se toca. Un episodio que cae a las 16:30 sale en IG como Trial (llega primero a no seguidores) y en YouTube/TikTok/Facebook normal. Es coherente con la serie porque cada episodio se entiende y paga solo (0% secuestro): el Trial mide el episodio como pieza independiente. Lo que se pierde en IG es el reconocimiento de serie por seguidores, por eso: (1) el pico (ep4–5) y el final nunca van a 16:30; (2) máximo ⌈m/3⌉ episodios en 16:30; (3) el engine compara esos registros IG solo contra el régimen trial (regimen_key separa trial/feed), nunca contra feed; (4) domingo 16:30 queda para el repetidor de hits.",
+    "techo_semanal": 6
+  },
+  "candidatos": [
+    {
+      "descartes": [],
+      "en_arco": true,
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "estilos_validos": [
+        "inside-out"
+      ],
+      "id": "rata-topo",
+      "protagonista": "rata topo desnuda"
+    },
+    {
+      "descartes": [],
+      "en_arco": false,
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "estilos_validos": [
+        "inside-out"
+      ],
+      "id": "ajolote",
+      "protagonista": "ajolote"
+    },
+    {
+      "descartes": [],
+      "en_arco": true,
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "estilos_validos": [
+        "inside-out"
+      ],
+      "id": "camaron-mantis",
+      "protagonista": "camarón mantis"
+    },
+    {
+      "descartes": [],
+      "en_arco": true,
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "estilos_validos": [
+        "inside-out",
+        "stick-story"
+      ],
+      "id": "medusa-turritopsis",
+      "protagonista": "medusa Turritopsis"
+    },
+    {
+      "descartes": [],
+      "en_arco": true,
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "estilos_validos": [
+        "stick-story",
+        "inside-out"
+      ],
+      "id": "ornitorrinco",
+      "protagonista": "ornitorrinco"
+    },
+    {
+      "descartes": [],
+      "en_arco": true,
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "estilos_validos": [
+        "inside-out",
+        "stick-story"
+      ],
+      "id": "pulpo",
+      "protagonista": "pulpo"
+    },
+    {
+      "descartes": [],
+      "en_arco": true,
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "estilos_validos": [
+        "stick-story",
+        "inside-out"
+      ],
+      "id": "rana-de-bosque",
+      "protagonista": "rana de bosque"
+    },
+    {
+      "descartes": [
+        "stick-story: Stick Story nunca en escala cartográfica/planeta"
+      ],
+      "en_arco": true,
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "estilos_validos": [
+        "inside-out"
+      ],
+      "id": "tardigrado",
+      "protagonista": "tardígrado"
+    }
+  ],
+  "disparadores": [
+    "La semilla se publicó el día 1 del canal: por F01 su base usa solo días anteriores y será n=0 para siempre, así que el engine NUNCA podrá declararla hit. Vías reales: (a) orden_pablo explícita, o (b) un video posterior del mismo mundo (repetidor de la rata topo u otro animal) publicado con base ≥7 en su régimen que sea hit_confirmado_72h sostenido en ≥2 redes.",
+    "Registros 24 h (edad 22–27 h) y 72 h (68–78 h) con régimen completo (tipo_publicacion feed/trial, motor_version) en ≥3 redes con views y ≥2 con retención.",
+    "Hit ≥2× la mediana propia y ≥2× la mediana reciente de la red, con ≥2 señales fuertes, sostenido a 72 h en ≥2 redes; retención no roja.",
+    "Fact-check: ≥3 candidatos con fuente primaria (paper/museo/universidad) registrada como dict {referencia, tipo, verificado_por, fecha_verificacion}."
+  ],
+  "engine": "afinamiento-v2 (engine.py, solo lectura)",
+  "excluidos": [],
+  "ficha": {
+    "estilo_fijo": {
+      "formato_base": "inside-out",
+      "nota": "Stick Story (también predeterminado) solo si el candidato lo pide y no es escala cartográfica ni corte subterráneo; máx 3 por temporada"
+    },
+    "mundo": "Cuerpo por dentro: la regla rota se ve en el mecanismo; un animal-protagonista por episodio; identidad del canal constante",
+    "nombre": "Animales que rompen una regla",
+    "promesa": "Cada animal rompe una regla del cuerpo que dabas por fija, y lo ves por dentro.",
+    "regla_serie": "Cada episodio se entiende solo y paga su respuesta (0% secuestro); el callback solo mira hacia atrás; el enlace al siguiente va fuera del guion y solo cuando ya está publicado"
+  },
+  "ficha_errores": [],
+  "hojas": [
+    {
+      "calendario": null,
+      "callback_atras": null,
+      "check_secuestro_esqueleto": "n/a (ya publicado)",
+      "check_secuestro_fallos": [],
+      "cifra_clave": null,
+      "enlace_siguiente": {
+        "cuando": "solo después de publicar el ep2 y verificar su link en bóveda; antes, nada",
+        "donde": "comentario fijado + descripción (FUERA del guion hablado)",
+        "forma": "enlace a un video completo («otro animal que rompe una regla»), nunca «parte 2» ni promesa de respuesta"
+      },
+      "episodio": 1,
+      "esqueleto_guion": [],
+      "estado": "publicado",
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "ficha_4_lineas": {
+        "creencia_erronea": "los mamíferos respiran solo por los pulmones",
+        "frase_citable": "PENDIENTE (≤10 palabras, tras fact-check)",
+        "fuerza_conflicto": "vive en túneles con poco oxígeno",
+        "pieza_que_resuelve": "intercambio de gases por la piel (según el paquete del 2026-12-17)"
+      },
+      "fijos": {
+        "bucle": "última línea «ahora ya sabes que...» incompleta; la primera línea la completa al reiniciar; último fotograma = composición del frame 0",
+        "cierre": "penúltima frase consecuencia/callback propio → «ahora ya sabes que...» (sin doble cierre)",
+        "fact_check": "≥1 claim con fuente primaria citada; «sugiere» nunca se narra como «demuestra»",
+        "formato_base": "inside-out",
+        "identidad": "bombillo-ojo dorado, color y grano del canal (pachopower)",
+        "mundo": "Cuerpo por dentro: la regla rota se ve en el mecanismo; un animal-protagonista por episodio; identidad del canal constante",
+        "subtitulo": "verbatim 1:1, una capa por beat, anti-spoiler, nunca tapa protagonista/dato",
+        "voz": "VOZ-3 frase por frase (tiempos reales palabra por palabra)"
+      },
+      "fuente_primaria": null,
+      "id": "rata-topo",
+      "intensidad_estimada": null,
+      "mecanismo": "intercambio de gases por la piel (según el paquete del 2026-12-17)",
+      "producible_tras_ok_pablo": false,
+      "protagonista": "rata topo desnuda",
+      "regla_rota": "un mamífero no intercambia gases por la piel",
+      "requiere_ok_pablo": true,
+      "rota": {
+        "arco": "paradoja",
+        "escala_frame0": "humana",
+        "estilo": "inside-out",
+        "estilo_subtitulo": "karaoke",
+        "gancho_candidato": "Respira por la piel… y es un mamífero.",
+        "hold_visual": "macro_lento",
+        "tipo_gancho": "anomalia"
+      },
+      "verificar": null
+    },
+    {
+      "calendario": {
+        "dia": "lun",
+        "episodio": 2,
+        "fecha": "2026-12-21",
+        "instagram": "feed",
+        "slot": "12:30"
+      },
+      "callback_atras": null,
+      "check_secuestro_esqueleto": "PASS",
+      "check_secuestro_fallos": [],
+      "cifra_clave": "número de corazones y metal del pigmento (A VERIFICAR)",
+      "enlace_siguiente": {
+        "cuando": "solo después de publicar el ep3 y verificar su link en bóveda; antes, nada",
+        "donde": "comentario fijado + descripción (FUERA del guion hablado)",
+        "forma": "enlace a un video completo («otro animal que rompe una regla»), nunca «parte 2» ni promesa de respuesta"
+      },
+      "episodio": 2,
+      "esqueleto_guion": [
+        {
+          "rol": "gancho",
+          "texto": "Tres corazones y sangre azul…"
+        },
+        {
+          "rol": "micro_payoff",
+          "texto": "PENDIENTE: cifra clave verificada (número de corazones y metal del pigmento (A VERIFICAR))"
+        },
+        {
+          "rol": "regancho",
+          "texto": "PENDIENTE: giro con cambio visual"
+        },
+        {
+          "rol": "payoff",
+          "texto": "PENDIENTE: mecanismo verificado: varios corazones y un pigmento de la sangre distinto a la hemoglobina"
+        },
+        {
+          "rol": "consecuencia",
+          "texto": "PENDIENTE: consecuencia o callback al propio gancho"
+        },
+        {
+          "rol": "cierre",
+          "texto": "Ahora ya sabes que..."
+        }
+      ],
+      "estado": "pendiente_verificar",
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "ficha_4_lineas": {
+        "creencia_erronea": "todo animal grande tiene un corazón y sangre roja",
+        "frase_citable": "PENDIENTE (≤10 palabras, tras fact-check)",
+        "fuerza_conflicto": "agua fría con poco oxígeno",
+        "pieza_que_resuelve": "varios corazones y un pigmento de la sangre distinto a la hemoglobina"
+      },
+      "fijos": {
+        "bucle": "última línea «ahora ya sabes que...» incompleta; la primera línea la completa al reiniciar; último fotograma = composición del frame 0",
+        "cierre": "penúltima frase consecuencia/callback propio → «ahora ya sabes que...» (sin doble cierre)",
+        "fact_check": "≥1 claim con fuente primaria citada; «sugiere» nunca se narra como «demuestra»",
+        "formato_base": "inside-out",
+        "identidad": "bombillo-ojo dorado, color y grano del canal (pachopower)",
+        "mundo": "Cuerpo por dentro: la regla rota se ve en el mecanismo; un animal-protagonista por episodio; identidad del canal constante",
+        "subtitulo": "verbatim 1:1, una capa por beat, anti-spoiler, nunca tapa protagonista/dato",
+        "voz": "VOZ-3 frase por frase (tiempos reales palabra por palabra)"
+      },
+      "fuente_primaria": null,
+      "id": "pulpo",
+      "intensidad_estimada": 3,
+      "mecanismo": "varios corazones y un pigmento de la sangre distinto a la hemoglobina",
+      "producible_tras_ok_pablo": false,
+      "protagonista": "pulpo",
+      "regla_rota": "el corazón es uno y la sangre es roja",
+      "requiere_ok_pablo": true,
+      "rota": {
+        "arco": "escala",
+        "escala_frame0": "micro",
+        "estilo": "inside-out",
+        "estilo_subtitulo": "pop",
+        "gancho_candidato": "Tres corazones y sangre azul…",
+        "hold_visual": "split_comparativo",
+        "tipo_gancho": "cifra_imposible"
+      },
+      "verificar": "series.md: «tres corazones y sangre azul» contra fuente primaria"
+    },
+    {
+      "calendario": {
+        "dia": "mié",
+        "episodio": 3,
+        "fecha": "2026-12-23",
+        "instagram": "trial",
+        "slot": "16:30"
+      },
+      "callback_atras": {
+        "cita_episodio": 1,
+        "condicion": "solo si el ep1 está publicado y verificado en bóveda al producir; si no, se borra la línea",
+        "posicion": "zona re-gancho (15–25 s); nunca primeras 4 palabras ni línea de payoff; 1 frase",
+        "texto": "Ya viste a la rata topo saltarse la regla del aire."
+      },
+      "check_secuestro_esqueleto": "PASS",
+      "check_secuestro_fallos": [],
+      "cifra_clave": "detalles de la lactancia (A VERIFICAR)",
+      "enlace_siguiente": {
+        "cuando": "solo después de publicar el ep4 y verificar su link en bóveda; antes, nada",
+        "donde": "comentario fijado + descripción (FUERA del guion hablado)",
+        "forma": "enlace a un video completo («otro animal que rompe una regla»), nunca «parte 2» ni promesa de respuesta"
+      },
+      "episodio": 3,
+      "esqueleto_guion": [
+        {
+          "rol": "gancho",
+          "texto": "Pone huevos y amamanta…"
+        },
+        {
+          "rol": "micro_payoff",
+          "texto": "PENDIENTE: cifra clave verificada (detalles de la lactancia (A VERIFICAR))"
+        },
+        {
+          "rol": "regancho",
+          "texto": "PENDIENTE: giro con cambio visual"
+        },
+        {
+          "rol": "callback_atras",
+          "texto": "Ya viste a la rata topo saltarse la regla del aire."
+        },
+        {
+          "rol": "payoff",
+          "texto": "PENDIENTE: mecanismo verificado: pone huevos y luego amamanta sin pezones"
+        },
+        {
+          "rol": "consecuencia",
+          "texto": "PENDIENTE: consecuencia o callback al propio gancho"
+        },
+        {
+          "rol": "cierre",
+          "texto": "Ahora ya sabes que..."
+        }
+      ],
+      "estado": "pendiente_verificar",
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "ficha_4_lineas": {
+        "creencia_erronea": "mamífero = nace vivo",
+        "frase_citable": "PENDIENTE (≤10 palabras, tras fact-check)",
+        "fuerza_conflicto": "linaje antiguo que conservó rasgos",
+        "pieza_que_resuelve": "pone huevos y luego amamanta sin pezones"
+      },
+      "fijos": {
+        "bucle": "última línea «ahora ya sabes que...» incompleta; la primera línea la completa al reiniciar; último fotograma = composición del frame 0",
+        "cierre": "penúltima frase consecuencia/callback propio → «ahora ya sabes que...» (sin doble cierre)",
+        "fact_check": "≥1 claim con fuente primaria citada; «sugiere» nunca se narra como «demuestra»",
+        "formato_base": "inside-out",
+        "identidad": "bombillo-ojo dorado, color y grano del canal (pachopower)",
+        "mundo": "Cuerpo por dentro: la regla rota se ve en el mecanismo; un animal-protagonista por episodio; identidad del canal constante",
+        "subtitulo": "verbatim 1:1, una capa por beat, anti-spoiler, nunca tapa protagonista/dato",
+        "voz": "VOZ-3 frase por frase (tiempos reales palabra por palabra)"
+      },
+      "fuente_primaria": null,
+      "id": "ornitorrinco",
+      "intensidad_estimada": 3,
+      "mecanismo": "pone huevos y luego amamanta sin pezones",
+      "producible_tras_ok_pablo": false,
+      "protagonista": "ornitorrinco",
+      "regla_rota": "los mamíferos no ponen huevos",
+      "requiere_ok_pablo": true,
+      "rota": {
+        "arco": "ranking",
+        "escala_frame0": "humana",
+        "estilo": "stick-story",
+        "estilo_subtitulo": "versus",
+        "gancho_candidato": "Pone huevos y amamanta…",
+        "hold_visual": "reaccion_fija",
+        "tipo_gancho": "anomalia"
+      },
+      "verificar": "propuesta de la fábrica: fuente primaria de museo/universidad"
+    },
+    {
+      "calendario": {
+        "dia": "vie",
+        "episodio": 4,
+        "fecha": "2026-12-25",
+        "instagram": "feed",
+        "slot": "12:30"
+      },
+      "callback_atras": null,
+      "check_secuestro_esqueleto": "PASS",
+      "check_secuestro_fallos": [],
+      "cifra_clave": "experimento en órbita y sus límites (A VERIFICAR)",
+      "enlace_siguiente": {
+        "cuando": "solo después de publicar el ep5 y verificar su link en bóveda; antes, nada",
+        "donde": "comentario fijado + descripción (FUERA del guion hablado)",
+        "forma": "enlace a un video completo («otro animal que rompe una regla»), nunca «parte 2» ni promesa de respuesta"
+      },
+      "episodio": 4,
+      "esqueleto_guion": [
+        {
+          "rol": "gancho",
+          "texto": "Tú no durarías ahí fuera…"
+        },
+        {
+          "rol": "micro_payoff",
+          "texto": "PENDIENTE: cifra clave verificada (experimento en órbita y sus límites (A VERIFICAR))"
+        },
+        {
+          "rol": "regancho",
+          "texto": "PENDIENTE: giro con cambio visual"
+        },
+        {
+          "rol": "payoff",
+          "texto": "PENDIENTE: mecanismo verificado: estado de pausa deshidratado"
+        },
+        {
+          "rol": "consecuencia",
+          "texto": "PENDIENTE: consecuencia o callback al propio gancho"
+        },
+        {
+          "rol": "cierre",
+          "texto": "Ahora ya sabes que..."
+        }
+      ],
+      "estado": "pendiente_verificar",
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "ficha_4_lineas": {
+        "creencia_erronea": "sin aire ni agua todo muere en segundos",
+        "frase_citable": "PENDIENTE (≤10 palabras, tras fact-check)",
+        "fuerza_conflicto": "vacío y radiación",
+        "pieza_que_resuelve": "estado de pausa deshidratado"
+      },
+      "fijos": {
+        "bucle": "última línea «ahora ya sabes que...» incompleta; la primera línea la completa al reiniciar; último fotograma = composición del frame 0",
+        "cierre": "penúltima frase consecuencia/callback propio → «ahora ya sabes que...» (sin doble cierre)",
+        "fact_check": "≥1 claim con fuente primaria citada; «sugiere» nunca se narra como «demuestra»",
+        "formato_base": "inside-out",
+        "identidad": "bombillo-ojo dorado, color y grano del canal (pachopower)",
+        "mundo": "Cuerpo por dentro: la regla rota se ve en el mecanismo; un animal-protagonista por episodio; identidad del canal constante",
+        "subtitulo": "verbatim 1:1, una capa por beat, anti-spoiler, nunca tapa protagonista/dato",
+        "voz": "VOZ-3 frase por frase (tiempos reales palabra por palabra)"
+      },
+      "fuente_primaria": null,
+      "id": "tardigrado",
+      "intensidad_estimada": 5,
+      "mecanismo": "estado de pausa deshidratado",
+      "producible_tras_ok_pablo": false,
+      "protagonista": "tardígrado",
+      "regla_rota": "la vida no aguanta el vacío del espacio",
+      "requiere_ok_pablo": true,
+      "rota": {
+        "arco": "escala",
+        "escala_frame0": "planeta",
+        "estilo": "inside-out",
+        "estilo_subtitulo": "ronald-caja",
+        "gancho_candidato": "Tú no durarías ahí fuera…",
+        "hold_visual": "contraluz_silueta",
+        "tipo_gancho": "pregunta_pov"
+      },
+      "verificar": "series.md: experimento y límites; plan-contenido lo asigna a Stick Story, pero el frame 0 orbital es escala planeta"
+    },
+    {
+      "calendario": {
+        "dia": "dom",
+        "episodio": 5,
+        "fecha": "2026-12-27",
+        "instagram": "feed",
+        "slot": "19:00"
+      },
+      "callback_atras": {
+        "cita_episodio": 3,
+        "condicion": "solo si el ep3 está publicado y verificado en bóveda al producir; si no, se borra la línea",
+        "posicion": "zona re-gancho (15–25 s); nunca primeras 4 palabras ni línea de payoff; 1 frase",
+        "texto": "El ornitorrinco ya rompió la regla de nacer vivo."
+      },
+      "check_secuestro_esqueleto": "PASS",
+      "check_secuestro_fallos": [],
+      "cifra_clave": "en qué condiciones lo hace (A VERIFICAR; no es invulnerable, evitar «inmortal» sin matiz)",
+      "enlace_siguiente": {
+        "cuando": "solo después de publicar el ep6 y verificar su link en bóveda; antes, nada",
+        "donde": "comentario fijado + descripción (FUERA del guion hablado)",
+        "forma": "enlace a un video completo («otro animal que rompe una regla»), nunca «parte 2» ni promesa de respuesta"
+      },
+      "episodio": 5,
+      "esqueleto_guion": [
+        {
+          "rol": "gancho",
+          "texto": "Envejecer no siempre es…"
+        },
+        {
+          "rol": "micro_payoff",
+          "texto": "PENDIENTE: cifra clave verificada (en qué condiciones lo hace (A VERIFICAR; no es invulnerable, evitar «inmortal» sin matiz))"
+        },
+        {
+          "rol": "regancho",
+          "texto": "PENDIENTE: giro con cambio visual"
+        },
+        {
+          "rol": "callback_atras",
+          "texto": "El ornitorrinco ya rompió la regla de nacer vivo."
+        },
+        {
+          "rol": "payoff",
+          "texto": "PENDIENTE: mecanismo verificado: revertir a una fase anterior de su ciclo de vida"
+        },
+        {
+          "rol": "consecuencia",
+          "texto": "PENDIENTE: consecuencia o callback al propio gancho"
+        },
+        {
+          "rol": "cierre",
+          "texto": "Ahora ya sabes que..."
+        }
+      ],
+      "estado": "pendiente_verificar",
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "ficha_4_lineas": {
+        "creencia_erronea": "ningún animal vuelve a ser joven",
+        "frase_citable": "PENDIENTE (≤10 palabras, tras fact-check)",
+        "fuerza_conflicto": "estrés, daño o hambre",
+        "pieza_que_resuelve": "revertir a una fase anterior de su ciclo de vida"
+      },
+      "fijos": {
+        "bucle": "última línea «ahora ya sabes que...» incompleta; la primera línea la completa al reiniciar; último fotograma = composición del frame 0",
+        "cierre": "penúltima frase consecuencia/callback propio → «ahora ya sabes que...» (sin doble cierre)",
+        "fact_check": "≥1 claim con fuente primaria citada; «sugiere» nunca se narra como «demuestra»",
+        "formato_base": "inside-out",
+        "identidad": "bombillo-ojo dorado, color y grano del canal (pachopower)",
+        "mundo": "Cuerpo por dentro: la regla rota se ve en el mecanismo; un animal-protagonista por episodio; identidad del canal constante",
+        "subtitulo": "verbatim 1:1, una capa por beat, anti-spoiler, nunca tapa protagonista/dato",
+        "voz": "VOZ-3 frase por frase (tiempos reales palabra por palabra)"
+      },
+      "fuente_primaria": null,
+      "id": "medusa-turritopsis",
+      "intensidad_estimada": 4,
+      "mecanismo": "revertir a una fase anterior de su ciclo de vida",
+      "producible_tras_ok_pablo": false,
+      "protagonista": "medusa Turritopsis",
+      "regla_rota": "envejecer es de ida",
+      "requiere_ok_pablo": true,
+      "rota": {
+        "arco": "paradoja",
+        "escala_frame0": "micro",
+        "estilo": "stick-story",
+        "estilo_subtitulo": "marcador",
+        "gancho_candidato": "Envejecer no siempre es…",
+        "hold_visual": "congela_dato",
+        "tipo_gancho": "mito_roto"
+      },
+      "verificar": "propuesta de la fábrica: paper primario; matiz «inmortal»"
+    },
+    {
+      "calendario": {
+        "dia": "mar",
+        "episodio": 6,
+        "fecha": "2026-12-29",
+        "instagram": "trial",
+        "slot": "16:30"
+      },
+      "callback_atras": null,
+      "check_secuestro_esqueleto": "PASS",
+      "check_secuestro_fallos": [],
+      "cifra_clave": "qué parte del cuerpo se congela y por cuánto tiempo (A VERIFICAR)",
+      "enlace_siguiente": {
+        "cuando": "solo después de publicar el ep7 y verificar su link en bóveda; antes, nada",
+        "donde": "comentario fijado + descripción (FUERA del guion hablado)",
+        "forma": "enlace a un video completo («otro animal que rompe una regla»), nunca «parte 2» ni promesa de respuesta"
+      },
+      "episodio": 6,
+      "esqueleto_guion": [
+        {
+          "rol": "gancho",
+          "texto": "Su corazón se para congelado…"
+        },
+        {
+          "rol": "micro_payoff",
+          "texto": "PENDIENTE: cifra clave verificada (qué parte del cuerpo se congela y por cuánto tiempo (A VERIFICAR))"
+        },
+        {
+          "rol": "regancho",
+          "texto": "PENDIENTE: giro con cambio visual"
+        },
+        {
+          "rol": "payoff",
+          "texto": "PENDIENTE: mecanismo verificado: tolerancia al congelamiento con protectores en las células"
+        },
+        {
+          "rol": "consecuencia",
+          "texto": "PENDIENTE: consecuencia o callback al propio gancho"
+        },
+        {
+          "rol": "cierre",
+          "texto": "Ahora ya sabes que..."
+        }
+      ],
+      "estado": "pendiente_verificar",
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "ficha_4_lineas": {
+        "creencia_erronea": "si el corazón se congela, se acabó",
+        "frase_citable": "PENDIENTE (≤10 palabras, tras fact-check)",
+        "fuerza_conflicto": "inviernos bajo cero",
+        "pieza_que_resuelve": "tolerancia al congelamiento con protectores en las células"
+      },
+      "fijos": {
+        "bucle": "última línea «ahora ya sabes que...» incompleta; la primera línea la completa al reiniciar; último fotograma = composición del frame 0",
+        "cierre": "penúltima frase consecuencia/callback propio → «ahora ya sabes que...» (sin doble cierre)",
+        "fact_check": "≥1 claim con fuente primaria citada; «sugiere» nunca se narra como «demuestra»",
+        "formato_base": "inside-out",
+        "identidad": "bombillo-ojo dorado, color y grano del canal (pachopower)",
+        "mundo": "Cuerpo por dentro: la regla rota se ve en el mecanismo; un animal-protagonista por episodio; identidad del canal constante",
+        "subtitulo": "verbatim 1:1, una capa por beat, anti-spoiler, nunca tapa protagonista/dato",
+        "voz": "VOZ-3 frase por frase (tiempos reales palabra por palabra)"
+      },
+      "fuente_primaria": null,
+      "id": "rana-de-bosque",
+      "intensidad_estimada": 4,
+      "mecanismo": "tolerancia al congelamiento con protectores en las células",
+      "producible_tras_ok_pablo": false,
+      "protagonista": "rana de bosque",
+      "regla_rota": "congelarse es morir",
+      "requiere_ok_pablo": true,
+      "rota": {
+        "arco": "pov_dilema",
+        "escala_frame0": "humana",
+        "estilo": "inside-out",
+        "estilo_subtitulo": "pop",
+        "gancho_candidato": "Su corazón se para congelado…",
+        "hold_visual": "contraluz_silueta",
+        "tipo_gancho": "anomalia"
+      },
+      "verificar": "propuesta de la fábrica: paper primario de fisiología"
+    },
+    {
+      "calendario": {
+        "dia": "jue",
+        "episodio": 7,
+        "fecha": "2026-12-31",
+        "instagram": "feed",
+        "slot": "19:00"
+      },
+      "callback_atras": {
+        "cita_episodio": 5,
+        "condicion": "solo si el ep5 está publicado y verificado en bóveda al producir; si no, se borra la línea",
+        "posicion": "zona re-gancho (15–25 s); nunca primeras 4 palabras ni línea de payoff; 1 frase",
+        "texto": "La medusa Turritopsis ya volvió a ser joven ante tus ojos."
+      },
+      "check_secuestro_esqueleto": "PASS",
+      "check_secuestro_fallos": [],
+      "cifra_clave": "tipos de fotorreceptores (A VERIFICAR, con el matiz de que más tipos no es ver mejor)",
+      "enlace_siguiente": null,
+      "episodio": 7,
+      "esqueleto_guion": [
+        {
+          "rol": "gancho",
+          "texto": "Ve colores que tú no…"
+        },
+        {
+          "rol": "micro_payoff",
+          "texto": "PENDIENTE: cifra clave verificada (tipos de fotorreceptores (A VERIFICAR, con el matiz de que más tipos no es ver mejor))"
+        },
+        {
+          "rol": "regancho",
+          "texto": "PENDIENTE: giro con cambio visual"
+        },
+        {
+          "rol": "callback_atras",
+          "texto": "La medusa Turritopsis ya volvió a ser joven ante tus ojos."
+        },
+        {
+          "rol": "payoff",
+          "texto": "PENDIENTE: mecanismo verificado: muchos tipos de receptores que no mezclan colores como tú"
+        },
+        {
+          "rol": "consecuencia",
+          "texto": "PENDIENTE: consecuencia o callback al propio gancho"
+        },
+        {
+          "rol": "cierre",
+          "texto": "Ahora ya sabes que..."
+        }
+      ],
+      "estado": "pendiente_verificar",
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "ficha_4_lineas": {
+        "creencia_erronea": "tus ojos son el estándar del color",
+        "frase_citable": "PENDIENTE (≤10 palabras, tras fact-check)",
+        "fuerza_conflicto": "arrecife lleno de señales",
+        "pieza_que_resuelve": "muchos tipos de receptores que no mezclan colores como tú"
+      },
+      "fijos": {
+        "bucle": "última línea «ahora ya sabes que...» incompleta; la primera línea la completa al reiniciar; último fotograma = composición del frame 0",
+        "cierre": "penúltima frase consecuencia/callback propio → «ahora ya sabes que...» (sin doble cierre)",
+        "fact_check": "≥1 claim con fuente primaria citada; «sugiere» nunca se narra como «demuestra»",
+        "formato_base": "inside-out",
+        "identidad": "bombillo-ojo dorado, color y grano del canal (pachopower)",
+        "mundo": "Cuerpo por dentro: la regla rota se ve en el mecanismo; un animal-protagonista por episodio; identidad del canal constante",
+        "subtitulo": "verbatim 1:1, una capa por beat, anti-spoiler, nunca tapa protagonista/dato",
+        "voz": "VOZ-3 frase por frase (tiempos reales palabra por palabra)"
+      },
+      "fuente_primaria": null,
+      "id": "camaron-mantis",
+      "intensidad_estimada": 4,
+      "mecanismo": "muchos tipos de receptores que no mezclan colores como tú",
+      "producible_tras_ok_pablo": false,
+      "protagonista": "camarón mantis",
+      "regla_rota": "más receptores de color = ver mejor",
+      "requiere_ok_pablo": true,
+      "rota": {
+        "arco": "versus",
+        "escala_frame0": "micro",
+        "estilo": "inside-out",
+        "estilo_subtitulo": "marcador",
+        "gancho_candidato": "Ve colores que tú no…",
+        "hold_visual": "reaccion_fija",
+        "tipo_gancho": "contraste"
+      },
+      "verificar": "series.md: cifra y matiz"
+    }
+  ],
+  "hoy": "2026-12-18",
+  "id": "animales-que-rompen-una-regla",
+  "nacimiento": {
+    "candidatos_verificados": [],
+    "completitud_engine": {
+      "redes_con_retencion_24h": [],
+      "redes_con_views_24h": [],
+      "veredicto_global_permitido": false
+    },
+    "condiciones": {
+      "completitud_engine": false,
+      "hit_confirmado_72h_sostenido": false,
+      "retencion_no_roja": false,
+      "tres_candidatos_verificados": false
+    },
+    "engine_hit_confirmado_72h": false,
+    "errores_registro_semilla": [
+      "feature faltante: motor_version",
+      "feature faltante: tipo_publicacion"
+    ],
+    "estado": "candidata_en_observacion",
+    "falta": [
+      "registro incompleto (régimen): motor_version, tipo_publicacion",
+      "sin lectura 24 h madura (edad 22–27 h) en ninguna red",
+      "sin lectura 72 h (edad 68–78 h): no hay confirmación",
+      "base insuficiente: n=0 < 7 videos previos del régimen (sin base el engine nunca declara hit)",
+      "semilla no es hit_confirmado_72h (veredicto video: normal_o_sin_base)",
+      "completitud del engine: retención 24 h en ≥2 redes y views en ≥3",
+      "retención de la semilla sin medir",
+      "candidatos con fuente primaria verificada: 0 de 3 mínimos"
+    ],
+    "n_base_por_red": {
+      "facebook": 0,
+      "instagram": 0,
+      "tiktok": 0
+    },
+    "nace": false,
+    "orden_pablo": false,
+    "redes_hit_24h": [],
+    "redes_hit_sostenido_72h": [],
+    "registros_semilla": 3,
+    "retencion": {
+      "redes_con_dato": 0,
+      "roja": null,
+      "rojas": 0
+    },
+    "semilla": "rata topo desnuda (semilla serie)",
+    "veredicto_video_24h": "normal_o_sin_base",
+    "veredictos_red_24h": {
+      "facebook": "sin_dato_24h",
+      "instagram": "sin_dato_24h",
+      "tiktok": "sin_dato_24h"
+    },
+    "veredictos_red_72h": {
+      "facebook": null,
+      "instagram": null,
+      "tiktok": null
+    },
+    "via": null
+  },
+  "ok_pablo": "Nada se produce ni se publica sin OK exacto de Pablo al paquete de la mañana; silencio nunca es sí.",
+  "reserva": [
+    {
+      "estado_fuente": "PENDIENTE_VERIFICAR",
+      "id": "ajolote",
+      "motivo": "reserva: no entra en el arco óptimo; sustituye a un episodio que caiga en fact-check",
+      "protagonista": "ajolote"
+    }
+  ],
+  "resumen": {
+    "episodios_pendientes_fact_check": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "episodios_producibles_hoy": [],
+    "estado_serie": "candidata_en_observacion",
+    "nace_hoy": false
+  },
+  "salud_temporada": {
+    "episodios_medidos": 0,
+    "estado": "activa",
+    "mediana_indice": null,
+    "motivos": [],
+    "regla_temporada_2": "solo si la mediana del índice de la temporada ≥ 1.3",
+    "temporada_2": null
+  },
+  "version": "fabrica-series-v1-2026-12-18"
+}

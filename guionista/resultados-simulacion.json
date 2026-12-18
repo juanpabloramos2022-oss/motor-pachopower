@@ -1,0 +1,370 @@
+{
+ "version": "guionista-simulacion-v1-2026-12-18",
+ "semilla": 20261218,
+ "modelo": {
+  "mu_pct_visto": {
+   "instagram": 30.0,
+   "youtube": 38.0
+  },
+  "fuente": {
+   "instagram": "proxy_avg_watch",
+   "youtube": "curva_studio"
+  },
+  "efecto_slot_log": {
+   "12:30": -0.03,
+   "16:30": 0.0,
+   "19:00": 0.03
+  },
+  "deriva_log_dia": 0.002,
+  "sigma_video": 0.2,
+  "sigma_red": 0.1,
+  "dias_historia": 7,
+  "mundos": 5,
+  "formatos": 2,
+  "efecto_rel": 0.15,
+  "nota": "ruido supuesto (no medido): con n=2 videos reales no hay forma de estimarlo; re-correr con sigma medida cuando haya >=30 videos con curva"
+ },
+ "criterio_promocion": "estado candidata en aprende Y engine.rule_transition devuelve vigente",
+ "alfa": 0.1,
+ "nula_observacional": {
+  "temporadas": 2000,
+  "videos": 30,
+  "rasgos": 10,
+  "fp_por_rasgo": {
+   "tasa": 0.0071,
+   "k": 142,
+   "n": 20000,
+   "ic95": [
+    0.006,
+    0.0084
+   ]
+  },
+  "fp_familiar_holm": {
+   "tasa": 0.0695,
+   "k": 139,
+   "n": 2000,
+   "ic95": [
+    0.0592,
+    0.0815
+   ]
+  },
+  "estados": {
+   "candidata": 142,
+   "probando": 19778,
+   "senal_debil": 80
+  },
+  "fp_familiar_motor_solo_sin_holm": {
+   "tasa": 0.404,
+   "k": 808,
+   "n": 2000,
+   "ic95": [
+    0.3827,
+    0.4257
+   ]
+  }
+ },
+ "nula_mirando_cada_dia": {
+  "temporadas": 500,
+  "videos": 30,
+  "miradas": 8,
+  "fp_familiar_ingenua_alfa_completo_cada_dia": {
+   "tasa": 0.208,
+   "k": 104,
+   "n": 500,
+   "ic95": [
+    0.1747,
+    0.2457
+   ]
+  },
+  "fp_familiar_plan_bonferroni_alfa_sobre_K": {
+   "tasa": 0.064,
+   "k": 32,
+   "n": 500,
+   "ic95": [
+    0.0457,
+    0.089
+   ]
+  },
+  "fp_familiar_monitoreo_por_defecto": {
+   "tasa": 0.0,
+   "k": 0,
+   "n": 500,
+   "ic95": [
+    0.0,
+    0.0076
+   ]
+  }
+ },
+ "potencia_diseno": {
+  "efecto_rel": 0.15,
+  "temporadas_por_n": 1000,
+  "experimentales_por_dia": 1,
+  "controles_por_dia": 2,
+  "por_n": {
+   "8": {
+    "potencia": {
+     "tasa": 0.218,
+     "k": 218,
+     "n": 1000,
+     "ic95": [
+      0.1935,
+      0.2446
+     ]
+    },
+    "fp_nula": {
+     "tasa": 0.026,
+     "k": 26,
+     "n": 1000,
+     "ic95": [
+      0.0178,
+      0.0378
+     ]
+    }
+   },
+   "12": {
+    "potencia": {
+     "tasa": 0.38,
+     "k": 380,
+     "n": 1000,
+     "ic95": [
+      0.3504,
+      0.4105
+     ]
+    },
+    "fp_nula": {
+     "tasa": 0.027,
+     "k": 27,
+     "n": 1000,
+     "ic95": [
+      0.0186,
+      0.039
+     ]
+    }
+   },
+   "20": {
+    "potencia": {
+     "tasa": 0.471,
+     "k": 471,
+     "n": 1000,
+     "ic95": [
+      0.4402,
+      0.502
+     ]
+    },
+    "fp_nula": {
+     "tasa": 0.028,
+     "k": 28,
+     "n": 1000,
+     "ic95": [
+      0.0194,
+      0.0402
+     ]
+    }
+   },
+   "30": {
+    "potencia": {
+     "tasa": 0.556,
+     "k": 556,
+     "n": 1000,
+     "ic95": [
+      0.525,
+      0.5865
+     ]
+    },
+    "fp_nula": {
+     "tasa": 0.019,
+     "k": 19,
+     "n": 1000,
+     "ic95": [
+      0.0122,
+      0.0295
+     ]
+    }
+   },
+   "45": {
+    "potencia": {
+     "tasa": 0.705,
+     "k": 705,
+     "n": 1000,
+     "ic95": [
+      0.676,
+      0.7324
+     ]
+    },
+    "fp_nula": {
+     "tasa": 0.021,
+     "k": 21,
+     "n": 1000,
+     "ic95": [
+      0.0138,
+      0.0319
+     ]
+    }
+   },
+   "60": {
+    "potencia": {
+     "tasa": 0.825,
+     "k": 825,
+     "n": 1000,
+     "ic95": [
+      0.8002,
+      0.8473
+     ]
+    },
+    "fp_nula": {
+     "tasa": 0.008,
+     "k": 8,
+     "n": 1000,
+     "ic95": [
+      0.0041,
+      0.0157
+     ]
+    }
+   },
+   "90": {
+    "potencia": {
+     "tasa": 0.943,
+     "k": 943,
+     "n": 1000,
+     "ic95": [
+      0.9269,
+      0.9557
+     ]
+    },
+    "fp_nula": {
+     "tasa": 0.009,
+     "k": 9,
+     "n": 1000,
+     "ic95": [
+      0.0047,
+      0.017
+     ]
+    }
+   }
+  }
+ },
+ "potencia_diseno_efecto_30": {
+  "8": {
+   "tasa": 0.572,
+   "k": 286,
+   "n": 500,
+   "ic95": [
+    0.5282,
+    0.6147
+   ]
+  },
+  "12": {
+   "tasa": 0.796,
+   "k": 398,
+   "n": 500,
+   "ic95": [
+    0.7585,
+    0.829
+   ]
+  },
+  "20": {
+   "tasa": 0.916,
+   "k": 458,
+   "n": 500,
+   "ic95": [
+    0.8884,
+    0.9373
+   ]
+  },
+  "30": {
+   "tasa": 0.97,
+   "k": 485,
+   "n": 500,
+   "ic95": [
+    0.9511,
+    0.9817
+   ]
+  }
+ },
+ "sensibilidad_sigma_video_030": {
+  "30": {
+   "tasa": 0.344,
+   "k": 172,
+   "n": 500,
+   "ic95": [
+    0.3037,
+    0.3867
+   ]
+  },
+  "60": {
+   "tasa": 0.594,
+   "k": 297,
+   "n": 500,
+   "ic95": [
+    0.5504,
+    0.6362
+   ]
+  }
+ },
+ "potencia_observacional": {
+  "temporadas": 1000,
+  "videos": 30,
+  "potencia_rasgo_con_efecto": {
+   "tasa": 0.099,
+   "k": 99,
+   "n": 1000,
+   "ic95": [
+    0.082,
+    0.1191
+   ]
+  },
+  "fp_familiar_otros_9": {
+   "tasa": 0.065,
+   "k": 65,
+   "n": 1000,
+   "ic95": [
+    0.0513,
+    0.082
+   ]
+  }
+ },
+ "n_min": {
+  "objetivo_potencia": 0.8,
+  "n_min": 60,
+  "regla": "menor n de la tabla con potencia >= objetivo; si ninguno, n=None y el experimento solo puede detectar efectos mayores a +15 %"
+ },
+ "verificacion_rapida": {
+  "nula_observacional_60": {
+   "temporadas": 60,
+   "videos": 30,
+   "rasgos": 10,
+   "fp_por_rasgo": {
+    "tasa": 0.005,
+    "k": 3,
+    "n": 600,
+    "ic95": [
+     0.0017,
+     0.0146
+    ]
+   },
+   "fp_familiar_holm": {
+    "tasa": 0.05,
+    "k": 3,
+    "n": 60,
+    "ic95": [
+     0.0171,
+     0.137
+    ]
+   },
+   "estados": {
+    "candidata": 3,
+    "probando": 596,
+    "senal_debil": 1
+   }
+  },
+  "diseno_n8_efecto_60": {
+   "tasa": 0.2333,
+   "k": 14,
+   "n": 60,
+   "ic95": [
+    0.1444,
+    0.3544
+   ]
+  }
+ }
+}

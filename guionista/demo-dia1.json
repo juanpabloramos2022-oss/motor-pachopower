@@ -1,0 +1,821 @@
+{
+ "version": "guionista-demo-dia1-v1",
+ "datos": "registros-semilla-2026-12-17.json (lecturas tempranas 2,5-9,1 h; ninguna en ventana 24 h)",
+ "guiones": {
+  "Lewisuchus": {
+   "archivo": "guionista/dia1/lewisuchus.script.json",
+   "reconstruccion": "RECONSTRUCCION desde dia1/*.md (v2 del bucle 2026-12-17): lineas 1-18 del .md + «ahora ya sabes que...». rol solo donde el .md lo anota (re-gancho/payoff/callback); el resto se infiere. tts de cifras escrito por el reconstructor cuando el .md no lo trae. gap_ms reconstruido de las pausas declaradas (160 continuidad / 290 giro-payoff / 420 pre-cierre), no medido. anomalia declarada por el reconstructor a partir de la ficha (no por el autor). Sin lines.json real: tiempos estimados.",
+   "duracion_real_s": 60.97,
+   "rasgos": {
+    "tipo_gancho": "anomalia",
+    "palabras_hasta_anomalia": 3,
+    "primer_payoff_s": 30.13,
+    "regancho_s": [
+     26.61
+    ],
+    "n_payoffs": 2,
+    "densidad_payoffs_min": 1.97,
+    "max_hueco_sin_payoff_s": 30.13,
+    "payoff_pct": 85.9,
+    "callback": true,
+    "bucle_ok": true,
+    "racha_contexto_max": 7,
+    "palabras": 150,
+    "frases": 19,
+    "palabras_por_s": 2.46,
+    "frases_fuera_4_10": 0,
+    "verbo_fisico_pct": null,
+    "frase_citable": true,
+    "duracion_s": 60.97
+   },
+   "meta": {
+    "estimado": true,
+    "metodo_tiempos": "duracion_conocida_repartida_por_silabas",
+    "roles_inferidos": 16,
+    "roles_declarados": 3,
+    "anomalia_fuente": "declarada",
+    "bucle_motivo": "ok",
+    "racha_contexto_max_s": 21.68,
+    "frases_fuera_4_10_idx": [],
+    "primer_payoff_dato_s": null,
+    "words_json": false,
+    "advertencias": []
+   },
+   "roles": [
+    {
+     "linea": 1,
+     "rol": "gancho",
+     "inferido": true,
+     "inicio_s": 0.25
+    },
+    {
+     "linea": 9,
+     "rol": "regancho",
+     "inferido": false,
+     "inicio_s": 26.611
+    },
+    {
+     "linea": 10,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 30.126
+    },
+    {
+     "linea": 17,
+     "rol": "payoff",
+     "inferido": false,
+     "inicio_s": 52.386
+    },
+    {
+     "linea": 18,
+     "rol": "callback",
+     "inferido": false,
+     "inicio_s": 56.438
+    },
+    {
+     "linea": 19,
+     "rol": "cierre",
+     "inferido": true,
+     "inicio_s": 59.366
+    }
+   ],
+   "contraste_tiempos_estimados": [
+    {
+     "linea": 5,
+     "borde": "inicio",
+     "anotado_s": 12.9,
+     "estimado_s": 12.89,
+     "error_s": -0.01
+    },
+    {
+     "linea": 5,
+     "borde": "fin",
+     "anotado_s": 16.3,
+     "estimado_s": 15.76,
+     "error_s": -0.54
+    },
+    {
+     "linea": 6,
+     "borde": "inicio",
+     "anotado_s": 16.4,
+     "estimado_s": 15.92,
+     "error_s": -0.48
+    },
+    {
+     "linea": 9,
+     "borde": "inicio",
+     "anotado_s": 27.1,
+     "estimado_s": 26.61,
+     "error_s": -0.49
+    }
+   ],
+   "linter": {
+    "resultado": "PASS",
+    "fallos": [],
+    "alertas": [
+     "A01",
+     "A02",
+     "A04",
+     "A06"
+    ]
+   },
+   "linter_con_bucle_v1": {
+    "resultado": "FAIL",
+    "fallos": [
+     "L04"
+    ],
+    "detalle": [
+     "última línea no es «ahora ya sabes que...»: 'Y medía solo un metro...'"
+    ]
+   },
+   "registro_campos_dialogo": {
+    "primer_payoff_s": 30.13,
+    "regancho_s": [
+     26.61
+    ],
+    "n_payoffs": 2,
+    "palabras": 150,
+    "frases": 19,
+    "payoff_pct": 85.9,
+    "verbo_fisico_pct": null,
+    "frase_citable": true,
+    "palabras_hasta_anomalia": 3,
+    "densidad_payoffs_min": 1.97,
+    "max_hueco_sin_payoff_s": 30.13,
+    "callback": true,
+    "bucle_ok": true,
+    "racha_contexto_max": 7,
+    "palabras_por_s": 2.46,
+    "frases_fuera_4_10": 0,
+    "rasgos_version": "guionista-rasgos-v1-2026-12-18",
+    "rasgos_estimado": true
+   },
+   "zona_proxy_ig": {
+    "fuente": "proxy",
+    "curva": null,
+    "riesgo_por_frase": null,
+    "honestidad": "proxy: el tiempo medio visto ubica la zona MEDIA de salida; no prueba que la gente salga ahí ni cuánto. Sin curva no hay riesgo por frase.",
+    "segundo_proxy": 16.02,
+    "frase": 6,
+    "rol": "contexto",
+    "texto": "Vivió hace unos 236 millones de años.",
+    "motivo": null,
+    "lectura_24h": false,
+    "margen_estimacion_s": 0.54,
+    "ambigua_con_frase": [
+     5
+    ]
+   },
+   "curva_por_segundo": null
+  },
+  "rata topo desnuda (semilla serie)": {
+   "archivo": "guionista/dia1/rata-topo.script.json",
+   "reconstruccion": "RECONSTRUCCION desde dia1/*.md (v2 del bucle 2026-12-17): lineas 1-18 del .md + «ahora ya sabes que...». rol solo donde el .md lo anota (re-gancho/payoff/callback); el resto se infiere. tts de cifras escrito por el reconstructor cuando el .md no lo trae. gap_ms reconstruido de las pausas declaradas (160 continuidad / 290 giro-payoff / 420 pre-cierre), no medido. anomalia declarada por el reconstructor a partir de la ficha (no por el autor). Sin lines.json real: tiempos estimados.",
+   "duracion_real_s": 61.36,
+   "rasgos": {
+    "tipo_gancho": "contradiccion",
+    "palabras_hasta_anomalia": 4,
+    "primer_payoff_s": 27.97,
+    "regancho_s": [
+     12.19,
+     24.64,
+     39.41
+    ],
+    "n_payoffs": 6,
+    "densidad_payoffs_min": 5.87,
+    "max_hueco_sin_payoff_s": 27.97,
+    "payoff_pct": 81.5,
+    "callback": true,
+    "bucle_ok": true,
+    "racha_contexto_max": 3,
+    "palabras": 151,
+    "frases": 19,
+    "palabras_por_s": 2.46,
+    "frases_fuera_4_10": 0,
+    "verbo_fisico_pct": null,
+    "frase_citable": true,
+    "duracion_s": 61.36
+   },
+   "meta": {
+    "estimado": true,
+    "metodo_tiempos": "duracion_conocida_repartida_por_silabas",
+    "roles_inferidos": 16,
+    "roles_declarados": 3,
+    "anomalia_fuente": "declarada",
+    "bucle_motivo": "ok",
+    "racha_contexto_max_s": 8.6,
+    "frases_fuera_4_10_idx": [],
+    "primer_payoff_dato_s": null,
+    "words_json": false,
+    "advertencias": []
+   },
+   "roles": [
+    {
+     "linea": 1,
+     "rol": "gancho",
+     "inferido": true,
+     "inicio_s": 0.25
+    },
+    {
+     "linea": 5,
+     "rol": "regancho",
+     "inferido": true,
+     "inicio_s": 12.193
+    },
+    {
+     "linea": 9,
+     "rol": "regancho",
+     "inferido": false,
+     "inicio_s": 24.643
+    },
+    {
+     "linea": 10,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 27.969
+    },
+    {
+     "linea": 11,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 31.672
+    },
+    {
+     "linea": 12,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 35.712
+    },
+    {
+     "linea": 13,
+     "rol": "regancho",
+     "inferido": true,
+     "inicio_s": 39.415
+    },
+    {
+     "linea": 15,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 45.977
+    },
+    {
+     "linea": 16,
+     "rol": "payoff",
+     "inferido": false,
+     "inicio_s": 50.018
+    },
+    {
+     "linea": 17,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 53.85
+    },
+    {
+     "linea": 18,
+     "rol": "callback",
+     "inferido": false,
+     "inicio_s": 57.047
+    },
+    {
+     "linea": 19,
+     "rol": "cierre",
+     "inferido": true,
+     "inicio_s": 59.829
+    }
+   ],
+   "contraste_tiempos_estimados": [
+    {
+     "linea": 7,
+     "borde": "inicio",
+     "anotado_s": 18.2,
+     "estimado_s": 18.92,
+     "error_s": 0.72
+    },
+    {
+     "linea": 8,
+     "borde": "fin",
+     "anotado_s": 23.0,
+     "estimado_s": 24.48,
+     "error_s": 1.48
+    },
+    {
+     "linea": 9,
+     "borde": "inicio",
+     "anotado_s": 23.3,
+     "estimado_s": 24.64,
+     "error_s": 1.34
+    },
+    {
+     "linea": 10,
+     "borde": "inicio",
+     "anotado_s": 27.1,
+     "estimado_s": 27.97,
+     "error_s": 0.87
+    }
+   ],
+   "linter": {
+    "resultado": "PASS",
+    "fallos": [],
+    "alertas": [
+     "A01",
+     "A04",
+     "A06"
+    ]
+   },
+   "linter_con_bucle_v1": {
+    "resultado": "FAIL",
+    "fallos": [
+     "L04"
+    ],
+    "detalle": [
+     "última línea no es «ahora ya sabes que...»: 'Y todo empieza porque...'"
+    ]
+   },
+   "registro_campos_dialogo": {
+    "primer_payoff_s": 27.97,
+    "regancho_s": [
+     12.19,
+     24.64,
+     39.41
+    ],
+    "n_payoffs": 6,
+    "palabras": 151,
+    "frases": 19,
+    "payoff_pct": 81.5,
+    "verbo_fisico_pct": null,
+    "frase_citable": true,
+    "palabras_hasta_anomalia": 4,
+    "densidad_payoffs_min": 5.87,
+    "max_hueco_sin_payoff_s": 27.97,
+    "callback": true,
+    "bucle_ok": true,
+    "racha_contexto_max": 3,
+    "palabras_por_s": 2.46,
+    "frases_fuera_4_10": 0,
+    "rasgos_version": "guionista-rasgos-v1-2026-12-18",
+    "rasgos_estimado": true,
+    "tipo_gancho_auto": "contradiccion"
+   },
+   "zona_proxy_ig": {
+    "fuente": "proxy",
+    "curva": null,
+    "riesgo_por_frase": null,
+    "honestidad": "proxy: el tiempo medio visto ubica la zona MEDIA de salida; no prueba que la gente salga ahí ni cuánto. Sin curva no hay riesgo por frase.",
+    "segundo_proxy": 20.98,
+    "frase": 7,
+    "rol": "contexto",
+    "texto": "Una cámara para cabeza, otra para cuerpo.",
+    "motivo": null,
+    "lectura_24h": false,
+    "margen_estimacion_s": 1.48,
+    "ambigua_con_frase": [
+     8
+    ]
+   },
+   "curva_por_segundo": null
+  },
+  "oceanos OSIRIS-APEX": {
+   "archivo": "guionista/dia1/oceanos.script.json",
+   "reconstruccion": "RECONSTRUCCION desde dia1/*.md (v2 del bucle 2026-12-17): lineas 1-18 del .md + «ahora ya sabes que...». rol solo donde el .md lo anota (re-gancho/payoff/callback); el resto se infiere. tts de cifras escrito por el reconstructor cuando el .md no lo trae. gap_ms reconstruido de las pausas declaradas (160 continuidad / 290 giro-payoff / 420 pre-cierre), no medido. anomalia declarada por el reconstructor a partir de la ficha (no por el autor). Sin lines.json real: tiempos estimados.",
+   "duracion_real_s": 63.47,
+   "rasgos": {
+    "tipo_gancho": "anomalia",
+    "palabras_hasta_anomalia": 4,
+    "primer_payoff_s": 12.86,
+    "regancho_s": [
+     32.21
+    ],
+    "n_payoffs": 3,
+    "densidad_payoffs_min": 2.84,
+    "max_hueco_sin_payoff_s": 30.91,
+    "payoff_pct": 75.5,
+    "callback": true,
+    "bucle_ok": true,
+    "racha_contexto_max": 4,
+    "palabras": 146,
+    "frases": 19,
+    "palabras_por_s": 2.3,
+    "frases_fuera_4_10": 0,
+    "verbo_fisico_pct": null,
+    "frase_citable": true,
+    "duracion_s": 63.47
+   },
+   "meta": {
+    "estimado": true,
+    "metodo_tiempos": "duracion_conocida_repartida_por_silabas",
+    "roles_inferidos": 16,
+    "roles_declarados": 3,
+    "anomalia_fuente": "declarada",
+    "bucle_motivo": "ok",
+    "racha_contexto_max_s": 11.77,
+    "frases_fuera_4_10_idx": [],
+    "primer_payoff_dato_s": null,
+    "words_json": false,
+    "advertencias": []
+   },
+   "roles": [
+    {
+     "linea": 1,
+     "rol": "gancho",
+     "inferido": true,
+     "inicio_s": 0.25
+    },
+    {
+     "linea": 5,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 12.86
+    },
+    {
+     "linea": 6,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 17.01
+    },
+    {
+     "linea": 10,
+     "rol": "regancho",
+     "inferido": false,
+     "inicio_s": 32.213
+    },
+    {
+     "linea": 15,
+     "rol": "payoff",
+     "inferido": false,
+     "inicio_s": 47.916
+    },
+    {
+     "linea": 18,
+     "rol": "callback",
+     "inferido": false,
+     "inicio_s": 58.511
+    },
+    {
+     "linea": 19,
+     "rol": "cierre",
+     "inferido": true,
+     "inicio_s": 61.724
+    }
+   ],
+   "contraste_tiempos_estimados": null,
+   "linter": {
+    "resultado": "PASS",
+    "fallos": [],
+    "alertas": [
+     "A02",
+     "A04",
+     "A06"
+    ]
+   },
+   "linter_con_bucle_v1": {
+    "resultado": "FAIL",
+    "fallos": [
+     "L04"
+    ],
+    "detalle": [
+     "última línea no es «ahora ya sabes que...»: 'Y todo empezó con ese punto...'"
+    ]
+   },
+   "registro_campos_dialogo": {
+    "primer_payoff_s": 12.86,
+    "regancho_s": [
+     32.21
+    ],
+    "n_payoffs": 3,
+    "palabras": 146,
+    "frases": 19,
+    "payoff_pct": 75.5,
+    "verbo_fisico_pct": null,
+    "frase_citable": true,
+    "palabras_hasta_anomalia": 4,
+    "densidad_payoffs_min": 2.84,
+    "max_hueco_sin_payoff_s": 30.91,
+    "callback": true,
+    "bucle_ok": true,
+    "racha_contexto_max": 4,
+    "palabras_por_s": 2.3,
+    "frases_fuera_4_10": 0,
+    "rasgos_version": "guionista-rasgos-v1-2026-12-18",
+    "rasgos_estimado": true
+   },
+   "zona_proxy_ig": {
+    "fuente": "proxy",
+    "curva": null,
+    "riesgo_por_frase": null,
+    "honestidad": "proxy: el tiempo medio visto ubica la zona MEDIA de salida; no prueba que la gente salga ahí ni cuánto. Sin curva no hay riesgo por frase.",
+    "segundo_proxy": null,
+    "frase": null,
+    "rol": null,
+    "texto": null,
+    "motivo": "sin avg_watch ni % visto con duración: sin zona (dato faltante, no 0)",
+    "lectura_24h": false
+   },
+   "curva_por_segundo": null
+  },
+  "piloto-corazon (no publicado)": {
+   "archivo": "guionista/dia1/piloto-corazon.script.json",
+   "reconstruccion": "Tabla text/tts/caps literal de ejemplo-piloto/guion-y-fuentes.md; rol solo donde la tabla anota RE-GANCHO/PAYOFF/CALLBACK; voice/lead/outro/gap del script.json descrito en el .md. Sin lines.json real: tiempos estimados.",
+   "duracion_real_s": 60.71,
+   "rasgos": {
+    "tipo_gancho": "cifra",
+    "palabras_hasta_anomalia": 3,
+    "primer_payoff_s": 6.63,
+    "regancho_s": [
+     24.19
+    ],
+    "n_payoffs": 5,
+    "densidad_payoffs_min": 4.94,
+    "max_hueco_sin_payoff_s": 21.28,
+    "payoff_pct": 63.8,
+    "callback": true,
+    "bucle_ok": true,
+    "racha_contexto_max": 4,
+    "palabras": 147,
+    "frases": 19,
+    "palabras_por_s": 2.42,
+    "frases_fuera_4_10": 0,
+    "verbo_fisico_pct": null,
+    "frase_citable": false,
+    "duracion_s": 60.71
+   },
+   "meta": {
+    "estimado": true,
+    "metodo_tiempos": "duracion_conocida_repartida_por_silabas",
+    "roles_inferidos": 16,
+    "roles_declarados": 3,
+    "anomalia_fuente": "heuristica",
+    "bucle_motivo": "ok",
+    "racha_contexto_max_s": 10.98,
+    "frases_fuera_4_10_idx": [],
+    "primer_payoff_dato_s": null,
+    "words_json": false,
+    "advertencias": []
+   },
+   "roles": [
+    {
+     "linea": 1,
+     "rol": "gancho",
+     "inferido": true,
+     "inicio_s": 0.25
+    },
+    {
+     "linea": 3,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 6.633
+    },
+    {
+     "linea": 5,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 13.725
+    },
+    {
+     "linea": 6,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 17.448
+    },
+    {
+     "linea": 8,
+     "rol": "regancho",
+     "inferido": false,
+     "inicio_s": 24.186
+    },
+    {
+     "linea": 13,
+     "rol": "payoff",
+     "inferido": false,
+     "inicio_s": 38.727
+    },
+    {
+     "linea": 17,
+     "rol": "micro_payoff",
+     "inferido": true,
+     "inicio_s": 52.734
+    },
+    {
+     "linea": 18,
+     "rol": "callback",
+     "inferido": false,
+     "inicio_s": 56.457
+    },
+    {
+     "linea": 19,
+     "rol": "cierre",
+     "inferido": true,
+     "inicio_s": 58.94
+    }
+   ],
+   "contraste_tiempos_estimados": null,
+   "linter": {
+    "resultado": "PASS",
+    "fallos": [],
+    "alertas": [
+     "A03",
+     "A04",
+     "A06"
+    ]
+   },
+   "linter_con_bucle_v1": null
+  }
+ },
+ "registros_errores_validate_record": {
+  "Lewisuchus|instagram": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ],
+  "rata topo desnuda (semilla serie)|instagram": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ],
+  "oceanos OSIRIS-APEX|instagram": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ],
+  "Lewisuchus|facebook": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ],
+  "rata topo desnuda (semilla serie)|facebook": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ],
+  "oceanos OSIRIS-APEX|facebook": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ],
+  "Lewisuchus|tiktok": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ],
+  "rata topo desnuda (semilla serie)|tiktok": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ],
+  "oceanos OSIRIS-APEX|tiktok": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ]
+ },
+ "aprende": {
+  "veredicto": "n insuficiente (máx 0 videos con evidencia < 8): nada se promueve",
+  "n_videos_con_resultado": 0,
+  "excluidos": {
+   "trial": [],
+   "sin_dato": [
+    "Lewisuchus|facebook",
+    "Lewisuchus|instagram",
+    "Lewisuchus|tiktok",
+    "oceanos OSIRIS-APEX|facebook",
+    "oceanos OSIRIS-APEX|instagram",
+    "oceanos OSIRIS-APEX|tiktok",
+    "rata topo desnuda (semilla serie)|facebook",
+    "rata topo desnuda (semilla serie)|instagram",
+    "rata topo desnuda (semilla serie)|tiktok"
+   ],
+   "cero_sospechoso": [],
+   "sin_base": [],
+   "duplicado": []
+  },
+  "rasgos": {
+   "micro_payoff_temprano": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   },
+   "regancho_15_25": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   },
+   "escalera_payoffs": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   },
+   "payoff_principal_55": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   },
+   "callback": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   },
+   "anomalia_2_palabras": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   },
+   "contexto_corto": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   },
+   "ritmo_alto": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   },
+   "densidad_alta": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   },
+   "gancho_cifra": {
+    "estado": "sin_datos",
+    "n": 0,
+    "motivo": "sin videos con rasgo + resultado de retención + ≥2 controles concurrentes",
+    "veredicto_motor": {
+     "desde": "probando",
+     "estado": null,
+     "motivo": "no enviada al motor: sin videos con rasgo + resultado de retención + ≥2 controles concurrentes"
+    }
+   }
+  }
+ },
+ "motor_reglas_en_prueba": {
+  "micro-payoff-antes-15s": [
+   "probando",
+   "sin aplicaciones todavía"
+  ],
+  "regancho-15-25s": [
+   "probando",
+   "sin aplicaciones todavía"
+  ],
+  "escalera-payoffs-12-15s": [
+   "probando",
+   "sin aplicaciones todavía"
+  ]
+ },
+ "n_necesario_segun_simulacion": {
+  "n_min": 60,
+  "potencia": 0.825,
+  "objetivo": 0.8,
+  "advertencia": null,
+  "efecto_rel": 0.15,
+  "n_min_si_efecto_30": 20,
+  "potencia_efecto_30_por_n": {
+   "8": 0.572,
+   "12": 0.796,
+   "20": 0.916,
+   "30": 0.97
+  }
+ },
+ "veredicto": "n insuficiente, nada se promueve: 0 videos con evidencia de 24 h (mínimo 8; n_min de diseño 60). Las alertas del linter sobre Lewisuchus y rata topo coinciden con el diagnóstico de retención (payoff tardío), pero son hipótesis: n=2 con proxy y edades desiguales no prueban nada.",
+ "lo_que_falta": [
+  "data/lines.json reales de los 3 videos (los tiempos aquí son estimados; contraste con anclas de retención incluido)",
+  "tipo_publicacion y motor_version en los 9 registros (validate_record los marca faltantes)",
+  "lecturas 24 h/72 h en ventana de edad (las de hoy son 2,5-9,1 h y no cuentan)",
+  "curva por segundo (YouTube Studio): sin ella nada se promueve, solo zona_proxy",
+  "tts de rata topo y gap_ms reconstruidos por el reconstructor, no los del proyecto",
+  "rol micro_payoff y anomalía: inferidos/declarados por el reconstructor, no por el autor"
+ ]
+}
