@@ -13,7 +13,8 @@
     "human_signoff_field": "human_signoff_approved",
     "human_signoff_meaning": "OK de pablo al paquete de la mañana (un solo OK = los 3 videos del día). Sin ese OK el veredicto máximo es REVIEW: nada se publica.",
     "precedencia": "PAUSE_PIPELINE > BLOCK (veto) > REVIEW (alerta) > PASS",
-    "require_final_human_signoff": true
+    "require_final_human_signoff": true,
+    "uncalibrated_rules": "Reglas con calibrated:false (heurísticas del analyzer) cuentan para REVIEW pero no para la puerta 3 alertas=BLOCK hasta calibrarlas contra masters aprobados por pablo."
   },
   "fuente": "Extracción Neón 04 (umbrales) adaptada por orden de pablo 2026-12-17: TikTok incluido, divulgación IA en todas las redes, signoff = OK del paquete de la mañana de pablo.",
   "platforms": [
@@ -25,7 +26,7 @@
   "rules": [
     {
       "code": "SCR-01",
-      "description": "Coseno de texto y, si hay embeddings en ambos, coseno de embeddings; manda el mayor. >=0.78 veto, >=0.72 alerta, contra los últimos 40.",
+      "description": "Coseno de texto y, si hay embeddings en ambos, coseno de embeddings; manda el mayor. >=0.78 veto, >=0.72 alerta, contra los últimos 40. Similitud sobre palabras de contenido (sin palabras función ni la frase de bucle obligatoria).",
       "layer": "SCR",
       "name": "Similitud de guion vs historial",
       "platforms": [
@@ -129,6 +130,7 @@
       }
     },
     {
+      "calibrated": false,
       "code": "VIS-03",
       "description": "Cambio visual promedio <=3.5s, tramo estático máximo <=4.5s, SSIM entre fotogramas consecutivos <=0.92.",
       "layer": "VIS",
@@ -148,7 +150,7 @@
     },
     {
       "code": "VIS-04",
-      "description": "1080x1920@30 exacto de master, confianza de watermark <=0.15, letterbox/borde falso <=0.05.",
+      "description": "1080x1920@30 exacto de master, confianza de watermark <=0.15, letterbox/borde falso <=0.05. Watermark heurístico: 0,15–0,6 alerta (ojo humano), >0,6 veto. Si el candidate trae expected_duration_s, duración real fuera de ±0,2 s = veto (render truncado).",
       "layer": "VIS",
       "name": "Tech de video y sin watermark",
       "platforms": [
@@ -159,15 +161,18 @@
       ],
       "severity": "veto",
       "thresholds": {
+        "duration_tolerance_s": 0.2,
         "fps": 30,
         "fps_tolerance": 1.0,
         "height": 1920,
         "max_letterbox_or_fake_border_ratio": 0.05,
         "max_watermark_confidence": 0.15,
+        "watermark_veto_confidence": 0.6,
         "width": 1080
       }
     },
     {
+      "calibrated": false,
       "code": "VIS-05",
       "description": "opening_motion_score >=0.12 y margen seguro de subtítulo >=8% (heurísticas del analyzer, a calibrar).",
       "layer": "VIS",
@@ -186,7 +191,7 @@
     },
     {
       "code": "AUD-01",
-      "description": "LUFS integrado entre -14.5 y -13.5 (alerta fuera de rango), true peak <=-1.5 dBTP (veto), 48kHz estéreo (alerta).",
+      "description": "LUFS integrado entre -14.5 y -13.5 (alerta fuera de rango), true peak <=-1.5 dBTP (veto), 48kHz estéreo (alerta). Master mudo o casi mudo (LUFS < -30 o no medido) = veto.",
       "layer": "AUD",
       "name": "Loudness y formato de audio",
       "platforms": [
@@ -200,11 +205,13 @@
         "channels": 2,
         "max_integrated_lufs": -13.5,
         "max_true_peak_dbtp": -1.5,
+        "min_audible_lufs": -30,
         "min_integrated_lufs": -14.5,
         "sample_rate_hz": 48000
       }
     },
     {
+      "calibrated": false,
       "code": "AUD-02",
       "description": "Variación prosódica >=0.25, >=2 pausas naturales, silencio máximo <=1.2s.",
       "layer": "AUD",
@@ -258,7 +265,7 @@
     },
     {
       "code": "MET-01",
-      "description": "Similitud de título <=0.70 y mismo prefijo de 2 palabras máximo 2 veces en los últimos 20.",
+      "description": "Similitud de título <=0.70 y mismo prefijo de 2 palabras máximo 2 veces en los últimos 20. Si el candidate trae metadatos_hermanos {red: título}, título >0,70 parecido al de otra red del MISMO video = alerta (ley: metadatos únicos por red).",
       "layer": "MET",
       "name": "Título no repetido",
       "platforms": [
@@ -315,6 +322,7 @@
       "description": "Ventana móvil 24h y espaciado mínimo por red. Adaptado: TikTok {max 3/24h, min 4h}; Instagram feed 2/24h con 6h (Trial aparte, ver surface_overrides).",
       "layer": "PUB",
       "name": "Ritmo de publicación por red",
+      "note": "Alineado parrilla pablo 12:30/16:30/19:00 (min 2.5h). Espaciado Neon 5h queda chequeo registrado, no veto. Fallback IG feed permitido si Trial inelegible. Auditoría 2026-12-18: tolerancia de rezago 30 min (ventana 24h y espaciado) porque la parrilla es de 24 h exactas y Metricool publica con segundos/minutos de rezago; feed_max_per_24h retirado (el código nunca lo leyó y chocaba con el fallback Trial→feed que es ley).",
       "platforms": [
         "youtube_shorts",
         "instagram_reels",
@@ -323,27 +331,26 @@
       ],
       "severity": "veto",
       "thresholds": {
-        "youtube_shorts": {
-          "max_posts_per_24h": 3,
-          "min_hours_between_posts": 2.5
-        },
-        "instagram_reels": {
-          "max_posts_per_24h": 3,
-          "min_hours_between_posts": 2.5,
-          "feed_max_per_24h": 2,
-          "trial_excluded_from_feed": true,
-          "fallback_feed_allowed_if_trial_ineligible": true
-        },
         "facebook_reels": {
           "max_posts_per_24h": 3,
           "min_hours_between_posts": 2.5
         },
+        "instagram_reels": {
+          "fallback_feed_allowed_if_trial_ineligible": true,
+          "max_posts_per_24h": 3,
+          "min_hours_between_posts": 2.5,
+          "trial_excluded_from_feed": true
+        },
+        "slot_tolerance_minutes": 30,
         "tiktok": {
           "max_posts_per_24h": 3,
           "min_hours_between_posts": 2.5
+        },
+        "youtube_shorts": {
+          "max_posts_per_24h": 3,
+          "min_hours_between_posts": 2.5
         }
-      },
-      "note": "Alineado parrilla pablo 12:30/16:30/19:00 (min 2.5h). Espaciado Neon 5h queda chequeo registrado, no veto. Fallback IG feed permitido si Trial inelegible."
+      }
     },
     {
       "code": "PUB-02",
@@ -368,7 +375,7 @@
     },
     {
       "code": "PUB-03",
-      "description": "Si los últimos N videos seguidos (N=consecutive_low_retention, leído de thresholds; fallback history_window) tienen retención <0.30, se PAUSA el pipeline de esa red. Sin datos de retención no dispara (breaker por evidencia).",
+      "description": "Si los últimos N videos seguidos de la red tienen retention_index (pct_visto ÷ mediana propia, engine v2) <0,6 se PAUSA esa red. Sin índice (base <7), solo catástrofe absoluta: retention_rate (fracción 0..1, % visto) <0,15. Porcentajes >1,5 se normalizan. Sin datos no dispara.",
       "layer": "PUB",
       "name": "Circuit breaker de retención",
       "platforms": [
@@ -381,7 +388,8 @@
       "thresholds": {
         "consecutive_low_retention": 3,
         "history_window": 10,
-        "low_retention_threshold": 0.3
+        "low_retention_index": 0.6,
+        "low_retention_threshold": 0.15
       }
     },
     {
@@ -408,5 +416,5 @@
       }
     }
   ],
-  "spec_version": "1.0.0-neon-adaptado-2026-12-17"
+  "spec_version": "1.1.0-auditoria-2026-12-18"
 }

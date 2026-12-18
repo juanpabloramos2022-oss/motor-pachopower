@@ -74,9 +74,24 @@ def normalize_words(text: Any) -> list[str]:
     return re.findall(r"[a-z0-9]+", raw)
 
 
+# Auditoría 2026-12-18: el coseno sobre palabras crudas medía el español, no el
+# guion: dos guiones sin tema en común con el molde del canal daban 0,63 (umbral
+# de alerta 0,72). Se quitan palabras función y la frase de bucle obligatoria
+# por ley («ahora ya sabes que»), que está en el 100% de los guiones.
+STOPWORDS_ES = set("""a al algo algun alguna alguno algunos ante antes aqui asi aun bajo bien cada casi
+como con contra cual cuando de del desde donde dos e el ella ellas ello ellos en entre era eran es esa
+esas ese eso esos esta estaba estan estas este esto estos fue fueron ha hace hacia han hasta hay la las le
+les lo los mas me mi mientras mismo muy nada ni no nos nosotros o otra otras otro otros para pero poco por
+porque puede pueden que quien se sea ser si sin sino sobre solo son su sus tambien tan tanto te tiene tienen
+todo todos tu tus un una unas uno unos ya y yo ahora sabes aqui viene raro cuando""".split())
+
+def content_words(text: Any) -> list[str]:
+    return [w for w in normalize_words(text) if w not in STOPWORDS_ES and len(w) > 1]
+
+
 def text_similarity(a: Any, b: Any) -> float:
-    """Máximo entre coseno de conteo de palabras y Jaccard de conjuntos."""
-    wa, wb = normalize_words(a), normalize_words(b)
+    """Máximo entre coseno de conteo y Jaccard, sobre palabras de contenido."""
+    wa, wb = content_words(a), content_words(b)
     if not wa or not wb:
         return 0.0
     ca, cb = Counter(wa), Counter(wb)
@@ -230,11 +245,35 @@ class PrePublishValidator:
 
     @staticmethod
     def _sorted_history(history: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        def key(item: dict[str, Any]) -> tuple[int, str]:
+        def key(item: dict[str, Any]) -> tuple[int, float]:
             raw = item.get("published_at") or item.get("scheduled_at") or ""
-            return (1, str(raw)) if raw else (0, "")
-        # Sin fecha van primero (más viejos); con fecha, orden ISO ascendente.
+            try:
+                return (1, parse_iso_utc(raw).timestamp()) if raw else (0, 0.0)
+            except ValueError:
+                return (0, 0.0)
+        # Sin fecha van primero (más viejos); con fecha, orden por INSTANTE real
+        # (auditoría: ordenar el texto ISO mezclaba -05:00 con Z y desordenaba rachas).
         return sorted([h for h in history if isinstance(h, dict)], key=key)
+
+    @staticmethod
+    def _per_video(history: list[dict[str, Any]], exclude_id: Any = None) -> list[dict[str, Any]]:
+        """Una entrada por video (la más reciente), sin el propio video.
+        Auditoría: el mismo video publicado en 4 redes aparecía 4 veces y las
+        cuotas «máx 3 de 20» o «1 casi-duplicado» se llenaban con UN video;
+        y re-validar un video tras publicarlo en otra red lo comparaba consigo
+        mismo (similitud 1,0 = veto)."""
+        out: dict[Any, dict[str, Any]] = {}
+        order: list[Any] = []
+        for i, item in enumerate(history):
+            vid = item.get("video_id") or f"_sin_id_{i}"
+            if exclude_id is not None and vid == exclude_id:
+                continue
+            if vid not in out:
+                order.append(vid)
+            else:
+                order.remove(vid); order.append(vid)
+            out[vid] = item
+        return [out[v] for v in order]
 
     @staticmethod
     def _window(history: list[dict[str, Any]], n: int) -> list[dict[str, Any]]:
@@ -251,7 +290,8 @@ class PrePublishValidator:
         platform_state = platform_state or {}
         now_utc = parse_iso_utc(now) if now else datetime.now(timezone.utc)
         platform = str(candidate.get("platform", ""))
-        ctx = _Ctx(self, candidate, history, platform_state, now_utc)
+        videos = self._per_video(history, candidate.get("video_id"))
+        ctx = _Ctx(self, candidate, history, platform_state, now_utc, videos)
 
         results: list[RuleResult] = []
         for code in sorted(EVALUATORS):
@@ -271,9 +311,14 @@ class PrePublishValidator:
 
         counts = Counter(r.status for r in results)
         alerts_to_block = int(self.policy.get("alerts_to_block", 3))
+        # Auditoría: heurísticas «a calibrar» (README) no pueden vetar por la
+        # puerta de atrás de «3 alertas = BLOCK». Cuentan para REVIEW, no para BLOCK,
+        # hasta que el spec las marque calibrated: true.
+        uncal = {c for c, r in self.rules.items() if r.get("calibrated") is False}
+        blocking_alerts = sum(1 for r in results if r.status == "alerta" and r.code not in uncal)
         if counts.get("pausa"):
             verdict = "PAUSE_PIPELINE"
-        elif counts.get("veto") or counts.get("alerta", 0) >= alerts_to_block:
+        elif counts.get("veto") or blocking_alerts >= alerts_to_block:
             verdict = "BLOCK"
         elif counts.get("alerta"):
             verdict = "REVIEW"
@@ -304,6 +349,7 @@ class _Ctx:
     history: list[dict[str, Any]]
     platform_state: dict[str, Any]
     now: datetime
+    videos: list[dict[str, Any]] = field(default_factory=list)  # 1 por video, sin el candidato
 
     @property
     def platform(self) -> str:
@@ -340,7 +386,7 @@ def eval_scr_01(ctx: _Ctx) -> RuleResult:
     if not str(script or "").strip():
         return ctx.res("SCR-01", "veto",
                        "Sin script_text: no se puede verificar similitud (fail-closed).")
-    window = ctx.v._window(ctx.history, int(th.get("history_window", 40)))
+    window = ctx.v._window(ctx.videos, int(th.get("history_window", 40)))
     best, best_id = 0.0, None
     for item in window:
         sim = text_similarity(script, item.get("script_text"))
@@ -372,7 +418,7 @@ def eval_scr_02(ctx: _Ctx) -> RuleResult:
                        "Hook de apertura ausente o más corto que 4 palabras (fail-closed).",
                        {"hook_words_found": hook})
     cutoff = ctx.scheduled_at() - timedelta(days=float(th.get("lookback_days", 14)))
-    for item in ctx.history:
+    for item in ctx.videos:
         other = normalize_words(item.get("opening_hook_text")
                                 or item.get("script_text"))[:words]
         if other != hook:
@@ -400,13 +446,13 @@ def eval_scr_03(ctx: _Ctx) -> RuleResult:
                        "Sin narrative_arc declarado (fail-closed).")
     max_run = int(th.get("max_consecutive_same_arc", 1))
     run = 1
-    for item in reversed(ctx.history):
+    for item in reversed(ctx.videos):
         if item.get("narrative_arc") == arc:
             run += 1
         else:
             break
     window_size = int(th.get("history_window", 10))
-    window = ctx.v._window(ctx.history, window_size)
+    window = ctx.v._window(ctx.videos, window_size)
     # Cuota sobre la ventana completa (máx 4 de 10), no sobre el historial
     # disponible: con canal nuevo, 1 de 2 no es saturación.
     share = (sum(1 for i in window if i.get("narrative_arc") == arc) + 1) / window_size
@@ -493,7 +539,7 @@ def eval_vis_02(ctx: _Ctx) -> RuleResult:
                        "Assets sin pHash: reuso visual no verificable (fail-closed).")
     min_dist = int(th.get("min_hamming_distance", 10))
     max_reuse = int(th.get("max_reuse_in_window", 1))
-    window = ctx.v._window(ctx.history, int(th.get("history_window", 20)))
+    window = ctx.v._window(ctx.videos, int(th.get("history_window", 20)))
     near_videos, exact, closest = 0, False, None
     for item in window:
         item_assets = _assets(item) or []
@@ -567,9 +613,27 @@ def eval_vis_04(ctx: _Ctx) -> RuleResult:
                        f"Resolución {width}x{height}, master exige 1080x1920.", details)
     if fps is None or abs(fps - float(th.get("fps", 30))) > float(th.get("fps_tolerance", 1.0)):
         return ctx.res("VIS-04", "veto", f"FPS {fps}, master exige 30.", details)
-    if watermark is None or watermark > float(th.get("max_watermark_confidence", 0.15)):
+    wm_veto = float(th.get("watermark_veto_confidence", th.get("max_watermark_confidence", 0.15)))
+    if watermark is None or watermark > wm_veto:
         return ctx.res("VIS-04", "veto",
-                       f"Watermark confianza {watermark} (>0.15 o ausente).", details)
+                       f"Watermark confianza {watermark} (>{wm_veto} o ausente).", details)
+    if watermark > float(th.get("max_watermark_confidence", 0.15)):
+        # Heurística «a calibrar» (marca fondos estáticos con detalle y el logo propio):
+        # entre el umbral blando y el de veto es alerta para ojo humano, no veto.
+        return ctx.res("VIS-04", "alerta",
+                       f"Watermark heurístico {watermark}: revisar esquinas con ojo propio.",
+                       details)
+    dur = _num(ctx.candidate.get("duration_seconds")) or _num(tech.get("duration_seconds"))
+    expected = _num(ctx.candidate.get("expected_duration_s"))
+    details["duration_seconds"], details["expected_duration_s"] = dur, expected
+    if expected is not None:
+        tol = float(th.get("duration_tolerance_s", 0.2))
+        if dur is None or abs(dur - expected) > tol:
+            # Auditoría: un render que muere a mitad deja un MP4 válido y corto;
+            # la costura del bucle (último fotograma = primero) se pierde.
+            return ctx.res("VIS-04", "veto",
+                           f"Duración {dur}s distinta de la esperada {expected}s (±{tol}).",
+                           details)
     if letterbox is not None and letterbox > float(
             th.get("max_letterbox_or_fake_border_ratio", 0.05)):
         return ctx.res("VIS-04", "veto",
@@ -604,6 +668,13 @@ def eval_aud_01(ctx: _Ctx) -> RuleResult:
     channels = _metric(ctx, "audio_metrics", "channels")
     details = {"integrated_lufs": lufs, "true_peak_dbtp": peak,
                "sample_rate_hz": rate, "channels": channels}
+    min_audible = th.get("min_audible_lufs")
+    if min_audible is not None and (lufs is None or lufs < float(min_audible)):
+        # Auditoría: capture.mjs renderiza con anullsrc si falta mix.wav; un master
+        # mudo tenía peak -inf (pasa) y solo 1-2 alertas: REVIEW, no BLOCK.
+        return ctx.res("AUD-01", "veto",
+                       f"Master sin voz o casi mudo: LUFS {lufs} < {min_audible} o no medido.",
+                       details)
     if peak is None or peak > float(th.get("max_true_peak_dbtp", -1.5)):
         return ctx.res("AUD-01", "veto",
                        f"True peak {peak} dBTP supera -1.5 o no está medido.", details)
@@ -647,12 +718,12 @@ def eval_aud_03(ctx: _Ctx) -> RuleResult:
         return ctx.res("AUD-03", "alerta",
                        "Sin bgm_track_id declarado: reuso de BGM no verificable.")
     run = 1
-    for item in reversed(ctx.history):
+    for item in reversed(ctx.videos):
         if item.get("bgm_track_id") == bgm:
             run += 1
         else:
             break
-    window = ctx.v._window(ctx.history, int(th.get("history_window", 20)))
+    window = ctx.v._window(ctx.videos, int(th.get("history_window", 20)))
     uses = sum(1 for i in window if i.get("bgm_track_id") == bgm) + 1
     details = {"bgm_track_id": bgm, "consecutive_run_if_published": run,
                "uses_in_window": uses}
@@ -700,7 +771,7 @@ def eval_met_01(ctx: _Ctx) -> RuleResult:
     title = ctx.candidate.get("title")
     if not str(title or "").strip():
         return ctx.res("MET-01", "alerta", "Sin título (fail-closed).")
-    window = ctx.v._window(ctx.history, int(th.get("history_window", 20)))
+    window = ctx.v._window(ctx.videos, int(th.get("history_window", 20)))
     best = max((text_similarity(title, i.get("title")) for i in window),
                default=0.0)
     prefix_words = int(th.get("title_prefix_words", 2))
@@ -714,6 +785,16 @@ def eval_met_01(ctx: _Ctx) -> RuleResult:
         return ctx.res("MET-01", "alerta",
                        f"Título demasiado parecido a uno reciente: {best:.3f} > 0.70.",
                        details)
+    siblings = ctx.candidate.get("metadatos_hermanos") or {}
+    if isinstance(siblings, dict):
+        sib = {k: text_similarity(title, (v or {}).get("title") if isinstance(v, dict) else v)
+               for k, v in siblings.items() if k != ctx.platform}
+        details["similitud_hermanos"] = {k: round(v, 4) for k, v in sib.items()}
+        worst = max(sib.items(), key=lambda kv: kv[1], default=(None, 0.0))
+        if worst[1] > float(th.get("max_title_similarity", 0.7)):
+            return ctx.res("MET-01", "alerta",
+                           f"Metadatos no únicos por red: título igual al de {worst[0]} "
+                           f"({worst[1]:.2f}).", details)
     if same_prefix > int(th.get("max_same_prefix_in_window", 2)):
         return ctx.res("MET-01", "alerta",
                        f"Prefijo de título «{' '.join(prefix)}» ya va "
@@ -726,7 +807,7 @@ def eval_met_02(ctx: _Ctx) -> RuleResult:
     desc = ctx.candidate.get("description")
     hashtags = ctx.candidate.get("hashtags")
     n_tags = len(hashtags) if isinstance(hashtags, list) else None
-    window = ctx.v._window(ctx.history, int(th.get("history_window", 20)))
+    window = ctx.v._window(ctx.videos, int(th.get("history_window", 20)))
     best = (max((text_similarity(desc, i.get("description")) for i in window),
                 default=0.0) if str(desc or "").strip() else None)
     details = {"max_description_similarity": None if best is None else round(best, 4),
@@ -773,6 +854,10 @@ def eval_pub_01(ctx: _Ctx) -> RuleResult:
         limits = override
     max_posts = int(limits.get("max_posts_per_24h", 0))
     min_hours = float(limits.get("min_hours_between_posts", 0))
+    # Auditoría: parrilla fija a 24 h exactas. Si ayer 12:30 salió 12:30:40
+    # (rezago normal de Metricool), hoy 12:30 veía 3 posts en 24 h y se VETABA;
+    # 16:30 real 16:31 vetaba 19:00 (2,48 h < 2,5). Tolerancia de rezago.
+    tol_h = float(th.get("slot_tolerance_minutes", 0)) / 60.0
     when = ctx.scheduled_at()
     recent: list[datetime] = []
     for item in ctx.history:
@@ -789,7 +874,7 @@ def eval_pub_01(ctx: _Ctx) -> RuleResult:
             ts = parse_iso_utc(raw_ts)
         except ValueError:
             continue
-        if when - timedelta(hours=24) < ts <= when:
+        if when - timedelta(hours=24) + timedelta(hours=tol_h) < ts <= when:
             recent.append(ts)
     details = {"platform": platform, "surface": ctx.surface,
                "posts_last_24h": len(recent), "max_posts_per_24h": max_posts,
@@ -802,7 +887,7 @@ def eval_pub_01(ctx: _Ctx) -> RuleResult:
     if recent:
         gap_h = (when - max(recent)).total_seconds() / 3600.0
         details["hours_since_last_post"] = round(gap_h, 3)
-        if gap_h < min_hours:
+        if gap_h < min_hours - tol_h:
             return ctx.res("PUB-01", "veto",
                            f"{platform}: solo {gap_h:.2f}h desde el último post "
                            f"(mínimo {min_hours}h).", details)
@@ -826,9 +911,21 @@ def eval_pub_02(ctx: _Ctx) -> RuleResult:
 
 
 def _retention_of(item: dict[str, Any]) -> float | None:
+    """retention_rate como fracción 0..1 (% visto = avg_watch/duración).
+    Si llega en porcentaje (>1,5) se normaliza: 34.4 -> 0.344."""
     value = _num(item.get("retention_rate"))
     if value is None and isinstance(item.get("analytics"), dict):
         value = _num(item["analytics"].get("retention_rate"))
+    if value is not None and value > 1.5:
+        value = value / 100.0
+    return value
+
+
+def _retention_index_of(item: dict[str, Any]) -> float | None:
+    """Índice de retención vs mediana propia (lo escribe el analista desde engine v2)."""
+    value = _num(item.get("retention_index"))
+    if value is None and isinstance(item.get("analytics"), dict):
+        value = _num(item["analytics"].get("retention_index"))
     return value
 
 
@@ -845,21 +942,31 @@ def eval_pub_03(ctx: _Ctx) -> RuleResult:
         needed = th.get("history_window", 3)
     needed = int(needed)
     low = float(th.get("low_retention_threshold", 0.30))
+    low_idx = th.get("low_retention_index")
     same_platform = [i for i in ctx.history
                      if not ctx.platform or i.get("platform") in (ctx.platform, None)]
+    # Auditoría: un Short de 60 s promedia ~25-35% visto (día 1 IG: 26,7% y 34,4%).
+    # Pausar una red por «3 seguidos <0,30 absoluto» congelaba la red por un valor
+    # NORMAL. Con índice relativo disponible manda el índice; el absoluto solo
+    # vigila catástrofe (low_retention_threshold calibrado a 0,15).
+    idxs = [r for r in (_retention_index_of(i) for i in same_platform) if r is not None]
     rates = [r for r in (_retention_of(i) for i in same_platform) if r is not None]
+    use_index = low_idx is not None and len(idxs) >= needed
+    series = idxs if use_index else rates
+    limit = float(low_idx) if use_index else low
     details = {"consecutive_low_retention_required": needed,
-               "low_retention_threshold": low,
-               "retention_samples": len(rates),
-               "last_retention_rates": rates[-needed:] if rates else []}
-    if len(rates) < needed:
+               "metric": "retention_index" if use_index else "retention_rate",
+               "low_threshold": limit,
+               "retention_samples": len(series),
+               "last_values": series[-needed:] if series else []}
+    if len(series) < needed:
         return ctx.res("PUB-03", "pass",
-                       f"Retención: {len(rates)} muestras, breaker necesita "
+                       f"Retención: {len(series)} muestras, breaker necesita "
                        f"{needed} seguidas (sin evidencia no pausa).", details)
-    if all(r < low for r in rates[-needed:]):
+    if all(r < limit for r in series[-needed:]):
         return ctx.res("PUB-03", "pausa",
                        f"Retención baja {needed} videos seguidos "
-                       f"({rates[-needed:]}, umbral {low}): PAUSA {ctx.platform}.",
+                       f"({series[-needed:]}, umbral {limit}): PAUSA {ctx.platform}.",
                        details)
     return ctx.res("PUB-03", "pass", "Retención sin racha baja.", details)
 

@@ -151,17 +151,17 @@ class TestVerdicts(unittest.TestCase):
         self.assertIn("VIS-04", report.failed_rules)
 
     def test_block_three_alerts(self):
-        metrics = dict(make_candidate()["visual_metrics"],
-                       opening_motion_score=0.01)
+        # Tres alertas CALIBRADAS (MET-02, MET-03, SCR-03) = BLOCK.
         report = evaluate(make_candidate(
             hashtags=["#datos"], promise_alignment_score=0.5,
-            visual_metrics=metrics))
+            narrative_arc=None))
         self.assertEqual(report.verdict, "BLOCK", report.to_dict())
         self.assertEqual(len(report.failed_rules), 3)
 
     def test_pause_low_retention_breaker(self):
         history = []
-        for i, rate in enumerate((0.20, 0.25, 0.10)):
+        # Auditoría: absoluto solo catástrofe (<0,15); 0,20-0,25 es normal en Shorts de 60 s.
+        for i, rate in enumerate((0.12, 0.08, 0.10)):
             item = copy.deepcopy(make_history()[0])
             item["video_id"] = f"hist-low-{i}"
             item["retention_rate"] = rate
@@ -192,7 +192,7 @@ class TestVerdicts(unittest.TestCase):
         for i in range(2):
             item = copy.deepcopy(make_history()[0])
             item["video_id"] = f"hist-{i}"
-            item["retention_rate"] = 0.2
+            item["retention_rate"] = 0.1
             item["published_at"] = f"2026-12-1{6 + i}T17:30:00Z"
             history.append(item)
         validator = ppv.PrePublishValidator(spec)
