@@ -1,14 +1,21 @@
 #!/bin/sh
-# armar-entrega.sh — arma la entrega de la tanda 3 en entrega/ desde lo commiteado (HEAD), en dos ZIP separados:
-#   codigo-tanda3.zip      solo código, tests, datos y bancos + motor de afinamiento y stubs que importan (sin ningún .md)
-#   documentos-tanda3.zip  informe, README y LEEME de cada frente
-# Muestras (videos/imagenes) quedan fuera de ambos: viven en muestras/tanda3/.
+# armar-entrega.sh — arma una entrega desde lo commiteado (HEAD), en dos ZIP separados, y su MANIFIESTO:
+#   codigo-<tanda>.zip      TODO el código del repo: kit, bancos completos, pipeline, motores, tests y datos (sin ningún .md)
+#   documentos-<tanda>.zip  todos los .md (informes, README, LEEME por frente/familia) + MANIFIESTO-<tanda>.txt
+# El manifiesto lista archivo por archivo qué va en cada ZIP: un documento que cite un archivo que no está en el
+# código lo delata. Muestras (videos/imágenes de muestras/) van aparte, nunca dentro de los ZIP.
+#   sh armar-entrega.sh tanda4
 set -eu
 cd "$(dirname "$0")"
+T="${1:-tanda4}"
 mkdir -p entrega
-rm -f entrega/codigo-tanda3.zip entrega/documentos-tanda3.zip
-CODIGO=$(git ls-files kit-visual sonido guionista portadas mapas series banco-cine tests afinamiento banco-motion/lib-stub.js banco-motion/captions.js armar-entrega.sh .gitignore | grep -v '\.md$')
-DOCS=$(git ls-files PLAN-TANDA3-MEJORAS.md README.md guionista/LEEME.md series/LEEME.md series/plan-animales-que-rompen-una-regla.md)
-git archive --format=zip -o entrega/codigo-tanda3.zip HEAD $CODIGO
-git archive --format=zip -o entrega/documentos-tanda3.zip HEAD $DOCS
+rm -f "entrega/codigo-$T.zip" "entrega/documentos-$T.zip" "entrega/MANIFIESTO-$T.txt"
+CODIGO=$(git ls-files | grep -v '\.md$' | grep -v '^muestras/' | grep -v '^entrega/')
+DOCS=$(git ls-files '*.md' | grep -v '^entrega/')
+git archive --format=zip -o "entrega/codigo-$T.zip" HEAD $CODIGO
+{ echo "MANIFIESTO $T — commit $(git rev-parse --short HEAD)"; echo; echo "== codigo-$T.zip ($(echo "$CODIGO" | wc -l) archivos)"; echo "$CODIGO";
+  echo; echo "== documentos-$T.zip"; echo "$DOCS"; echo "MANIFIESTO-$T.txt";
+  echo; echo "== muestras (aparte, no van en los ZIP)"; git ls-files muestras/; } > "entrega/MANIFIESTO-$T.txt"
+git archive --format=zip -o "entrega/documentos-$T.zip" HEAD $DOCS
+(cd entrega && zip -q "documentos-$T.zip" "MANIFIESTO-$T.txt")
 ls -la entrega

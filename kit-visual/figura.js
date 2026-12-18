@@ -365,7 +365,7 @@ export function heroeStick(t, x, y, s, poseFn, o = {}) {
     const a = presetStick(A?.modo || 'reposo', cual), b = presetStick(typeof A?.de === 'string' ? A.de : 'reposo', cual), u = A?.p == null ? 1 : clamp(A.p, -0.2, 1.2);
     return [lerp(b[0], a[0], u), lerp(b[1], a[1], u)];
   };
-  const pierna = (k) => { const Lg = J.legs[k], [a1, a2] = par(Lg.hip, Lg.knee, Lg.ankle); return [a1, -a2]; };
+  const pierna = (k) => (k === delante ? [-6, 4] : [6, 4]);   // piernas de producción (person() no se agacha: la flexión del esqueleto IO hace rombos)
   const lid = parpadeo(t, p.blinkSeed || 0, p.saccades || []);
   const B = abrirBloque('heroe', { piel: 'stick', variante: 'canal' });
   person({ x, y: y - (p.lift || 0) * s, h, dir: d, glow: o.glow,
@@ -386,11 +386,12 @@ export function presetStick(modo, cual) { const p = PRESET_STICK[modo] || PRESET
 /** la cara de person() tiene moods discretos (como en producción): se eligen desde los canales del director */
 export function moodStick(p) {
   const brow = p.brow || 0, smile = p.smile ?? 0.25, o = p.bocaO || 0, lid = p.lid ?? 0.12;
-  if (o >= 0.4 && brow >= 0.6) return 'scared';          // susto / asombro: ojos grandes, boca en O
-  if (brow <= -0.45 && smile <= -0.5) return 'determined'; // asco / enojo
-  if (brow <= -0.2) return 'worried';                      // duda
+  // (umbrales bajos: el perfil Stick lleva la cara al 60 %; la emoción del palito la cargan el cuerpo y estos moods)
+  if (o >= 0.25 && brow >= 0.45) return 'scared';          // susto / asombro: ojos grandes, boca en O
+  if (brow <= -0.3 && smile <= -0.3) return 'determined';  // asco / enojo
+  if (brow <= -0.15) return 'worried';                     // duda
   if (lid >= 0.6) return 'sleepy';
-  if (smile >= 0.45) return 'happy';                       // euforia / alivio / gancho
+  if (smile >= 0.4) return 'happy';                        // euforia / alivio / gancho
   return 'calm';
 }
 

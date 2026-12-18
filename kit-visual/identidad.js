@@ -49,7 +49,22 @@ export const CONTRATO = {
     },
   },
   // Map Shorts / Paper Atlas: sin héroe obligatorio; mandan el mundo, los textos y el frame 0 (gancho + dato)
-  formatosSinHeroe: { mapa: { piel: null, regla: 'el mapa es el protagonista: etiquetas con veto, título dentro de márgenes' } },
+  // Paper Atlas y Map Shorts: APROBADOS pero no predeterminados (solo si el tema lo pide). No exigen piel de héroe:
+  // mandan su propia identidad (mapa: etiquetas con veto, título dentro de márgenes; papel/pergamino del kit Paper Atlas).
+  formatosSinHeroe: {
+    mapShorts: { piel: null, regla: 'el mapa es el protagonista: etiquetas con veto, título dentro de márgenes' },
+    paperAtlas: { piel: null, regla: 'papel recortado y pergamino del kit Paper Atlas; mapa u objeto como protagonista' },
+  },
+  aliasFormato: { mapa: 'mapShorts', 'map-shorts': 'mapShorts', 'paper-atlas': 'paperAtlas', 'inside-out': 'insideOut', 'stick-story': 'stick' },
+  descartados: ['deepDive', 'nightFile', 'tallTale3D', 'stickman', 'kazChart'],
+  // PROTAGONISTA por escena (lo pide el tema): solo una PERSONA exige la piel de su formato (palito de tinta en Stick,
+  // rayos X en Inside Out). Animal, cuerpo/órgano u objeto son piezas de catálogo del estilo; mapa es de Map Shorts/Atlas.
+  protagonistas: {
+    stick: ['persona', 'animal', 'objeto'],
+    insideOut: ['persona', 'animal', 'cuerpo', 'objeto'],
+    paperAtlas: ['mapa', 'objeto', 'animal', 'persona'],
+    mapShorts: ['mapa'],
+  },
   mundo: {
     // claro/oscuro se DECLARA por escena. Se mide la MEDIANA de la luminancia relativa del fotograma (sRGB → lineal).
     claroMin: 0.25, oscuroMax: 0.12,
@@ -227,7 +242,7 @@ export function instrumentarOP(OP, draw, cv) {
     const fmt = formato || frame.heroes[0]?.piel || 'stick';
     const caja = frame.heroes[0]?.caja || null;
     return { t, heroes: frame.heroes.map((h) => ({ piel: h.piel, accesorio: h.accesorio || null, cap: h.cap || null, caja: h.caja, colores: h.colores, sprites: h.sprites || 0 })),
-      oclusion, textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
+      oclusion, piezas: frame.bloques.filter((b) => b.tipo === 'pieza').map((b) => ({ id: b.id, estilo: b.estilo || null })), textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
   };
   return OP;
 }
@@ -247,27 +262,34 @@ function agruparTextos(ts) {
  *  muestras = [OP.identidad(t)...] ordenadas por t (la primera en t=0). Devuelve {veredicto, fails, alertas, medidas}. */
 export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
   const fails = [], alertas = [], F = (m) => fails.push(m), A = (m) => alertas.push(m), C = contrato;
-  const fmt = decl.formato, FM = C.formatos[fmt] || C.formatosSinHeroe?.[fmt];
+  const peores = { noExplicado: 0, rayosXmin: 1 }, cuenta = { sinPiel: 0, sinPieza: 0, pielAjena: 0, tapado: 0, cabezaBlanca: 0, accesorio: 0, mundo: 0, contraste: 0, tercioVacio: 0, firma: 0, margen: 0, capas: 0 };
+  const fmt = C.aliasFormato?.[decl.formato] || decl.formato, FM = C.formatos[fmt] || C.formatosSinHeroe?.[fmt];
+  if (C.descartados?.includes(fmt)) { F(`formato «${fmt}» DESCARTADO por Pablo`); return cerrar(); }
   if (!FM) { F(`formato «${fmt}» fuera del contrato (${Object.keys(C.formatos).join(', ')})`); return cerrar(); }
   const escenas = decl.escenas || [];
   if (!escenas.length) F('sin escenas declaradas (cada escena declara formato, piel y mundo): fail-closed');
+  const protDe = (e) => e.protagonista || (e.heroe === false ? 'objeto' : FM.piel ? 'persona' : 'mapa');
   for (const e of escenas) {
+    const pr = protDe(e);
+    if (!(C.protagonistas[fmt] || []).includes(pr)) F(`escena ${e.id}: protagonista «${pr}» no es del formato ${fmt} (${(C.protagonistas[fmt] || []).join(', ')})`);
     if (e.formato && e.formato !== fmt) F(`escena ${e.id}: formato «${e.formato}» ≠ formato del video «${fmt}» (identidad constante: un video, un formato)`);
     if (e.piel && FM.piel && e.piel !== FM.piel) F(`escena ${e.id}: piel declarada «${e.piel}» ≠ piel del formato «${FM.piel}»`);
-    if (!['claro', 'oscuro', 'transicion'].includes(e.mundo)) F(`escena ${e.id}: mundo sin declarar (claro/oscuro)`);
+    if (!['claro', 'oscuro', 'transicion', 'libre'].includes(e.mundo)) F(`escena ${e.id}: mundo sin declarar (claro/oscuro)`);
     if (e.mundo === 'transicion' && e.t1 - e.t0 > C.mundo.transicionMax) F(`escena ${e.id}: «transicion» de ${(e.t1 - e.t0).toFixed(1)} s (máx. ${C.mundo.transicionMax} s): declarar claro u oscuro`);
     if (e.accesorio && fmt === 'stick' && !FM.accesorios.includes(e.accesorio)) F(`escena ${e.id}: accesorio «${e.accesorio}» fuera del catálogo Stick (${FM.accesorios.join(', ')})`);
   }
   const escenaDe = (t) => escenas.find((e) => t >= e.t0 && t < e.t1) || escenas[escenas.length - 1] || {};
-  const peores = { noExplicado: 0, rayosXmin: 1 }, cuenta = { sinPiel: 0, pielAjena: 0, tapado: 0, cabezaBlanca: 0, accesorio: 0, mundo: 0, contraste: 0, tercioVacio: 0, firma: 0, margen: 0, capas: 0 };
   const ejemplo = {};
   const nota = (k, t, msg) => { cuenta[k]++; if (!ejemplo[k]) ejemplo[k] = { t, msg }; };
   for (const m of muestras) {
     const e = escenaDe(m.t);
     // piel renderizada = la del kit que dibujó al héroe
-    if (e.heroe !== false && FM.piel) {
+    const pr = protDe(e);
+    // piezas: un héroe del kit de OTRO formato en esta escena es identidad rota, sea cual sea el protagonista
+    if (FM.piel) for (const h of m.heroes) if (h.piel !== FM.piel) nota('pielAjena', m.t, `piel «${h.piel}» dibujada en un video ${fmt}`);
+    if (pr !== 'persona' && pr !== 'mapa' && !(m.piezas || []).length) nota('sinPieza', m.t, `escena ${e.id}: protagonista ${pr} sin pieza de catálogo registrada (el catálogo vuelve obligatoria esta regla)`);
+    if (pr === 'persona' && FM.piel) {
       if (!m.heroes.length) nota('sinPiel', m.t, 'hay héroe declarado pero ninguna piel del kit lo dibujó (personaje hecho a mano)');
-      for (const h of m.heroes) if (h.piel !== FM.piel) nota('pielAjena', m.t, `piel renderizada «${h.piel}» en un video «${fmt}»`);
       if (m.heroes.length) {
         peores.noExplicado = Math.max(peores.noExplicado, m.mascara.noExplicado);
         peores.rayosXmin = Math.min(peores.rayosXmin, m.mascara.rayosX);
@@ -281,7 +303,7 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
     }
     // mundo declarado y legible
     const L = m.mundo.luminancia;
-    if (!FM.piel) { /* mapa: océano/tierra cambian la luminancia con la cámara; manda su propia paleta (mapa.js) */ }
+    if (!FM.piel || e.mundo === 'libre') { /* mapa: océano/tierra cambian la luminancia con la cámara; manda su propia paleta (mapa.js) */ }
     else if (e.mundo === 'claro' && L < C.mundo.claroMin) nota('mundo', m.t, `escena ${e.id} declarada clara y mide ${L}`);
     else if (e.mundo === 'oscuro' && L > C.mundo.oscuroMax) nota('mundo', m.t, `escena ${e.id} declarada oscura y mide ${L}`);
     if (fmt === 'stick' && m.heroes.length && m.mundo.separacion != null && m.mundo.separacion < FM.separacionMin)
@@ -302,6 +324,7 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
   }
   const n = muestras.length;
   if (cuenta.sinPiel) F(`${ejemplo.sinPiel.msg} — ${cuenta.sinPiel}/${n} muestras (t=${ejemplo.sinPiel.t.toFixed(2)})`);
+  if (cuenta.sinPieza) A(`${ejemplo.sinPieza.msg} — ${cuenta.sinPieza} muestras`);
   if (cuenta.cabezaBlanca) F(`${ejemplo.cabezaBlanca.msg} — ${cuenta.cabezaBlanca} muestras`);
   if (cuenta.accesorio) F(`${ejemplo.accesorio.msg} — ${cuenta.accesorio} muestras`);
   if (cuenta.tapado) F(`${ejemplo.tapado.msg} — ${cuenta.tapado} muestras (t=${ejemplo.tapado.t.toFixed(2)})`);
@@ -325,14 +348,13 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
     const arriba = sub0;   // el gancho vive en la zona de subtítulo que toque (el video 3 lo trae ABAJO): basta con que esté
     if (!arriba.length) F('frame 0 sin gancho (texto del subtítulo en el fotograma 0)');
     else {
-      // ALERTA (no FAIL): el video 3 que le gusta a Pablo trae el gancho del frame 0 al 65 % por el pop-in de captions.js.
-      // Propuesta (decide Pablo): en drawCaption, sin pop-in cuando c.s === 0 → el frame 0 sale a tamaño completo.
-      if (Math.max(...arriba.map((x) => x.size)) < C.frame0.sizeMin) A(`frame 0: gancho a ${Math.max(...arriba.map((x) => x.size)).toFixed(0)} px (< ${C.frame0.sizeMin}): el pop-in de captions.js lo achica en el fotograma 0`);
+      // FAIL (Pablo, 18-dic): el gancho del frame 0 sale a TAMAÑO COMPLETO; captions.js ya no hace pop-in cuando c.s === 0
+      if (Math.max(...arriba.map((x) => x.size)) < C.frame0.sizeMin) F(`frame 0: gancho a ${Math.max(...arriba.map((x) => x.size)).toFixed(0)} px (< ${C.frame0.sizeMin}): falta el cambio de captions.js (sin pop-in en el primer bloque)`);
       const txt0 = norm(arriba.map((x) => x.txt).join(' '));
       if (f0.clave && !txt0.split(' ').includes(norm(f0.clave))) F(`frame 0: el gancho no muestra la anomalía «${f0.clave}»`);
     }
-    const h0 = m0.heroes.find((h) => h.piel === FM.piel);
-    if (!FM.piel) { /* formato sin héroe: el dato del frame 0 lo verifica portada.js */ }
+    const h0 = m0.heroes.find((h) => h.piel === FM.piel), e0 = escenaDe(0);
+    if (!FM.piel || protDe(e0) !== 'persona') { /* sin persona en el frame 0: el protagonista es la pieza (portada.js) */ }
     else if (!h0) F(`frame 0 sin el héroe en su piel (${FM.piel})`);
     else if (h0.caja.h / 1920 < C.frame0.altoHeroeMin) F(`frame 0: héroe diminuto (${Math.round(h0.caja.h)} px = ${(h0.caja.h / 19.2).toFixed(0)} % del alto, mín. ${C.frame0.altoHeroeMin * 100} %)`);
   }

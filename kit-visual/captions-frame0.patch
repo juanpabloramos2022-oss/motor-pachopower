@@ -1,0 +1,11 @@
+--- a/src/core/captions.js
++++ b/src/core/captions.js
+@@ -72,7 +72,7 @@
+   }
+   const fit = Math.min(1, CAP.maxW / Math.max(...lines.map(width)));
+   const boost = gigante ? 1.55 : (ronald && opts.gancho ? 1.18 : 1);
+-  const sc = (lt < 0.2 ? lerp(0.65, 1, eob(seg(lt, 0, 0.2))) : 1) * fit * boost;
++  const sc = (lt < 0.2 && c.s > 0 ? lerp(0.65, 1, eob(seg(lt, 0, 0.2))) : 1) * fit * boost;   // c.s = 0: gancho del frame 0 a TAMAÑO COMPLETO, sin pop-in (Pablo, 18-dic)
+   ctx.save(); ctx.translate(CAP.cx, cy); ctx.scale(sc, sc);
+   ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+   const lh = size, y0 = -(lines.length - 1) * lh / 2;

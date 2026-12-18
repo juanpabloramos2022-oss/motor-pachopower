@@ -20,10 +20,22 @@ const muestra = (t, o = {}) => ({ t, heroes: [heroe()], textos: [texto(t < 1 ? '
 const DECL = { formato: 'stick', frame0: { clave: '100.000' }, escenas: [{ id: 'S1', t0: 0, t1: 10, formato: 'stick', piel: 'stick', mundo: 'claro', heroe: true }] };
 const fallas = (r) => r.fails.join(' | ');
 
+test('taxonomía: formato × protagonista por escena; solo PERSONA exige la piel del formato', () => {
+  const io = (prot, heroes = []) => ({ formato: 'insideOut', frame0: {}, escenas: [{ id: 'S1', t0: 0, t1: 9, mundo: 'claro', protagonista: prot }] });
+  const sin = (t) => muestra(t, { heroes: [], piezas: [{ id: 'animal.ajolote' }] });
+  assert.notEqual(checkIdentidad(io('animal'), [sin(0), sin(2)]).veredicto, 'FAIL');           // video 1 real: Inside Out con ajolote
+  assert.match(checkIdentidad(io('animal'), [muestra(0, { heroes: [] }), muestra(2, { heroes: [] })]).alertas.join(' '), /sin pieza de catálogo/);
+  assert.match(fallas(checkIdentidad({ ...io('mapa') }, [sin(0)])), /protagonista «mapa» no es del formato insideOut/);
+  assert.match(fallas(checkIdentidad({ formato: 'deepDive', escenas: [] }, [])), /DESCARTADO/);
+  assert.notEqual(checkIdentidad({ formato: 'map-shorts', frame0: {}, escenas: [{ id: 'S1', t0: 0, t1: 9, mundo: 'libre' }] }, [muestra(0, { heroes: [] })]).veredicto, 'FAIL');
+  // una piel de OTRO formato en la escena rompe identidad aunque el protagonista sea un animal
+  assert.match(fallas(checkIdentidad(io('animal'), [muestra(0, { heroes: [heroe({ piel: 'stick' })], piezas: [{ id: 'x' }] })])), /piel «stick» dibujada en un video insideOut/);
+});
+
 test('veto: el caso limpio pasa', () => { assert.equal(checkIdentidad(DECL, [muestra(0), muestra(2), muestra(4)]).veredicto, 'PASS'); });
 
 test('veto: formato declarado ≠ piel renderizada, escena con otro formato, personaje sin piel del kit', () => {
-  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { heroes: [heroe({ piel: 'insideOut' })] }), muestra(2)])), /piel renderizada «insideOut»/);
+  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { heroes: [heroe({ piel: 'insideOut' })] }), muestra(2)])), /piel «insideOut» dibujada en un video stick/);
   assert.match(fallas(checkIdentidad({ ...DECL, escenas: [...DECL.escenas, { id: 'S2', t0: 10, t1: 12, formato: 'insideOut', mundo: 'claro' }] }, [muestra(0)])), /identidad constante/);
   assert.match(fallas(checkIdentidad(DECL, [muestra(0, { heroes: [] }), muestra(2, { heroes: [] })])), /ninguna piel del kit/);
 });
@@ -64,9 +76,8 @@ test('veto: tercio inferior vacío y plantilla de frame 0 (gancho con la clave, 
   const vac = (t) => muestra(t, { tercio: { cobertura: 0.1, detalle: 0.02, movimiento: 1 } });
   assert.match(fallas(checkIdentidad(DECL, [vac(0), vac(2), vac(4)])), /tercio inferior vacío/);
   assert.match(fallas(checkIdentidad(DECL, [muestra(0, { textos: [texto('LATE UNAS')] })])), /no muestra la anomalía/);
-  // el gancho chico en el frame 0 (pop-in de captions.js) es ALERTA, no FAIL: así sale el video 3 que le gusta a Pablo
-  const chico = checkIdentidad(DECL, [muestra(0, { textos: [texto('100.000 VECES', { size: 86 })] })]);
-  assert.notEqual(chico.veredicto, 'FAIL'); assert.match(chico.alertas.join(' '), /pop-in/);
+  // gancho chico en el frame 0 = FAIL desde la decisión de Pablo (captions.js sin pop-in en el primer bloque)
+  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { textos: [texto('100.000 VECES', { size: 86 })] })])), /pop-in/);
   // la palabra clave en tinta sobre la caja amarilla (marcador de producción) no lleva contorno y pasa la firma
   assert.equal(checkIdentidad(DECL, [muestra(0), muestra(2, { textos: [texto('computadora', { rellenos: ['#1C1C22'], contornos: [] })] })]).veredicto, 'PASS');
   assert.match(fallas(checkIdentidad(DECL, [muestra(0, { heroes: [heroe({ caja: { x: 100, y: 1200, w: 200, h: 380 } })] })])), /héroe diminuto/);
@@ -114,13 +125,13 @@ test('determinista: misma página → mismo resultado del veto (salvo el tiempo 
   assert.equal(limpia(await caso('v2b')), limpia(await caso('v2b')));
 });
 
-// ---------- opcional: los MP4 reales del paquete (modo MP4, heurístico) ----------
+// ---------- ACEPTACIÓN sobre los MP4 REALES del 18-dic (IDENTIDAD_REALES=carpeta con video-01/02-liviano.mp4) ----------
 const REALES = process.env.IDENTIDAD_REALES;
-test('reales (si IDENTIDAD_REALES apunta a v1/v2/v3 .mp4 + .decl.json): v2 FAIL, v1 y v3 no FAIL', { skip: !REALES }, () => {
-  const run = (v) => { const r = spawnSync('python3', ['-I', path.join(RAIZ, 'kit-visual', 'check-identidad.py'), '--mp4', path.join(REALES, `${v}.mp4`), '--decl', path.join(REALES, `${v}.decl.json`)], { encoding: 'utf8' }); return JSON.parse(r.stdout); };
-  assert.equal(run('v2').veredicto, 'FAIL'); assert.notEqual(run('v1').veredicto, 'FAIL'); assert.notEqual(run('v3').veredicto, 'FAIL');
+test('REALES: video 2 (fuego griego vestido) FAIL por identidad; video 1 (Inside Out, ajolote) no FAIL', { skip: !REALES }, () => {
+  const run = (n) => { const r = spawnSync('python3', ['-I', path.join(RAIZ, 'kit-visual', 'check-identidad.py'), '--mp4', path.join(REALES, `video-0${n}-liviano.mp4`), '--decl', path.join(RAIZ, 'tests', 'datos', `video${n}-real.decl.json`)], { encoding: 'utf8' }); return JSON.parse(r.stdout); };
+  const v2 = run(2); assert.equal(v2.veredicto, 'FAIL'); assert.match(v2.fails.join(' '), /cabeza de tinta del canal/);
+  assert.notEqual(run(1).veredicto, 'FAIL');
 });
-void fs;
 
 // ---------- calibración contra el video 3 REAL (si está el MP4: IDENTIDAD_VIDEO3=/ruta/video-03-liviano.mp4) ----------
 const V3 = process.env.IDENTIDAD_VIDEO3;

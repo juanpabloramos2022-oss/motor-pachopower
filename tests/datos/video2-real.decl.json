@@ -1,0 +1,58 @@
+{
+ "video": "video-02 fuego griego (real)",
+ "formato": "stick",
+ "subtitulo": {
+  "zona": "bottom"
+ },
+ "escenas": [
+  {
+   "id": "S1",
+   "t0": 0,
+   "t1": 10,
+   "protagonista": "persona",
+   "mundo": "libre"
+  },
+  {
+   "id": "S2",
+   "t0": 10,
+   "t1": 20,
+   "protagonista": "persona",
+   "mundo": "libre"
+  },
+  {
+   "id": "S3",
+   "t0": 20,
+   "t1": 30,
+   "protagonista": "persona",
+   "mundo": "libre"
+  },
+  {
+   "id": "S4",
+   "t0": 30,
+   "t1": 40,
+   "protagonista": "persona",
+   "mundo": "libre"
+  },
+  {
+   "id": "S5",
+   "t0": 40,
+   "t1": 50,
+   "protagonista": "persona",
+   "mundo": "libre"
+  },
+  {
+   "id": "S6",
+   "t0": 50,
+   "t1": 60,
+   "protagonista": "persona",
+   "mundo": "libre"
+  },
+  {
+   "id": "S7",
+   "t0": 60,
+   "t1": 60.6,
+   "protagonista": "persona",
+   "mundo": "libre"
+  }
+ ]
+}

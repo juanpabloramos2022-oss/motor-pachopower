@@ -26,7 +26,7 @@ W, H = 540, 960                    # análisis a media resolución; las cajas vi
 K = W / 1080
 TINTA = (0x1C, 0x1C, 0x22)          # P.ink de kit-stick.js (video 3)
 NAVY, NAVY2, CIAN = (0x17, 0x30, 0x5A), (0x0F, 0x21, 0x42), (0x7F, 0xE3, 0xF5)
-U = {"stick_ajeno_max": 0.2, "stick_piel_max": 0.03, "stick_blanco_max": 0.2, "stick_separacion_min": 24, "io_rayos_min": 0.08, "claro_min": 0.25, "oscuro_max": 0.12,
+U = {"stick_cabeza_min": 0.45, "stick_ajeno_max": 0.2, "stick_piel_max": 0.03, "stick_blanco_max": 0.2, "stick_separacion_min": 24, "io_rayos_min": 0.08, "claro_min": 0.25, "oscuro_max": 0.12,
      "tercio_detalle_min": 0.018, "tercio_mov_min": 1.2, "tercio_vacio_max": 0.5}
 
 
@@ -114,10 +114,16 @@ def detectar_palito(b):
             # (el eje de un dial), la caja no se estira hasta él
             cab = [x for x, y in pts if y <= y0 + (y1 - y0) * 0.18]
             hx = sum(cab) / len(cab); half = (y1 - y0 + 1) * 0.36
-            mejor = (alto, max(x0, hx - half), y0, min(x1, hx + half), y1)
+            # CABEZA DE TINTA: en person() la cabeza es un disco lleno (r = 0,105·h). Se mide qué fracción del cuadrado
+            # de la cabeza es tinta: disco lleno ≈ 0,6–0,8; contorno de una cara ilustrada o cabeza blanca ≈ 0,1–0,3
+            r = max(2, int((y1 - y0 + 1) * 0.105)); cy = y0 + r; llenos = tot = 0
+            for yy in range(max(0, cy - r), min(h, cy + r + 1)):
+                for xx in range(max(0, int(hx) - r), min(w, int(hx) + r + 1)):
+                    tot += 1; llenos += tinta[yy * w + xx]
+            mejor = (alto, max(x0, hx - half), y0, min(x1, hx + half), y1, round(llenos / max(1, tot), 3))
     if not mejor:
         return None
-    _, x0, y0, x1, y1 = mejor; f = paso / K
+    _, x0, y0, x1, y1, cabeza = mejor; f = paso / K
     # franja pegada a la tinta (±8 celdas de 2 px = ±16 px a 540): ahí estaría una toga o ropa dibujada encima
     r, cerca = 8, bytearray(w * h)
     for y in range(max(0, int(y0) - r), min(h, int(y1) + r + 1)):
@@ -127,7 +133,7 @@ def detectar_palito(b):
                     base = yy * w
                     for xx in range(max(0, x - r), min(w, x + r + 1), 2):
                         cerca[base + xx] = 1
-    return {"x": x0 * f - 12, "y": y0 * f - 12, "w": (x1 - x0 + 1) * f + 24, "h": (y1 - y0 + 1) * f + 24,
+    return {"x": x0 * f - 12, "y": y0 * f - 12, "w": (x1 - x0 + 1) * f + 24, "h": (y1 - y0 + 1) * f + 24, "cabeza_tinta": cabeza,
             "_cerca": lambda X, Y: cerca[min(h - 1, Y // paso) * w + min(w - 1, X // paso)] or cerca[min(h - 1, Y // paso + 1) * w + min(w - 1, X // paso)]}
 
 
@@ -196,13 +202,22 @@ def tercio(b, otro):
 
 def modo_mp4(mp4, decl, script=None):
     fails, alertas, medidas = [], [], []
-    fmt = decl.get("formato")
-    if fmt not in ("stick", "insideOut", "mapa"):
+    ALIAS = {"mapa": "mapShorts", "map-shorts": "mapShorts", "paper-atlas": "paperAtlas", "inside-out": "insideOut", "stick-story": "stick"}
+    PROT = {"stick": ["persona", "animal", "objeto"], "insideOut": ["persona", "animal", "cuerpo", "objeto"],
+            "paperAtlas": ["mapa", "objeto", "animal", "persona"], "mapShorts": ["mapa"]}
+    fmt = ALIAS.get(decl.get("formato"), decl.get("formato"))
+    if fmt not in PROT:
         return {"modo": "mp4", "veredicto": "FAIL", "fails": [f"formato «{fmt}» fuera del contrato"], "alertas": [], "medidas": []}
     lineas = (script or {}).get("lines") or []
     zona = (decl.get("subtitulo") or {}).get("zona", "top")
     vacios = total = 0
     for e in decl.get("escenas") or []:
+        pr = e.get("protagonista") or ("persona" if fmt in ("stick", "insideOut") else "mapa")
+        if pr not in PROT[fmt]:
+            fails.append(f"escena {e['id']}: protagonista «{pr}» no es del formato {fmt}")
+        e = {**e, "heroe": pr == "persona" and fmt in ("stick", "insideOut")}
+        if pr not in ("persona", "mapa"):
+            alertas.append(f"escena {e['id']}: protagonista {pr}: su pieza de catálogo solo se verifica con registro")
         caja = e.get("heroeCaja")
         if not caja:
             for ln in lineas:
@@ -214,19 +229,24 @@ def modo_mp4(mp4, decl, script=None):
             c = caja
             if not c and fmt == "stick" and e.get("heroe", True):
                 c = detectar_palito(b); m["caja_detectada"] = bool(c)
-            if c and fmt != "mapa" and e.get("heroe", True):
+            if c and e.get("heroe", True):
                 m.update(analizar_caja(b, c, fmt))
+                if "cabeza_tinta" in c:
+                    m["cabeza_tinta"] = c["cabeza_tinta"]
             m["mundo"] = mundo(b, zona); m["tercio_detalle"], m["tercio_mov"] = tercio(b, o)
             medidas.append(m); total += 1
             if m["tercio_detalle"] < U["tercio_detalle_min"] and m["tercio_mov"] < U["tercio_mov_min"]:
                 vacios += 1
-        if fmt != "mapa" and e.get("heroe", True):
+        if e.get("heroe", True):
             ms = [m for m in medidas if m["escena"] == e["id"] and "ajeno" in m]
             if not ms:
                 fails.append(f"escena {e['id']}: no se encontró al héroe (ni caja declarada ni palito de tinta detectable): fail-closed")
             elif fmt == "stick":
                 aj, pi, rx = max(m["ajeno"] for m in ms), max(m["piel"] for m in ms), max(m["rayosX"] for m in ms)
                 bl = max(m["blanco"] for m in ms); seps = [m["separacion"] for m in ms if m.get("separacion") is not None]
+                cab = [m["cabeza_tinta"] for m in ms if "cabeza_tinta" in m]
+                if cab and sorted(cab)[len(cab) // 2] < U["stick_cabeza_min"]:
+                    fails.append(f"escena {e['id']}: la figura no tiene la cabeza de tinta del canal (llenado {sorted(cab)[len(cab) // 2]:.2f} < {U['stick_cabeza_min']}): persona ilustrada o cabeza blanca")
                 if bl > U["stick_blanco_max"]:
                     fails.append(f"escena {e['id']}: {bl * 100:.0f} % de la figura es blanca: cabeza blanca, no es el Stick del canal (cabeza de tinta)")
                 if seps and min(seps) < U["stick_separacion_min"]:
@@ -249,7 +269,9 @@ def modo_mp4(mp4, decl, script=None):
             fails.append(f"escena {e['id']}: declarada clara y mide {med}")
         if e.get("mundo") == "oscuro" and med > U["oscuro_max"]:
             fails.append(f"escena {e['id']}: declarada oscura y mide {med}")
-        if e.get("mundo") not in ("claro", "oscuro"):
+        if e.get("mundo") == "libre":
+            alertas.append(f"escena {e['id']}: mundo «libre» (video sin escenas declaradas): claro/oscuro no verificado")
+        elif e.get("mundo") not in ("claro", "oscuro"):
             fails.append(f"escena {e['id']}: mundo sin declarar (claro/oscuro)")
     if total and vacios / total > U["tercio_vacio_max"]:
         fails.append(f"tercio inferior vacío en {vacios}/{total} muestras")

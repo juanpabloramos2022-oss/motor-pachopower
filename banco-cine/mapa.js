@@ -98,9 +98,9 @@ function draw(t, etiquetas = true) {
 }
 const ts = []; for (let k = 0; k < Math.round(DUR * 60); k++) ts.push(k / 60);
 window.OP = { ready: true, duration: () => DUR, draw: (t) => draw(t), frame: (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); },
-  decl: () => ({ video: 'mapa-' + V, formato: 'mapa', subtitulo: { estilo: 'mapa' }, frame0: {},
-    escenas: [{ id: 'S1', t0: 0, t1: 1.2, mundo: 'oscuro', heroe: false }, { id: 'S2', t0: 1.2, t1: 3.0, mundo: 'transicion', heroe: false },
-      { id: 'S3', t0: 3.0, t1: 14.2, mundo: 'claro', heroe: false }, { id: 'S4', t0: 14.2, t1: DUR, mundo: 'transicion', heroe: false }] }) };
+  decl: () => ({ video: 'mapa-' + V, formato: 'mapShorts', subtitulo: { estilo: 'mapa' }, frame0: {},
+    escenas: [{ id: 'S1', t0: 0, t1: 1.2, mundo: 'oscuro', protagonista: 'mapa' }, { id: 'S2', t0: 1.2, t1: 3.0, mundo: 'transicion', protagonista: 'mapa' },
+      { id: 'S3', t0: 3.0, t1: 14.2, mundo: 'claro', protagonista: 'mapa' }, { id: 'S4', t0: 14.2, t1: DUR, mundo: 'transicion', protagonista: 'mapa' }] }) };
 instrumentarOP(window.OP, (t) => draw(t), cv);
 window.BENCH = {
   draw: (t) => draw(t),

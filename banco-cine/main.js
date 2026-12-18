@@ -160,7 +160,7 @@ function ampDe(vals) { return vals; }
     OP.duration = () => T.dur; OP.draw = draw;
     // identidad (tanda 4): declaración del video y registro para kit-visual/check-identidad.mjs
     OP.decl = () => ({ video: 'banco-cine-' + PERFIL, formato: PERFIL, subtitulo: { estilo: 'versus' }, frame0: { gancho: SCRIPT.lines[0].text, clave: '100.000' },
-      escenas: [{ id: 'S1', t0: 0, t1: T.dur, formato: PERFIL, piel: PERFIL, mundo: 'claro', heroe: true, heroeCaja: { x: HX - 200, y: HY - 760, w: 400, h: 780 } }] });
+      escenas: [{ id: 'S1', t0: 0, t1: T.dur, formato: PERFIL, piel: PERFIL, mundo: 'claro', protagonista: 'persona', heroeCaja: { x: HX - 200, y: HY - 760, w: 400, h: 780 } }] });
     instrumentarOP(OP, (t) => draw(t), cv);
     OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
     // guion para la puerta de entrega: texto verbatim + tiempos + cajas protegidas (check-captions.mjs)

@@ -2,6 +2,17 @@
 
 Mejoras del motor de «Ahora ya lo sabes» (Canvas 2D puro, determinista, sin GPU, $0). Nada de este repo publica ni sube nada.
 
+## Tanda 4 · identidad visual (2026-12-18), leer `PLAN-TANDA4-IDENTIDAD.md`
+
+Contrato de identidad por formato y protagonista (`kit-visual/identidad.js`), veto en la puerta (`kit-visual/check-identidad.mjs` modo registro,
+`kit-visual/check-identidad.py` modo MP4), Stick del canal = `person()` de `kit-visual/kit-stick.js` (producción, byte a byte).
+```bash
+SERVE_MODULE=banco-cine/serve.mjs node kit-visual/check-identidad.mjs --page="casos.html?caso=v2b"   # modo registro
+python3 -I kit-visual/check-identidad.py --mp4 video.mp4 --decl tests/datos/video3-real.decl.json      # modo MP4
+IDENTIDAD_REALES=<carpeta con video-01/02-liviano.mp4> IDENTIDAD_VIDEO3=<video-03-liviano.mp4> node --test tests/*.test.mjs
+sh armar-entrega.sh tanda4
+```
+
 ## Tanda 3 · seis frentes (2026-12-18), leer primero `PLAN-TANDA3-MEJORAS.md`
 
 | carpeta | qué hay |

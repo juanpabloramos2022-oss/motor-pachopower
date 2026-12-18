@@ -48,7 +48,7 @@ function subtitulo(t) {
   const width = (ws) => ws.reduce((a, w) => a + w.w, 0) + sp * (ws.length - 1);
   let lines = [c.words];
   if (width(c.words) > 800 && c.words.length > 1) { let best = null; for (let i = 1; i < c.words.length; i++) { const a = c.words.slice(0, i), b = c.words.slice(i), m = Math.max(width(a), width(b)); if (!best || m < best.m) best = { m, l: [a, b] }; } lines = best.l; }
-  const fit = Math.min(1, 800 / Math.max(...lines.map(width))), sc = (lt < 0.2 ? lerp(0.65, 1, eob(seg(lt, 0, 0.2))) : 1) * fit;
+  const fit = Math.min(1, 800 / Math.max(...lines.map(width))), sc = (lt < 0.2 && c.s > 0 ? lerp(0.65, 1, eob(seg(lt, 0, 0.2))) : 1) * fit;   // c.s = 0: gancho del frame 0 a tamaño completo (Pablo, 18-dic)
   g.translate(470, cy); g.scale(sc, sc);
   const lh = size, y0 = -(lines.length - 1) * lh / 2;
   if (est === 'ronald-caja') { const bw = Math.max(...lines.map(width)) + 72, bh = lines.length * lh + 44; g.save(); g.fillStyle = 'rgba(10,14,24,0.62)'; g.beginPath(); g.roundRect(-bw / 2, -bh / 2, bw, bh, 42); g.fill(); g.restore(); }
@@ -179,7 +179,7 @@ function draw(t) {
   subtitulo(t);
 }
 
-const ESCENAS = ESC.map(([t0, t1], i) => ({ id: `S${i + 1}`, t0, t1, formato: C0.formato, piel: C0.formato, mundo: C0.mundo, heroe: true,
+const ESCENAS = ESC.map(([t0, t1], i) => ({ id: `S${i + 1}`, t0, t1, formato: C0.formato, piel: C0.formato, mundo: C0.mundo, protagonista: 'persona',
   heroeCaja: CASO === 'v1' || CASO === 'v2' ? { x: 100, y: 780, w: 400, h: 800 } : { x: 40, y: 560, w: 420, h: 640 } }));
 window.OP = { ready: true, duration: () => DUR, draw: (t) => draw(t), frame: (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); },
   decl: () => ({ video: CASO, formato: C0.formato, subtitulo: { estilo: C0.estilo, zona: C0.zona || 'bottom' }, frame0: { gancho: C0.lineas[0][0], clave: C0.clave }, escenas: ESCENAS }) };
