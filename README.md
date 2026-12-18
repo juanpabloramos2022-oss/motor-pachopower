@@ -2,7 +2,7 @@
 
 Mejoras del motor de «Ahora ya lo sabes» (Canvas 2D puro, determinista, sin GPU, $0). Nada de este repo publica ni sube nada.
 
-## Tanda 2 · motion (2026-12-18), leer primero `PLAN-MOTION-PACHOPOWER.md`
+## Tanda 2 · motion (2026-12-18), leer primero `PLAN-MOTION-PACHOPOWER.md` y luego `INTEGRACION.md`
 
 | carpeta | qué hay |
 |---|---|
