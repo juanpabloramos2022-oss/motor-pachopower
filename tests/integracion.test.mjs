@@ -97,11 +97,12 @@ test('ADOPCIÓN por capas: respeta dependencias, copia con md5 y respaldo, detec
   fs.rmSync(d, { recursive: true, force: true });
 });
 
-test('INTEGRAR en Muse: por defecto solo las capas con OK de adopción (0,1,2,3,4,6), en orden, verificando byte a byte', () => {
+test('INTEGRAR en Muse: por defecto TODAS las capas con OK de adopción (catálogo completo), en orden, verificando byte a byte', () => {
   const d = tmp(), r = spawnSync('node', [path.join(RAIZ, 'catalogo', 'adoptar.mjs'), 'integrar', d, '--aplicar', '--sin-pruebas'], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /capas 0 → 1 → 2 → 3 → 4 → 6/); assert.match(r.stdout, /requisitos OK/); assert.match(r.stdout, /sello OK/);
-  const man = JSON.parse(fs.readFileSync(path.join(d, 'catalogo-adoptado.json'), 'utf8')); assert.deepEqual(Object.keys(man.capas).sort(), ['0', '1', '2', '3', '4', '6']);
-  assert.ok(!fs.existsSync(path.join(d, 'src', 'core', 'historia.js')), 'historia (capa 5) espera su OK de adopción');
+  assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /capas 0 → 1 → 2 → 3 → 4 → 5 → 7 → 6/); assert.match(r.stdout, /requisitos OK/); assert.match(r.stdout, /sello OK/);
+  const man = JSON.parse(fs.readFileSync(path.join(d, 'catalogo-adoptado.json'), 'utf8')); assert.deepEqual(Object.keys(man.capas).sort(), ['0', '1', '2', '3', '4', '5', '6', '7']);
+  for (const f of ['historia.js', 'receta-especie.js', 'objetos.js', 'actuacion.js', 'espacio.js']) assert.ok(fs.existsSync(path.join(d, 'src', 'core', f)), f);
+  assert.ok(Object.values(man.capas).every((c) => c.okAdopcion), 'cada capa adoptada lleva su OK de adopción');
   fs.rmSync(d, { recursive: true, force: true });
 });
 

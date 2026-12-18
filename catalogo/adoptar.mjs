@@ -3,7 +3,7 @@
 //   node catalogo/adoptar.mjs copiar <capa> <destino>      SIMULA: qué archivo va a dónde y con qué md5 (no escribe)
 //   node catalogo/adoptar.mjs copiar <capa> <destino> --aplicar   copia y escribe <destino>/catalogo-adoptado.json
 //   node catalogo/adoptar.mjs verificar <destino>          ¿lo que hay en producción es byte a byte lo adoptado? (exit 1 si no)
-//   node catalogo/adoptar.mjs integrar <destino> [--aplicar] [--capas=0,1,2,3,4,6]
+//   node catalogo/adoptar.mjs integrar <destino> [--aplicar] [--capas=…]   (por defecto: todas las capas con OK de adopción, en orden)
 //        INTEGRACIÓN PROBADA POR CAPAS (lo que se corre en Muse): requisitos → sello del paquete → por cada capa, en orden:
 //        corre SUS pruebas en esta máquina (CPU incluida) → si pasan, la copia (con respaldo de lo que pisa) → verifica md5.
 //        Si una capa falla, se detiene ahí y producción queda como estaba en esa capa. Sin --aplicar solo prueba y simula.
@@ -24,8 +24,8 @@ export const CAPAS = [
   { capa: 2, nombre: 'espacio + casco burbuja (solo espacio)', okAdopcion: 'Pablo 2026-12-18', entradas: ['kit-visual/espacio.js', 'kit-visual/accesorios.js'], prueba: 'tests/espacio.test.mjs' },
   { capa: 3, nombre: 'cuerpo (órganos, lupa)', okAdopcion: 'Pablo 2026-12-18', entradas: ['kit-visual/cuerpo.js'], prueba: 'tests/cuerpo.test.mjs' },
   { capa: 4, nombre: 'animales de la serie', okAdopcion: 'Pablo 2026-12-18', entradas: ['kit-visual/animales.js'], prueba: 'tests/animales.test.mjs' },
-  { capa: 5, nombre: 'historia y planeta', okAdopcion: null, entradas: ['kit-visual/historia.js'], prueba: 'tests/historia.test.mjs', nota: 'piezas aprobadas (fase 5); para adoptarla en producción falta el OK de adopción de Pablo: --capas=…,5' },
-  { capa: 7, nombre: 'pedidos del plan y receta de especies (ornitorrinco, rana, medusa, huevo, reloj de arena, hielo, arcoíris, río)', entradas: ['kit-visual/receta-especie.js', 'kit-visual/objetos.js'], prueba: 'tests/historia.test.mjs', okAdopcion: null, nota: 'piezas aprobadas (fase 5); adopción con el OK de Pablo: --capas=…,7' },
+  { capa: 5, nombre: 'historia y planeta', okAdopcion: 'Pablo 2026-12-18', entradas: ['kit-visual/historia.js'], prueba: 'tests/historia.test.mjs' },
+  { capa: 7, nombre: 'pedidos del plan y receta de especies (ornitorrinco, rana, medusa, huevo, reloj de arena, hielo, arcoíris, río)', entradas: ['kit-visual/receta-especie.js', 'kit-visual/objetos.js'], prueba: 'tests/historia.test.mjs', okAdopcion: 'Pablo 2026-12-18' },
   { capa: 6, nombre: 'director de actuación (mueve las 8 emociones aprobadas)', okAdopcion: 'Pablo 2026-12-18', entradas: ['kit-visual/actuacion.js'], prueba: 'tests/catalogo.test.mjs',
     nota: 'OK de adopción de Pablo (18-dic): el director mueve las 8 emociones aprobadas' },
 ];
@@ -94,7 +94,7 @@ async function requisitos() {
 }
 /** INTEGRACIÓN PROBADA POR CAPAS: prueba cada capa en ESTA máquina y solo si pasa la copia; se detiene en la primera que falle */
 export async function integrar(plan, dest, aplicar) {
-  if (!dest) { console.error('uso: integrar <destino-del-motor> [--aplicar] [--capas=0,1,2,3,4,6]'); return 2; }
+  if (!dest) { console.error('uso: integrar <destino-del-motor> [--aplicar] [--capas=…]'); return 2; }
   const pedidas = (process.argv.find((a) => a.startsWith('--capas=')) || '').slice(8), sinPruebas = process.argv.includes('--sin-pruebas');
   const orden = pedidas ? pedidas.split(',').map(Number) : plan.filter((c) => c.okAdopcion).map((c) => c.capa);
   console.log(`INTEGRACIÓN en ${dest} · capas ${orden.join(' → ')} · ${aplicar ? 'APLICANDO' : 'simulación (sin --aplicar no se copia nada)'}`);

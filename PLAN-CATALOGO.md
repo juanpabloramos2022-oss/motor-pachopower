@@ -1,7 +1,8 @@
 # Catálogo — plan y entregas por fase (2026-12-18)
 
 **Estado: CATÁLOGO CERRADO (18-dic).** Fases 0–5 APROBADAS por Pablo, con las 8 emociones, la receta de especies y los pedidos del plan.
-OK de adopción a producción: capas 0–4 (en ese orden, espacio primero por Perseverance y Curiosity) y capa 6 (director de actuación).
+OK de adopción a producción de TODAS las capas (18-dic): 0–4 (espacio primero por Perseverance y Curiosity), 5 historia y planeta,
+7 receta de especies y pedidos del plan, y 6 director de actuación. **Catálogo cerrado y aprobado completo.**
 El paquete final se integra en Muse **probado por capas** (ver «Cierre: integración en Muse»).
 
 Pedido de Pablo: que el motor encaje distintas escenas y ampliar el catálogo, cubriendo **todos los estilos y tipos de protagonista**
@@ -358,7 +359,7 @@ una capa exige antes las capas de las que depende por imports):
 - **Capa 0** núcleo y puerta (identidad, zonas, `captions.js` con el arreglo del frame 0 aprobado) — no cambia ningún video por sí sola.
 - **Capa 1** rig de acciones, secundarios, fondos base, fallback (lib.js y kit-stick.js son byte a byte los de producción).
 - **Capa 2** espacio + casco (lista: Perseverance 19-dic, Curiosity 23-dic). **Capa 3** cuerpo. **Capa 4** animales.
-- **Capa 5** historia y planeta y **capa 7** receta y pedidos: piezas aprobadas; su adopción espera el OK de adopción de Pablo.
+- **Capa 5** historia y planeta y **capa 7** receta y pedidos: OK de adopción de Pablo (18-dic, al cierre).
 - **Capa 6** director de actuación: OK de adopción de Pablo (18-dic).
 `copiar <capa> <producción>` simula; con `--aplicar` copia a `src/core/` y deja el manifiesto con md5.
 
@@ -396,14 +397,13 @@ una capa exige antes las capas de las que depende por imports):
 2. Descomprimir el ZIP en una carpeta aparte (por ejemplo `~/catalogo-final`), **no** encima del motor.
 3. Ensayo sin tocar nada (corre las pruebas de cada capa en Muse y muestra qué copiaría):
    `node catalogo/adoptar.mjs integrar <carpeta-del-motor>`
-4. Integración real, capa por capa en orden 0 → 1 → 2 → 3 → 4 → 6:
+4. Integración real, capa por capa en orden 0 → 1 → 2 → 3 → 4 → 5 → 7 → 6 (todas con OK de adopción):
    `node catalogo/adoptar.mjs integrar <carpeta-del-motor> --aplicar`
    - antes de copiar una capa corre SUS pruebas en Muse (identidad, contrato, puerta, CPU relativa a la patada aprobada, MD5);
    - si pasan, la copia a `<motor>/src/core/`, guarda respaldo de lo que pisa y deja `catalogo-adoptado.json` con md5 y OK de adopción;
    - verifica byte a byte que producción = lo probado;
    - si una capa falla, se detiene ahí: esa capa no se copia y las anteriores quedan adoptadas y verificadas.
-5. Cuando Pablo dé el OK de adopción de historia y planeta (capa 5) y de receta y pedidos (capa 7):
-   `node catalogo/adoptar.mjs integrar <carpeta-del-motor> --aplicar --capas=5,7`
+5. Si hace falta repetir solo algunas capas (por ejemplo tras un `deshacer`): `--capas=…` con la lista, en orden.
 6. Día a día: `node catalogo/adoptar.mjs verificar <carpeta-del-motor>` (¿alguien tocó algo?) y
    `python3 -I catalogo/cobertura.py --plan <carpeta de guiones>` (pedidos de los próximos videos).
 7. Vuelta atrás sin git: `node catalogo/adoptar.mjs deshacer <capa> <carpeta-del-motor>` devuelve los archivos que esa capa pisó.
@@ -433,3 +433,9 @@ una capa exige antes las capas de las que depende por imports):
 - Piloto corazón (Inside Out): 7 cubiertas; 1 hueco, la «bandeja» (no es de ninguna fase): sale con fallback bonito o se pide con contrato.
 - Rata topo (Inside Out): 5 cubiertas; 1 parcial, el «medidor», que existe solo en Stick (adaptarlo a Inside Out es un pedido con contrato).
 - Plantilla rover en Marte: cubierta. Plan de la serie, episodios 2–7 (21 al 31-dic): **sin pedidos pendientes**.
+
+
+## Adopción completa (18-dic, último OK de Pablo)
+Pablo dio el OK de adopción de las capas 5 (historia y planeta) y 7 (receta de especies y pedidos del plan). Con eso **todas** las capas
+tienen OK de adopción y `integrar --aplicar`, sin más opciones, adopta el catálogo completo en orden 0 → 1 → 2 → 3 → 4 → 5 → 7 → 6,
+probando cada capa en Muse antes de copiarla. Ensayo final desde el ZIP extraído: ver el informe de esta entrega.

@@ -2,7 +2,7 @@
 
 Mejoras del motor de «Ahora ya lo sabes» (Canvas 2D puro, determinista, sin GPU, $0). Nada de este repo publica ni sube nada.
 
-## Catálogo · CERRADO: fases 0–5 aprobadas, integración en Muse probada por capas (2026-12-18), leer `PLAN-CATALOGO.md` y `catalogo/LEEME.md`
+## Catálogo · CERRADO y aprobado completo; todas las capas con OK de adopción; integración en Muse probada por capas (2026-12-18), leer `PLAN-CATALOGO.md` y `catalogo/LEEME.md`
 
 Registro de piezas con contrato ejecutable, cobertura anti-hueco por guion y rig único de acciones (misma pose en Stick e Inside Out).
 ```bash
@@ -16,7 +16,7 @@ node banco-cine/catalogo.mjs video "escena=pulpo&piel=insideOut" out.mp4        
 node banco-cine/catalogo.mjs video "escena=dromon&piel=stick" out.mp4        # fase 5 (también escena=pompeya)
 python3 -I catalogo/cobertura.py --plan tests/datos/cobertura/plan --hoy=2026-12-18   # pedidos de los próximos videos
 node catalogo/adoptar.mjs plan                                        # adopción por capas
-node catalogo/adoptar.mjs integrar <motor> --aplicar                  # en Muse: prueba cada capa y la copia (0→1→2→3→4→6)
+node catalogo/adoptar.mjs integrar <motor> --aplicar                  # en Muse: prueba cada capa y la copia (0→1→2→3→4→5→7→6)
 node catalogo/catalogo.mjs verificar                                  # lo aprobado no cambió
 sh armar-entrega.sh catalogo-final
 ```

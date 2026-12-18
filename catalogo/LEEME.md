@@ -1,7 +1,8 @@
 # Catálogo de piezas — LEEME por familia
 
 **Catálogo cerrado (18-dic):** fases 0–5 **aprobadas**, con las 8 emociones, la receta de especies y los pedidos del plan.
-OK de adopción: capas 0–4 y 6. Integración en Muse probada por capas: PLAN-CATALOGO.md, «Cierre». Nada nuevo entra sin el OK de Pablo a su hoja.
+OK de adopción de TODAS las capas (0–7). Integración en Muse probada por capas: `node catalogo/adoptar.mjs integrar <motor> --aplicar`
+(PLAN-CATALOGO.md, «Cierre»). Nada nuevo entra sin el OK de Pablo a su hoja.
 
 ## Cómo se usa
 
