@@ -17,9 +17,9 @@ const ANIMALES = ['animal.ajolote', 'animal.raton', 'animal.rata-topo', 'animal.
 const OTRAS = ['efecto.flechas', 'prop.camara-lab', 'fondo.agua', 'fondo.laboratorio', 'fondo.campo', 'planeta.madriguera', 'planeta.nieve'];
 const P = (id) => CATALOGO.piezas.find((p) => p.id === id);
 
-test('registro: las 17 piezas de animales están en SOMBRA (esperan a Pablo), en las dos pieles, con muestra, escena, test y medidor', async () => {
+test('registro: las 17 piezas de animales están APROBADAS (Pablo, 18-dic), en las dos pieles, con muestra, escena, test y medidor', async () => {
   for (const id of [...ANIMALES, ...OTRAS]) {
-    const p = P(id); assert.ok(p, `falta ${id}`); assert.equal(p.estado, 'sombra', id); assert.deepEqual(p.pieles, ['stick', 'insideOut'], id); assert.ok(p.cpu && p.escena, id);
+    const p = P(id); assert.ok(p, `falta ${id}`); assert.equal(p.estado, 'aprobada', id); assert.deepEqual(p.pieles, ['stick', 'insideOut'], id); assert.ok(p.cpu && p.escena, id);
     const r = await contrato(p); assert.equal(r.d, true, `${id}: ${r.notas}`); assert.notEqual(r.b, false, `${id}: sin muestra`); assert.equal(r.c, true, `${id}: sin test`);
   }
 });
@@ -64,9 +64,9 @@ test('determinista: la hoja de ANIMALES da el mismo MD5 en dos renders (Stick e 
   }
 });
 
-test('anti-hueco: el episodio 1 de la serie (rata topo) queda SIN huecos — solo falta el OK de Pablo a la hoja de animales', () => {
+test('anti-hueco: el episodio 1 de la serie (rata topo) queda SIN huecos (animales aprobados)', () => {
   const r = JSON.parse(spawnSync('python3', ['-I', path.join(RAIZ, 'catalogo', 'cobertura.py'), path.join(RAIZ, 'tests', 'datos', 'cobertura', 'rata-topo.escenas.json'), '--json'], { encoding: 'utf8' }).stdout);
   const items = r.escenas.flatMap((e) => e.items);
   assert.equal(items.filter((i) => i.estado === 'hueco').length, 0, JSON.stringify(items.filter((i) => i.estado === 'hueco')));
-  assert.equal(r.veredicto, 'PARCIAL');
+  assert.notEqual(r.veredicto, 'HUECO');
 });

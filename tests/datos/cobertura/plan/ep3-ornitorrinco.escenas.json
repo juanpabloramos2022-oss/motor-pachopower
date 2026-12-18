@@ -1,0 +1,51 @@
+{
+ "guion": "ep3-ornitorrinco (reproducción)",
+ "fecha": "2026-12-23",
+ "formato": "stick",
+ "mundo": "animales",
+ "fuente": "necesidades PREVISTAS desde el plan de la serie (series/plan-animales-que-rompen-una-regla.json); se reemplazan por las del guion cuando se escriba",
+ "escenas": [
+  {
+   "id": "S1",
+   "lineas": [
+    1
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "ornitorrinco"
+   },
+   "fondo": "río"
+  },
+  {
+   "id": "S2",
+   "lineas": [
+    2
+   ],
+   "protagonista": {
+    "tipo": "persona"
+   },
+   "fondo": "noche",
+   "props": [
+    "huevo"
+   ],
+   "efectos": [
+    "lupa"
+   ],
+   "accion": "señalar"
+  },
+  {
+   "id": "S3",
+   "lineas": [
+    3
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "ornitorrinco"
+   },
+   "fondo": "río",
+   "efectos": [
+    "destello"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,12 @@
 // catalogo.mjs — LECTOR del catálogo + CONTRATO DE PIEZA ejecutable (fase 0). Sin npm (Node 22+).
 //   node catalogo/catalogo.mjs lista [familia|estilo]          piezas registradas
 //   node catalogo/catalogo.mjs contrato [id] [--identidad] [--cpu]   verifica el contrato; exit 1 si una pieza «aprobada» lo rompe
+// VERSIONES Y VUELTA ATRÁS (integración):
+//   node catalogo/catalogo.mjs lock                 sella lo aprobado: md5 de cada módulo con piezas aprobadas + commit → aprobado.lock.json
+//   node catalogo/catalogo.mjs verificar            ¿algún módulo con piezas aprobadas cambió sin nuevo OK? (exit 1 y cómo volver)
+//   node catalogo/catalogo.mjs retirar <id> --motivo="…"   saca una pieza que rompió un video: la cobertura la da por hueco → fallback
+//   node catalogo/catalogo.mjs reponer <id>         la devuelve a su estado anterior
+//   node catalogo/catalogo.mjs restaurar <modulo>   trae el módulo tal como se aprobó (git, commit del lock)
 // CONTRATO (pieza sin contrato = no existe para producción):
 //   (a) identidad: su escena de muestra pasa check-identidad (Stick tinta person() / Inside Out piel fija), con
 //       (e) veto de subtítulo (firma) y tercio inferior incluidos — con --identidad, abre Chromium (CDP, sin npm)
@@ -11,7 +17,7 @@
 //       protagonista; su mediana por cuadro no puede pasar de PRESUPUESTO × la mediana de la patada Inside Out aprobada
 //       medida en la MISMA corrida (relativo: vale igual en esta máquina y en la VM)
 // Lo heredado de producción sin muestra/test propio queda «heredado» (usable, con deuda de contrato a saldar).
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CATALOGO = JSON.parse(fs.readFileSync(path.join(RAIZ, 'catalogo', 'catalogo.json'), 'utf8'));
@@ -19,7 +25,7 @@ const CAMPOS = ['id', 'familia', 'mundo', 'estilos', 'modulo', 'funcion', 'estad
 const ESTILOS = ['stick', 'insideOut', 'paperAtlas', 'mapShorts'];
 const SIN_IDENTIDAD = new Set(['motor', 'transiciones']);
 /** (f) presupuesto de CPU por cuadro, relativo a la patada Inside Out aprobada (≈ 17 ms a 1080×1920 en esta máquina) */
-export const PRESUPUESTO = { pieza: 0.30, fondo: 0.30, escena: 1.2, primerCuadroMs: 120 };
+export const PRESUPUESTO = { pieza: 0.30, fondo: 0.30, escena: 1.2, peorCaso: 1.5, primerCuadroMs: 120 };   // peorCaso: escena=estres (todo junto: fondo pesado + héroe + animal + lupa + efectos + subtítulos)
 export const REFERENCIA_CPU = 'escena=patada&piel=insideOut';   // no dibujan personajes ni mundo: su contrato es test + muestra + registro
 
 export const pieza = (id) => CATALOGO.piezas.find((p) => p.id === id) || null;
@@ -75,6 +81,33 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const ps = arg ? CATALOGO.piezas.filter((p) => p.familia === arg || p.estilos.includes(arg)) : CATALOGO.piezas;
     for (const p of ps) console.log(`${p.estado.padEnd(9)} ${p.familia.padEnd(12)} ${p.id.padEnd(34)} ${p.estilos.join(',')}`);
     console.log(`${ps.length} piezas`);
+  } else if (cmd === 'lock') {
+    const { planCapas } = await import(pathToFileURL(path.join(RAIZ, 'catalogo', 'adoptar.mjs')).href);
+    const md5 = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(RAIZ, f))).digest('hex');
+    const mods = [...new Set(planCapas().filter((c) => c.lista).flatMap((c) => c.archivos.map((x) => x.f)))].sort();
+    let commit = 'sin-git'; try { commit = execSync('git rev-parse HEAD', { cwd: RAIZ, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch {}
+    const lock = { fecha: new Date().toISOString().slice(0, 10), commit, catalogo: CATALOGO.version, modulos: Object.fromEntries(mods.map((f) => [f, md5(f)])),
+      piezas: Object.fromEntries(CATALOGO.piezas.filter((p) => p.estado === 'aprobada').map((p) => [p.id, { version: p.version || 1, modulo: p.modulo }])) };
+    fs.writeFileSync(path.join(RAIZ, 'catalogo', 'aprobado.lock.json'), JSON.stringify(lock, null, 1) + '\n'); console.log(`lock: ${mods.length} módulos, ${Object.keys(lock.piezas).length} piezas aprobadas, commit ${commit.slice(0, 10)}`);
+  } else if (cmd === 'verificar') {
+    const lock = JSON.parse(fs.readFileSync(path.join(RAIZ, 'catalogo', 'aprobado.lock.json'), 'utf8')); let mal = 0;
+    for (const [f, h] of Object.entries(lock.modulos)) {
+      const actual = fs.existsSync(path.join(RAIZ, f)) ? crypto.createHash('md5').update(fs.readFileSync(path.join(RAIZ, f))).digest('hex') : null;
+      if (actual === h) continue; mal++;
+      const afectadas = Object.entries(lock.piezas).filter(([, p]) => p.modulo === f).map(([id]) => id);
+      console.log(`CAMBIÓ SIN OK: ${f}${afectadas.length ? ` (piezas aprobadas: ${afectadas.slice(0, 6).join(', ')}${afectadas.length > 6 ? '…' : ''})` : ''} → hoja nueva para Pablo, o vuelta atrás: node catalogo/catalogo.mjs restaurar ${f}`);
+    }
+    for (const [id, p] of Object.entries(lock.piezas)) { const q = pieza(id); if (!q) { mal++; console.log(`FALTA en el registro: ${id}`); } else if (q.estado === 'retirada') console.log(`RETIRADA: ${id} (${q.retirada?.motivo || ''}) → la cobertura usa fallback`); }
+    console.log(mal ? `FAIL: ${mal} diferencias con lo aprobado (lock ${lock.fecha}, commit ${lock.commit.slice(0, 10)})` : `OK: todo lo aprobado está byte a byte como se aprobó (lock ${lock.fecha})`); process.exit(mal ? 1 : 0);
+  } else if (cmd === 'retirar' || cmd === 'reponer') {
+    const p = pieza(arg); if (!p) { console.error(`no existe ${arg}`); process.exit(2); }
+    if (cmd === 'retirar') { const motivo = (process.argv.find((a) => a.startsWith('--motivo=')) || '').slice(9) || 'rompió un video'; p.retirada = { fecha: new Date().toISOString().slice(0, 10), motivo, estadoPrevio: p.estado }; p.estado = 'retirada'; }
+    else { if (p.estado !== 'retirada') { console.error(`${arg} no está retirada`); process.exit(2); } p.estado = p.retirada.estadoPrevio; delete p.retirada; }
+    fs.writeFileSync(path.join(RAIZ, 'catalogo', 'catalogo.json'), JSON.stringify(CATALOGO, null, 1)); console.log(`${arg}: ${p.estado}`);
+  } else if (cmd === 'restaurar') {
+    const lock = JSON.parse(fs.readFileSync(path.join(RAIZ, 'catalogo', 'aprobado.lock.json'), 'utf8'));
+    if (!lock.modulos[arg]) { console.error(`${arg} no está en el lock`); process.exit(2); }
+    const txt = execSync(`git show ${lock.commit}:${arg}`, { cwd: RAIZ }); fs.writeFileSync(path.join(RAIZ, arg), txt); console.log(`${arg} restaurado desde ${lock.commit.slice(0, 10)}`);
   } else if (cmd === 'contrato') {
     let correr = null;
     if (conId) { process.env.SERVE_MODULE ||= path.join(RAIZ, 'banco-cine', 'serve.mjs'); ({ correr } = await import(pathToFileURL(path.join(RAIZ, 'kit-visual', 'check-identidad.mjs')).href)); }

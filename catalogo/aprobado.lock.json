@@ -1,0 +1,524 @@
+{
+ "fecha": "2026-12-18",
+ "commit": "22a67628600df7ba1e4169bf107ceaac1965add5",
+ "catalogo": "catalogo-v6-2026-12-18",
+ "modulos": {
+  "kit-visual/accesorios.js": "29ce0815a0ba49a473ca87b4068c8aeb",
+  "kit-visual/acciones.js": "eaf5e111a09162ca57b2f4ef68508950",
+  "kit-visual/animales.js": "b67fb53a0d8add8214690903091c078f",
+  "kit-visual/caption-zone.js": "2ecae330ebdaae460c5e5399135248e0",
+  "kit-visual/captions.js": "a3de15dd01044e5d9d767d4292573d59",
+  "kit-visual/check-identidad.mjs": "a8554825909b8ee64249c247a4ad0c0f",
+  "kit-visual/check-identidad.py": "46b42f76ff254c27dd4c7df80248b2b1",
+  "kit-visual/cuerpo.js": "dd3b366c18d701b2abfca61d4e287640",
+  "kit-visual/espacio.js": "200a863b3d155527b525188cb7aa872a",
+  "kit-visual/fallback.js": "9c37ec1572dc9036f37613e1bc93be9e",
+  "kit-visual/figura.js": "7f11bb9a41caa3726cf34cc05da7e72a",
+  "kit-visual/fondos.js": "10758815759c44beac44fde2a5292e3b",
+  "kit-visual/fx.js": "dbddc33d47eef9926efa045bfd3c4a04",
+  "kit-visual/identidad.js": "a9b61d61b9a5288056a9994ae15854c6",
+  "kit-visual/kit-stick.js": "75e9101032b648fb8e1c1fd37a56661f",
+  "kit-visual/lib.js": "023f122494a37603f2cff4db1781062b",
+  "kit-visual/motion.js": "4dfb3bd363ccf46b795f4afa38c265b2",
+  "kit-visual/zonas-datos.js": "d974388ed82bb4fce0da8e98a9faebd8",
+  "kit-visual/zonas.js": "f5a990523f8abb531d09a4fb43fac165"
+ },
+ "piezas": {
+  "personaje.stick.person": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "personaje.stick.bigHead": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "personaje.stick.director": {
+   "version": 1,
+   "modulo": "kit-visual/figura.js"
+  },
+  "personaje.insideOut.heroe": {
+   "version": 1,
+   "modulo": "kit-visual/figura.js"
+  },
+  "personaje.secundario": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.patear": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.recibir-patada": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.caer-espaldas": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.caer-frente": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.resbalar": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.empujar": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.ser-empujado": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.cargar": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.señalar": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.nadar": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.volar": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.saltar": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.correr": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.sentarse": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.dormir": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.comer": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.beber": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.escribir": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.mirar-telescopio": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "accion.mirar-microscopio": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "emocion.neutro": {
+   "version": 1,
+   "modulo": "kit-visual/actuacion.js"
+  },
+  "emocion.curiosidad": {
+   "version": 1,
+   "modulo": "kit-visual/actuacion.js"
+  },
+  "emocion.duda": {
+   "version": 1,
+   "modulo": "kit-visual/actuacion.js"
+  },
+  "emocion.susto": {
+   "version": 1,
+   "modulo": "kit-visual/actuacion.js"
+  },
+  "emocion.asombro": {
+   "version": 1,
+   "modulo": "kit-visual/actuacion.js"
+  },
+  "emocion.alivio": {
+   "version": 1,
+   "modulo": "kit-visual/actuacion.js"
+  },
+  "emocion.euforia": {
+   "version": 1,
+   "modulo": "kit-visual/actuacion.js"
+  },
+  "emocion.asco": {
+   "version": 1,
+   "modulo": "kit-visual/actuacion.js"
+  },
+  "prop.domestico.phone": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.bottle": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.can": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.flashlight": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.backpack": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.fridge": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.couch": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.lamp": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.door": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.windowPane": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.frameArt": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.plant": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.domestico.counter": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "prop.mano.caja": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "prop.mano.pan": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "prop.mano.taza": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "prop.mano.lapiz": {
+   "version": 1,
+   "modulo": "kit-visual/acciones.js"
+  },
+  "prop.cuerpo.corazon": {
+   "version": 1,
+   "modulo": "kit-visual/figura.js"
+  },
+  "prop.cuerpo.puno": {
+   "version": 1,
+   "modulo": "kit-visual/figura.js"
+  },
+  "fondo.interior.livingRoom": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "fondo.interior.kitchen": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "fondo.interior.hallway": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "fondo.nocheCanal": {
+   "version": 1,
+   "modulo": "kit-visual/fondos.js"
+  },
+  "fondo.interiorIO": {
+   "version": 1,
+   "modulo": "kit-visual/fondos.js"
+  },
+  "fondo.dato": {
+   "version": 1,
+   "modulo": "kit-visual/fondos.js"
+  },
+  "grafico.stepCard": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "grafico.check": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "grafico.cross": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "grafico.counterPill": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "grafico.thought": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "grafico.cinemaBars": {
+   "version": 1,
+   "modulo": "kit-visual/kit-stick.js"
+  },
+  "efecto.glow": {
+   "version": 1,
+   "modulo": "kit-visual/fx.js"
+  },
+  "efecto.contactShadow": {
+   "version": 1,
+   "modulo": "kit-visual/fx.js"
+  },
+  "efecto.grain": {
+   "version": 1,
+   "modulo": "kit-visual/fx.js"
+  },
+  "efecto.vignette": {
+   "version": 1,
+   "modulo": "kit-visual/fx.js"
+  },
+  "efecto.impacto": {
+   "version": 1,
+   "modulo": "kit-visual/skills-motion.js"
+  },
+  "efecto.fallback-bonito": {
+   "version": 1,
+   "modulo": "kit-visual/fallback.js"
+  },
+  "transicion.fade": {
+   "version": 1,
+   "modulo": "kit-visual/fx.js"
+  },
+  "transicion.circle": {
+   "version": 1,
+   "modulo": "kit-visual/fx.js"
+  },
+  "transicion.wipe": {
+   "version": 1,
+   "modulo": "kit-visual/fx.js"
+  },
+  "transicion.zoom": {
+   "version": 1,
+   "modulo": "kit-visual/fx.js"
+  },
+  "motor.caption-zone": {
+   "version": 1,
+   "modulo": "kit-visual/caption-zone.js"
+  },
+  "motor.continuidad": {
+   "version": 1,
+   "modulo": "kit-visual/continuidad.js"
+  },
+  "motor.enfoque": {
+   "version": 1,
+   "modulo": "kit-visual/enfoque.js"
+  },
+  "accesorio.casco-burbuja": {
+   "version": 1,
+   "modulo": "kit-visual/accesorios.js"
+  },
+  "espacio.cohete": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "espacio.rover": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "espacio.telescopio": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "espacio.planeta": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "espacio.sol": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "espacio.agujero-negro": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "espacio.meteorito": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "espacio.galaxia": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "espacio.sonda": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "espacio.destello": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "fondo.espacio": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "fondo.marte": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "fondo.plataforma": {
+   "version": 1,
+   "modulo": "kit-visual/espacio.js"
+  },
+  "cuerpo.cerebro": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.pulmones": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.intestino": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.ojo": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.piel": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.hueso": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.bacteria": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.celula": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.glandula": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.estomago": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.amigdala": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.corazon": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "cuerpo.microscopio": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "efecto.chispas": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "efecto.lupa": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "fondo.cuerpo": {
+   "version": 1,
+   "modulo": "kit-visual/cuerpo.js"
+  },
+  "animal.pulpo": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "animal.ajolote": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "animal.tardigrado": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "animal.camaron-mantis": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "animal.reno": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "animal.abeja": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "animal.pez": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "animal.dinosaurio-fosil": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "animal.rata-topo": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "animal.raton": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "planeta.nieve": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "planeta.madriguera": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "fondo.agua": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "fondo.laboratorio": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "fondo.campo": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "efecto.flechas": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  },
+  "prop.camara-lab": {
+   "version": 1,
+   "modulo": "kit-visual/animales.js"
+  }
+ }
+}

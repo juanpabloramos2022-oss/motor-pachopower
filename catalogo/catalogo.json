@@ -1,5 +1,5 @@
 {
- "version": "catalogo-v5-2026-12-18",
+ "version": "catalogo-v6-2026-12-18",
  "regla": "pieza sin contrato = no existe para producción. Estados: aprobada (producción u OK de Pablo con muestra), sombra (construida y probada, espera OK), propuesta (bloqueada: decide Pablo)",
  "familias": [
   "personajes",
@@ -36,7 +36,8 @@
     "stick"
    ],
    "muestra": "muestras/hoja-veredicto-pablo-stick.jpg",
-   "test": "tests/identidad.test.mjs::control"
+   "test": "tests/identidad.test.mjs::control",
+   "version": 1
   },
   {
    "id": "personaje.stick.bigHead",
@@ -56,7 +57,8 @@
    "parametros": "",
    "pieles": [
     "stick"
-   ]
+   ],
+   "version": 1
   },
   {
    "id": "personaje.stick.director",
@@ -79,7 +81,8 @@
    "muestra": "muestras/hoja-veredicto-pablo-stick.jpg",
    "test": "tests/identidad.test.mjs::fuego griego rehecho",
    "nota": "adaptador: el director de actuación mueve person() sin tocarlo",
-   "escena": "escena=director"
+   "escena": "escena=director",
+   "version": 1
   },
   {
    "id": "personaje.insideOut.heroe",
@@ -102,7 +105,8 @@
     "insideOut"
    ],
    "muestra": "muestras/tanda4/galeria-insideout-720x1280.jpg",
-   "test": "tests/actuacion.test.mjs"
+   "test": "tests/actuacion.test.mjs",
+   "version": 1
   },
   {
    "id": "personaje.secundario",
@@ -135,7 +139,8 @@
    "test": "tests/catalogo.test.mjs::secundarios",
    "nota": "un rol histórico (emperador, marinero) es un secundario con rasgo: NUNCA ropa ni accesorio sin OK de Pablo",
    "escena": "escena=patada",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1
   },
   {
    "id": "accion.patear",
@@ -162,7 +167,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=patear",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "impacto-roca"
   },
   {
    "id": "accion.recibir-patada",
@@ -189,7 +196,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=recibir-patada",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "impacto-roca"
   },
   {
    "id": "accion.caer-espaldas",
@@ -217,7 +226,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=caer-espaldas",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "impacto-roca"
   },
   {
    "id": "accion.caer-frente",
@@ -244,7 +255,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=caer-frente",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "impacto-roca"
   },
   {
    "id": "accion.resbalar",
@@ -271,7 +284,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=resbalar",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "impacto-roca"
   },
   {
    "id": "accion.empujar",
@@ -297,7 +312,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=empujar",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "pop"
   },
   {
    "id": "accion.ser-empujado",
@@ -323,7 +340,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=ser-empujado",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "pop"
   },
   {
    "id": "accion.cargar",
@@ -351,7 +370,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=cargar",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "pop"
   },
   {
    "id": "accion.señalar",
@@ -378,7 +399,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=señalar",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "pop"
   },
   {
    "id": "accion.nadar",
@@ -405,7 +428,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=nadar",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "accion.volar",
@@ -433,7 +458,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=volar",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "viento"
   },
   {
    "id": "accion.saltar",
@@ -460,7 +487,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=saltar",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "pop"
   },
   {
    "id": "accion.correr",
@@ -487,7 +516,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=correr",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "pasos-nieve"
   },
   {
    "id": "accion.sentarse",
@@ -514,7 +545,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=sentarse",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "pop"
   },
   {
    "id": "accion.dormir",
@@ -542,7 +575,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=dormir",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "respiracion"
   },
   {
    "id": "accion.comer",
@@ -569,7 +604,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=comer",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "gorgoteo"
   },
   {
    "id": "accion.beber",
@@ -596,7 +633,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=beber",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "accion.escribir",
@@ -623,7 +662,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=escribir",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "engranaje"
   },
   {
    "id": "accion.mirar-telescopio",
@@ -650,7 +691,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=mirar-telescopio",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "servo"
   },
   {
    "id": "accion.mirar-microscopio",
@@ -677,7 +720,9 @@
    "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
    "test": "tests/catalogo.test.mjs::acciones",
    "escena": "accion=mirar-microscopio",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "servo"
   },
   {
    "id": "emocion.neutro",
@@ -702,7 +747,9 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)",
+   "version": 1,
+   "sonido": "(mezcla.py: efecto de reacción)"
   },
   {
    "id": "emocion.curiosidad",
@@ -727,7 +774,9 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)",
+   "version": 1,
+   "sonido": "(mezcla.py: efecto de reacción)"
   },
   {
    "id": "emocion.duda",
@@ -752,7 +801,9 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)",
+   "version": 1,
+   "sonido": "(mezcla.py: efecto de reacción)"
   },
   {
    "id": "emocion.susto",
@@ -777,7 +828,9 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)",
+   "version": 1,
+   "sonido": "susto"
   },
   {
    "id": "emocion.asombro",
@@ -802,7 +855,9 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)",
+   "version": 1,
+   "sonido": "asombro"
   },
   {
    "id": "emocion.alivio",
@@ -827,7 +882,9 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)",
+   "version": 1,
+   "sonido": "(mezcla.py: efecto de reacción)"
   },
   {
    "id": "emocion.euforia",
@@ -852,7 +909,9 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)",
+   "version": 1,
+   "sonido": "euforia"
   },
   {
    "id": "emocion.asco",
@@ -877,7 +936,9 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)",
+   "version": 1,
+   "sonido": "(mezcla.py: efecto de reacción)"
   },
   {
    "id": "prop.domestico.phone",
@@ -895,7 +956,8 @@
     "celular",
     "móvil"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.bottle",
@@ -911,7 +973,8 @@
    "alias": [
     "botella"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.can",
@@ -927,7 +990,8 @@
    "alias": [
     "lata"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.flashlight",
@@ -943,7 +1007,8 @@
    "alias": [
     "linterna"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.backpack",
@@ -959,7 +1024,8 @@
    "alias": [
     "mochila"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.fridge",
@@ -976,7 +1042,8 @@
     "nevera",
     "refrigerador"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.couch",
@@ -993,7 +1060,8 @@
     "sofá",
     "sillón"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.lamp",
@@ -1009,7 +1077,8 @@
    "alias": [
     "lámpara"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.door",
@@ -1025,7 +1094,8 @@
    "alias": [
     "puerta"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.windowPane",
@@ -1041,7 +1111,8 @@
    "alias": [
     "ventana"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.frameArt",
@@ -1057,7 +1128,8 @@
    "alias": [
     "cuadro"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.plant",
@@ -1073,7 +1145,8 @@
    "alias": [
     "planta"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.domestico.counter",
@@ -1090,7 +1163,8 @@
     "encimera",
     "mesón"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "prop.mano.caja",
@@ -1116,7 +1190,8 @@
     "stick",
     "insideOut"
    ],
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1
   },
   {
    "id": "prop.mano.pan",
@@ -1142,7 +1217,8 @@
     "stick",
     "insideOut"
    ],
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1
   },
   {
    "id": "prop.mano.taza",
@@ -1168,7 +1244,8 @@
     "stick",
     "insideOut"
    ],
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1
   },
   {
    "id": "prop.mano.lapiz",
@@ -1194,7 +1271,8 @@
     "stick",
     "insideOut"
    ],
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1
   },
   {
    "id": "prop.cuerpo.corazon",
@@ -1212,7 +1290,8 @@
     "latido"
    ],
    "parametros": "",
-   "muestra": "muestras/tanda3/master-corazon-1080x1920-60.mp4"
+   "muestra": "muestras/tanda3/master-corazon-1080x1920-60.mp4",
+   "version": 1
   },
   {
    "id": "prop.cuerpo.puno",
@@ -1229,7 +1308,8 @@
     "puño",
     "mano cerrada"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "fondo.interior.livingRoom",
@@ -1246,7 +1326,8 @@
     "sala",
     "living"
    ],
-   "parametros": "o = { night, lampOn }"
+   "parametros": "o = { night, lampOn }",
+   "version": 1
   },
   {
    "id": "fondo.interior.kitchen",
@@ -1262,7 +1343,8 @@
    "alias": [
     "cocina"
    ],
-   "parametros": "o = { night, lampOn }"
+   "parametros": "o = { night, lampOn }",
+   "version": 1
   },
   {
    "id": "fondo.interior.hallway",
@@ -1279,7 +1361,8 @@
     "pasillo",
     "puertas"
    ],
-   "parametros": "o = { night, lampOn }"
+   "parametros": "o = { night, lampOn }",
+   "version": 1
   },
   {
    "id": "fondo.nocheCanal",
@@ -1304,7 +1387,9 @@
    "pieles": [
     "stick"
    ],
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "viento"
   },
   {
    "id": "fondo.interiorIO",
@@ -1329,7 +1414,9 @@
    "pieles": [
     "insideOut"
    ],
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "ciudad"
   },
   {
    "id": "fondo.dato",
@@ -1357,7 +1444,9 @@
     "stick",
     "insideOut"
    ],
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "zumbido-espacio"
   },
   {
    "id": "grafico.stepCard",
@@ -1374,7 +1463,8 @@
     "paso",
     "tarjeta"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "grafico.check",
@@ -1391,7 +1481,8 @@
     "correcto",
     "visto bueno"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "grafico.cross",
@@ -1408,7 +1499,8 @@
     "incorrecto",
     "tachado"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "grafico.counterPill",
@@ -1427,7 +1519,8 @@
     "porcentaje",
     "cifra"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "grafico.thought",
@@ -1444,7 +1537,8 @@
     "pensamiento",
     "idea"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "grafico.cinemaBars",
@@ -1461,7 +1555,8 @@
     "barras de cine",
     "dramático"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "efecto.glow",
@@ -1481,7 +1576,8 @@
     "brillo",
     "luz"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "efecto.contactShadow",
@@ -1500,7 +1596,8 @@
    "alias": [
     "sombra"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "efecto.grain",
@@ -1519,7 +1616,8 @@
    "alias": [
     "grano"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "efecto.vignette",
@@ -1538,7 +1636,8 @@
    "alias": [
     "viñeta"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "efecto.impacto",
@@ -1559,7 +1658,9 @@
     "impacto",
     "choque"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1,
+   "sonido": "impacto-roca"
   },
   {
    "id": "efecto.fallback-bonito",
@@ -1588,7 +1689,9 @@
     "stick",
     "insideOut"
    ],
-   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fases 0 y 1)",
+   "version": 1,
+   "sonido": "zumbido-espacio"
   },
   {
    "id": "transicion.fade",
@@ -1607,7 +1710,8 @@
    "alias": [
     "fundido"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "transicion.circle",
@@ -1627,7 +1731,8 @@
     "iris",
     "círculo"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "transicion.wipe",
@@ -1646,7 +1751,8 @@
    "alias": [
     "barrido"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "transicion.zoom",
@@ -1665,7 +1771,8 @@
    "alias": [
     "zoom"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "motor.caption-zone",
@@ -1685,7 +1792,8 @@
     "subtítulo",
     "zona"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "motor.continuidad",
@@ -1705,7 +1813,8 @@
     "continuidad",
     "match cut"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "motor.enfoque",
@@ -1725,7 +1834,8 @@
     "foco",
     "mirada"
    ],
-   "parametros": ""
+   "parametros": "",
+   "version": 1
   },
   {
    "id": "motor.identidad",
@@ -1746,7 +1856,8 @@
    ],
    "parametros": "",
    "muestra": "muestras/hoja-veredicto-pablo-stick.jpg",
-   "test": "tests/identidad.test.mjs"
+   "test": "tests/identidad.test.mjs",
+   "version": 1
   },
   {
    "id": "motor.mapa",
@@ -1767,7 +1878,8 @@
    ],
    "parametros": "",
    "muestra": "muestras/tanda4/mapa-corregido-720x1280-60.mp4",
-   "test": "tests/mapa.test.mjs"
+   "test": "tests/mapa.test.mjs",
+   "version": 1
   },
   {
    "id": "motor.portada",
@@ -1789,7 +1901,8 @@
    ],
    "parametros": "",
    "muestra": "muestras/tanda4/frame0-plantilla-stick-720x1280.jpg",
-   "test": "tests/portada.test.mjs"
+   "test": "tests/portada.test.mjs",
+   "version": 1
   },
   {
    "id": "motor.actuacion",
@@ -1810,7 +1923,8 @@
    ],
    "parametros": "",
    "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg",
-   "test": "tests/actuacion.test.mjs"
+   "test": "tests/actuacion.test.mjs",
+   "version": 1
   },
   {
    "id": "accesorio.casco-burbuja",
@@ -1841,7 +1955,9 @@
     "insideOut"
    ],
    "test": "tests/espacio.test.mjs::casco burbuja",
-   "aprobacion": "Pablo 2026-12-18: SOLO escenas de espacio, en las dos pieles; en cualquier otro tema sigue vetado"
+   "aprobacion": "Pablo 2026-12-18: SOLO escenas de espacio, en las dos pieles; en cualquier otro tema sigue vetado",
+   "version": 1,
+   "sonido": "respiracion"
   },
   {
    "id": "accesorio.gorro-corona-casco",
@@ -1862,7 +1978,8 @@
     "sombrero"
    ],
    "parametros": "",
-   "nota": "ninguno aprobado (Pablo, 18-dic)"
+   "nota": "ninguno aprobado (Pablo, 18-dic)",
+   "version": 1
   },
   {
    "id": "espacio.cohete",
@@ -1891,7 +2008,9 @@
    ],
    "cpu": "perf=espacio.cohete",
    "escena": "escena=cohete",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "motor-cohete"
   },
   {
    "id": "espacio.rover",
@@ -1921,7 +2040,13 @@
    ],
    "cpu": "perf=espacio.rover",
    "escena": "escena=rover",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "servo",
+   "sonidos": {
+    "avanza": "servo",
+    "taladra": "taladro"
+   }
   },
   {
    "id": "espacio.telescopio",
@@ -1949,7 +2074,9 @@
    ],
    "cpu": "perf=espacio.telescopio",
    "escena": "escena=pieza&id=espacio.telescopio",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "servo"
   },
   {
    "id": "espacio.planeta",
@@ -1982,7 +2109,9 @@
    ],
    "cpu": "perf=espacio.planeta",
    "escena": "escena=cohete",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "zumbido-espacio"
   },
   {
    "id": "espacio.sol",
@@ -2010,7 +2139,9 @@
    ],
    "cpu": "perf=espacio.sol",
    "escena": "escena=pieza&id=espacio.sol",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "zumbido-espacio"
   },
   {
    "id": "espacio.agujero-negro",
@@ -2038,7 +2169,9 @@
    ],
    "cpu": "perf=espacio.agujero-negro",
    "escena": "escena=pieza&id=espacio.agujero-negro",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "zumbido-espacio"
   },
   {
    "id": "espacio.meteorito",
@@ -2067,7 +2200,9 @@
    ],
    "cpu": "perf=espacio.meteorito",
    "escena": "escena=pieza&id=espacio.meteorito",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "impacto-roca"
   },
   {
    "id": "espacio.galaxia",
@@ -2095,7 +2230,9 @@
    ],
    "cpu": "perf=espacio.galaxia",
    "escena": "escena=pieza&id=espacio.galaxia",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "zumbido-espacio"
   },
   {
    "id": "espacio.sonda",
@@ -2125,7 +2262,9 @@
    ],
    "cpu": "perf=espacio.sonda",
    "escena": "escena=pieza&id=espacio.sonda",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "servo"
   },
   {
    "id": "espacio.destello",
@@ -2153,7 +2292,9 @@
    ],
    "cpu": "perf=espacio.destello",
    "escena": "escena=rover",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "destello"
   },
   {
    "id": "fondo.espacio",
@@ -2181,7 +2322,9 @@
    ],
    "cpu": "perf=fondo.espacio",
    "escena": "escena=cohete",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "zumbido-espacio"
   },
   {
    "id": "fondo.marte",
@@ -2211,7 +2354,9 @@
    ],
    "cpu": "perf=fondo.marte",
    "escena": "escena=rover",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "viento"
   },
   {
    "id": "fondo.plataforma",
@@ -2240,7 +2385,9 @@
    ],
    "cpu": "perf=fondo.plataforma",
    "escena": "escena=cohete",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)",
+   "version": 1,
+   "sonido": "motor-cohete"
   },
   {
    "id": "cuerpo.cerebro",
@@ -2267,7 +2414,9 @@
    ],
    "cpu": "perf=cuerpo.cerebro",
    "escena": "escena=pieza&id=cuerpo.cerebro",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "chispa"
   },
   {
    "id": "cuerpo.pulmones",
@@ -2295,7 +2444,9 @@
    ],
    "cpu": "perf=cuerpo.pulmones",
    "escena": "escena=pieza&id=cuerpo.pulmones",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "respiracion"
   },
   {
    "id": "cuerpo.intestino",
@@ -2322,7 +2473,9 @@
    ],
    "cpu": "perf=cuerpo.intestino",
    "escena": "escena=pieza&id=cuerpo.intestino",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "gorgoteo"
   },
   {
    "id": "cuerpo.ojo",
@@ -2349,7 +2502,9 @@
    ],
    "cpu": "perf=cuerpo.ojo",
    "escena": "escena=pieza&id=cuerpo.ojo",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "pop"
   },
   {
    "id": "cuerpo.piel",
@@ -2377,7 +2532,9 @@
    ],
    "cpu": "perf=cuerpo.piel",
    "escena": "escena=pieza&id=cuerpo.piel",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "pop"
   },
   {
    "id": "cuerpo.hueso",
@@ -2405,7 +2562,9 @@
    ],
    "cpu": "perf=cuerpo.hueso",
    "escena": "escena=pieza&id=cuerpo.hueso",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "piedra"
   },
   {
    "id": "cuerpo.bacteria",
@@ -2433,7 +2592,9 @@
    ],
    "cpu": "perf=cuerpo.bacteria",
    "escena": "escena=pieza&id=cuerpo.bacteria",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "cuerpo.celula",
@@ -2461,7 +2622,9 @@
    ],
    "cpu": "perf=cuerpo.celula",
    "escena": "escena=pieza&id=cuerpo.celula",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "cuerpo.glandula",
@@ -2489,7 +2652,9 @@
    ],
    "cpu": "perf=cuerpo.glandula",
    "escena": "escena=pieza&id=cuerpo.glandula",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "cuerpo.estomago",
@@ -2516,7 +2681,9 @@
    ],
    "cpu": "perf=cuerpo.estomago",
    "escena": "escena=pieza&id=cuerpo.estomago",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "gorgoteo"
   },
   {
    "id": "cuerpo.amigdala",
@@ -2543,7 +2710,9 @@
    ],
    "cpu": "perf=cuerpo.amigdala",
    "escena": "escena=pieza&id=cuerpo.amigdala",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "latido"
   },
   {
    "id": "cuerpo.corazon",
@@ -2573,7 +2742,9 @@
    "cpu": "perf=cuerpo.corazon",
    "escena": "escena=pieza&id=cuerpo.corazon",
    "nota": "en Inside Out dibuja el corazón v2 aprobado (prop.cuerpo.corazon); lo nuevo es la versión Stick",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "latido"
   },
   {
    "id": "cuerpo.microscopio",
@@ -2601,7 +2772,9 @@
    ],
    "cpu": "perf=cuerpo.microscopio",
    "escena": "escena=pieza&id=cuerpo.microscopio",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "servo"
   },
   {
    "id": "efecto.chispas",
@@ -2632,7 +2805,9 @@
    ],
    "cpu": "perf=efecto.chispas",
    "escena": "escena=pieza&id=efecto.chispas",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "chispa"
   },
   {
    "id": "efecto.lupa",
@@ -2662,7 +2837,9 @@
    ],
    "cpu": "perf=efecto.lupa",
    "escena": "escena=digestion",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "pop"
   },
   {
    "id": "fondo.cuerpo",
@@ -2693,7 +2870,9 @@
    ],
    "cpu": "perf=fondo.cuerpo",
    "escena": "escena=digestion",
-   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe",
+   "version": 1,
+   "sonido": "latido"
   },
   {
    "id": "animal.pulpo",
@@ -2705,7 +2884,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "pulpo",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "pulpo"
@@ -2719,7 +2898,10 @@
     "insideOut"
    ],
    "cpu": "perf=animal.pulpo",
-   "escena": "escena=pieza&id=animal.pulpo"
+   "escena": "escena=pieza&id=animal.pulpo",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "animal.ajolote",
@@ -2731,7 +2913,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "ajolote",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "ajolote"
@@ -2746,7 +2928,10 @@
    ],
    "cpu": "perf=animal.ajolote",
    "escena": "escena=pieza&id=animal.ajolote",
-   "nota": "Inside Out = el animal aprobado del video 1 (forma, cara y paleta)"
+   "nota": "Inside Out = el animal aprobado del video 1 (forma, cara y paleta)",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "animal.tardigrado",
@@ -2758,7 +2943,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "tardigrado",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "tardígrado",
@@ -2773,7 +2958,10 @@
     "insideOut"
    ],
    "cpu": "perf=animal.tardigrado",
-   "escena": "escena=pieza&id=animal.tardigrado"
+   "escena": "escena=pieza&id=animal.tardigrado",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "animal.camaron-mantis",
@@ -2785,7 +2973,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "camaronMantis",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "camarón mantis"
@@ -2799,7 +2987,10 @@
     "insideOut"
    ],
    "cpu": "perf=animal.camaron-mantis",
-   "escena": "escena=pieza&id=animal.camaron-mantis"
+   "escena": "escena=pieza&id=animal.camaron-mantis",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "impacto-roca"
   },
   {
    "id": "animal.reno",
@@ -2811,7 +3002,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "reno",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "reno"
@@ -2825,7 +3016,10 @@
     "insideOut"
    ],
    "cpu": "perf=animal.reno",
-   "escena": "escena=pieza&id=animal.reno"
+   "escena": "escena=pieza&id=animal.reno",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "pasos-nieve"
   },
   {
    "id": "animal.abeja",
@@ -2837,7 +3031,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "abeja",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "abeja"
@@ -2851,7 +3045,10 @@
     "insideOut"
    ],
    "cpu": "perf=animal.abeja",
-   "escena": "escena=pieza&id=animal.abeja"
+   "escena": "escena=pieza&id=animal.abeja",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "zumbido-abeja"
   },
   {
    "id": "animal.pez",
@@ -2863,7 +3060,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "pez",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "pez"
@@ -2877,7 +3074,10 @@
     "insideOut"
    ],
    "cpu": "perf=animal.pez",
-   "escena": "escena=pieza&id=animal.pez"
+   "escena": "escena=pieza&id=animal.pez",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "animal.dinosaurio-fosil",
@@ -2889,7 +3089,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "fosil",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "dinosaurio",
@@ -2904,7 +3104,10 @@
     "insideOut"
    ],
    "cpu": "perf=animal.dinosaurio-fosil",
-   "escena": "escena=pieza&id=animal.dinosaurio-fosil"
+   "escena": "escena=pieza&id=animal.dinosaurio-fosil",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "piedra"
   },
   {
    "id": "animal.rata-topo",
@@ -2916,7 +3119,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "rataTopo",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "rata topo",
@@ -2931,7 +3134,10 @@
     "insideOut"
    ],
    "cpu": "perf=animal.rata-topo",
-   "escena": "escena=pieza&id=animal.rata-topo"
+   "escena": "escena=pieza&id=animal.rata-topo",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "excavar"
   },
   {
    "id": "animal.raton",
@@ -2943,7 +3149,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "raton",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "ratón"
@@ -2958,7 +3164,10 @@
    ],
    "cpu": "perf=animal.raton",
    "escena": "escena=pieza&id=animal.raton",
-   "nota": "Inside Out = el animal aprobado del video 1 (forma, cara y paleta)"
+   "nota": "Inside Out = el animal aprobado del video 1 (forma, cara y paleta)",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "chillido"
   },
   {
    "id": "planeta.nieve",
@@ -2970,7 +3179,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "fondoNieve",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "nieve"
@@ -2984,7 +3193,10 @@
     "insideOut"
    ],
    "cpu": "perf=planeta.nieve",
-   "escena": "escena=pieza&id=animal.reno"
+   "escena": "escena=pieza&id=animal.reno",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "viento"
   },
   {
    "id": "planeta.madriguera",
@@ -2996,7 +3208,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "fondoMadriguera",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "madriguera",
@@ -3011,7 +3223,10 @@
     "insideOut"
    ],
    "cpu": "perf=planeta.madriguera",
-   "escena": "escena=ratatopo"
+   "escena": "escena=ratatopo",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "excavar"
   },
   {
    "id": "fondo.agua",
@@ -3023,7 +3238,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "fondoAgua",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "agua",
@@ -3041,7 +3256,10 @@
     "insideOut"
    ],
    "cpu": "perf=fondo.agua",
-   "escena": "escena=pulpo"
+   "escena": "escena=pulpo",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "burbujas"
   },
   {
    "id": "fondo.laboratorio",
@@ -3053,7 +3271,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "fondoLaboratorio",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "laboratorio",
@@ -3068,7 +3286,10 @@
     "insideOut"
    ],
    "cpu": "perf=fondo.laboratorio",
-   "escena": "escena=pieza&id=animal.raton"
+   "escena": "escena=pieza&id=animal.raton",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "ciudad"
   },
   {
    "id": "fondo.campo",
@@ -3080,7 +3301,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "fondoCampo",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "campo",
@@ -3097,7 +3318,10 @@
     "insideOut"
    ],
    "cpu": "perf=fondo.campo",
-   "escena": "escena=pieza&id=animal.abeja"
+   "escena": "escena=pieza&id=animal.abeja",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "viento"
   },
   {
    "id": "efecto.flechas",
@@ -3109,7 +3333,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "flechas",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "flechas",
@@ -3128,7 +3352,10 @@
    ],
    "cpu": "perf=efecto.flechas",
    "escena": "escena=pieza&id=efecto.flechas",
-   "nota": "cierra los huecos del episodio 1 de la serie (rata topo)"
+   "nota": "cierra los huecos del episodio 1 de la serie (rata topo)",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "viento"
   },
   {
    "id": "prop.camara-lab",
@@ -3140,7 +3367,7 @@
    ],
    "modulo": "kit-visual/animales.js",
    "funcion": "camaraLab",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 4 (animales)",
    "alias": [
     "cámara de laboratorio",
@@ -3158,7 +3385,687 @@
    ],
    "cpu": "perf=prop.camara-lab",
    "escena": "escena=pieza&id=prop.camara-lab",
-   "nota": "cierra los huecos del episodio 1 de la serie (rata topo)"
+   "nota": "cierra los huecos del episodio 1 de la serie (rata topo)",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 4: Stick de tinta + ojos blancos + un acento; Inside Out receta video 1)",
+   "version": 1,
+   "sonido": "servo"
+  },
+  {
+   "id": "historia.barco",
+   "familia": "props",
+   "mundo": "historia",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "barco",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "barco antiguo",
+    "dromón",
+    "barco"
+   ],
+   "parametros": "x, y (línea de agua), s, dir, rema (vel.), fuego 0..1 (fuego griego)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg|muestras/catalogo/historia/dromon-stick-720x1280-60.mp4|muestras/catalogo/historia/dromon-insideout-720x1280-60.mp4",
+   "test": "tests/historia.test.mjs::historia.barco",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=historia.barco",
+   "escena": "escena=pieza&id=historia.barco",
+   "version": 1,
+   "sonido": "remos",
+   "sonidos": {
+    "rema": "remos",
+    "fuego": "fuego"
+   }
+  },
+  {
+   "id": "historia.muralla",
+   "familia": "props",
+   "mundo": "historia",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "muralla",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "muralla"
+   ],
+   "parametros": "x, y (suelo), s",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::historia.muralla",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=historia.muralla",
+   "escena": "escena=pieza&id=historia.muralla",
+   "version": 1,
+   "sonido": "piedra"
+  },
+  {
+   "id": "historia.piramide",
+   "familia": "props",
+   "mundo": "historia",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "piramide",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "pirámide"
+   ],
+   "parametros": "x, y (suelo), s",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::historia.piramide",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=historia.piramide",
+   "escena": "escena=pieza&id=historia.piramide",
+   "version": 1,
+   "sonido": "viento"
+  },
+  {
+   "id": "historia.templo",
+   "familia": "props",
+   "mundo": "historia",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "templo",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "templo",
+    "columna"
+   ],
+   "parametros": "x, y (suelo), s",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::historia.templo",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=historia.templo",
+   "escena": "escena=pieza&id=historia.templo",
+   "version": 1,
+   "sonido": "piedra"
+  },
+  {
+   "id": "historia.letrina",
+   "familia": "props",
+   "mundo": "historia",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "letrina",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "letrina romana"
+   ],
+   "parametros": "x, y (suelo), s",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::historia.letrina",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=historia.letrina",
+   "escena": "escena=pieza&id=historia.letrina",
+   "version": 1,
+   "sonido": "oleaje"
+  },
+  {
+   "id": "historia.daga",
+   "familia": "props",
+   "mundo": "historia",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "daga",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "daga"
+   ],
+   "parametros": "x, y, s, ang",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::historia.daga",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=historia.daga",
+   "escena": "escena=pieza&id=historia.daga",
+   "version": 1,
+   "sonido": "metal"
+  },
+  {
+   "id": "historia.calendario-maya",
+   "familia": "props",
+   "mundo": "historia",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "calendarioMaya",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "calendario maya"
+   ],
+   "parametros": "x, y, r (el anillo de 52 gira)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::historia.calendario-maya",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=historia.calendario-maya",
+   "escena": "escena=pieza&id=historia.calendario-maya",
+   "version": 1,
+   "sonido": "engranaje"
+  },
+  {
+   "id": "historia.ciudad-sumergida",
+   "familia": "props",
+   "mundo": "historia",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "ciudadSumergida",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "ciudad sumergida"
+   ],
+   "parametros": "x, y (lecho), s",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::historia.ciudad-sumergida",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=historia.ciudad-sumergida",
+   "escena": "escena=pieza&id=historia.ciudad-sumergida",
+   "version": 1,
+   "sonido": "burbujas"
+  },
+  {
+   "id": "historia.pan-pompeya",
+   "familia": "props",
+   "mundo": "historia",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "panPompeya",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "pan de pompeya"
+   ],
+   "parametros": "x, y, r, humea 0..1",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg|muestras/catalogo/historia/pompeya-stick-720x1280-60.mp4|muestras/catalogo/historia/pompeya-insideout-720x1280-60.mp4",
+   "test": "tests/historia.test.mjs::historia.pan-pompeya",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=historia.pan-pompeya",
+   "escena": "escena=pieza&id=historia.pan-pompeya",
+   "version": 1,
+   "sonido": "fuego"
+  },
+  {
+   "id": "planeta.mar",
+   "familia": "fondos",
+   "mundo": "planeta",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "fondoMar",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "mar",
+    "olas",
+    "océano"
+   ],
+   "parametros": "olas en capas; stick noche, insideOut día",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg|muestras/catalogo/historia/dromon-stick-720x1280-60.mp4|muestras/catalogo/historia/dromon-insideout-720x1280-60.mp4",
+   "test": "tests/historia.test.mjs::planeta.mar",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=planeta.mar",
+   "escena": "escena=dromon",
+   "version": 1,
+   "sonido": "oleaje"
+  },
+  {
+   "id": "planeta.desierto",
+   "familia": "fondos",
+   "mundo": "planeta",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "fondoDesierto",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "desierto"
+   ],
+   "parametros": "dunas y arena que vuela",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::planeta.desierto",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=planeta.desierto",
+   "escena": "escena=pieza&id=historia.piramide",
+   "version": 1,
+   "sonido": "viento"
+  },
+  {
+   "id": "planeta.volcan",
+   "familia": "fondos",
+   "mundo": "planeta",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "fondoVolcan",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "volcán"
+   ],
+   "parametros": "erupcion 0..1 (lava, humo, piedras)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg|muestras/catalogo/historia/pompeya-stick-720x1280-60.mp4|muestras/catalogo/historia/pompeya-insideout-720x1280-60.mp4",
+   "test": "tests/historia.test.mjs::planeta.volcan",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=planeta.volcan",
+   "escena": "escena=pompeya",
+   "version": 1,
+   "sonido": "volcan"
+  },
+  {
+   "id": "planeta.ciudad-noche",
+   "familia": "fondos",
+   "mundo": "planeta",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "fondoCiudadNoche",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "ciudad de noche"
+   ],
+   "parametros": "ventanas que se encienden; insideOut atardecer",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::planeta.ciudad-noche",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=planeta.ciudad-noche",
+   "escena": "escena=pieza&id=historia.templo",
+   "version": 1,
+   "sonido": "ciudad"
+  },
+  {
+   "id": "planeta.bosque",
+   "familia": "fondos",
+   "mundo": "planeta",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "fondoBosque",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "bosque"
+   ],
+   "parametros": "capas de árboles, luciérnagas",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::planeta.bosque",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=planeta.bosque",
+   "escena": "escena=pieza&id=historia.muralla",
+   "version": 1,
+   "sonido": "viento"
+  },
+  {
+   "id": "planeta.tunel",
+   "familia": "fondos",
+   "mundo": "planeta",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/historia.js",
+   "funcion": "fondoTunel",
+   "estado": "sombra",
+   "origen": "catálogo fase 5 (historia y planeta)",
+   "alias": [
+    "túnel",
+    "cavar"
+   ],
+   "parametros": "avance (anillos que se acercan), rieles; oscuro en las dos pieles",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-historia-stick-720x1280.jpg|muestras/catalogo/historia/hoja-historia-insideout-720x1280.jpg",
+   "test": "tests/historia.test.mjs::planeta.tunel",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=planeta.tunel",
+   "escena": "escena=pieza&id=historia.daga",
+   "version": 1,
+   "sonido": "viento"
+  },
+  {
+   "id": "animal.ornitorrinco",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/receta-especie.js",
+   "funcion": "ornitorrinco",
+   "estado": "sombra",
+   "origen": "receta de especies (pedido del plan de la serie)",
+   "alias": [
+    "ornitorrinco",
+    "platypus"
+   ],
+   "parametros": "x, y, s, dir, paso (receta: forma del video 1 en IO; tinta + ojos blancos + un acento en Stick)",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/historia/hoja-receta-especies-720x1280.jpg",
+   "test": "tests/historia.test.mjs::animal.ornitorrinco",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.ornitorrinco",
+   "escena": "escena=pieza&id=animal.ornitorrinco",
+   "version": 1,
+   "sonido": "burbujas"
+  },
+  {
+   "id": "animal.rana",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/receta-especie.js",
+   "funcion": "rana",
+   "estado": "sombra",
+   "origen": "receta de especies (pedido del plan de la serie)",
+   "alias": [
+    "rana",
+    "rana de bosque",
+    "sapo"
+   ],
+   "parametros": "x, y, s, dir, paso (receta: forma del video 1 en IO; tinta + ojos blancos + un acento en Stick)",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/historia/hoja-receta-especies-720x1280.jpg",
+   "test": "tests/historia.test.mjs::animal.rana",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.rana",
+   "escena": "escena=pieza&id=animal.rana",
+   "version": 1,
+   "sonido": "viento"
+  },
+  {
+   "id": "animal.medusa",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/receta-especie.js",
+   "funcion": "medusa",
+   "estado": "sombra",
+   "origen": "receta de especies (pedido del plan de la serie)",
+   "alias": [
+    "medusa",
+    "medusa inmortal",
+    "turritopsis",
+    "aguamala"
+   ],
+   "parametros": "x, y, s, dir, paso (receta: forma del video 1 en IO; tinta + ojos blancos + un acento en Stick)",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/historia/hoja-receta-especies-720x1280.jpg",
+   "test": "tests/historia.test.mjs::animal.medusa",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.medusa",
+   "escena": "escena=pieza&id=animal.medusa",
+   "version": 1,
+   "sonido": "burbujas"
+  },
+  {
+   "id": "objeto.huevo",
+   "familia": "props",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/objetos.js",
+   "funcion": "huevo",
+   "estado": "sombra",
+   "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
+   "alias": [
+    "huevo",
+    "huevos",
+    "eclosión"
+   ],
+   "parametros": "x, y, s, eclosiona 0..1",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-pedidos-plan-720x1280.jpg",
+   "test": "tests/historia.test.mjs::objeto.huevo",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=objeto.huevo",
+   "escena": "escena=pieza&id=objeto.huevo",
+   "version": 1,
+   "sonido": "pop"
+  },
+  {
+   "id": "objeto.reloj-arena",
+   "familia": "props",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/objetos.js",
+   "funcion": "relojArena",
+   "estado": "sombra",
+   "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
+   "alias": [
+    "reloj de arena",
+    "tiempo",
+    "reloj"
+   ],
+   "parametros": "x, y, s, avance 0..1",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-pedidos-plan-720x1280.jpg",
+   "test": "tests/historia.test.mjs::objeto.reloj-arena",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=objeto.reloj-arena",
+   "escena": "escena=pieza&id=objeto.reloj-arena",
+   "version": 1,
+   "sonido": "engranaje"
+  },
+  {
+   "id": "efecto.cristales-hielo",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/objetos.js",
+   "funcion": "cristalesHielo",
+   "estado": "sombra",
+   "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
+   "alias": [
+    "cristales de hielo",
+    "hielo",
+    "escarcha",
+    "copo"
+   ],
+   "parametros": "x, y, r, crece 0..1",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-pedidos-plan-720x1280.jpg",
+   "test": "tests/historia.test.mjs::efecto.cristales-hielo",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=efecto.cristales-hielo",
+   "escena": "escena=pieza&id=efecto.cristales-hielo",
+   "version": 1,
+   "sonido": "chispa"
+  },
+  {
+   "id": "efecto.arcoiris",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/objetos.js",
+   "funcion": "arcoiris",
+   "estado": "sombra",
+   "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
+   "alias": [
+    "arcoíris",
+    "espectro",
+    "colores"
+   ],
+   "parametros": "x, y, r, aparece 0..1, bandas (7 humano; 12 = más colores)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-pedidos-plan-720x1280.jpg",
+   "test": "tests/historia.test.mjs::efecto.arcoiris",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=efecto.arcoiris",
+   "escena": "escena=pieza&id=efecto.arcoiris",
+   "version": 1,
+   "sonido": "destello"
+  },
+  {
+   "id": "fondo.rio",
+   "familia": "fondos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/objetos.js",
+   "funcion": "fondoRio",
+   "estado": "sombra",
+   "origen": "pedido del plan (cobertura --plan, ep. 3/5/6/7)",
+   "alias": [
+    "río",
+    "arroyo",
+    "orilla del río"
+   ],
+   "parametros": "agua que corre; stick noche, insideOut día",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/historia/hoja-pedidos-plan-720x1280.jpg",
+   "test": "tests/historia.test.mjs::fondo.rio",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=fondo.rio",
+   "escena": "escena=pieza&id=objeto.huevo",
+   "version": 1,
+   "sonido": "oleaje"
   }
+ ],
+ "estados": [
+  "aprobada",
+  "sombra",
+  "propuesta",
+  "retirada"
  ]
 }

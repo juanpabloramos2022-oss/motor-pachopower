@@ -1,0 +1,51 @@
+{
+ "guion": "ep7-camaron-mantis (sentidos)",
+ "fecha": "2026-12-31",
+ "formato": "insideOut",
+ "mundo": "animales",
+ "fuente": "necesidades PREVISTAS desde el plan de la serie (series/plan-animales-que-rompen-una-regla.json); se reemplazan por las del guion cuando se escriba",
+ "escenas": [
+  {
+   "id": "S1",
+   "lineas": [
+    1
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "camarón mantis"
+   },
+   "fondo": "agua"
+  },
+  {
+   "id": "S2",
+   "lineas": [
+    2
+   ],
+   "protagonista": {
+    "tipo": "cuerpo",
+    "pieza": "ojo"
+   },
+   "fondo": "tejido",
+   "props": [
+    "arcoíris"
+   ],
+   "efectos": [
+    "lupa"
+   ]
+  },
+  {
+   "id": "S3",
+   "lineas": [
+    3
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "camarón mantis"
+   },
+   "fondo": "agua",
+   "efectos": [
+    "destello"
+   ]
+  }
+ ]
+}

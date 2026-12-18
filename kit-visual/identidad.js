@@ -97,14 +97,16 @@ export const CONTRATO = {
   },
   margenes: { x0: 40, x1: 1040, y0: 0, y1: 1920 },
   tercioInferior: { y0: 1280, y1: 1540, coberturaMin: 0.25, movimientoMin: 6, maxVacio: 0.5 },
-  frame0: { altoHeroeMin: 0.28, sizeMin: 96 },     // héroe ≥ 28 % del alto (no «diminuto»), gancho ≥ 96 px arriba
+  frame0: { altoHeroeMin: 0.28, sizeMin: 96, areaPiezaMin: 0.03 },   // héroe ≥ 28 % del alto, gancho ≥ 96 px; protagonista pieza ≥ 3 % del cuadro (para el dedo)
+  // ACCIÓN (integración): la pieza protagonista se mide por píxeles (con − sin pieza); el subtítulo no puede tapar más de esto
+  accion: { bajoSubtituloMax: 0.15 },
 };
 
 // =============================================================================================
 // 2 · REGISTRO de dibujo
 // =============================================================================================
 export const REG = { activo: false, frame: null };
-export const OCULTAR = { heroe: false };
+export const OCULTAR = { heroe: false, pieza: false, subtitulo: false };   // pieza/subtitulo: silencian el dibujo dentro de esos bloques (máscara del protagonista sin texto encima)   // pieza: silencia el dibujo dentro de los bloques «pieza» (máscara del protagonista)
 /** prueba de oclusión (Stick): el héroe se pinta en magenta (tinta de prueba) y, con `diferir`, se pinta al FINAL del
  *  fotograma. Si en su lugar normal se ve mucho menos magenta que al final, algo se dibujó encima (ropa, disfraz). */
 export const PRUEBA = { magenta: false, diferir: false, diferidos: [] };
@@ -132,6 +134,9 @@ export function activarRegistro(g) {
   envolver('fillRect', () => nota('fills', g.fillStyle));
   envolver('stroke', () => nota('strokes', g.strokeStyle));
   envolver('drawImage', () => { const b = pila[pila.length - 1]; if (b) b.sprites = (b.sprites || 0) + 1; });
+  // máscara del PROTAGONISTA (pieza): con OCULTAR.pieza no se dibuja nada dentro de un bloque «pieza» (para medir dónde va la acción)
+  const en = (tipo) => pila.some((b) => b.tipo === tipo);
+  for (const nombre of ['fill', 'fillRect', 'stroke', 'drawImage', 'fillText', 'strokeText']) { const orig = g[nombre]; g[nombre] = function (...a) { if (REG.activo && ((OCULTAR.pieza && en('pieza')) || (OCULTAR.subtitulo && en('subtitulo')))) return; return orig.apply(this, a); }; }
   const texto = (relleno) => (a) => {
     const [txt, x, y] = a, m = g.measureText(String(txt)), T = g.getTransform(), k = 1 / (REG.escala || 1);
     const al = g.textAlign, dx = al === 'center' ? -m.width / 2 : al === 'right' || al === 'end' ? -m.width : 0;
@@ -250,13 +255,32 @@ export function instrumentarOP(OP, draw, cv) {
       const b = contarMagenta(g.getImageData(0, 0, W, H).data); PRUEBA.magenta = false; REG.activo = false;
       oclusion = b ? +(1 - a / b).toFixed(4) : null;
     }
+    let accion = null;
+    if (frame.bloques.some((b) => b.tipo === 'pieza')) {   // dónde va la ACCIÓN: píxeles del protagonista (con − sin pieza)
+      // las dos pasadas SIN subtítulo (si no, lo que el texto tapa no aparecería en la máscara): con pieza / sin pieza
+      REG.activo = true; OCULTAR.subtitulo = true; nuevoFotograma(t); draw(t); const conP = g.getImageData(0, 0, W, H).data.slice();
+      OCULTAR.pieza = true; nuevoFotograma(t); draw(t); OCULTAR.pieza = false; OCULTAR.subtitulo = false; REG.activo = false;
+      accion = medirAccion(conP, g.getImageData(0, 0, W, H).data, W, H, agruparTextos(frame.textos).filter((x) => x.capa === 'subtitulo').map((x) => x.caja));
+    }
     draw(t);
     const fmt = formato || frame.heroes[0]?.piel || 'stick';
     const caja = frame.heroes[0]?.caja || null;
     return { t, heroes: frame.heroes.map((h) => ({ piel: h.piel, accesorio: h.accesorio || null, cap: h.cap || null, rasgo: h.rasgo || null, caja: h.caja, colores: h.colores, sprites: h.sprites || 0 })),
-      oclusion, piezas: frame.bloques.filter((b) => b.tipo === 'pieza').map((b) => ({ id: b.id, estilo: b.estilo || null })), accesorios: frame.bloques.filter((b) => b.tipo === 'accesorio').map((b) => b.id), organosSueltos: frame.bloques.filter((b) => /^cuerpo\./.test(b.id || '') && !(b.dentro || []).includes('efecto.lupa')).map((b) => b.id), textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt, { excluir: frame.bloques.filter((b) => b.tipo === 'prop' && b.cajaPx).map((b) => b.cajaPx) }) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
+      oclusion, piezas: frame.bloques.filter((b) => b.tipo === 'pieza').map((b) => ({ id: b.id, estilo: b.estilo || null })), accesorios: frame.bloques.filter((b) => b.tipo === 'accesorio').map((b) => b.id), organosSueltos: frame.bloques.filter((b) => /^cuerpo\./.test(b.id || '') && !(b.dentro || []).includes('efecto.lupa')).map((b) => b.id), accion, textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt, { excluir: frame.bloques.filter((b) => b.tipo === 'prop' && b.cajaPx).map((b) => b.cajaPx) }) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
   };
   return OP;
+}
+/** ACCIÓN del protagonista: área (fracción del cuadro), caja (coordenadas 1080) y cuánto de lo que se ve cae bajo el subtítulo */
+export function medirAccion(con, sin, W, H, subs = [], paso = 3) {
+  const k = W / 1080, cajas = subs.map((b) => [(b.x - 12) * k, (b.y - 12) * k, (b.x + b.w + 12) * k, (b.y + b.h + 12) * k]);
+  let n = 0, bajo = 0, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y += paso) for (let x = 0; x < W; x += paso) {
+    const i = (y * W + x) * 4; if (Math.abs(con[i] - sin[i]) + Math.abs(con[i + 1] - sin[i + 1]) + Math.abs(con[i + 2] - sin[i + 2]) < 24) continue;
+    n++; if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y;
+    if (cajas.some((c) => x >= c[0] && x < c[2] && y >= c[1] && y < c[3])) bajo++;
+  }
+  const tot = (W / paso) * (H / paso);
+  return n ? { area: +(n / tot).toFixed(4), caja: { x: Math.round(x0 / k), y: Math.round(y0 / k), w: Math.round((x1 - x0) / k), h: Math.round((y1 - y0) / k) }, bajoSubtitulo: +(bajo / n).toFixed(4) } : { area: 0, caja: null, bajoSubtitulo: 0 };
 }
 function contarMagenta(px) { let n = 0; for (let i = 0; i < px.length; i += 8) if (px[i] > 200 && px[i + 2] > 200 && px[i + 1] < 90) n++; return n; }
 // un texto con contorno se dibuja 2–3 veces (stroke + fill): se agrupa por contenido y posición
@@ -274,7 +298,7 @@ function agruparTextos(ts) {
  *  muestras = [OP.identidad(t)...] ordenadas por t (la primera en t=0). Devuelve {veredicto, fails, alertas, medidas}. */
 export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
   const fails = [], alertas = [], F = (m) => fails.push(m), A = (m) => alertas.push(m), C = contrato;
-  const peores = { noExplicado: 0, rayosXmin: 1 }, cuenta = { sinPiel: 0, sinPieza: 0, pielAjena: 0, tapado: 0, cabezaBlanca: 0, accesorio: 0, organo: 0, mundo: 0, contraste: 0, tercioVacio: 0, firma: 0, margen: 0, capas: 0 };
+  const peores = { noExplicado: 0, rayosXmin: 1 }, cuenta = { sinPiel: 0, sinPieza: 0, pielAjena: 0, tapado: 0, cabezaBlanca: 0, accesorio: 0, organo: 0, tapa: 0, mundo: 0, contraste: 0, tercioVacio: 0, firma: 0, margen: 0, capas: 0 };
   const fmt = C.aliasFormato?.[decl.formato] || decl.formato, FM = C.formatos[fmt] || C.formatosSinHeroe?.[fmt];
   if (C.descartados?.includes(fmt)) { F(`formato «${fmt}» DESCARTADO por Pablo`); return cerrar(); }
   if (!FM) { F(`formato «${fmt}» fuera del contrato (${Object.keys(C.formatos).join(', ')})`); return cerrar(); }
@@ -330,6 +354,7 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
     if ((m.organosSueltos || []).length && (fmt === 'stick' || (fmt === 'insideOut' && pr === 'persona')))
       nota('organo', m.t, `órgano «${m.organosSueltos[0]}» suelto en una escena ${fmt === 'stick' ? 'Stick' : 'del héroe'}: va dentro de la lupa (regla de Pablo, fase 3)`);
     for (const h of m.heroes) if (h.rasgo && !C.rasgosAprobados.includes(h.rasgo)) nota('accesorio', m.t, `rasgo «${h.rasgo}» no aprobado (aprobados: ${C.rasgosAprobados.join(', ')})`);
+    if (m.accion && m.accion.bajoSubtitulo > C.accion.bajoSubtituloMax) nota('tapa', m.t, `el subtítulo tapa la acción: ${(m.accion.bajoSubtitulo * 100).toFixed(0)} % del protagonista cae bajo el texto (máx. ${C.accion.bajoSubtituloMax * 100} %)`);
     // tercio inferior
     const T = C.tercioInferior;
     if (m.tercio.cobertura < T.coberturaMin && (m.tercio.movimiento == null || m.tercio.movimiento < T.movimientoMin)) nota('tercioVacio', m.t, `tercio inferior vacío (cobertura ${(m.tercio.cobertura * 100).toFixed(0)} % del ancho, movimiento ${m.tercio.movimiento})`);
@@ -347,6 +372,7 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
   if (cuenta.cabezaBlanca) F(`${ejemplo.cabezaBlanca.msg} — ${cuenta.cabezaBlanca} muestras`);
   if (cuenta.accesorio) F(`${ejemplo.accesorio.msg} — ${cuenta.accesorio} muestras`);
   if (cuenta.organo) F(`${ejemplo.organo.msg} — ${cuenta.organo} muestras`);
+  if (cuenta.tapa) F(`${ejemplo.tapa.msg} — ${cuenta.tapa} muestras`);
   if (cuenta.tapado) F(`${ejemplo.tapado.msg} — ${cuenta.tapado} muestras (t=${ejemplo.tapado.t.toFixed(2)})`);
   if (cuenta.pielAjena) F(`${ejemplo.pielAjena.msg} — ${cuenta.pielAjena} muestras`);
   if (FM.piel && muestras.some((m) => m.heroes.length)) {
@@ -374,7 +400,9 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
       if (f0.clave && !txt0.split(' ').includes(norm(f0.clave))) F(`frame 0: el gancho no muestra la anomalía «${f0.clave}»`);
     }
     const h0 = m0.heroes.find((h) => h.piel === FM.piel), e0 = escenaDe(0);
-    if (!FM.piel || protDe(e0) !== 'persona') { /* sin persona en el frame 0: el protagonista es la pieza (portada.js) */ }
+    if (!FM.piel || protDe(e0) !== 'persona') {   // sin persona en el frame 0: el protagonista es la PIEZA y tiene que verse (para el dedo)
+      if (FM.piel && protDe(e0) !== 'mapa' && (m0.piezas || []).length && 'accion' in m0 && (!m0.accion || m0.accion.area < C.frame0.areaPiezaMin)) F(`frame 0: el protagonista apenas se ve (${((m0.accion?.area || 0) * 100).toFixed(1)} % del cuadro, mín. ${C.frame0.areaPiezaMin * 100} %): el frame 0 no para el dedo`);
+    }
     else if (!h0) F(`frame 0 sin el héroe en su piel (${FM.piel})`);
     else if (h0.caja.h / 1920 < C.frame0.altoHeroeMin) F(`frame 0: héroe diminuto (${Math.round(h0.caja.h)} px = ${(h0.caja.h / 19.2).toFixed(0)} % del alto, mín. ${C.frame0.altoHeroeMin * 100} %)`);
   }

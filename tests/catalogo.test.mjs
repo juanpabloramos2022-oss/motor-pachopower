@@ -17,7 +17,7 @@ test('registro: esquema completo, estados y familias válidos, ids únicos', () 
   for (const p of CATALOGO.piezas) {
     for (const k of ['id', 'familia', 'mundo', 'estilos', 'modulo', 'funcion', 'estado', 'origen', 'alias']) assert.ok(p[k] != null, `${p.id}: falta ${k}`);
     assert.ok(CATALOGO.familias.includes(p.familia), `${p.id}: familia ${p.familia}`);
-    assert.ok(['aprobada', 'sombra', 'propuesta'].includes(p.estado), `${p.id}: estado ${p.estado}`);
+    assert.ok(['aprobada', 'sombra', 'propuesta', 'retirada'].includes(p.estado), `${p.id}: estado ${p.estado}`);
     assert.ok(!ids.has(p.id), `id repetido ${p.id}`); ids.add(p.id);
   }
   assert.ok(buscar({ familia: 'acciones' }).length >= 20);
@@ -88,12 +88,12 @@ test('determinista: la hoja de acciones da el mismo MD5 en dos renders', () => {
 // ---------- anti-hueco sobre 3 guiones reales del día 1 ----------
 const cob = (g) => { const r = spawnSync('python3', ['-I', path.join(RAIZ, 'catalogo', 'cobertura.py'), path.join(RAIZ, 'tests', 'datos', 'cobertura', `${g}.escenas.json`), '--json'], { encoding: 'utf8' }); return { code: r.status, ...JSON.parse(r.stdout) }; };
 const item = (r, esc, pedido) => r.escenas.find((e) => e.id === esc).items.find((i) => i.pedido === pedido);
-test('cobertura ESPACIO (océanos, Stick): con la fase 2 aprobada queda todo CUBIERTO salvo las «olas» (fase 5 → fallback); el casco va porque es espacio', () => {
-  const r = cob('oceanos'); assert.equal(r.veredicto, 'HUECO'); assert.equal(r.code, 1);
+test('cobertura ESPACIO (océanos, Stick): espacio aprobado → 9 escenas CUBIERTAS; las «olas» ya existen en sombra (fase 5); el casco va porque es espacio', () => {
+  const r = cob('oceanos'); assert.equal(r.veredicto, 'PARCIAL'); assert.equal(r.code, 0);
   assert.equal(item(r, 'S1', 'tierra').estado, 'cubierto'); assert.equal(item(r, 'S1', 'tierra').pieza, 'espacio.planeta');
   assert.equal(item(r, 'S5', 'casco de astronauta').estado, 'cubierto');          // aprobado por Pablo SOLO para espacio
   assert.equal(item(r, 'S9', 'telescopio').estado, 'cubierto'); assert.equal(item(r, 'S9', 'mirar-telescopio').estado, 'cubierto');
-  assert.equal(item(r, 'S7', 'olas').estado, 'hueco'); assert.match(item(r, 'S7', 'olas').construir, /planeta\.mar \(fase 5/); assert.match(item(r, 'S7', 'olas').salida, /FALLBACK BONITO/);
+  assert.equal(item(r, 'S7', 'olas').estado, 'parcial'); assert.equal(item(r, 'S7', 'olas').pieza, 'planeta.mar');
   assert.equal(r.resumen.cubierto, 9);
 });
 test('cobertura CUERPO (piloto corazón, Inside Out): corazón y puño cubiertos; cerebro y chispas cubiertos (fase 3 aprobada); bandeja sale con fallback', () => {
@@ -103,8 +103,8 @@ test('cobertura CUERPO (piloto corazón, Inside Out): corazón y puño cubiertos
   assert.equal(item(r, 'S6', 'bandeja').estado, 'hueco'); assert.match(item(r, 'S6', 'bandeja').salida, /FALLBACK BONITO/);
   assert.equal(item(r, 'S1', 'personaje.insideOut.heroe').estado, 'cubierto');
 });
-test('cobertura ANIMAL (rata topo, Inside Out con protagonista animal): la rata topo ya existe (fase 4 en sombra); el medidor existe solo en Stick', () => {
+test('cobertura ANIMAL (rata topo, Inside Out con protagonista animal): la rata topo está aprobada (fase 4); el medidor existe solo en Stick', () => {
   const r = cob('rata-topo');
-  assert.equal(item(r, 'S1', 'rata topo').estado, 'parcial'); assert.equal(item(r, 'S1', 'rata topo').pieza, 'animal.rata-topo');   // fase 4 en sombra
+  assert.equal(item(r, 'S1', 'rata topo').estado, 'cubierto'); assert.equal(item(r, 'S1', 'rata topo').pieza, 'animal.rata-topo');   // fase 4 aprobada
   assert.equal(item(r, 'S4', 'medidor').estado, 'parcial'); assert.match(item(r, 'S4', 'medidor').motivo, /existe para stick/);
 });

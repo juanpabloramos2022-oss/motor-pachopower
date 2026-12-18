@@ -1,6 +1,7 @@
 # Catálogo — plan y entregas por fase (2026-12-18)
 
-**Estado:** fases 0, 1, 2 y 3 APROBADAS por Pablo (18-dic), y las 8 emociones. Fase 4 (animales) entregada en sombra: espera veredicto.
+**Estado:** fases 0–4 APROBADAS por Pablo (18-dic), y las 8 emociones. Fase 5 (historia y planeta) entregada en sombra con la
+integración al flujo diario (ver «Integración»): espera veredicto. El ZIP de código final reúne todas las fases.
 
 Pedido de Pablo: que el motor encaje distintas escenas y ampliar el catálogo, cubriendo **todos los estilos y tipos de protagonista**
 (Inside Out y Stick por defecto; Paper Atlas y Map Shorts cuando el tema lo pide). Todo en sombra.
@@ -13,8 +14,8 @@ Pedido de Pablo: que el motor encaje distintas escenas y ampliar el catálogo, c
 | 1 | rig único de acciones + secundarios + prueba reina «uno patea, el otro cae» | **aprobada (18-dic)** |
 | 2 | espacio: cohete, rover, telescopio, planeta, sol, agujero negro, meteorito, galaxia, sonda, destello, fondos espacio / Marte / plataforma — **fechas duras: Perseverance 19-dic, Curiosity 23-dic** | **aprobada (18-dic)** |
 | 3 | cuerpo: cerebro, amígdala, pulmones, corazón (Stick), estómago, intestino, ojo, piel, hueso, bacteria, célula, glándula, microscopio + chispas, lupa, fondo cuerpo | **aprobada (18-dic)** |
-| 4 | animales de la serie: pulpo, ajolote, tardígrado, camarón mantis, reno, abeja, pez, fósil, rata topo, ratón + flechas, cámara de laboratorio + fondos agua, laboratorio, campo, madriguera, nieve | **entregada en sombra: espera veredicto** |
-| 5 | historia y planeta: barco, muralla, pirámide, templo… + mar, desierto, volcán, ciudad noche, bosque, túnel (madriguera y nieve se adelantaron a la fase 4) | no empezada |
+| 4 | animales de la serie: pulpo, ajolote, tardígrado, camarón mantis, reno, abeja, pez, fósil, rata topo, ratón + flechas, cámara de laboratorio + fondos agua, laboratorio, campo, madriguera, nieve | **aprobada (18-dic)** |
+| 5 | historia y planeta: dromón, muralla, pirámide, templo, letrina, daga, calendario maya, ciudad sumergida, pan de Pompeya + mar, desierto, volcán, ciudad de noche, bosque, túnel; y lo que pidió el plan (ornitorrinco, rana, medusa, huevo, reloj de arena, hielo, arcoíris, río) | **entregada en sombra: espera veredicto** |
 
 Cada fase termina con su hoja de muestras para veredicto de Pablo antes de seguir con la siguiente.
 
@@ -208,7 +209,14 @@ del palito, que queda en su mundo de noche.
 
 ---
 
-# Fase 4 · ANIMALES DE LA SERIE (entregada en sombra, 18-dic)
+# Fase 4 · ANIMALES DE LA SERIE (APROBADA el 18-dic)
+
+Decisiones de Pablo: los 10 animales, las flechas, la cámara de laboratorio y los 5 fondos aprobados; en Stick los animales van de
+tinta con ojos blancos y un acento por especie (no de color plano); en Inside Out todos con la receta del ajolote y el ratón del
+video 1; pulpo y rata topo aprobados; madriguera y nieve bien adelantadas. Hecho con eso: registro en `aprobada`; la receta pasó a
+código (`receta-especie.js`) para que toda especie nueva salga igual.
+
+## Lo que se entregó en la fase 4
 
 ## Qué hay
 
@@ -244,7 +252,7 @@ del palito, que queda en su mundo de noche.
   Pablo a la hoja de animales. Las «flechas de aire» y la «cámara de laboratorio» del guion se construyeron en esta fase.
 - **Piloto corazón**: con cuerpo aprobado, cerebro y chispas quedan CUBIERTOS; solo la «bandeja» sale con fallback.
 
-## Decisiones para Pablo (fase 4)
+## Decisiones que se pidieron a Pablo (fase 4; respondidas arriba)
 
 1. Hoja de animales (Stick e Inside Out): ¿aprobados los 10 animales, las flechas, la cámara de laboratorio y los 5 fondos?
 2. **Piel de animal en Stick**: cuerpo de tinta + ojos y boca blancos + un color de acento por especie. ¿Así, o prefieres el animal a
@@ -253,3 +261,111 @@ del palito, que queda en su mundo de noche.
 4. Escenas pulpo y rata topo: ¿movimiento y timing aprobados?
 5. Madriguera y nieve se adelantaron de la fase 5: ¿de acuerdo?
 6. Para seguir con la fase 5 (historia y planeta) necesito el OK de la fase 4.
+
+
+---
+
+# Fase 5 · HISTORIA Y PLANETA (entregada en sombra, 18-dic)
+
+## Qué hay
+- `kit-visual/historia.js`: 9 piezas de historia (dromón con fuego griego, muralla, pirámide, templo, letrina romana, daga, calendario
+  maya, ciudad sumergida, pan de Pompeya) y 6 fondos de planeta (mar, desierto, volcán con erupción, ciudad de noche, bosque, túnel).
+  Mismo método aprobado: Stick plano, Inside Out con volumen; las personas de época son el héroe del canal sin disfraz.
+- Escenas (720×1280 a 60 fps, dos pieles): **Pompeya** (el héroe señala el Vesubio en erupción → lupa al pan carbonizado, «de casi 2000
+  años») y **dromón** (la galera rema y lanza fuego griego: el tema del video 2 original, ahora con la piel del canal).
+- **Receta de especies** hecha código y probada con las tres especies que pide el plan y no existían: **ornitorrinco** (ep. 3, 23-dic),
+  **medusa** (ep. 5) y **rana** (ep. 6).
+- **Pedidos del plan** construidos antes de necesitarlos: huevo (ep. 3), reloj de arena (ep. 5), cristales de hielo (ep. 6),
+  arcoíris (ep. 7) y fondo río (ep. 3).
+
+## Pruebas (corridas antes de entregar)
+- `node --test tests/*.test.mjs` con los MP4 reales: **96/96** (16 nuevos: 7 de la fase 5 y 9 de integración). Python: 24/24, guionista 26/26, series 25/25.
+- Puerta PASS: Pompeya y dromón en las dos pieles; cada pieza nueva sola en las dos pieles.
+- CPU por pieza (1080×1920, sin GPU, tope ≈ 0,30 × la patada IO): historia 1,8–5,6 ms (el dromón con fuego es el más caro), fondos
+  1,7–5,2 ms (el mar); el calendario bajó de 9,2 a 3,4 ms al dibujar su anillo con vectores en vez de rotar un sprite grande, y el
+  volcán y el mar se aligeraron (menos humo, olas por franjas). Especies de la receta 0,8–2,3 ms; pedidos 0,8–1,9 ms.
+- Escenas: Pompeya 14,2 / 15,7 ms, dromón 16,5 / 16,0 ms (Stick / IO), dentro de 1,2 ×.
+
+---
+
+# INTEGRACIÓN AL FLUJO DIARIO (lo que pidió Pablo antes de cerrar)
+
+**1. Un solo ZIP final de código, sin desincronizar.** `sh armar-entrega.sh catalogo-final` arma desde el commit: `codigo-catalogo-final.zip`
+(todo el código de todas las fases, sin ningún .md) y `documentos-catalogo-final.zip` (plan, LEEME, manifiesto archivo por archivo).
+Para no desincronizar, el código lleva `catalogo/aprobado.lock.json` (md5 de cada módulo con piezas aprobadas + commit) y la adopción
+deja en producción `catalogo-adoptado.json` (md5 de cada archivo copiado). `adoptar.mjs verificar <producción>` dice si algo se tocó.
+
+**2. Cuando un tema pide una pieza que no existe.** El tema manda, nunca se descarta. El flujo:
+1. El estratega declara las escenas del guion (o las previstas del plan). `cobertura.py` dice por escena cubierto / parcial / bloqueado / hueco.
+2. **Hueco** → Claude la construye en sombra con contrato completo (identidad, hoja, MD5, CPU, zona, sonido) y manda la hoja a Pablo
+   **3 días antes** del video. **Parcial** (en sombra) → Pablo da el OK a la hoja **2 días antes**. **Bloqueado** (accesorio fuera de su
+   tema) → Pablo decide o se reescribe la escena sin eso.
+3. Si el OK no llega a tiempo, ese video sale con **FALLBACK BONITO** (silueta + foco + dato gigante + sonido del mundo). Nunca se improvisa.
+4. Si es una especie nueva, se usa la **receta** (punto 9).
+
+**3. Cobertura medida contra los próximos videos.** `cobertura.py --plan <carpeta> --hoy=…` arma la cola de pedidos con fecha límite,
+quién y qué sale si no llega. Corrida contra los episodios 2–7 de la serie «Animales que rompen una regla» (21 al 31-dic; necesidades
+previstas desde el plan, se reemplazan por las del guion cuando se escriba): antes de esta fase daba **5 huecos** (río, huevo, reloj de
+arena, cristales de hielo, arcoíris) y **3 especies sin pieza** (ornitorrinco, medusa, rana). Se construyeron todas: hoy **0 huecos**, 10
+pedidos en PARCIAL esperando el OK; el más urgente, el **ornitorrinco, río y huevo: OK antes del 21-dic** (el ep. 3 sale el 23).
+
+**4. Puerta de identidad sin falsos positivos.** Probado con trampas y con casos reales, en registro y en MP4:
+- prop en la mano: la máscara del palito excluye la caja del prop sostenido (pan, taza…).
+- lupa: un órgano dentro de la lupa está bien; suelto en Stick o en una escena del héroe en IO = FAIL (regla de Pablo).
+- casco: en el MP4 el aro del casco cortaba la silueta de tinta del palito y daba «cabeza no de tinta»; se abrió el aro en el cuello y
+  se quitó el velo y el aro de cuello en Stick (en IO queda igual). Ahora PASA; el casco fuera de espacio sigue FALLANDO.
+- animales de tinta junto al palito (escena «mixta»: palito con pan + reno de tinta + lupa): PASS en registro y en MP4.
+
+**5. Dónde va la acción: el subtítulo nunca tapa y el frame 0 para el dedo.** Medido, no estimado:
+- La puerta mide los píxeles del protagonista (con − sin pieza, sin el subtítulo encima). Si más del 15 % del protagonista queda bajo el
+  subtítulo = FAIL. Si en el frame 0 el protagonista ocupa menos del 3 % del cuadro = FAIL.
+- Cada pieza declara su caja de acción (`catalogo/zonas.mjs` → `kit-visual/zonas-datos.js`, 51 piezas). `kit-visual/zonas.js` da la
+  caja en cualquier escena (`cajaPieza`), elige la zona del subtítulo que no la tapa (`zonaSubtitulo`, con `caption-zone.js`) y la
+  encaja entera en la zona libre (`encajar`).
+- La regla nueva del frame 0 encontró casos en escenas ya aprobadas: el pulpo y la rata topo entraban desde fuera del cuadro
+  (0,4 % y 1 % en el frame 0). Ahora asoman desde el primer cuadro (6 % y 3,8 %); el resto del movimiento no cambió.
+
+**6. Sonido diegético por pieza.** `sonido/diegeticos.py`: 25 recetas de FFmpeg sembradas (mismos bytes siempre, sin audio de terceros):
+motor de cohete, servo, taladro, latido, respiración, gorgoteo, burbujas, oleaje, viento, volcán, fuego, remos, metal, piedra,
+engranaje, zumbido de abeja, pasos en nieve, chillido… Cada pieza visual declara `sonido` (y `sonidos` por acción: el rover avanza →
+servo, taladra → taladro). Entra en la mezcla como capa de efecto a −27 LUFS (la voz manda a −16). Las emociones usan los efectos de
+reacción que ya tiene `mezcla.py`.
+
+**7. Costo en escena completa, no solo pieza sola.** `escena=estres`: fondo más caro (mar) + héroe + pulpo + dromón con fuego + lupa
+con corazón y sangre + destello + halo + subtítulos. Dibujo por cuadro a 1080×1920 sin GPU: **20,2 ms Stick / 24,6 ms IO**
+(1,05× y 1,33× la patada IO aprobada); tope de peor caso 1,5×. De punta a punta (dibujo + JPEG + x264) en este contenedor de 4 núcleos:
+**4 s de video en ~14 s** (≈ 3,5× tiempo real): un video de 60 s ≈ 3,5 min de render en el peor caso.
+
+**8. Versiones con vuelta atrás.** `catalogo.mjs lock` sella lo aprobado (md5 + commit); `verificar` falla si un módulo con piezas
+aprobadas cambió sin OK y dice cómo volver (`restaurar <módulo>` lo trae del commit del lock). Si una pieza rompe un video:
+`retirar <id> --motivo=…` → la cobertura la da por hueco y ese video sale con fallback hasta que se arregle; `reponer <id>` la devuelve.
+En producción, `catalogo-adoptado.json` guarda el historial de capas: volver = copiar la capa anterior.
+
+**9. Receta escrita para especies nuevas en las dos pieles.** `kit-visual/receta-especie.js` (y el LEEME): se declara una receta
+(colores, cuerpo, cabeza/hocico, ojos, patas, cola, parte con acento) y `especie()` la arma con las piezas aprobadas del ajolote y
+el ratón. Probada con ornitorrinco, rana y medusa (`flotante()` para los que no tienen patas).
+
+**10. Orden de adopción a producción por capas.** `catalogo/adoptar.mjs plan` (cada archivo en la primera capa que lo necesita;
+una capa exige antes las capas de las que depende por imports):
+- **Capa 0** núcleo y puerta (identidad, zonas, `captions.js` con el arreglo del frame 0 aprobado) — no cambia ningún video por sí sola.
+- **Capa 1** rig de acciones, secundarios, fondos base, fallback (lib.js y kit-stick.js son byte a byte los de producción).
+- **Capa 2** espacio + casco (lista: Perseverance 19-dic, Curiosity 23-dic). **Capa 3** cuerpo. **Capa 4** animales.
+- **Capa 5** historia y planeta y **capa 7** receta y pedidos: esperan el OK de esta hoja.
+- **Capa 6** director de actuación: las 8 emociones están aprobadas, pero el módulo `motor.actuacion` (tanda 3) sigue en sombra.
+`copiar <capa> <producción>` simula; con `--aplicar` copia a `src/core/` y deja el manifiesto con md5.
+
+## Pruebas finales
+- `node --test tests/*.test.mjs` con los MP4 reales: **96/96**. Desde el ZIP de código extraído se saltan solo los que necesitan los MP4 reales.
+- Python: tests 24/24, guionista 26/26, series 25/25.
+- Contrato: completo 114 · heredado 37 · propuesta 1 · incompleto 0. `catalogo.mjs verificar`: lo aprobado está byte a byte como se aprobó.
+- `node --test` corre los archivos en paralelo: las pruebas de CPU repiten la medición hasta 3 veces si la carga ajena las infla.
+
+## Decisiones para Pablo (fase 5 e integración)
+1. Hoja de historia y planeta (Stick e Inside Out): ¿aprobadas las 15 piezas? ¿Pompeya y dromón aprobados?
+2. **Receta de especies**: ¿aprobados ornitorrinco, rana y medusa? El ornitorrinco sale el 23-dic: **su OK antes del 21-dic**.
+3. **Pedidos del plan**: ¿aprobados huevo, reloj de arena, cristales de hielo, arcoíris y fondo río? (río y huevo también antes del 21-dic).
+4. **Casco en Stick**: para que la puerta no lo confunda, el casco del palito quedó sin velo, sin aro de cuello y con el borde abierto
+   en el cuello. ¿De acuerdo? (En Inside Out queda igual que la muestra aprobada.)
+5. **Frame 0**: el pulpo y la rata topo ahora asoman desde el primer cuadro (antes entraban desde fuera). ¿De acuerdo?
+6. **Capa 6**: ¿OK de adopción del director de actuación (`motor.actuacion`), que mueve las emociones ya aprobadas?
+7. ¿OK de adopción a producción de las capas 0–4 en ese orden (espacio primero por Perseverance)?

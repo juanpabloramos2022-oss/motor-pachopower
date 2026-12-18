@@ -657,7 +657,7 @@
      "props",
      [
       "stick",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -671,7 +671,7 @@
      "props",
      [
       "stick",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -683,7 +683,7 @@
      "props",
      [
       "stick",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -695,7 +695,7 @@
      "props",
      [
       "stick",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -708,7 +708,7 @@
      "props",
      [
       "stick",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -720,7 +720,7 @@
      "props",
      [
       "stick",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -732,7 +732,7 @@
      "props",
      [
       "stick",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -744,7 +744,7 @@
      "props",
      [
       "stick",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -756,7 +756,7 @@
      "props",
      [
       "stick",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -768,8 +768,7 @@
      "fondos",
      [
       "stick",
-      "insideOut",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -783,8 +782,7 @@
      "fondos",
      [
       "stick",
-      "insideOut",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -796,8 +794,7 @@
      "fondos",
      [
       "stick",
-      "insideOut",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -809,8 +806,7 @@
      "fondos",
      [
       "stick",
-      "insideOut",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -822,8 +818,7 @@
      "fondos",
      [
       "stick",
-      "insideOut",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [
@@ -835,8 +830,7 @@
      "fondos",
      [
       "stick",
-      "insideOut",
-      "paperAtlas"
+      "insideOut"
      ],
      "objeto",
      [

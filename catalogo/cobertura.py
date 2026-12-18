@@ -4,6 +4,8 @@
   python3 -I catalogo/cobertura.py guion.escenas.json [--json]
 
 El guion declara por escena qué necesita: protagonista (tipo + pieza), acción, personajes, props, fondo y efectos.
+PLAN:  python3 -I catalogo/cobertura.py --plan <carpeta con *.escenas.json que tienen «fecha»> [--hoy=AAAA-MM-DD] [--json] [--escribir]
+       → cola de PEDIDOS: qué pieza crear o aprobar, quién, antes de qué fecha y qué pasa si no llega (catalogo/pedidos.json)
 Cada pedido se busca en catalogo/catalogo.json (id exacto o alias, sin tildes ni mayúsculas) y se clasifica:
   CUBIERTO   pieza aprobada (producción u OK de Pablo) para el ESTILO del video
   PARCIAL    pieza en sombra (construida y probada, falta OK de Pablo) o aprobada solo para otro estilo
@@ -52,8 +54,12 @@ def clasificar(pedido, formato, idx, plan, mundo="general", rol=None):
         # la mejor candidata: aprobada y del estilo > sombra del estilo > propuesta > otro estilo
         def rango(p):
             del_estilo = formato in p["estilos"]
-            return ({"aprobada": 0, "sombra": 1, "propuesta": 3}.get(p["estado"], 2) + (0 if del_estilo else 2))
+            return ({"aprobada": 0, "sombra": 1, "propuesta": 3, "retirada": 4}.get(p["estado"], 2) + (0 if del_estilo else 2))
         p = sorted(cands, key=lambda c: (rango(c), c["id"]))[0]
+        if p["estado"] == "retirada":
+            sil, son = FALLBACK.get(mundo, FALLBACK["general"])
+            return {"pedido": pedido, "estado": "hueco", "pieza": p["id"], "motivo": f"pieza retirada ({(p.get('retirada') or {}).get('motivo', '')}): no se usa hasta reponerla",
+                    "salida": f"FALLBACK BONITO mientras tanto: silueta «{sil}» + luz de foco + dato gigante + sonido «{son}» (o la versión aprobada anterior: catalogo.mjs restaurar)"}
         if p["estado"] == "propuesta":
             return {"pedido": pedido, "estado": "bloqueado", "pieza": p["id"], "motivo": p.get("nota", "propuesta: decide Pablo con muestra"),
                     "salida": "sin muestra aprobada por Pablo no se usa: reescribir la escena sin el accesorio (la acción y el mundo cuentan la época)"}
@@ -113,10 +119,63 @@ def legible(r):
     return "\n".join(out)
 
 
+def pedidos(dir_plan, hoy=None, idx=None, plan=None):
+    """PEDIDOS del plan: recorre los guiones (o declaraciones previstas) de los PRÓXIMOS videos y arma la cola de piezas a crear o
+    aprobar ANTES de que se necesiten. Quién y cuándo (flujo diario):
+      hueco     → Claude la CONSTRUYE en sombra con contrato (identidad + hoja + MD5 + CPU) y manda la hoja a Pablo a más tardar 3 días
+                  antes del video; si el OK no llega, ese video sale con FALLBACK BONITO (nunca se improvisa ni se descarta el tema).
+      parcial   → la pieza existe en sombra: falta el OK de Pablo a su hoja, a más tardar 2 días antes.
+      bloqueado → accesorio aprobado solo para otro tema, o propuesta: decide Pablo; mientras tanto, la escena se reescribe sin él."""
+    import datetime as dt
+    if idx is None:
+        idx, plan = cargar()
+    hoy = dt.date.fromisoformat(hoy) if hoy else dt.date.today()
+    cola = {}
+    for f in sorted(Path(dir_plan).glob("*.escenas.json")):
+        g = json.loads(f.read_text(encoding="utf-8"))
+        if not g.get("fecha"):
+            continue
+        r = chequear(g, idx, plan); fecha = dt.date.fromisoformat(g["fecha"])
+        for e in r["escenas"]:
+            for i in e["items"]:
+                if i["estado"] == "cubierto":
+                    continue
+                clave = i.get("pieza") or ("nuevo:" + norm(i["pedido"]).replace(" ", "-"))
+                p = cola.setdefault(clave, {"pieza": clave, "pedido": i["pedido"], "rol": i["rol"], "estado": i["estado"], "videos": [], "primera_fecha": g["fecha"], "construir": i.get("construir")})
+                if g["guion"] not in p["videos"]:
+                    p["videos"].append(g["guion"])
+                if g["fecha"] < p["primera_fecha"]:
+                    p["primera_fecha"] = g["fecha"]
+    out = []
+    for p in cola.values():
+        f = dt.date.fromisoformat(p["primera_fecha"]); margen = 3 if p["estado"] == "hueco" else 2
+        p["limite"] = (f - dt.timedelta(days=margen)).isoformat(); p["dias"] = (f - hoy).days
+        p["quien"] = {"hueco": "Claude construye en sombra (contrato completo) → hoja a Pablo", "parcial": "Pablo: OK a la hoja de su familia", "bloqueado": "Pablo decide (o se reescribe la escena sin eso)"}[p["estado"]]
+        p["si_no_llega"] = "FALLBACK BONITO ese día (silueta + foco + dato gigante + sonido del mundo)" if p["estado"] != "bloqueado" else "escena reescrita sin la pieza"
+        p["urgente"] = (dt.date.fromisoformat(p["limite"]) - hoy).days <= 0
+        out.append(p)
+    return sorted(out, key=lambda p: (p["primera_fecha"], p["estado"] != "hueco", p["pieza"]))
+
+
+def legible_pedidos(ps, hoy):
+    out = [f"PEDIDOS DEL PLAN (hoy {hoy}): {len(ps)} piezas a crear o aprobar antes de que un video las necesite"]
+    for p in ps:
+        out.append(f"  {'URGENTE ' if p['urgente'] else ''}{p['limite']} · {p['estado'].upper():9} {p['pieza']:28} («{p['pedido']}», {p['rol']}) — primer video {p['primera_fecha']} ({len(p['videos'])} videos)")
+        out.append(f"      quién: {p['quien']} · si no llega: {p['si_no_llega']}{(' · construir: ' + p['construir']) if p.get('construir') else ''}")
+    return "\n".join(out)
+
+
 def main(argv=None):
     a = argv if argv is not None else sys.argv[1:]
     if not a:
         print(__doc__); return 2
+    if a[0] == "--plan":
+        hoy = next((x.split("=", 1)[1] for x in a if x.startswith("--hoy=")), None)
+        ps = pedidos(a[1], hoy)
+        if "--escribir" in a:
+            (AQUI / "pedidos.json").write_text(json.dumps(ps, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(ps, ensure_ascii=False, indent=1) if "--json" in a else legible_pedidos(ps, hoy or "hoy"))
+        return 1 if any(p["urgente"] for p in ps) else 0
     try:
         guion = json.loads(Path(a[0]).read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:

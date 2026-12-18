@@ -26,11 +26,11 @@ export const ESPECIE = {
   tardigrado: { io: '#C9B9A6', panza: '#E4D8C8', extra: '#8E7E6C', acento: '#FFF6DE' },
   'camaron-mantis': { io: '#5BAE6A', panza: '#9FD8A8', extra: '#E2574C', acento: '#E2574C' },
 };
-const bloque = (id, o) => abrirBloque(o.protagonista ? 'pieza' : 'prop', { id, estilo: o.piel || 'stick' });
+export const bloque = (id, o) => abrirBloque(o.protagonista ? 'pieza' : 'prop', { id, estilo: o.piel || 'stick' });
 /** color de una parte: en Stick todo es tinta salvo el acento de la especie */
-const col = (esp, parte, piel) => { const e = ESPECIE[esp]; if (piel !== 'insideOut') return parte === 'acento' ? e.acento : TINTA; return { cuerpo: e.io, panza: e.panza, extra: e.extra, acento: e.extra, oscuro: tono(e.io, -0.18) }[parte]; };
+export const col = (esp, parte, piel) => { const e = ESPECIE[esp]; if (piel !== 'insideOut') return parte === 'acento' ? e.acento : TINTA; return { cuerpo: e.io, panza: e.panza, extra: e.extra, acento: e.extra, oscuro: tono(e.io, -0.18) }[parte]; };
 /** relleno suave (video 1): base + sombra interior leve abajo-derecha + luz arriba-izquierda; sin contorno. En Stick: tinta plana. */
-function forma(path, color, piel, d = 8) {
+export function forma(path, color, piel, d = 8) {
   ctx.beginPath(); path(); ctx.fillStyle = color; ctx.fill();
   if (piel !== 'insideOut') return;
   ctx.save(); ctx.beginPath(); path(); ctx.clip();
@@ -38,9 +38,9 @@ function forma(path, color, piel, d = 8) {
   ctx.beginPath(); ctx.rect(-3000, -3000, 6000, 6000); ctx.save(); ctx.translate(d * 0.6, d * 0.6); path(); ctx.restore(); ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fill('evenodd');
   ctx.restore();
 }
-const elipse = (x, y, rx, ry, a = 0) => () => ctx.ellipse(x, y, rx, ry, a, 0, TAU);
+export const elipse = (x, y, rx, ry, a = 0) => () => ctx.ellipse(x, y, rx, ry, a, 0, TAU);
 /** CARA: ojo y sonrisa. insideOut = cuenta negra con brillo + sonrisa + rubor (video 1); stick = ojo blanco con pupila de tinta + boca blanca (person()) */
-function ojo(x, y, r, piel, { blink = 0, mira = [0.3, 0] } = {}) {
+export function ojo(x, y, r, piel, { blink = 0, mira = [0.3, 0] } = {}) {
   if (piel === 'insideOut') {
     ctx.fillStyle = '#111111'; ctx.beginPath(); ctx.ellipse(x, y, r, r * Math.max(0.12, 1 - blink), 0, 0, TAU); ctx.fill();
     if (blink < 0.5) { ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(x - r * 0.32, y - r * 0.32, r * 0.32, 0, TAU); ctx.fill(); }
@@ -49,21 +49,21 @@ function ojo(x, y, r, piel, { blink = 0, mira = [0.3, 0] } = {}) {
     if (blink < 0.5) { ctx.fillStyle = TINTA; ctx.beginPath(); ctx.arc(x + mira[0] * r * 0.4, y + mira[1] * r * 0.4, r * 0.55, 0, TAU); ctx.fill(); }
   }
 }
-function sonrisa(x, y, r, piel, rubor = true) {
+export function sonrisa(x, y, r, piel, rubor = true) {
   ctx.strokeStyle = piel === 'insideOut' ? '#6B2A2A' : '#FFFFFF'; ctx.lineWidth = r * 0.28; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.arc(x, y - r * 0.5, r * 1.1, 0.35 * Math.PI, 0.75 * Math.PI); ctx.stroke();
   if (rubor && piel === 'insideOut') { ctx.fillStyle = 'rgba(229,122,138,0.45)'; ctx.beginPath(); ctx.ellipse(x - r * 1.9, y - r * 0.8, r * 1.0, r * 0.6, 0, 0, TAU); ctx.fill(); }
 }
-const parpadeo = (lt, seed = 0) => { const ph = (lt + rnd(seed) * 3) % 3.4; return ph < 0.12 ? Math.sin(ph / 0.12 * Math.PI) : 0; };
+export const parpadeo = (lt, seed = 0) => { const ph = (lt + rnd(seed) * 3) % 3.4; return ph < 0.12 ? Math.sin(ph / 0.12 * Math.PI) : 0; };
 /** pata corta con pie de dedos (cuadrúpedos chicos del video 1). a = ángulo de la zancada */
-function pataCorta(x, y, largo, ancho, a, color, pie, piel) {
+export function pataCorta(x, y, largo, ancho, a, color, pie, piel) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(a);
   forma(() => ctx.roundRect(-ancho / 2, 0, ancho, largo, ancho / 2), color, piel, 3);
   ctx.fillStyle = pie; for (const dx of [-1, 0, 1]) { ctx.beginPath(); ctx.ellipse(dx * ancho * 0.45 + ancho * 0.25, largo, ancho * 0.22, ancho * 0.5, dx * 0.5, 0, TAU); ctx.fill(); }
   ctx.restore();
 }
 /** abre transformación del animal: (x, y) = suelo bajo el cuerpo (caminantes) o centro (nadadores); dir 1 mira a la derecha */
-function base(o, fn) { const { x = 540, y = 1200, s = 1, dir = 1 } = o; ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s); fn(); ctx.restore(); }
+export function base(o, fn) { const { x = 540, y = 1200, s = 1, dir = 1 } = o; ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s); fn(); ctx.restore(); }
 
 // =============================================================================================
 // AJOLOTE (video 1) — o: { x, y (suelo), s, piel, dir, paso (fase de caminar, rad), agallas 0..1 }

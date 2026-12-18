@@ -1,0 +1,48 @@
+{
+ "guion": "ep6-rana (temperatura)",
+ "fecha": "2026-12-29",
+ "formato": "insideOut",
+ "mundo": "animales",
+ "fuente": "necesidades PREVISTAS desde el plan de la serie (series/plan-animales-que-rompen-una-regla.json); se reemplazan por las del guion cuando se escriba",
+ "escenas": [
+  {
+   "id": "S1",
+   "lineas": [
+    1
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "rana"
+   },
+   "fondo": "bosque"
+  },
+  {
+   "id": "S2",
+   "lineas": [
+    2
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "rana"
+   },
+   "fondo": "nieve",
+   "props": [
+    "cristales de hielo"
+   ]
+  },
+  {
+   "id": "S3",
+   "lineas": [
+    3
+   ],
+   "protagonista": {
+    "tipo": "cuerpo",
+    "pieza": "corazón"
+   },
+   "fondo": "tejido",
+   "efectos": [
+    "lupa"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # Catálogo de piezas — LEEME por familia
 
-Nada va a producción sin el OK de Pablo a la hoja de su familia. Fases 0, 1, 2 (espacio) y 3 (cuerpo) **aprobadas** (18-dic), y las 8 emociones.
-Fase 4 (animales de la serie): **en sombra**, espera veredicto.
+Nada va a producción sin el OK de Pablo a la hoja de su familia. Fases 0–4 **aprobadas** (18-dic), y las 8 emociones.
+Fase 5 (historia y planeta + receta de especies + pedidos del plan): **en sombra**, espera veredicto. El flujo diario está en «Integración».
 
 ## Cómo se usa
 
@@ -24,8 +24,9 @@ node banco-cine/catalogo.mjs video "escena=patada&piel=stick" out.mp4          #
 Cada pieza: `id`, `familia`, `mundo`, `estilos` (pieles en las que existe), `modulo` + `funcion` (dónde vive en el código),
 `estado` (`aprobada` · `sombra` · `propuesta`), `origen`, `alias` (palabras con que la pide un guion), `parametros`,
 `escena` (query de `banco-cine/catalogo.html` que la muestra), `muestra`, `test`.
-129 piezas. Aprobadas (107): producción tal cual, fases 0–3, las 8 emociones y el casco burbuja solo para espacio.
-En sombra (21): las 17 de la fase 4 (animales) y 4 piezas del motor. Propuesta (1): gorro/corona/casco genérico.
+152 piezas. Aprobadas (124): producción tal cual, fases 0–4, las 8 emociones y el casco burbuja solo para espacio.
+En sombra (27): las 15 de historia y planeta, 3 especies de la receta, 5 piezas pedidas por el plan y 4 piezas del motor. Propuesta (1).
+Estados: `aprobada` · `sombra` · `propuesta` · `retirada` (rompió un video: la cobertura la trata como hueco y sale el fallback).
 
 ## Contrato de pieza («pieza sin contrato = no existe para producción»)
 
@@ -36,11 +37,11 @@ En sombra (21): las 17 de la fase 4 (animales) y 4 piezas del motor. Propuesta (
 | c | test determinista | el test declarado existe; los del catálogo verifican MD5 idéntico en dos renders |
 | d | registrada | `modulo` existe y exporta `funcion` |
 | e | veto de subtítulo / tercio inferior | va dentro de (a): la misma puerta veta subtítulo y tercio inferior |
-| f | liviana para CPU (la VM de pacho no tiene GPU) | con `--cpu`: la pieza sola, en cada piel y a tamaño de protagonista, cuesta ≤ 0,30 × la patada Inside Out aprobada medida en la misma corrida; primer cuadro (armar sprites) ≤ 120 ms. Escenas completas ≤ 1,2 × |
+| f | liviana para CPU (la VM de Muse no tiene GPU) | con `--cpu`: la pieza sola, en cada piel y a tamaño de protagonista, cuesta ≤ 0,30 × la patada Inside Out aprobada medida en la misma corrida; primer cuadro (armar sprites) ≤ 120 ms. Escenas completas ≤ 1,2 × |
 
 Estados del contrato: `completo` (a–d), `heredado` (pieza aprobada de producción sin muestra ni test en este repo: se respeta tal cual),
 `incompleto` (falla algo: exit 1 si es una pieza aprobada), `propuesta` (accesorios: decide Pablo con muestra).
-Hoy: completo 91 · heredado 37 · propuesta 1 · incompleto 0. (f) se mide por piel; si no entra, repite hasta 3 veces y se queda con la mejor razón
+Hoy: completo 114 · heredado 37 · propuesta 1 · incompleto 0. (f) se mide por piel; si no entra, repite hasta 3 veces y se queda con la mejor razón
 (la carga de otros procesos solo infla tiempos).
 
 ## Familias
@@ -97,6 +98,8 @@ sin contorno; el palito sigue siendo de tinta) e **Inside Out** con volumen como
   `stickPose(pose, { accesorio: 'casco-burbuja' })` o `insideOutPose(...)` y la escena declara `tema: 'espacio'`. Se dibuja en un bloque
   `accesorio` que la puerta valida contra el tema (`CONTRATO.accesoriosPorTema`): en cualquier otro tema la puerta FALLA y la cobertura
   lo marca BLOQUEADO. Vidrio casi transparente: la tinta del palito y la cara rayos X se siguen leyendo. Muestra: `escena=astronauta`.
+  Ajuste de integración (Stick): sin velo sobre la cabeza, sin aro de cuello y el borde abierto donde pasa el cuello, para que el palito
+  siga siendo UNA figura de tinta (el modo MP4 lo leía como «cabeza no de tinta»: falso positivo). En Inside Out queda igual que la muestra.
 - gorro / corona / casco genérico: siguen como propuesta (vetados).
 
 ### cuerpo (`kit-visual/cuerpo.js`, fase 3, APROBADA 18-dic)
@@ -116,7 +119,7 @@ Inside Out (taxonomía); en Stick los órganos van como **objeto dentro de una l
   (un órgano suelto = FAIL); en Inside Out va directo como protagonista cuando la escena es del órgano y con lupa cuando la escena
   es del héroe (persona). En la escena de pieza Stick el palito está en su mundo de noche y el tejido solo se ve dentro de la lupa.
 
-### animales de la serie (`kit-visual/animales.js`, fase 4, sombra)
+### animales de la serie (`kit-visual/animales.js`, fase 4, APROBADA 18-dic: Stick de tinta + ojos blancos + un acento; IO receta del video 1)
 - **Piel de animal** (a confirmar con la hoja): en **Inside Out**, el animal aprobado del **video 1** (ajolote y ratón): formas
   suaves y redondas sin contorno, panza más clara, ojo de cuenta negra con brillo, sonrisa fina y rubor. En **Stick**, el animal habla
   el idioma del palito: cuerpo de **tinta**, ojos y boca **blancos como person()** y **un solo color de acento** que identifica la
@@ -130,6 +133,27 @@ Inside Out (taxonomía); en Stick los órganos van como **objeto dentro de una l
 - Escenas de muestra: `escena=pulpo` (entra nadando → lupa con sus tres corazones), `escena=ratatopo` (avanza por el túnel y cava
   con los dientes) y `escena=pieza&id=animal.…` para cada animal en su hábitat. Hoja: `hoja=animales`.
 
+### historia y planeta (`kit-visual/historia.js`, fase 5, sombra)
+- historia: `barco` (dromón con remos, vela y sifón de fuego griego), `muralla` (bandera que ondea), `piramide`, `templo`,
+  `letrina` romana (el agua corre), `daga` (brillo que la recorre), `calendarioMaya` (el anillo de 52 gira), `ciudadSumergida`,
+  `panPompeya` (carbonizado, puede humear).
+- fondos de planeta: `fondoMar` (olas en capas), `fondoDesierto`, `fondoVolcan` (`erupcion` 0..1: lava, humo, piedras),
+  `fondoCiudadNoche` (ventanas que se encienden), `fondoBosque`, `fondoTunel` (anillos que se acercan, rieles; oscuro en las dos pieles).
+- Las personas de época son el héroe del canal sin ropa ni accesorios: la época la cuentan el mundo, los objetos y el dato.
+- Escenas: `escena=pompeya` (el héroe señala el Vesubio → lupa al pan), `escena=dromon` (la galera rema y lanza fuego griego). Hoja: `hoja=historia`.
+
+### receta de especies (`kit-visual/receta-especie.js`) — cómo se suma una especie nueva sin inventar piel
+1. Se escribe una RECETA (no un dibujo): colores (`io` cuerpo IO, `panza`, `extra`, `acento` = el único color en Stick), cuerpo
+   (elipse), cabeza (`hocico`: pico · redondo · punta), `ojos` (lado · arriba), `patas` (cortas · rana · ninguna), `cola`
+   (castor · larga · ninguna) y qué parte lleva el acento. Nadadores sin patas: `flotante(receta)`.
+2. `especie(receta)` la arma con las piezas del ajolote y el ratón aprobados: IO = receta del video 1; Stick = tinta + ojos blancos + acento.
+3. Registro en `catalogo.json` (sombra, sonido, `escena=pieza&id=…`), hábitat (`habitat` en la receta), `node catalogo/zonas.mjs`.
+4. Hoja + puerta + CPU + MD5 (tests) → OK de Pablo. Así se hicieron **ornitorrinco, rana y medusa** (los pide el plan de la serie).
+
+### pedidos del plan (`kit-visual/objetos.js`)
+Las piezas que `cobertura.py --plan` pidió para los próximos episodios: `huevo` (eclosiona), `relojArena` (la arena baja),
+`cristalesHielo` (crecen), `arcoiris` (7 bandas; `bandas: 12` = más colores), `fondoRio`. En sombra, con su hoja (`hoja=pedidos`).
+
 ## Anti-hueco (`cobertura.py`)
 
 El guion declara por escena: protagonista (tipo + pieza), acciones, props, efectos, fondo. Para cada pedido:
@@ -141,3 +165,20 @@ El guion declara por escena: protagonista (tipo + pieza), acciones, props, efect
   **FALLBACK BONITO** = silueta + luz de foco + dato gigante (única capa de texto) + sonido diegético según el mundo.
 
 Nunca se improvisa: o se construye la pieza (con su contrato) o se reescribe la escena con piezas que existen o con el fallback.
+
+### Pedidos del plan (anti-hueco ANTES de necesitar)
+`python3 -I catalogo/cobertura.py --plan tests/datos/cobertura/plan --hoy=AAAA-MM-DD [--escribir]` recorre las declaraciones de los
+próximos videos (con `fecha`) y arma la cola: pieza, estado, primer video, **fecha límite**, **quién** y **qué sale si no llega**.
+Un hueco lo construye Claude en sombra con contrato y manda la hoja 3 días antes; una pieza en sombra necesita el OK de Pablo 2 días
+antes; si no llega, ese día sale el FALLBACK BONITO. El tema nunca se descarta por falta de gráfico.
+
+## Herramientas de integración (resumen; detalle en PLAN-CATALOGO.md, «Integración al flujo diario»)
+
+| para qué | comando |
+|---|---|
+| sellar lo aprobado / ver si cambió | `node catalogo/catalogo.mjs lock` · `node catalogo/catalogo.mjs verificar` |
+| sacar una pieza que rompió un video / devolverla | `node catalogo/catalogo.mjs retirar <id> --motivo="…"` · `reponer <id>` · `restaurar <módulo>` |
+| adoptar a producción por capas | `node catalogo/adoptar.mjs plan` · `copiar <capa> <destino> [--aplicar]` · `verificar <destino>` |
+| dónde va la acción de cada pieza | `node catalogo/zonas.mjs` → `kit-visual/zonas-datos.js`; uso: `kit-visual/zonas.js` (`cajaPieza`, `zonaSubtitulo`, `encajar`) |
+| sonido diegético por pieza | `python3 -I sonido/diegeticos.py lista · render <receta> out.wav · pieza <id>` (campo `sonido` / `sonidos`) |
+| costo real de una escena completa | `node banco-cine/perf.mjs "escena=estres&piel=insideOut"` (tope 1,5 × la patada IO) |
