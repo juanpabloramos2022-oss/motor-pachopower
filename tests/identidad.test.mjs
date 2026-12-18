@@ -141,3 +141,9 @@ test('video 3 real (Anticitera, modo MP4): el palito se detecta solo y NO falla'
   const d = JSON.parse(r.stdout); assert.notEqual(d.veredicto, 'FAIL', d.fails.join(' | '));
   assert.ok(d.medidas.every((m) => m.caja_detectada !== false));
 });
+
+test('modo MP4 sobre la muestra del fuego griego rehecho (noche cerrada, sin anillo de fondo «claro»): no falla', () => {
+  const mp4 = path.join(RAIZ, 'muestras', 'tanda4', 'stick-fuego-griego-rehecho-720x1280-60.mp4');
+  const r = spawnSync('python3', ['-I', path.join(RAIZ, 'kit-visual', 'check-identidad.py'), '--mp4', mp4, '--decl', path.join(RAIZ, 'tests', 'datos', 'rehecho.decl.json')], { encoding: 'utf8' });
+  assert.equal(r.status === 0 || r.status === 1, true, r.stderr); const d = JSON.parse(r.stdout); assert.notEqual(d.veredicto, 'FAIL', d.fails.join(' | '));
+});

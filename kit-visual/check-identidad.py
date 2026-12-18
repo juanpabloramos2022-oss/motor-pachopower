@@ -83,7 +83,9 @@ def paleta_anillo(b, caja, n=8, ancho=24):
     pal = [(q[0] * 16 + 8, q[1] * 16 + 8, q[2] * 16 + 8) for q, _ in top]
     # el anillo puede tocar al propio héroe (brazos abiertos): sus colores de piel NO son fondo
     piel = (TINTA, NAVY, NAVY2, CIAN, (255, 255, 255))
-    return [c for c in pal if min(d1(c, q) for q in piel) > 60][:n]
+    out = [c for c in pal if min(d1(c, q) for q in piel) > 60][:n]
+    # noche cerrada: el fondo puede estar a menos de 60 del azul del traje; entonces basta con no ser tinta ni blanco
+    return out or [c for c in pal if d1(c, TINTA) > 24 and min(c) < 225][:n] or [(128, 128, 128)]
 
 
 def detectar_palito(b):
@@ -159,6 +161,8 @@ def analizar_caja(b, caja, formato):
             if cerca and not cerca(x, y):
                 continue                                         # palito detectado: solo la franja pegada a la tinta
             p = px(b, x, y); n += 1
+            if d1(p, TINTA) < 32 and max(p) - min(p) < 16:
+                figura += 1; continue                            # tinta neutra: figura (antes que el fondo: de noche el fondo queda cerca)
             if any(d1(p, c) < 46 for c in pal):
                 continue                                         # fondo
             figura += 1

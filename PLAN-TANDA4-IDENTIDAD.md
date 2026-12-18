@@ -61,7 +61,7 @@ la piel de su formato. Animal, cuerpo y objeto son piezas del catálogo del esti
   de márgenes (21 de 21 muestras).
 - **Poses:** ningún brazo cruza la cara ni el cuello en las 8 emociones × 2 pieles. Hay test que lo verifica y un veto
   de pose para producción.
-- **Tests:** 44 de node, incluidos los MP4 reales; títulos 16; sonido 8; guionista 26; series 25; afinamiento v2 19.
+- **Tests:** 45 de node, incluidos los MP4 reales y la muestra del rehecho; títulos 16; sonido 8; guionista 26; series 25; afinamiento v2 19.
 - **Determinismo:** mismo resultado del veto en dos corridas; la mezcla y los planes dan el mismo MD5.
 
 ## Firma de subtítulo: propuesta para que decida Pablo (no se cambia nada)
