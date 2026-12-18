@@ -175,7 +175,8 @@ function residuo(p, f, pal) {
   return Math.sqrt(best);
 }
 /** con, sin: RGBA del mismo fotograma con y sin héroes del kit. Devuelve estadística de la máscara. */
-export function analizarHeroe(con, sin, W, H, formato, { paso = 2, umbral = 14, tolerancia = 30 } = {}) {
+export function analizarHeroe(con, sin, W, H, formato, { paso = 2, umbral = 14, tolerancia = 30, excluir = [] } = {}) {
+  // excluir: cajas en píxeles de props que el héroe SOSTIENE (pan, taza…): son props del catálogo, no piel
   const F = CONTRATO.formatos[formato]; if (!F) return { error: 'formato desconocido ' + formato };
   const pal = Object.values(F.paleta).map(hex);
   // un poco de luz/sombra sobre la paleta (shade ±25 %), porque las pieles usan sombra y brillo
@@ -185,6 +186,7 @@ export function analizarHeroe(con, sin, W, H, formato, { paso = 2, umbral = 14, 
   for (let y = 0; y < H; y += paso) for (let x = 0; x < W; x += paso) {
     const i = (y * W + x) * 4, p = [con[i], con[i + 1], con[i + 2]], f = [sin[i], sin[i + 1], sin[i + 2]];
     if (Math.abs(p[0] - f[0]) + Math.abs(p[1] - f[1]) + Math.abs(p[2] - f[2]) < umbral) continue;
+    if (excluir.length && excluir.some((b) => x >= b[0] && x < b[0] + b[2] && y >= b[1] && y < b[1] + b[3])) continue;
     n++;
     if (residuo(p, f, palExt) > tolerancia) noExp++;
     if (cerca(p, navy, 60) || cerca(p, navy2, 50) || cerca(p, cian, 70)) rayosX++;
@@ -249,7 +251,7 @@ export function instrumentarOP(OP, draw, cv) {
     const fmt = formato || frame.heroes[0]?.piel || 'stick';
     const caja = frame.heroes[0]?.caja || null;
     return { t, heroes: frame.heroes.map((h) => ({ piel: h.piel, accesorio: h.accesorio || null, cap: h.cap || null, rasgo: h.rasgo || null, caja: h.caja, colores: h.colores, sprites: h.sprites || 0 })),
-      oclusion, piezas: frame.bloques.filter((b) => b.tipo === 'pieza').map((b) => ({ id: b.id, estilo: b.estilo || null })), accesorios: frame.bloques.filter((b) => b.tipo === 'accesorio').map((b) => b.id), textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
+      oclusion, piezas: frame.bloques.filter((b) => b.tipo === 'pieza').map((b) => ({ id: b.id, estilo: b.estilo || null })), accesorios: frame.bloques.filter((b) => b.tipo === 'accesorio').map((b) => b.id), textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt, { excluir: frame.bloques.filter((b) => b.tipo === 'prop' && b.cajaPx).map((b) => b.cajaPx) }) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
   };
   return OP;
 }

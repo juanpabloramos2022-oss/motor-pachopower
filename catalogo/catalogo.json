@@ -1,5 +1,5 @@
 {
- "version": "catalogo-v3-2026-12-18",
+ "version": "catalogo-v4-2026-12-18",
  "regla": "pieza sin contrato = no existe para producción. Estados: aprobada (producción u OK de Pablo con muestra), sombra (construida y probada, espera OK), propuesta (bloqueada: decide Pablo)",
  "familias": [
   "personajes",
@@ -699,9 +699,10 @@
     "stick",
     "insideOut"
    ],
-   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
-   "escena": "escena=director"
+   "escena": "escena=director",
+   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
   },
   {
    "id": "emocion.curiosidad",
@@ -723,9 +724,10 @@
     "stick",
     "insideOut"
    ],
-   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
-   "escena": "escena=director"
+   "escena": "escena=director",
+   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
   },
   {
    "id": "emocion.duda",
@@ -747,9 +749,10 @@
     "stick",
     "insideOut"
    ],
-   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
-   "escena": "escena=director"
+   "escena": "escena=director",
+   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
   },
   {
    "id": "emocion.susto",
@@ -771,9 +774,10 @@
     "stick",
     "insideOut"
    ],
-   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
-   "escena": "escena=director"
+   "escena": "escena=director",
+   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
   },
   {
    "id": "emocion.asombro",
@@ -795,9 +799,10 @@
     "stick",
     "insideOut"
    ],
-   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
-   "escena": "escena=director"
+   "escena": "escena=director",
+   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
   },
   {
    "id": "emocion.alivio",
@@ -819,9 +824,10 @@
     "stick",
     "insideOut"
    ],
-   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
-   "escena": "escena=director"
+   "escena": "escena=director",
+   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
   },
   {
    "id": "emocion.euforia",
@@ -843,9 +849,10 @@
     "stick",
     "insideOut"
    ],
-   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
-   "escena": "escena=director"
+   "escena": "escena=director",
+   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
   },
   {
    "id": "emocion.asco",
@@ -867,9 +874,10 @@
     "stick",
     "insideOut"
    ],
-   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
-   "escena": "escena=director"
+   "escena": "escena=director",
+   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
   },
   {
    "id": "prop.domestico.phone",
@@ -2233,6 +2241,443 @@
    "cpu": "perf=fondo.plataforma",
    "escena": "escena=cohete",
    "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
+  },
+  {
+   "id": "cuerpo.cerebro",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "cerebro",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "cerebro"
+   ],
+   "parametros": "x, y, s, actividad 0..1 (impulsos), amigdala 0..1 (se enciende)",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg|muestras/catalogo/cuerpo/susto-stick-720x1280-60.mp4|muestras/catalogo/cuerpo/susto-insideout-720x1280-60.mp4",
+   "test": "tests/cuerpo.test.mjs::cuerpo.cerebro",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.cerebro",
+   "escena": "escena=pieza&id=cuerpo.cerebro"
+  },
+  {
+   "id": "cuerpo.pulmones",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "pulmones",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "pulmones",
+    "respirar"
+   ],
+   "parametros": "x, y, s, ritmo (respiraciones/s)",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.pulmones",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.pulmones",
+   "escena": "escena=pieza&id=cuerpo.pulmones"
+  },
+  {
+   "id": "cuerpo.intestino",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "intestino",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "intestino"
+   ],
+   "parametros": "x, y, s, avance",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.intestino",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.intestino",
+   "escena": "escena=pieza&id=cuerpo.intestino"
+  },
+  {
+   "id": "cuerpo.ojo",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "ojo",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "ojo"
+   ],
+   "parametros": "x, y, r, mirar [x,y], pupila 0..1, parpadeo 0..1",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.ojo",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.ojo",
+   "escena": "escena=pieza&id=cuerpo.ojo"
+  },
+  {
+   "id": "cuerpo.piel",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "pielCapas",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "piel",
+    "capas de piel"
+   ],
+   "parametros": "x, y, s, suda 0..1 (corte en capas)",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.piel",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.piel",
+   "escena": "escena=pieza&id=cuerpo.piel"
+  },
+  {
+   "id": "cuerpo.hueso",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "hueso",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "hueso",
+    "esqueleto"
+   ],
+   "parametros": "x, y, s, ang",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.hueso",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.hueso",
+   "escena": "escena=pieza&id=cuerpo.hueso"
+  },
+  {
+   "id": "cuerpo.bacteria",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "bacteria",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "bacteria",
+    "microbio"
+   ],
+   "parametros": "x, y, s, tipo 'bacilo'|'coco', ang",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.bacteria",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.bacteria",
+   "escena": "escena=pieza&id=cuerpo.bacteria"
+  },
+  {
+   "id": "cuerpo.celula",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "celula",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "célula",
+    "células"
+   ],
+   "parametros": "x, y, r",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.celula",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.celula",
+   "escena": "escena=pieza&id=cuerpo.celula"
+  },
+  {
+   "id": "cuerpo.glandula",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "glandula",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "glándula",
+    "saliva"
+   ],
+   "parametros": "x, y, s, gotea 0..1",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.glandula",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.glandula",
+   "escena": "escena=pieza&id=cuerpo.glandula"
+  },
+  {
+   "id": "cuerpo.estomago",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "estomago",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "estómago"
+   ],
+   "parametros": "x, y, s, deshace 0..1 (la comida se disuelve), contrae 0..1",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg|muestras/catalogo/cuerpo/digestion-stick-720x1280-60.mp4|muestras/catalogo/cuerpo/digestion-insideout-720x1280-60.mp4",
+   "test": "tests/cuerpo.test.mjs::cuerpo.estomago",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.estomago",
+   "escena": "escena=pieza&id=cuerpo.estomago"
+  },
+  {
+   "id": "cuerpo.amigdala",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "amigdala",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "amígdala"
+   ],
+   "parametros": "x, y, s, alerta 0..1",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg|muestras/catalogo/cuerpo/susto-stick-720x1280-60.mp4|muestras/catalogo/cuerpo/susto-insideout-720x1280-60.mp4",
+   "test": "tests/cuerpo.test.mjs::cuerpo.amigdala",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.amigdala",
+   "escena": "escena=pieza&id=cuerpo.amigdala"
+  },
+  {
+   "id": "cuerpo.corazon",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "corazon",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "corazón",
+    "corazon stick",
+    "latido"
+   ],
+   "parametros": "x, y, s, bpm (Inside Out = corazón v2 de producción)",
+   "protagonista": "cuerpo",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.corazon",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.corazon",
+   "escena": "escena=pieza&id=cuerpo.corazon",
+   "nota": "en Inside Out dibuja el corazón v2 aprobado (prop.cuerpo.corazon); lo nuevo es la versión Stick"
+  },
+  {
+   "id": "cuerpo.microscopio",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "microscopio",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "microscopio",
+    "laboratorio"
+   ],
+   "parametros": "x, y (mesa), s, dir",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg",
+   "test": "tests/cuerpo.test.mjs::cuerpo.microscopio",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=cuerpo.microscopio",
+   "escena": "escena=pieza&id=cuerpo.microscopio"
+  },
+  {
+   "id": "efecto.chispas",
+   "familia": "efectos",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "chispas",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "chispas",
+    "chispas eléctricas",
+    "impulso nervioso",
+    "descarga",
+    "cortocircuito"
+   ],
+   "parametros": "x, y, r, intensidad 0..1",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg|muestras/catalogo/cuerpo/susto-stick-720x1280-60.mp4|muestras/catalogo/cuerpo/susto-insideout-720x1280-60.mp4",
+   "test": "tests/cuerpo.test.mjs::efecto.chispas",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=efecto.chispas",
+   "escena": "escena=pieza&id=efecto.chispas"
+  },
+  {
+   "id": "efecto.lupa",
+   "familia": "efectos",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "lupa",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "lupa",
+    "zoom",
+    "acercamiento",
+    "por dentro"
+   ],
+   "parametros": "x, y, r, desde [px,py], aparece 0..1, contenido(lt)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg|muestras/catalogo/cuerpo/digestion-stick-720x1280-60.mp4|muestras/catalogo/cuerpo/digestion-insideout-720x1280-60.mp4",
+   "test": "tests/cuerpo.test.mjs::efecto.lupa",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=efecto.lupa",
+   "escena": "escena=digestion"
+  },
+  {
+   "id": "fondo.cuerpo",
+   "familia": "fondos",
+   "mundo": "cuerpo",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/cuerpo.js",
+   "funcion": "fondoCuerpo",
+   "estado": "sombra",
+   "origen": "catálogo fase 3 (cuerpo)",
+   "alias": [
+    "dentro del cuerpo",
+    "tejido",
+    "sangre",
+    "vaso sanguíneo",
+    "interior del cuerpo"
+   ],
+   "parametros": "tipo 'tejido'|'sangre'; stick granate oscuro, insideOut rosa claro",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/cuerpo/hoja-cuerpo-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-cuerpo-insideout-720x1280.jpg|muestras/catalogo/cuerpo/digestion-stick-720x1280-60.mp4|muestras/catalogo/cuerpo/digestion-insideout-720x1280-60.mp4",
+   "test": "tests/cuerpo.test.mjs::fondo.cuerpo",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=fondo.cuerpo",
+   "escena": "escena=digestion"
   }
  ]
 }

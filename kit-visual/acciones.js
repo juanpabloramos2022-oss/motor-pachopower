@@ -128,6 +128,8 @@ export function accion(id, t) {
 export function faseEn(id, t) { const A = ACCIONES[id]; for (const [f, [a, b]] of Object.entries(A.fases)) if (t >= a && t < b) return f; return 'asentamiento'; }
 
 // ═════════════════════════ PROPS que sostiene la mano (canal: silueta limpia, paleta cerrada) ═════════════════════════
+/** caja en PÍXELES del lienzo de un prop de mano (radio 100·s local): la máscara del héroe no la cuenta como piel */
+function cajaPropPx(g, s) { const T = g.getTransform(), r = 100 * s * Math.hypot(T.a, T.b); return [T.e - r, T.f - r, 2 * r, 2 * r]; }
 export const PROPS_MANO = {
   caja: (g, s) => { g.fillStyle = '#B07A45'; g.fillRect(-60 * s, -95 * s, 120 * s, 95 * s); g.fillStyle = '#8A5A33'; g.fillRect(-60 * s, -60 * s, 120 * s, 14 * s); },
   pan: (g, s) => { g.fillStyle = '#D9A15B'; g.beginPath(); g.ellipse(14 * s, -6 * s, 30 * s, 20 * s, -0.3, 0, TAU); g.fill(); g.fillStyle = '#F2D29B'; g.beginPath(); g.ellipse(8 * s, -12 * s, 12 * s, 6 * s, -0.3, 0, TAU); g.fill(); },
@@ -161,7 +163,7 @@ export function stickPose(pose, o) {
   if (OCULTAR.heroe) return;
   const B = abrirBloque('heroe', { piel: 'stick', variante: 'canal', rasgo });
   conRaiz(g, pose, x, y, h, dir, (px, py) => {
-    const hold = pose.hold && PROPS_MANO[pose.hold] ? (hx, hy) => { const pb = abrirBloque('prop', { id: 'mano.' + pose.hold }); g.save(); g.translate(hx, hy); PROPS_MANO[pose.hold](g, h / 540); g.restore(); cerrarBloque(pb); } : undefined;
+    const hold = pose.hold && PROPS_MANO[pose.hold] ? (hx, hy) => { const pb = abrirBloque('prop', { id: 'mano.' + pose.hold }); g.save(); g.translate(hx, hy); PROPS_MANO[pose.hold](g, h / 540); const cp = cajaPropPx(g, h / 540); g.restore(); cerrarBloque(pb, { cajaPx: cp }); } : undefined;
     person({ x: px, y: py, h, dir, mood: pose.mood, look: pose.look, lean: pose.lean, blink: o.blink || 0,
       arms: { L: pose.brazos.a, R: pose.brazos.d }, legs: { L: pose.piernas.a, R: pose.piernas.d }, hold });
     rasgoStick(g, rasgo, px, py, h, dir, pose.lean || 0);
@@ -195,7 +197,7 @@ export function insideOutPose(pose, o) {
     if (J && !OCULTAR.heroe) {
       if (rasgo) rasgoIO(g, rasgo, J, s);
       if (o.accesorio) dibujarAccesorio(o.accesorio, J.head.c[0], J.head.c[1], J.head.r, 'insideOut');
-      if (pose.hold && PROPS_MANO[pose.hold]) { const w = J.arms[kd].wr, pb = abrirBloque('prop', { id: 'mano.' + pose.hold }); g.save(); g.translate(w[0], w[1]); PROPS_MANO[pose.hold](g, s / 0.78); g.restore(); cerrarBloque(pb); }
+      if (pose.hold && PROPS_MANO[pose.hold]) { const w = J.arms[kd].wr, pb = abrirBloque('prop', { id: 'mano.' + pose.hold }); g.save(); g.translate(w[0], w[1]); PROPS_MANO[pose.hold](g, s / 0.78); const cp = cajaPropPx(g, s / 0.78); g.restore(); cerrarBloque(pb, { cajaPx: cp }); }
     }
     salida = J;
   });

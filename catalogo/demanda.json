@@ -211,7 +211,8 @@
      "cuerpo.cerebro",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -222,7 +223,8 @@
      "cuerpo.pulmones",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -234,7 +236,8 @@
      "cuerpo.intestino",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -245,7 +248,8 @@
      "cuerpo.ojo",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -256,7 +260,8 @@
      "cuerpo.piel",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -268,7 +273,8 @@
      "cuerpo.hueso",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -280,7 +286,8 @@
      "cuerpo.bacteria",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -292,7 +299,8 @@
      "cuerpo.celula",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -304,7 +312,8 @@
      "cuerpo.glandula",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -316,7 +325,8 @@
      "cuerpo.estomago",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
@@ -327,11 +337,84 @@
      "cuerpo.amigdala",
      "props",
      [
-      "insideOut"
+      "insideOut",
+      "stick"
      ],
      "cuerpo",
      [
       "amígdala"
+     ]
+    ],
+    [
+     "cuerpo.corazon",
+     "props",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "cuerpo",
+     [
+      "corazón stick"
+     ]
+    ],
+    [
+     "cuerpo.microscopio",
+     "props",
+     [
+      "insideOut",
+      "stick"
+     ],
+     "objeto",
+     [
+      "microscopio",
+      "laboratorio"
+     ]
+    ],
+    [
+     "efecto.chispas",
+     "efectos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "chispas",
+      "chispas eléctricas",
+      "impulso nervioso",
+      "descarga",
+      "cortocircuito"
+     ]
+    ],
+    [
+     "efecto.lupa",
+     "efectos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "lupa",
+      "zoom",
+      "acercamiento",
+      "por dentro"
+     ]
+    ],
+    [
+     "fondo.cuerpo",
+     "fondos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "dentro del cuerpo",
+      "tejido",
+      "sangre",
+      "vaso sanguíneo",
+      "interior del cuerpo"
      ]
     ]
    ]

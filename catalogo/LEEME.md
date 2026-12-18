@@ -1,6 +1,7 @@
 # Catálogo de piezas — LEEME por familia
 
-Nada va a producción sin el OK de Pablo a la hoja de su familia. Fases 0 y 1: **aprobadas** (18-dic). Fase 2 (espacio): **en sombra**, espera veredicto.
+Nada va a producción sin el OK de Pablo a la hoja de su familia. Fases 0, 1 y 2 (espacio): **aprobadas** (18-dic). Fase 3 (cuerpo): **en sombra**, espera veredicto.
+Las 8 emociones del banco de actuación siguen en sombra; su hoja va con la fase 3.
 
 ## Cómo se usa
 
@@ -23,8 +24,8 @@ node banco-cine/catalogo.mjs video "escena=patada&piel=stick" out.mp4          #
 Cada pieza: `id`, `familia`, `mundo`, `estilos` (pieles en las que existe), `modulo` + `funcion` (dónde vive en el código),
 `estado` (`aprobada` · `sombra` · `propuesta`), `origen`, `alias` (palabras con que la pide un guion), `parametros`,
 `escena` (query de `banco-cine/catalogo.html` que la muestra), `muestra`, `test`.
-96 piezas. Aprobadas: las de producción (tal cual) y las de las fases 0 y 1 (OK de Pablo, 18-dic). En sombra: las 13 de la fase 2 (espacio)
-y las 8 emociones del banco de actuación (no estaban en la hoja de 0–1). Propuestas: 2 accesorios.
+112 piezas. Aprobadas (83): producción tal cual, fases 0 y 1, fase 2 (espacio) y el casco burbuja solo para espacio.
+En sombra (28): las 16 de la fase 3 (cuerpo), las 8 emociones y 4 piezas del motor. Propuesta (1): gorro/corona/casco genérico.
 
 ## Contrato de pieza («pieza sin contrato = no existe para producción»)
 
@@ -39,7 +40,7 @@ y las 8 emociones del banco de actuación (no estaban en la hoja de 0–1). Prop
 
 Estados del contrato: `completo` (a–d), `heredado` (pieza aprobada de producción sin muestra ni test en este repo: se respeta tal cual),
 `incompleto` (falla algo: exit 1 si es una pieza aprobada), `propuesta` (accesorios: decide Pablo con muestra).
-Hoy: completo 57 · heredado 37 · propuesta 2 · incompleto 0.
+Hoy: completo 74 · heredado 37 · propuesta 1 · incompleto 0.
 
 ## Familias
 
@@ -76,7 +77,7 @@ Aprobados: glow, sombra de contacto, grano, viñeta, impacto. Sombra: `efecto.fa
 ### transiciones
 fade, circle, wipe, zoom (producción, heredadas). El fundido sigue en 0,28 s (decisión de Pablo).
 
-### espacio (`kit-visual/espacio.js`, fase 2, sombra)
+### espacio (`kit-visual/espacio.js`, fase 2, APROBADA 18-dic: producción para Perseverance 19-dic y Curiosity 23-dic)
 Misma geometría y dos acabados: **Stick** plano como los props de `kit-stick.js` (color base + media luna de sombra plana + filo de luz,
 sin contorno; el palito sigue siendo de tinta) e **Inside Out** con volumen como el corazón v2 (degradado, contorno suave, brillo).
 - props: `cohete` (fuego, humo, inclinación), `rover` (seis ruedas que giran con lo recorrido, suspensión, mástil que mira, brazo que se
@@ -90,9 +91,26 @@ sin contorno; el palito sigue siendo de tinta) e **Inside Out** con volumen como
   extiende el brazo, taladra, destello en la muestra), y `escena=pieza&id=…` para cada pieza sola. Hojas: `hoja=espacio`.
 - Lo que cuentan las muestras es genérico («un rover explora Marte y taladra rocas»); los datos de Perseverance y Curiosity los pone el guion.
 
-### accesorios (propuesta)
-`accesorio.casco-burbuja` (para astronauta: ya tiene muestra, `muestras/catalogo/espacio/propuesta-casco-burbuja-720x1280.jpg`) y `accesorio.gorro-corona-casco`. **No existen para producción**:
-la cobertura los marca BLOQUEADO hasta que Pablo apruebe una muestra.
+### accesorios (`kit-visual/accesorios.js`)
+- **casco burbuja: APROBADO solo en escenas de espacio, en Stick e Inside Out** (Pablo, 18-dic). Se pide con
+  `stickPose(pose, { accesorio: 'casco-burbuja' })` o `insideOutPose(...)` y la escena declara `tema: 'espacio'`. Se dibuja en un bloque
+  `accesorio` que la puerta valida contra el tema (`CONTRATO.accesoriosPorTema`): en cualquier otro tema la puerta FALLA y la cobertura
+  lo marca BLOQUEADO. Vidrio casi transparente: la tinta del palito y la cara rayos X se siguen leyendo. Muestra: `escena=astronauta`.
+- gorro / corona / casco genérico: siguen como propuesta (vetados).
+
+### cuerpo (`kit-visual/cuerpo.js`, fase 3, sombra)
+Mismo método que espacio (geometría única, acabado por piel con `vol()`, estático en sprites). El protagonista «cuerpo» es de
+Inside Out (taxonomía); en Stick los órganos van como **objeto dentro de una lupa** junto al palito, que sigue siendo solo tinta.
+- órganos: `cerebro` (impulsos que viajan; `amigdala` 0..1 la enciende), `amigdala`, `pulmones` (respiran), `corazon` (en Inside Out
+  dibuja el corazón v2 aprobado; lo nuevo es la versión Stick), `estomago` (se contrae; `deshace` disuelve la comida en el jugo),
+  `intestino` (bolos que avanzan), `ojo` (mira, dilata, parpadea), `pielCapas` (corte con pelo y sudor), `hueso`.
+- microbiología: `bacteria` (bacilo con flagelos o coco), `celula` (núcleo, mitocondrias), `glandula` salival (gotas por el conducto).
+- laboratorio: `microscopio` (para la acción aprobada `mirar-microscopio`).
+- efectos: `chispas` (impulso, descarga), `lupa` (acercamiento con cola hacia un punto del cuerpo; sirve en cualquier tema).
+- fondo: `fondoCuerpo` (`tejido` o `sangre` con glóbulos): Stick granate oscuro (mundo oscuro), Inside Out rosa claro (mundo claro).
+- Escenas de muestra: `escena=digestion` (come pan → lupa a la panza: el estómago lo deshace), `escena=susto` (sobresalto → lupa a la
+  cabeza: la amígdala se enciende y el corazón se acelera) y `escena=pieza&id=cuerpo.…`. Hojas: `hoja=cuerpo`, `hoja=emociones`.
+- Puerta: un prop que el héroe SOSTIENE (pan, taza…) ya no cuenta como piel ajena en la máscara del palito (se excluye su caja).
 
 ## Anti-hueco (`cobertura.py`)
 

@@ -24,7 +24,7 @@ export const PAL = {
     tinta: '#1A1A1E', vidrio: '#0B2238', vidrioLuz: '#4FD1E8', mar: '#3A7BD5', tierraV: '#5BAE6A', marte: '#D2703F', marteOsc: '#A44E2A',
     luna: '#CFCBC2', lunaOsc: '#A39E93', fuego: '#FFD43B', fuego2: '#F07A2A', fuegoIn: '#FFFFFF', humo: '#E9E3D6', panel: '#0B2238', panelLinea: '#4FD1E8' },
 };
-const pal = (piel) => PAL[piel === 'insideOut' ? 'insideOut' : 'stick'];
+export const pal = (piel) => PAL[piel === 'insideOut' ? 'insideOut' : 'stick'];
 export const PIELES_ESPACIO = ['stick', 'insideOut'];
 
 /** tono más claro (k > 0) u oscuro (k < 0) de un #hex */
@@ -37,7 +37,7 @@ export function tono(hex, k) {
  * VOLUMEN según la piel. path(g) agrega subtrayectos SIN beginPath. d = desplazamiento de la media luna (px).
  * deco(g) pinta detalles dentro de la forma ANTES del sombreado (así el sombreado los cubre también).
  */
-function vol(g, piel, path, base, { d = 10, deco = null, borde = true, brillo = null } = {}) {
+export function vol(g, piel, path, base, { d = 10, deco = null, borde = true, brillo = null } = {}) {
   g.beginPath(); path(g); g.fillStyle = base; g.fill();
   g.save(); g.beginPath(); path(g); g.clip();
   if (deco) deco(g);
@@ -53,8 +53,8 @@ function vol(g, piel, path, base, { d = 10, deco = null, borde = true, brillo = 
   if (piel === 'insideOut' && borde) { g.beginPath(); path(g); g.lineJoin = 'round'; g.lineWidth = Math.max(2.5, d * 0.45); g.strokeStyle = 'rgba(30,12,30,0.45)'; g.stroke(); }
   if (piel === 'insideOut' && brillo) { g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.ellipse(brillo[0], brillo[1], brillo[2], brillo[2] * 0.45, -0.6, 0, TAU); g.fill(); }
 }
-const circ = (x, y, r) => (g) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); };
-const rrp = (x, y, w, h, r) => (g) => { g.roundRect(x, y, w, h, r); };
+export const circ = (x, y, r) => (g) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); };
+export const rrp = (x, y, w, h, r) => (g) => { g.roundRect(x, y, w, h, r); };
 /** abre el bloque de identidad: pieza si es el protagonista de la escena, prop si acompaña */
 const bloque = (id, o) => abrirBloque(o.protagonista ? 'pieza' : 'prop', { id, estilo: o.piel || 'stick' });
 /** dibuja un sprite centrado en su origen (ox, oy) */
@@ -151,7 +151,7 @@ function cabezaMastil(piel) {
     vol(g, piel, rrp(-30, -36, 24, 12, 4), p.oro, { d: 2, borde: false });
   });
 }
-function barra(x1, y1, x2, y2, w, color) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.stroke(); }
+export function barra(x1, y1, x2, y2, w, color) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.stroke(); }
 /** geometría del brazo en coordenadas locales (mirando a +x, suelo en y = 0): plegado (0) → extendido al suelo (1) */
 export function brazoRover(brazo) {
   const k = clamp(brazo), e = k * k * (3 - 2 * k), hom = [196, -196], a1 = lerp(1.35, 0.35, e), a2 = lerp(-3.2, 0.85, e), L1 = 135, L2 = 120;   // plegado: guardado delante del chasis

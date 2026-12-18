@@ -2,7 +2,7 @@
 
 Mejoras del motor de «Ahora ya lo sabes» (Canvas 2D puro, determinista, sin GPU, $0). Nada de este repo publica ni sube nada.
 
-## Catálogo · fases 0–1 aprobadas, fase 2 espacio en sombra (2026-12-18), leer `PLAN-CATALOGO.md` y `catalogo/LEEME.md`
+## Catálogo · fases 0–2 aprobadas (espacio a producción), fase 3 cuerpo en sombra (2026-12-18), leer `PLAN-CATALOGO.md` y `catalogo/LEEME.md`
 
 Registro de piezas con contrato ejecutable, cobertura anti-hueco por guion y rig único de acciones (misma pose en Stick e Inside Out).
 ```bash
@@ -11,7 +11,8 @@ python3 -I catalogo/cobertura.py tests/datos/cobertura/oceanos.escenas.json   # 
 node banco-cine/catalogo.mjs video "escena=patada&piel=insideOut" out.mp4     # prueba reina 720×1280 a 60 fps
 node banco-cine/catalogo.mjs video "escena=rover&piel=stick" out.mp4          # fase 2: rover en Marte (también escena=cohete)
 node catalogo/catalogo.mjs contrato --cpu                             # contrato (f): costo por cuadro sin GPU
-sh armar-entrega.sh catalogo-espacio
+node banco-cine/catalogo.mjs video "escena=digestion&piel=insideOut" out.mp4    # fase 3: cuerpo (también escena=susto)
+sh armar-entrega.sh catalogo-cuerpo
 ```
 
 ## Tanda 4 · identidad visual (2026-12-18), leer `PLAN-TANDA4-IDENTIDAD.md`

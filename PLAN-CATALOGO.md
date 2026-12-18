@@ -1,6 +1,6 @@
 # Catálogo — plan y entregas por fase (2026-12-18)
 
-**Estado:** fases 0 y 1 APROBADAS por Pablo (18-dic). Fase 2 (espacio) entregada en sombra: espera veredicto.
+**Estado:** fases 0, 1 y 2 APROBADAS por Pablo (18-dic). Fase 3 (cuerpo) entregada en sombra: espera veredicto.
 
 Pedido de Pablo: que el motor encaje distintas escenas y ampliar el catálogo, cubriendo **todos los estilos y tipos de protagonista**
 (Inside Out y Stick por defecto; Paper Atlas y Map Shorts cuando el tema lo pide). Todo en sombra.
@@ -11,8 +11,8 @@ Pedido de Pablo: que el motor encaje distintas escenas y ampliar el catálogo, c
 |---|---|---|
 | 0 | registro (`catalogo/catalogo.json`) + contrato ejecutable + cobertura anti-hueco | **aprobada (18-dic)** |
 | 1 | rig único de acciones + secundarios + prueba reina «uno patea, el otro cae» | **aprobada (18-dic)** |
-| 2 | espacio: cohete, rover, telescopio, planeta, sol, agujero negro, meteorito, galaxia, sonda, destello, fondos espacio / Marte / plataforma — **fechas duras: Perseverance 19-dic, Curiosity 23-dic** | **entregada en sombra: espera veredicto** |
-| 3 | cuerpo: cerebro, pulmones, intestino, ojo, piel, hueso, bacteria, célula, glándula, estómago, amígdala | no empezada |
+| 2 | espacio: cohete, rover, telescopio, planeta, sol, agujero negro, meteorito, galaxia, sonda, destello, fondos espacio / Marte / plataforma — **fechas duras: Perseverance 19-dic, Curiosity 23-dic** | **aprobada (18-dic)** |
+| 3 | cuerpo: cerebro, amígdala, pulmones, corazón (Stick), estómago, intestino, ojo, piel, hueso, bacteria, célula, glándula, microscopio + chispas, lupa, fondo cuerpo | **entregada en sombra: espera veredicto** |
 | 4 | animales de la serie: pulpo, ajolote, tardígrado, camarón mantis, reno, abeja, pez, fósil, rata topo, ratón | no empezada |
 | 5 | historia y planeta: barco, muralla, pirámide, templo… + mar, desierto, nieve, volcán, ciudad noche, bosque, túnel, madriguera | no empezada |
 
@@ -84,7 +84,19 @@ Sin claves, sin correos; voz como VOZ-3. 60 fps, fundido 0,28 s, Trial Reel y ro
 
 ---
 
-# Fase 2 · ESPACIO (entregada en sombra, 18-dic)
+# Fase 2 · ESPACIO (APROBADA el 18-dic)
+
+Decisiones de Pablo: las 13 piezas aprobadas y a producción para Perseverance (19-dic) y Curiosity (23-dic); movimiento y timing de
+cohete y rover aprobados; Marte atardecer oscuro en Stick y día claro en Inside Out, aprobado; **casco burbuja aprobado solo para escenas
+de espacio, en las dos pieles** (en cualquier otro tema sigue vetado); las 8 emociones siguen en sombra hasta verlas en una hoja.
+Hecho con eso: registro en `aprobada`; regla `accesoriosPorTema` en el contrato de identidad (la puerta y la cobertura vetan el casco
+fuera de espacio, y ahora también validan accesorios en Inside Out); `kit-visual/accesorios.js`; escena de muestra `astronauta`.
+
+**Para adoptarlo en producción** (lo hace el equipo, no este repo): copiar `kit-visual/espacio.js` y `kit-visual/accesorios.js` junto
+a sus dependencias del motor (`lib.js`, `figura.js` por `sprite`, `identidad.js` por los bloques del registro). Las piezas no
+necesitan npm ni GPU. Las escenas `cohete` y `rover` de `banco-cine/catalogo-demo.js` sirven de plantilla de uso.
+
+## Lo que se entregó en la fase 2
 
 Meta: que un video de espacio (Perseverance mañana, Curiosity el 23) se cuente con piezas del canal, sin improvisar, en las dos pieles,
 y que todo corra rápido en la VM de pacho, que no tiene GPU.
@@ -131,10 +143,55 @@ y que todo corra rápido en la VM de pacho, que no tiene GPU.
 - **Plantilla rover en Marte** (forma típica del video de Perseverance/Curiosity; el guion real no está en el repo): **sin huecos**.
   Todo PARCIAL: solo falta el OK de Pablo a la hoja de espacio. Con el OK, queda cubierta.
 
-## Decisiones para Pablo (fase 2)
+## Decisiones que se pidieron a Pablo (fase 2; respondidas arriba)
 
 1. Hoja de espacio (Stick e Inside Out): ¿aprobadas las 13 piezas? Con el OK pasan a producción para Perseverance (19-dic) y Curiosity (23-dic).
 2. Escenas cohete y rover: ¿movimiento y timing aprobados?
 3. Marte en Stick va de atardecer oscuro (mundo oscuro del canal) y en Inside Out de día claro. ¿Bien así?
 4. **Casco burbuja** (propuesta con muestra): ¿con casco o sin casco? Mientras no lo apruebes, la puerta lo veta y la cobertura lo marca BLOQUEADO.
 5. Para seguir con la fase 3 (cuerpo) necesito el OK de la fase 2.
+
+
+---
+
+# Fase 3 · CUERPO (entregada en sombra, 18-dic)
+
+## Qué hay
+
+- `kit-visual/cuerpo.js`: 13 piezas (cerebro, amígdala, pulmones, corazón Stick, estómago, intestino, ojo, piel en capas, hueso,
+  bacteria, célula, glándula salival, microscopio), 2 efectos (chispas, lupa) y el fondo del cuerpo (tejido o sangre).
+  Misma geometría en las dos pieles: Stick plano y Inside Out con volumen, como espacio. En Inside Out el corazón sigue siendo el v2
+  aprobado de producción.
+- Cómo se cuenta el cuerpo sin inventar piel: en **Inside Out** el órgano puede ser protagonista (tipo «cuerpo»); en **Stick** el
+  órgano va dentro de una **lupa** que sale del palito (el palito sigue siendo solo tinta y la lupa no lo tapa).
+- Escenas de muestra (720×1280 a 60 fps, dos pieles):
+  - **digestión**: el héroe come pan (acción aprobada) → lupa a la panza: el estómago se contrae y el pan se deshace en el jugo.
+  - **susto**: sobresalto con chispas → lupa a la cabeza: los impulsos corren, la amígdala se enciende y el corazón se acelera.
+- **Hoja de las 8 emociones** (Stick e Inside Out) para que Pablo las vea: siguen en sombra hasta su veredicto.
+- Puerta: el prop que el héroe sostiene (pan, taza…) ya no cuenta como piel ajena en la máscara del palito.
+
+## Pruebas (corridas antes de entregar)
+
+- `node --test tests/*.test.mjs` con los MP4 reales: **72/72** (8 nuevos: 7 de cuerpo + 1 del casco solo en espacio).
+  Python: 24/24, guionista 26/26, series 25/25.
+- Puerta de identidad PASS: digestión y susto en Stick e Inside Out; cada pieza de cuerpo sola en las dos pieles; astronauta con casco en
+  espacio PASS y el mismo casco con tema cuerpo o historia FAIL.
+- Determinismo MD5: hojas de cuerpo y de emociones idénticas en dos renders.
+- CPU sin GPU (1080×1920; referencia patada Inside Out ≈ 18 ms → tope por pieza ≈ 5,4 ms): todas entre 1,6 y 3,0 ms
+  (las más caras: estómago y célula, 3,0). Escenas: digestión 11,6 (Stick) / 18,5 (IO) ms, susto 12,7 / 19,3 ms, dentro de 1,2 ×.
+
+## Cobertura con la fase 3 en sombra
+
+- **Piloto corazón** (Inside Out): antes 3 huecos (cerebro, bandeja, chispas). Ahora el cerebro y las chispas son PARCIAL (falta solo el
+  OK) y queda 1 hueco, la «bandeja», que no es de cuerpo: sale con fallback bonito o se reescribe.
+- **Océanos** (Stick): con espacio aprobado, 9 de 10 escenas CUBIERTAS; la escena de las «olas» es de la fase 5 (fallback).
+
+## Decisiones para Pablo (fase 3)
+
+1. Hoja de cuerpo (Stick e Inside Out): ¿aprobadas las 16 piezas?
+2. Recurso de la **lupa** para mostrar órganos en Stick (el palito no se toca): ¿aprobado? En Inside Out, ¿lupa también, o prefieres el
+   órgano directo como protagonista?
+3. Fondo del cuerpo: granate oscuro en Stick y rosa claro en Inside Out, como Marte. ¿Bien así?
+4. Escenas digestión y susto: ¿movimiento y timing aprobados?
+5. **Hoja de las 8 emociones**: ¿cuáles apruebas?
+6. Para seguir con la fase 4 (animales de la serie) necesito el OK de la fase 3.
