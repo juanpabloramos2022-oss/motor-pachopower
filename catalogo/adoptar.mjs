@@ -108,10 +108,16 @@ export async function integrar(plan, dest, aplicar) {
     if (!c.okAdopcion && !pedidas) { console.error(`CAPA ${k}: sin OK de adopción de Pablo`); return 1; }
     console.log(`\n── CAPA ${k} · ${c.nombre}${c.okAdopcion ? ` · OK de adopción: ${c.okAdopcion}` : ' · (pedida a mano con --capas)'}`);
     if (!sinPruebas) {
-      const t0 = Date.now(), r = spawnSync('node', ['--test', '--test-concurrency=1', path.join(RAIZ, c.prueba)], { cwd: RAIZ, encoding: 'utf8', env: { ...process.env, SERVE_MODULE: path.join(RAIZ, 'banco-cine', 'serve.mjs') } });
-      const res = (r.stdout.match(/^# (pass|fail|skipped) \d+/gm) || []).join(' · ');
-      if (r.status !== 0) { console.error(`PRUEBAS de la capa ${k} FALLARON (${res}) — no se copia nada de esta capa; producción queda como estaba.\n` + (r.stdout.match(/^not ok .*$/gm) || []).join('\n')); return 1; }
-      console.log(`pruebas ${c.prueba}: OK (${res}) en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+      // las pruebas corren en un proceso aparte, sin stdin y con la salida a un registro (nada se queda esperando una tubería);
+      // tope de 40 min por capa: si se pasa, se corta y la capa NO se copia
+      const logDir = path.join(dest, '.catalogo-pruebas'); fs.mkdirSync(logDir, { recursive: true }); const log = path.join(logDir, `capa-${k}.log`), fd = fs.openSync(log, 'w');
+      const t0 = Date.now(), { spawn } = await import('node:child_process');
+      const hijo = spawn('node', ['--test', '--test-concurrency=1', path.join(RAIZ, c.prueba)], { cwd: RAIZ, stdio: ['ignore', fd, fd], env: { ...process.env, SERVE_MODULE: path.join(RAIZ, 'banco-cine', 'serve.mjs') } });
+      const reloj = setTimeout(() => hijo.kill('SIGKILL'), 40 * 60 * 1000);
+      const codigo = await new Promise((ok) => hijo.on('exit', (c2) => ok(c2))); clearTimeout(reloj); fs.closeSync(fd);
+      const out = fs.readFileSync(log, 'utf8'), res = (out.match(/^# (pass|fail|skipped) \d+/gm) || []).join(' · ');
+      if (codigo !== 0) { console.error(`PRUEBAS de la capa ${k} FALLARON (${res || 'cortadas'}) — no se copia nada de esta capa; producción queda como estaba. Registro: ${log}\n` + (out.match(/^not ok .*$/gm) || []).join('\n')); return 1; }
+      console.log(`pruebas ${c.prueba}: OK (${res}) en ${((Date.now() - t0) / 1000).toFixed(0)} s · registro ${path.relative(dest, log)}`);
     }
     const a = adoptarCapa(c, dest, aplicar); if (!a.ok) { console.error(a.error); return 1; }
     if (aplicar) { const v = verificarDestino(dest); if (v.mal) { console.error(v.msgs.join('\n')); return 1; } console.log('verificación: producción = lo probado, byte a byte'); }
