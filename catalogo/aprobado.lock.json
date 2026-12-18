@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-18",
- "commit": "542e74a73443a13494296702fa1bb344645ec005",
+ "commit": "754bfac88133bc38720d77d6281bd752169b80c7",
  "catalogo": "catalogo-v7-cierre-2026-12-18",
  "modulos": {
   "kit-visual/accesorios.js": "29ce0815a0ba49a473ca87b4068c8aeb",
@@ -9,7 +9,7 @@
   "kit-visual/animales.js": "b67fb53a0d8add8214690903091c078f",
   "kit-visual/caption-zone.js": "2ecae330ebdaae460c5e5399135248e0",
   "kit-visual/captions.js": "a3de15dd01044e5d9d767d4292573d59",
-  "kit-visual/check-identidad.mjs": "a8554825909b8ee64249c247a4ad0c0f",
+  "kit-visual/check-identidad.mjs": "2efcb63ee7ebe40c17a832a1b543a05f",
   "kit-visual/check-identidad.py": "46b42f76ff254c27dd4c7df80248b2b1",
   "kit-visual/cuerpo.js": "dd3b366c18d701b2abfca61d4e287640",
   "kit-visual/espacio.js": "200a863b3d155527b525188cb7aa872a",
