@@ -29,6 +29,7 @@ async function serve() {
     srv.listen(0, '127.0.0.1', () => res(srv));
   });
 }
+const TOPE_CDP = +(process.env.IDENTIDAD_TOPE_CDP || 180000);   // ms por llamada a DevTools
 async function abrir(url) {
   if (!CHROME) throw new Error('Chrome no encontrado: CHROME=/ruta/chrome');
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'ident-chrome-'));
@@ -42,7 +43,10 @@ async function abrir(url) {
   ws.onmessage = (e) => { const m = JSON.parse(e.data);
     if (m.id && pend.has(m.id)) { const p = pend.get(m.id); pend.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); }
     else if (m.method === 'Runtime.exceptionThrown') logs.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); };
-  const send = (method, params = {}) => new Promise((res, rej) => { const i = ++id; pend.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params })); });
+  // cada llamada a DevTools tiene tope: un Chromium que se cuelga (renderer muerto por carga, CPU sin GPU) no deja la prueba esperando
+  const send = (method, params = {}) => new Promise((res, rej) => { const i = ++id; const t = setTimeout(() => { pend.delete(i); rej(new Error(`CDP sin respuesta a ${method} en ${TOPE_CDP / 1000} s`)); }, TOPE_CDP);
+    pend.set(i, { res: (v) => { clearTimeout(t); res(v); }, rej: (e) => { clearTimeout(t); rej(e); } }); try { ws.send(JSON.stringify({ id: i, method, params })); } catch (e) { clearTimeout(t); pend.delete(i); rej(new Error('CDP cerrado: ' + e.message)); } });
+  ws.onclose = () => { for (const [i, p] of pend) { pend.delete(i); p.rej(new Error('CDP cerrado')); } };
   const ev = async (expr) => { const x = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); if (x.exceptionDetails) throw new Error(x.exceptionDetails.exception?.description || x.exceptionDetails.text); return x.result.value; };
   await send('Runtime.enable');
   for (let i = 0; ; i++) { const st = await ev('window.OP ? (OP.bootError ? "ERR:" + OP.bootError : OP.ready) : false').catch(() => false);
@@ -50,7 +54,12 @@ async function abrir(url) {
   return { ev, close: () => { try { ws.close(); } catch {} chrome.kill('SIGKILL'); setTimeout(() => { try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} }, 300); } };
 }
 
-export async function correr({ page = PAGE, decl = null, paso = PASO } = {}) {
+/** corre la puerta sobre una página; si Chromium se cuelga o se cae (CDP), reintenta UNA vez con un navegador nuevo */
+export async function correr(op = {}) {
+  try { return await correrUnaVez(op); }
+  catch (e) { if (!/CDP|Chrome no arrancó|boot timeout/.test(String(e.message))) throw e; return await correrUnaVez(op); }
+}
+async function correrUnaVez({ page = PAGE, decl = null, paso = PASO } = {}) {
   const srv = await serve(), url = `http://127.0.0.1:${srv.address().port}/${page}`;
   const P = await abrir(url);
   try {

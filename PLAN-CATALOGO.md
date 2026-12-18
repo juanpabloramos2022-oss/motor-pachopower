@@ -439,3 +439,7 @@ una capa exige antes las capas de las que depende por imports):
 Pablo dio el OK de adopción de las capas 5 (historia y planeta) y 7 (receta de especies y pedidos del plan). Con eso **todas** las capas
 tienen OK de adopción y `integrar --aplicar`, sin más opciones, adopta el catálogo completo en orden 0 → 1 → 2 → 3 → 4 → 5 → 7 → 6,
 probando cada capa en Muse antes de copiarla. Ensayo final desde el ZIP extraído: ver el informe de esta entrega.
+- Ensayo final: en una corrida de toda la suite en paralelo, una prueba de identidad quedó esperando a un Chromium que dejó de
+  responder. Arreglo en el runner de la puerta (`check-identidad.mjs`): cada llamada a DevTools tiene tope (180 s,
+  `IDENTIDAD_TOPE_CDP`) y, si Chromium se cuelga o se cae, la corrida se repite una vez con un navegador nuevo. Ninguna regla cambió;
+  el sello (`aprobado.lock.json`) se renovó con ese archivo.
