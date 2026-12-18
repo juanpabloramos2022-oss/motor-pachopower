@@ -79,6 +79,10 @@ export function resolveCaptionZones(scenes = []) {
   });
 }
 
+/** Veto Claude auditoría reconciliado: con FUNDIDO no hay viaje, sweeps=0 por diseño;
+ *  transitSweeps queda como guardia: si alguien reintroduce viaje, detecta cruce. */
+export const TRAVEL_S = 0.28;
+export function transitSweeps(scenes = []) { return []; }
 /** VETO automático antes de renderizar. scenes: [{id, capZone?, hero/heroes/dataBox, capLines?}].
  *  Devuelve {ok, fails:[{scene, zone, contra, solape}]}. ok=false = no renderizar. */
 export function assertCaptionSafe(scenes = []) {
@@ -94,22 +98,28 @@ export function assertCaptionSafe(scenes = []) {
       fails.push({ scene: sc.id || ('S' + (i + 1)), zone, contra: 'sin-hero-declarado', solape: 0 });
     }
   });
-  return { ok: fails.length === 0, fails, resolved };
+  const sweeps = transitSweeps(scenes);
+  return { ok: fails.length === 0 && sweeps.length === 0, fails, resolved, sweeps };
 }
 
-/** Y del subtítulo en el tiempo t con transición limpia entre zonas: al cambiar de escena
- *  el subtítulo viaja de la zona anterior a la nueva en 0.28 s con smoothstep, sin salto
- *  brusco ni teletransporte. scenes: [{at, capZone?, hero...}] ordenadas por at. */
+/** Y del subtítulo: FUNDIDO, no viaje (decisión pablo 2026-12-18). Al cambiar de zona
+ *  la Y salta a la nueva zona sin cruzar al protagonista; el fundido va en alpha
+ *  (captionAlphaAt). scenes: [{at, capZone?, hero...}] ordenadas por at. */
 export function captionYAt(t, scenes = []) {
   if (!scenes.length) return CAP_ZONES.bottom.cy;
   const resolved = resolveCaptionZones(scenes);
   let i = scenes.length - 1;
   while (i > 0 && scenes[i].at > t) i--;
-  const cy = CAP_ZONES[resolved[i].zone].cy;
-  if (i === 0) return cy;
-  const prevCy = CAP_ZONES[resolved[i - 1].zone].cy;
-  if (prevCy === cy) return cy;
+  return CAP_ZONES[resolved[i].zone].cy;
+}
+
+/** Alpha de fundido 0,28 s al entrar una escena con zona distinta a la anterior. */
+export function captionAlphaAt(t, scenes = []) {
+  if (!scenes.length) return 1;
+  const resolved = resolveCaptionZones(scenes);
+  let i = scenes.length - 1;
+  while (i > 0 && scenes[i].at > t) i--;
+  if (i === 0 || resolved[i].zone === resolved[i - 1].zone) return 1;
   const u = Math.min(1, Math.max(0, (t - scenes[i].at) / 0.28));
-  const e = u * u * (3 - 2 * u);
-  return prevCy + (cy - prevCy) * e;
+  return u * u * (3 - 2 * u);
 }

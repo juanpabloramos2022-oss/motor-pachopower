@@ -45,7 +45,7 @@ export function focoAt(F, lt, els) {
 
 /** multiplicador de escala de un elemento: respira en su palabra. El héroe nunca (anti-pulso). */
 export function escalaFoco(F, el, lt, { esHeroe = false } = {}) {
-  if (esHeroe) return 1;
+  if (esHeroe || el === 'heroe') return 1;               // anti-pulso: el héroe nunca escala con el foco
   let k = 1;
   for (const f of F) if (f.el === el && f.canales.includes('escala')) k += pulseAt(lt, f.t + LEAD - 0.02, { dur: 0.42 }, ESCALA_MAX);
   return Math.min(k, 1 + ESCALA_MAX * 1.05);

@@ -8,14 +8,14 @@
 //   --workers=auto: 2 si MemAvailable > 1,8 GB, si no 1 (más de 2 no gana nada con 4 CPU: medido).
 //   --transport=rgba manda píxeles crudos (sin JPEG intermedio: una pérdida menos, MP4 más chico, más RAM/ancho de pipe).
 //   --x264-threads=N limita los hilos de x264 (por defecto: automático). --check-md5 imprime el md5 por fotograma.
-// Variables: CHROME=/ruta/chrome, FPS=30, QS='&x=1' (se añade a la URL), SERVE_MODULE=/ruta/serve.mjs (banco).
+// Variables: CHROME=/ruta/chrome, FPS=60, QS='&x=1' (se añade a la URL), SERVE_MODULE=/ruta/serve.mjs (banco).
 // Si algo falla, tools/capture.mjs sigue intacto: es un archivo aparte.
 import { spawn } from 'node:child_process';
 import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = process.env.ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FPS = +(process.env.FPS || 30);
+const FPS = +(process.env.FPS || 60);
 const CHROME = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
   '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'].find((p) => p && fs.existsSync(p));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
