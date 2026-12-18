@@ -10,7 +10,7 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.env.SERVE_MODULE = path.join(RAIZ, 'banco-cine', 'serve.mjs');
 const { CATALOGO, contrato, PRESUPUESTO, REFERENCIA_CPU } = await import('../catalogo/catalogo.mjs');
 const { correr } = await import('../kit-visual/check-identidad.mjs');
-const { medir } = await import('../banco-cine/perf.mjs');
+const { medir, bajoTope } = await import('../banco-cine/perf.mjs');
 const fallas = (r) => (r.fails || []).join(' | ');
 const ESPACIO = ['espacio.cohete', 'espacio.rover', 'espacio.telescopio', 'espacio.planeta', 'espacio.sol', 'espacio.agujero-negro', 'espacio.meteorito', 'espacio.galaxia', 'espacio.sonda', 'espacio.destello', 'fondo.espacio', 'fondo.marte', 'fondo.plataforma'];
 const P = (id) => CATALOGO.piezas.find((p) => p.id === id);
@@ -52,7 +52,7 @@ test('contrato (f) CPU sin GPU: cada pieza y cada fondo ≤ 0,30 × la patada In
     const m = (qs) => medir(qs, { browser: b, n: 60 }), ref = (await m(REFERENCIA_CPU)).mediana;
     for (const id of ESPACIO) { const r = await contrato(P(id), { cpu: { medir: m, ref } }); assert.equal(r.f, true, `${id}: ${r.notas.join(' · ')}`); }
     for (const e of ['cohete', 'rover']) for (const piel of ['stick', 'insideOut']) {
-      const r = await m(`escena=${e}&piel=${piel}`); assert.ok(r.mediana <= PRESUPUESTO.escena * ref, `${e} ${piel}: ${r.mediana.toFixed(1)} ms > ${(PRESUPUESTO.escena * ref).toFixed(1)}`);
+      const r = await bajoTope(m, `escena=${e}&piel=${piel}`, PRESUPUESTO.escena, REFERENCIA_CPU); assert.ok(r.ok, `${e} ${piel}: ${r.ms.toFixed(1)} ms > ${r.tope.toFixed(1)}`);
     }
   } finally { await b.close(); }
 });

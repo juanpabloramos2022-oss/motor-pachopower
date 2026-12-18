@@ -57,6 +57,9 @@ export const CONTRATO = {
   },
   // ACCESORIOS aprobados por Pablo SOLO para un tema (fuera de ese tema siguen vetados). La escena declara `tema`
   // (o el video entero, decl.tema). Pablo 18-dic: casco burbuja aprobado solo en escenas de espacio, en las dos pieles.
+  // ÓRGANOS (Pablo, veredicto fase 3): en Stick van SIEMPRE dentro de la lupa que sale del palito; en Inside Out el órgano
+  // va directo como protagonista cuando la escena es del órgano, y con lupa cuando la escena es del héroe (persona).
+  organos: { stick: 'lupa', insideOut: { protagonistaCuerpo: 'directo', protagonistaPersona: 'lupa' } },
   accesoriosPorTema: {
     'casco-burbuja': { temas: ['espacio'], formatos: ['stick', 'insideOut'], aprobado: 'Pablo 2026-12-18 (veredicto fase 2)' },
   },
@@ -145,7 +148,7 @@ export function activarRegistro(g) {
 }
 export function nuevoFotograma(t) { REG.frame = { t, heroes: [], textos: [], bloques: [] }; pila.length = 0; }
 /** abre un bloque (heroe/subtitulo/etiqueta/prop). Devuelve el bloque o null si el registro está apagado. */
-export function abrirBloque(tipo, meta = {}) { if (!REG.activo || !REG.frame) return null; const b = { tipo, ...meta, colores: {} }; pila.push(b); return b; }
+export function abrirBloque(tipo, meta = {}) { if (!REG.activo || !REG.frame) return null; const b = { tipo, ...meta, colores: {}, dentro: pila.map((x) => x.id).filter(Boolean) }; pila.push(b); return b; }
 export function cerrarBloque(b, extra = {}) {
   if (!b) return; const i = pila.lastIndexOf(b); if (i >= 0) pila.splice(i, 1); Object.assign(b, extra);
   (b.tipo === 'heroe' ? REG.frame.heroes : REG.frame.bloques).push(b);
@@ -251,7 +254,7 @@ export function instrumentarOP(OP, draw, cv) {
     const fmt = formato || frame.heroes[0]?.piel || 'stick';
     const caja = frame.heroes[0]?.caja || null;
     return { t, heroes: frame.heroes.map((h) => ({ piel: h.piel, accesorio: h.accesorio || null, cap: h.cap || null, rasgo: h.rasgo || null, caja: h.caja, colores: h.colores, sprites: h.sprites || 0 })),
-      oclusion, piezas: frame.bloques.filter((b) => b.tipo === 'pieza').map((b) => ({ id: b.id, estilo: b.estilo || null })), accesorios: frame.bloques.filter((b) => b.tipo === 'accesorio').map((b) => b.id), textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt, { excluir: frame.bloques.filter((b) => b.tipo === 'prop' && b.cajaPx).map((b) => b.cajaPx) }) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
+      oclusion, piezas: frame.bloques.filter((b) => b.tipo === 'pieza').map((b) => ({ id: b.id, estilo: b.estilo || null })), accesorios: frame.bloques.filter((b) => b.tipo === 'accesorio').map((b) => b.id), organosSueltos: frame.bloques.filter((b) => /^cuerpo\./.test(b.id || '') && !(b.dentro || []).includes('efecto.lupa')).map((b) => b.id), textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt, { excluir: frame.bloques.filter((b) => b.tipo === 'prop' && b.cajaPx).map((b) => b.cajaPx) }) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
   };
   return OP;
 }
@@ -271,7 +274,7 @@ function agruparTextos(ts) {
  *  muestras = [OP.identidad(t)...] ordenadas por t (la primera en t=0). Devuelve {veredicto, fails, alertas, medidas}. */
 export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
   const fails = [], alertas = [], F = (m) => fails.push(m), A = (m) => alertas.push(m), C = contrato;
-  const peores = { noExplicado: 0, rayosXmin: 1 }, cuenta = { sinPiel: 0, sinPieza: 0, pielAjena: 0, tapado: 0, cabezaBlanca: 0, accesorio: 0, mundo: 0, contraste: 0, tercioVacio: 0, firma: 0, margen: 0, capas: 0 };
+  const peores = { noExplicado: 0, rayosXmin: 1 }, cuenta = { sinPiel: 0, sinPieza: 0, pielAjena: 0, tapado: 0, cabezaBlanca: 0, accesorio: 0, organo: 0, mundo: 0, contraste: 0, tercioVacio: 0, firma: 0, margen: 0, capas: 0 };
   const fmt = C.aliasFormato?.[decl.formato] || decl.formato, FM = C.formatos[fmt] || C.formatosSinHeroe?.[fmt];
   if (C.descartados?.includes(fmt)) { F(`formato «${fmt}» DESCARTADO por Pablo`); return cerrar(); }
   if (!FM) { F(`formato «${fmt}» fuera del contrato (${Object.keys(C.formatos).join(', ')})`); return cerrar(); }
@@ -324,6 +327,8 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
       nota('cabezaBlanca', m.t, `${(m.mascara.blanco * 100).toFixed(0)} % del héroe es blanco (máx. ${FM.maxBlanco * 100} %): cabeza blanca o cara grande, no es el Stick del canal (cabeza de tinta)`);
     if (FM.piel) for (const h of m.heroes) { const acc = h.cap || h.accesorio; if (acc && !accOK(acc, e)) nota('accesorio', m.t, accMsg(acc, e)); }
     for (const acc of m.accesorios || []) if (!accOK(acc, e)) nota('accesorio', m.t, accMsg(acc, e));
+    if ((m.organosSueltos || []).length && (fmt === 'stick' || (fmt === 'insideOut' && pr === 'persona')))
+      nota('organo', m.t, `órgano «${m.organosSueltos[0]}» suelto en una escena ${fmt === 'stick' ? 'Stick' : 'del héroe'}: va dentro de la lupa (regla de Pablo, fase 3)`);
     for (const h of m.heroes) if (h.rasgo && !C.rasgosAprobados.includes(h.rasgo)) nota('accesorio', m.t, `rasgo «${h.rasgo}» no aprobado (aprobados: ${C.rasgosAprobados.join(', ')})`);
     // tercio inferior
     const T = C.tercioInferior;
@@ -341,6 +346,7 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
   if (cuenta.sinPieza) A(`${ejemplo.sinPieza.msg} — ${cuenta.sinPieza} muestras`);
   if (cuenta.cabezaBlanca) F(`${ejemplo.cabezaBlanca.msg} — ${cuenta.cabezaBlanca} muestras`);
   if (cuenta.accesorio) F(`${ejemplo.accesorio.msg} — ${cuenta.accesorio} muestras`);
+  if (cuenta.organo) F(`${ejemplo.organo.msg} — ${cuenta.organo} muestras`);
   if (cuenta.tapado) F(`${ejemplo.tapado.msg} — ${cuenta.tapado} muestras (t=${ejemplo.tapado.t.toFixed(2)})`);
   if (cuenta.pielAjena) F(`${ejemplo.pielAjena.msg} — ${cuenta.pielAjena} muestras`);
   if (FM.piel && muestras.some((m) => m.heroes.length)) {

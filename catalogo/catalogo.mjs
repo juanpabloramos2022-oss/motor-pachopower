@@ -57,10 +57,11 @@ export async function contrato(p, { identidad = false, correr = null, cpu = null
     r.a = res.every((x) => x.veredicto !== 'FAIL'); if (!r.a) r.notas.push('identidad: ' + res.flatMap((x) => x.fails).slice(0, 2).join(' | '));
   } else r.a = p.escena || SIN_IDENTIDAD.has(p.familia) ? null : (p.origen.startsWith('produccion') ? null : false);
   if (cpu && p.cpu) {   // (f) CPU: cpu = { medir, ref (ms de la referencia) }
-    const tope = (p.familia === 'fondos' ? PRESUPUESTO.fondo : PRESUPUESTO.pieza) * cpu.ref, ms = [];
-    for (const piel of p.pieles || ['stick']) ms.push(await cpu.medir(`${p.cpu}&piel=${piel}`));
-    const peor = Math.max(...ms.map((m) => m.mediana)), primero = Math.max(...ms.map((m) => m.primero));
-    r.f = peor <= tope && primero <= PRESUPUESTO.primerCuadroMs; r.cpu = { ms: +peor.toFixed(2), tope: +tope.toFixed(2), primero: +primero.toFixed(1) };
+    // por piel: mide pieza + referencia juntas y, si no entra, repite hasta 3 veces (la carga ajena solo infla tiempos)
+    const factor = p.familia === 'fondos' ? PRESUPUESTO.fondo : PRESUPUESTO.pieza, { bajoTope } = await import(pathToFileURL(path.join(RAIZ, 'banco-cine', 'perf.mjs')).href), ms = [];
+    for (const piel of p.pieles || ['stick']) ms.push(await bajoTope(cpu.medir, `${p.cpu}&piel=${piel}`, factor, REFERENCIA_CPU));
+    const peor = ms.reduce((a, b) => (b.razon > a.razon ? b : a)), primero = Math.max(...ms.map((m) => m.primero)), tope = peor.tope;
+    r.f = ms.every((x) => x.ok) && primero <= PRESUPUESTO.primerCuadroMs; r.cpu = { ms: +peor.ms.toFixed(2), tope: +tope.toFixed(2), primero: +primero.toFixed(1) };
     if (!r.f) r.notas.push(`CPU ${peor.toFixed(1)} ms/cuadro (tope ${tope.toFixed(1)}) · primer cuadro ${primero.toFixed(0)} ms`);
   }
   const completo = r.b !== false && r.c && r.d && r.a !== false && r.f !== false;

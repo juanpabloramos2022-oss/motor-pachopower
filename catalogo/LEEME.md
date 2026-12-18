@@ -1,7 +1,7 @@
 # Catálogo de piezas — LEEME por familia
 
-Nada va a producción sin el OK de Pablo a la hoja de su familia. Fases 0, 1 y 2 (espacio): **aprobadas** (18-dic). Fase 3 (cuerpo): **en sombra**, espera veredicto.
-Las 8 emociones del banco de actuación siguen en sombra; su hoja va con la fase 3.
+Nada va a producción sin el OK de Pablo a la hoja de su familia. Fases 0, 1, 2 (espacio) y 3 (cuerpo) **aprobadas** (18-dic), y las 8 emociones.
+Fase 4 (animales de la serie): **en sombra**, espera veredicto.
 
 ## Cómo se usa
 
@@ -24,8 +24,8 @@ node banco-cine/catalogo.mjs video "escena=patada&piel=stick" out.mp4          #
 Cada pieza: `id`, `familia`, `mundo`, `estilos` (pieles en las que existe), `modulo` + `funcion` (dónde vive en el código),
 `estado` (`aprobada` · `sombra` · `propuesta`), `origen`, `alias` (palabras con que la pide un guion), `parametros`,
 `escena` (query de `banco-cine/catalogo.html` que la muestra), `muestra`, `test`.
-112 piezas. Aprobadas (83): producción tal cual, fases 0 y 1, fase 2 (espacio) y el casco burbuja solo para espacio.
-En sombra (28): las 16 de la fase 3 (cuerpo), las 8 emociones y 4 piezas del motor. Propuesta (1): gorro/corona/casco genérico.
+129 piezas. Aprobadas (107): producción tal cual, fases 0–3, las 8 emociones y el casco burbuja solo para espacio.
+En sombra (21): las 17 de la fase 4 (animales) y 4 piezas del motor. Propuesta (1): gorro/corona/casco genérico.
 
 ## Contrato de pieza («pieza sin contrato = no existe para producción»)
 
@@ -40,7 +40,8 @@ En sombra (28): las 16 de la fase 3 (cuerpo), las 8 emociones y 4 piezas del mot
 
 Estados del contrato: `completo` (a–d), `heredado` (pieza aprobada de producción sin muestra ni test en este repo: se respeta tal cual),
 `incompleto` (falla algo: exit 1 si es una pieza aprobada), `propuesta` (accesorios: decide Pablo con muestra).
-Hoy: completo 74 · heredado 37 · propuesta 1 · incompleto 0.
+Hoy: completo 91 · heredado 37 · propuesta 1 · incompleto 0. (f) se mide por piel; si no entra, repite hasta 3 veces y se queda con la mejor razón
+(la carga de otros procesos solo infla tiempos).
 
 ## Familias
 
@@ -98,7 +99,7 @@ sin contorno; el palito sigue siendo de tinta) e **Inside Out** con volumen como
   lo marca BLOQUEADO. Vidrio casi transparente: la tinta del palito y la cara rayos X se siguen leyendo. Muestra: `escena=astronauta`.
 - gorro / corona / casco genérico: siguen como propuesta (vetados).
 
-### cuerpo (`kit-visual/cuerpo.js`, fase 3, sombra)
+### cuerpo (`kit-visual/cuerpo.js`, fase 3, APROBADA 18-dic)
 Mismo método que espacio (geometría única, acabado por piel con `vol()`, estático en sprites). El protagonista «cuerpo» es de
 Inside Out (taxonomía); en Stick los órganos van como **objeto dentro de una lupa** junto al palito, que sigue siendo solo tinta.
 - órganos: `cerebro` (impulsos que viajan; `amigdala` 0..1 la enciende), `amigdala`, `pulmones` (respiran), `corazon` (en Inside Out
@@ -111,6 +112,23 @@ Inside Out (taxonomía); en Stick los órganos van como **objeto dentro de una l
 - Escenas de muestra: `escena=digestion` (come pan → lupa a la panza: el estómago lo deshace), `escena=susto` (sobresalto → lupa a la
   cabeza: la amígdala se enciende y el corazón se acelera) y `escena=pieza&id=cuerpo.…`. Hojas: `hoja=cuerpo`, `hoja=emociones`.
 - Puerta: un prop que el héroe SOSTIENE (pan, taza…) ya no cuenta como piel ajena en la máscara del palito (se excluye su caja).
+- **Regla de Pablo (veredicto fase 3), ejecutada por la puerta:** en Stick el órgano va SIEMPRE dentro de la lupa que sale del palito
+  (un órgano suelto = FAIL); en Inside Out va directo como protagonista cuando la escena es del órgano y con lupa cuando la escena
+  es del héroe (persona). En la escena de pieza Stick el palito está en su mundo de noche y el tejido solo se ve dentro de la lupa.
+
+### animales de la serie (`kit-visual/animales.js`, fase 4, sombra)
+- **Piel de animal** (a confirmar con la hoja): en **Inside Out**, el animal aprobado del **video 1** (ajolote y ratón): formas
+  suaves y redondas sin contorno, panza más clara, ojo de cuenta negra con brillo, sonrisa fina y rubor. En **Stick**, el animal habla
+  el idioma del palito: cuerpo de **tinta**, ojos y boca **blancos como person()** y **un solo color de acento** que identifica la
+  especie (agallas del ajolote, rayas de la abeja, astas del reno, dientes de la rata topo, ventosas del pulpo…).
+- animales: `ajolote`, `raton`, `rataTopo` (cava: los dientes castañetean), `pulpo` (8 brazos que se enrollan, nada a chorro),
+  `pez`, `abeja` (alas que baten), `reno` (camina, astas), `tardigrado`, `camaronMantis` (`golpe` 0..1 con la maza; en IO ojos de
+  colores), `fosil` de dinosaurio (huesos color hueso en las dos pieles: es un objeto).
+- del episodio 1 (rata topo): `flechas` (flujo de aire/agua por una curva) y `camaraLab` (caja de vidrio sellada con manómetro).
+- fondos: `fondoAgua` (el mar del video 1), `fondoLaboratorio` (el laboratorio del video 1), `fondoCampo`, `fondoMadriguera` y
+  `fondoNieve` (estos dos estaban en la fase 5; se adelantaron porque los piden la rata topo y el reno).
+- Escenas de muestra: `escena=pulpo` (entra nadando → lupa con sus tres corazones), `escena=ratatopo` (avanza por el túnel y cava
+  con los dientes) y `escena=pieza&id=animal.…` para cada animal en su hábitat. Hoja: `hoja=animales`.
 
 ## Anti-hueco (`cobertura.py`)
 

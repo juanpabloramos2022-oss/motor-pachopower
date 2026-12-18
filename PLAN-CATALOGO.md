@@ -1,6 +1,6 @@
 # Catálogo — plan y entregas por fase (2026-12-18)
 
-**Estado:** fases 0, 1 y 2 APROBADAS por Pablo (18-dic). Fase 3 (cuerpo) entregada en sombra: espera veredicto.
+**Estado:** fases 0, 1, 2 y 3 APROBADAS por Pablo (18-dic), y las 8 emociones. Fase 4 (animales) entregada en sombra: espera veredicto.
 
 Pedido de Pablo: que el motor encaje distintas escenas y ampliar el catálogo, cubriendo **todos los estilos y tipos de protagonista**
 (Inside Out y Stick por defecto; Paper Atlas y Map Shorts cuando el tema lo pide). Todo en sombra.
@@ -12,9 +12,9 @@ Pedido de Pablo: que el motor encaje distintas escenas y ampliar el catálogo, c
 | 0 | registro (`catalogo/catalogo.json`) + contrato ejecutable + cobertura anti-hueco | **aprobada (18-dic)** |
 | 1 | rig único de acciones + secundarios + prueba reina «uno patea, el otro cae» | **aprobada (18-dic)** |
 | 2 | espacio: cohete, rover, telescopio, planeta, sol, agujero negro, meteorito, galaxia, sonda, destello, fondos espacio / Marte / plataforma — **fechas duras: Perseverance 19-dic, Curiosity 23-dic** | **aprobada (18-dic)** |
-| 3 | cuerpo: cerebro, amígdala, pulmones, corazón (Stick), estómago, intestino, ojo, piel, hueso, bacteria, célula, glándula, microscopio + chispas, lupa, fondo cuerpo | **entregada en sombra: espera veredicto** |
-| 4 | animales de la serie: pulpo, ajolote, tardígrado, camarón mantis, reno, abeja, pez, fósil, rata topo, ratón | no empezada |
-| 5 | historia y planeta: barco, muralla, pirámide, templo… + mar, desierto, nieve, volcán, ciudad noche, bosque, túnel, madriguera | no empezada |
+| 3 | cuerpo: cerebro, amígdala, pulmones, corazón (Stick), estómago, intestino, ojo, piel, hueso, bacteria, célula, glándula, microscopio + chispas, lupa, fondo cuerpo | **aprobada (18-dic)** |
+| 4 | animales de la serie: pulpo, ajolote, tardígrado, camarón mantis, reno, abeja, pez, fósil, rata topo, ratón + flechas, cámara de laboratorio + fondos agua, laboratorio, campo, madriguera, nieve | **entregada en sombra: espera veredicto** |
+| 5 | historia y planeta: barco, muralla, pirámide, templo… + mar, desierto, volcán, ciudad noche, bosque, túnel (madriguera y nieve se adelantaron a la fase 4) | no empezada |
 
 Cada fase termina con su hoja de muestras para veredicto de Pablo antes de seguir con la siguiente.
 
@@ -154,7 +154,16 @@ y que todo corra rápido en la VM de pacho, que no tiene GPU.
 
 ---
 
-# Fase 3 · CUERPO (entregada en sombra, 18-dic)
+# Fase 3 · CUERPO (APROBADA el 18-dic)
+
+Decisiones de Pablo: las 16 piezas aprobadas; en Stick los órganos van dentro de la lupa que sale del palito; en Inside Out el órgano
+va directo como protagonista cuando la escena es del órgano, y con lupa cuando la escena es del héroe; fondo granate oscuro en Stick y
+rosa claro en Inside Out, aprobado; digestión y susto aprobados; las 8 emociones aprobadas en las dos pieles.
+Hecho con eso: registro en `aprobada` (cuerpo y emociones); la regla de los órganos entra a la puerta de identidad (órgano suelto en
+Stick, o en una escena de héroe en Inside Out = FAIL; probado con una trampa); la escena de pieza Stick muestra el órgano en la lupa
+del palito, que queda en su mundo de noche.
+
+## Lo que se entregó en la fase 3
 
 ## Qué hay
 
@@ -186,7 +195,7 @@ y que todo corra rápido en la VM de pacho, que no tiene GPU.
   OK) y queda 1 hueco, la «bandeja», que no es de cuerpo: sale con fallback bonito o se reescribe.
 - **Océanos** (Stick): con espacio aprobado, 9 de 10 escenas CUBIERTAS; la escena de las «olas» es de la fase 5 (fallback).
 
-## Decisiones para Pablo (fase 3)
+## Decisiones que se pidieron a Pablo (fase 3; respondidas arriba)
 
 1. Hoja de cuerpo (Stick e Inside Out): ¿aprobadas las 16 piezas?
 2. Recurso de la **lupa** para mostrar órganos en Stick (el palito no se toca): ¿aprobado? En Inside Out, ¿lupa también, o prefieres el
@@ -195,3 +204,52 @@ y que todo corra rápido en la VM de pacho, que no tiene GPU.
 4. Escenas digestión y susto: ¿movimiento y timing aprobados?
 5. **Hoja de las 8 emociones**: ¿cuáles apruebas?
 6. Para seguir con la fase 4 (animales de la serie) necesito el OK de la fase 3.
+
+
+---
+
+# Fase 4 · ANIMALES DE LA SERIE (entregada en sombra, 18-dic)
+
+## Qué hay
+
+- `kit-visual/animales.js`: 10 animales (ajolote, ratón, rata topo, pulpo, pez, abeja, reno, tardígrado, camarón mantis, fósil de
+  dinosaurio), 2 piezas del episodio 1 (flechas de flujo, cámara de laboratorio) y 5 fondos (agua, laboratorio, campo, madriguera,
+  nieve). Madriguera y nieve venían en la fase 5; se adelantaron porque los piden la rata topo y el reno.
+- **Piel de animal sin inventos:**
+  - Inside Out = el animal APROBADO del video 1 (ajolote y ratón): formas suaves sin contorno, panza clara, ojo de cuenta con brillo,
+    sonrisa fina, rubor. El resto de la serie se dibuja con esa misma receta.
+  - Stick = cuerpo de tinta del canal + ojos y boca blancos como `person()` + UN color de acento por especie.
+- Lo que se mueve: patas que caminan, brazos del pulpo que se enrollan y nado a chorro, alas de la abeja, astas del reno, dientes de
+  la rata topo que castañetean al cavar, maza del camarón mantis, cola del pez, agallas del ajolote.
+- Escenas de muestra (720×1280 a 60 fps, dos pieles):
+  - **pulpo**: entra nadando a chorro → lupa con sus tres corazones latiendo (piezas de cuerpo ya aprobadas).
+  - **rata topo**: avanza por el túnel y cava con los dientes.
+  - y cada animal solo en su hábitat (`escena=pieza&id=animal.…`).
+
+## Pruebas (corridas antes de entregar)
+
+- `node --test tests/*.test.mjs` con los MP4 reales: **80/80** (7 nuevos de animales + 1 de la regla de órganos). Python: 24/24,
+  guionista 26/26, series 25/25.
+- Puerta de identidad PASS: pulpo y rata topo en las dos pieles (el animal registrado como pieza protagonista); cada animal solo en su
+  hábitat; flechas y cámara de laboratorio.
+- Determinismo MD5: la hoja de animales es idéntica en dos renders (Stick e Inside Out).
+- CPU sin GPU (1080×1920, tope por pieza 0,30 × la patada Inside Out aprobada): animales entre 0,6 y 3,1 ms (el más caro, el pulpo
+  en Inside Out); fondos entre 1,0 y 1,7 ms. Escenas: pulpo 14,3 / 13,5 ms, rata topo 9,8 / 11,1 ms (Stick / IO).
+- Las pruebas de CPU ahora repiten la medición hasta 3 veces si no entran: con todas las pruebas corriendo en paralelo, la carga
+  ajena inflaba tiempos (falló una vez así; sola pasaba). Se queda la mejor razón pieza/referencia: la carga solo infla, nunca achica.
+
+## Cobertura
+
+- **Rata topo** (episodio 1 de la serie, Inside Out): antes 6 escenas en hueco; ahora **0 huecos**, todo PARCIAL — solo falta el OK de
+  Pablo a la hoja de animales. Las «flechas de aire» y la «cámara de laboratorio» del guion se construyeron en esta fase.
+- **Piloto corazón**: con cuerpo aprobado, cerebro y chispas quedan CUBIERTOS; solo la «bandeja» sale con fallback.
+
+## Decisiones para Pablo (fase 4)
+
+1. Hoja de animales (Stick e Inside Out): ¿aprobados los 10 animales, las flechas, la cámara de laboratorio y los 5 fondos?
+2. **Piel de animal en Stick**: cuerpo de tinta + ojos y boca blancos + un color de acento por especie. ¿Así, o prefieres el animal a
+   color plano (como los props) junto al palito?
+3. **Inside Out**: todos los animales siguen la receta del ajolote y el ratón del video 1. ¿Bien?
+4. Escenas pulpo y rata topo: ¿movimiento y timing aprobados?
+5. Madriguera y nieve se adelantaron de la fase 5: ¿de acuerdo?
+6. Para seguir con la fase 5 (historia y planeta) necesito el OK de la fase 4.

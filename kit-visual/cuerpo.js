@@ -126,7 +126,7 @@ function corazonStickSprite() {
 }
 export function corazon(lt, o = {}) {
   const { x = 540, y = 760, s = 1, piel = 'stick', bpm = 70 } = o, ph = (lt * bpm / 60) % 1, lat = ph < 0.15 ? Math.sin(ph / 0.15 * Math.PI) : 0;
-  const B = bloque(piel === 'insideOut' ? 'prop.cuerpo.corazon' : 'cuerpo.corazon', o);
+  const B = bloque('cuerpo.corazon', o);
   if (piel === 'insideOut') corazonIO(x, y, s, lat, 1);
   else { const spr = corazonStickSprite(); ctx.save(); ctx.translate(x, y); ctx.scale(s * (1 + lat * 0.07), s * (1 + lat * 0.1)); ctx.drawImage(spr, -200, -222); ctx.restore(); }
   cerrarBloque(B);

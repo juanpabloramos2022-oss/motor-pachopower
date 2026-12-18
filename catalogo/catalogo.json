@@ -1,5 +1,5 @@
 {
- "version": "catalogo-v4-2026-12-18",
+ "version": "catalogo-v5-2026-12-18",
  "regla": "pieza sin contrato = no existe para producción. Estados: aprobada (producción u OK de Pablo con muestra), sombra (construida y probada, espera OK), propuesta (bloqueada: decide Pablo)",
  "familias": [
   "personajes",
@@ -689,7 +689,7 @@
    ],
    "modulo": "kit-visual/actuacion.js",
    "funcion": "EMOCIONES.neutro",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 3 (director de actuación)",
    "alias": [
     "neutro"
@@ -702,7 +702,7 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
   },
   {
    "id": "emocion.curiosidad",
@@ -714,7 +714,7 @@
    ],
    "modulo": "kit-visual/actuacion.js",
    "funcion": "EMOCIONES.curiosidad",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 3 (director de actuación)",
    "alias": [
     "curiosidad"
@@ -727,7 +727,7 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
   },
   {
    "id": "emocion.duda",
@@ -739,7 +739,7 @@
    ],
    "modulo": "kit-visual/actuacion.js",
    "funcion": "EMOCIONES.duda",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 3 (director de actuación)",
    "alias": [
     "duda"
@@ -752,7 +752,7 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
   },
   {
    "id": "emocion.susto",
@@ -764,7 +764,7 @@
    ],
    "modulo": "kit-visual/actuacion.js",
    "funcion": "EMOCIONES.susto",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 3 (director de actuación)",
    "alias": [
     "susto"
@@ -777,7 +777,7 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
   },
   {
    "id": "emocion.asombro",
@@ -789,7 +789,7 @@
    ],
    "modulo": "kit-visual/actuacion.js",
    "funcion": "EMOCIONES.asombro",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 3 (director de actuación)",
    "alias": [
     "asombro"
@@ -802,7 +802,7 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
   },
   {
    "id": "emocion.alivio",
@@ -814,7 +814,7 @@
    ],
    "modulo": "kit-visual/actuacion.js",
    "funcion": "EMOCIONES.alivio",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 3 (director de actuación)",
    "alias": [
     "alivio"
@@ -827,7 +827,7 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
   },
   {
    "id": "emocion.euforia",
@@ -839,7 +839,7 @@
    ],
    "modulo": "kit-visual/actuacion.js",
    "funcion": "EMOCIONES.euforia",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 3 (director de actuación)",
    "alias": [
     "euforia"
@@ -852,7 +852,7 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
   },
   {
    "id": "emocion.asco",
@@ -864,7 +864,7 @@
    ],
    "modulo": "kit-visual/actuacion.js",
    "funcion": "EMOCIONES.asco",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "tanda 3 (director de actuación)",
    "alias": [
     "asco"
@@ -877,7 +877,7 @@
    "muestra": "muestras/catalogo/cuerpo/hoja-emociones-stick-720x1280.jpg|muestras/catalogo/cuerpo/hoja-emociones-insideout-720x1280.jpg",
    "test": "tests/actuacion.test.mjs",
    "escena": "escena=director",
-   "nota": "en sombra hasta que Pablo la vea en hoja (hoja de emociones entregada con la fase 3)"
+   "aprobacion": "Pablo 2026-12-18 (hoja de emociones, las dos pieles)"
   },
   {
    "id": "prop.domestico.phone",
@@ -2252,7 +2252,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "cerebro",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "cerebro"
@@ -2266,7 +2266,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.cerebro",
-   "escena": "escena=pieza&id=cuerpo.cerebro"
+   "escena": "escena=pieza&id=cuerpo.cerebro",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.pulmones",
@@ -2278,7 +2279,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "pulmones",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "pulmones",
@@ -2293,7 +2294,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.pulmones",
-   "escena": "escena=pieza&id=cuerpo.pulmones"
+   "escena": "escena=pieza&id=cuerpo.pulmones",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.intestino",
@@ -2305,7 +2307,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "intestino",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "intestino"
@@ -2319,7 +2321,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.intestino",
-   "escena": "escena=pieza&id=cuerpo.intestino"
+   "escena": "escena=pieza&id=cuerpo.intestino",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.ojo",
@@ -2331,7 +2334,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "ojo",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "ojo"
@@ -2345,7 +2348,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.ojo",
-   "escena": "escena=pieza&id=cuerpo.ojo"
+   "escena": "escena=pieza&id=cuerpo.ojo",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.piel",
@@ -2357,7 +2361,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "pielCapas",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "piel",
@@ -2372,7 +2376,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.piel",
-   "escena": "escena=pieza&id=cuerpo.piel"
+   "escena": "escena=pieza&id=cuerpo.piel",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.hueso",
@@ -2384,7 +2389,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "hueso",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "hueso",
@@ -2399,7 +2404,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.hueso",
-   "escena": "escena=pieza&id=cuerpo.hueso"
+   "escena": "escena=pieza&id=cuerpo.hueso",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.bacteria",
@@ -2411,7 +2417,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "bacteria",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "bacteria",
@@ -2426,7 +2432,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.bacteria",
-   "escena": "escena=pieza&id=cuerpo.bacteria"
+   "escena": "escena=pieza&id=cuerpo.bacteria",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.celula",
@@ -2438,7 +2445,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "celula",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "célula",
@@ -2453,7 +2460,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.celula",
-   "escena": "escena=pieza&id=cuerpo.celula"
+   "escena": "escena=pieza&id=cuerpo.celula",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.glandula",
@@ -2465,7 +2473,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "glandula",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "glándula",
@@ -2480,7 +2488,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.glandula",
-   "escena": "escena=pieza&id=cuerpo.glandula"
+   "escena": "escena=pieza&id=cuerpo.glandula",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.estomago",
@@ -2492,7 +2501,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "estomago",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "estómago"
@@ -2506,7 +2515,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.estomago",
-   "escena": "escena=pieza&id=cuerpo.estomago"
+   "escena": "escena=pieza&id=cuerpo.estomago",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.amigdala",
@@ -2518,7 +2528,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "amigdala",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "amígdala"
@@ -2532,7 +2542,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.amigdala",
-   "escena": "escena=pieza&id=cuerpo.amigdala"
+   "escena": "escena=pieza&id=cuerpo.amigdala",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.corazon",
@@ -2544,7 +2555,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "corazon",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "corazón",
@@ -2561,7 +2572,8 @@
    ],
    "cpu": "perf=cuerpo.corazon",
    "escena": "escena=pieza&id=cuerpo.corazon",
-   "nota": "en Inside Out dibuja el corazón v2 aprobado (prop.cuerpo.corazon); lo nuevo es la versión Stick"
+   "nota": "en Inside Out dibuja el corazón v2 aprobado (prop.cuerpo.corazon); lo nuevo es la versión Stick",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "cuerpo.microscopio",
@@ -2573,7 +2585,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "microscopio",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "microscopio",
@@ -2588,7 +2600,8 @@
     "insideOut"
    ],
    "cpu": "perf=cuerpo.microscopio",
-   "escena": "escena=pieza&id=cuerpo.microscopio"
+   "escena": "escena=pieza&id=cuerpo.microscopio",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "efecto.chispas",
@@ -2600,7 +2613,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "chispas",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "chispas",
@@ -2618,7 +2631,8 @@
     "insideOut"
    ],
    "cpu": "perf=efecto.chispas",
-   "escena": "escena=pieza&id=efecto.chispas"
+   "escena": "escena=pieza&id=efecto.chispas",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "efecto.lupa",
@@ -2630,7 +2644,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "lupa",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "lupa",
@@ -2647,7 +2661,8 @@
     "insideOut"
    ],
    "cpu": "perf=efecto.lupa",
-   "escena": "escena=digestion"
+   "escena": "escena=digestion",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
   },
   {
    "id": "fondo.cuerpo",
@@ -2659,7 +2674,7 @@
    ],
    "modulo": "kit-visual/cuerpo.js",
    "funcion": "fondoCuerpo",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 3 (cuerpo)",
    "alias": [
     "dentro del cuerpo",
@@ -2677,7 +2692,473 @@
     "insideOut"
    ],
    "cpu": "perf=fondo.cuerpo",
-   "escena": "escena=digestion"
+   "escena": "escena=digestion",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 3). Stick: órgano dentro de la lupa; Inside Out: directo si la escena es del órgano, con lupa si es del héroe"
+  },
+  {
+   "id": "animal.pulpo",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "pulpo",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "pulpo"
+   ],
+   "parametros": "x, y (centro del manto), s, dir, nada 0..1 (chorro)",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg|muestras/catalogo/animales/pulpo-stick-720x1280-60.mp4|muestras/catalogo/animales/pulpo-insideout-720x1280-60.mp4",
+   "test": "tests/animales.test.mjs::animal.pulpo",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.pulpo",
+   "escena": "escena=pieza&id=animal.pulpo"
+  },
+  {
+   "id": "animal.ajolote",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "ajolote",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "ajolote"
+   ],
+   "parametros": "x, y (suelo), s, dir, paso (fase de caminar)",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::animal.ajolote",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.ajolote",
+   "escena": "escena=pieza&id=animal.ajolote",
+   "nota": "Inside Out = el animal aprobado del video 1 (forma, cara y paleta)"
+  },
+  {
+   "id": "animal.tardigrado",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "tardigrado",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "tardígrado",
+    "oso de agua"
+   ],
+   "parametros": "x, y (suelo), s, dir",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::animal.tardigrado",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.tardigrado",
+   "escena": "escena=pieza&id=animal.tardigrado"
+  },
+  {
+   "id": "animal.camaron-mantis",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "camaronMantis",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "camarón mantis"
+   ],
+   "parametros": "x, y (suelo), s, dir, golpe 0..1",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::animal.camaron-mantis",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.camaron-mantis",
+   "escena": "escena=pieza&id=animal.camaron-mantis"
+  },
+  {
+   "id": "animal.reno",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "reno",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "reno"
+   ],
+   "parametros": "x, y (suelo), s, dir, paso",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::animal.reno",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.reno",
+   "escena": "escena=pieza&id=animal.reno"
+  },
+  {
+   "id": "animal.abeja",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "abeja",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "abeja"
+   ],
+   "parametros": "x, y (centro), s, dir",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::animal.abeja",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.abeja",
+   "escena": "escena=pieza&id=animal.abeja"
+  },
+  {
+   "id": "animal.pez",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "pez",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "pez"
+   ],
+   "parametros": "x, y (centro), s, dir",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::animal.pez",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.pez",
+   "escena": "escena=pieza&id=animal.pez"
+  },
+  {
+   "id": "animal.dinosaurio-fosil",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "fosil",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "dinosaurio",
+    "fósil"
+   ],
+   "parametros": "x, y (centro), s, brillo 0..1",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::animal.dinosaurio-fosil",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.dinosaurio-fosil",
+   "escena": "escena=pieza&id=animal.dinosaurio-fosil"
+  },
+  {
+   "id": "animal.rata-topo",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "rataTopo",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "rata topo",
+    "rata topo desnuda"
+   ],
+   "parametros": "x, y (suelo), s, dir, paso, cava 0..1",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg|muestras/catalogo/animales/ratatopo-stick-720x1280-60.mp4|muestras/catalogo/animales/ratatopo-insideout-720x1280-60.mp4",
+   "test": "tests/animales.test.mjs::animal.rata-topo",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.rata-topo",
+   "escena": "escena=pieza&id=animal.rata-topo"
+  },
+  {
+   "id": "animal.raton",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "raton",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "ratón"
+   ],
+   "parametros": "x, y (suelo), s, dir, paso",
+   "protagonista": "animal",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::animal.raton",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=animal.raton",
+   "escena": "escena=pieza&id=animal.raton",
+   "nota": "Inside Out = el animal aprobado del video 1 (forma, cara y paleta)"
+  },
+  {
+   "id": "planeta.nieve",
+   "familia": "fondos",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "fondoNieve",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "nieve"
+   ],
+   "parametros": "insideOut día claro con copos; stick noche",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::planeta.nieve",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=planeta.nieve",
+   "escena": "escena=pieza&id=animal.reno"
+  },
+  {
+   "id": "planeta.madriguera",
+   "familia": "fondos",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "fondoMadriguera",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "madriguera",
+    "subterráneo"
+   ],
+   "parametros": "corte bajo tierra con túnel y cámara (oscuro en las dos pieles)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg|muestras/catalogo/animales/ratatopo-stick-720x1280-60.mp4|muestras/catalogo/animales/ratatopo-insideout-720x1280-60.mp4",
+   "test": "tests/animales.test.mjs::planeta.madriguera",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=planeta.madriguera",
+   "escena": "escena=ratatopo"
+  },
+  {
+   "id": "fondo.agua",
+   "familia": "fondos",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "fondoAgua",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "agua",
+    "mar profundo",
+    "bajo el agua",
+    "fondo del mar",
+    "acuario"
+   ],
+   "parametros": "mar oscuro con haces, algas y burbujas (oscuro en las dos pieles)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg|muestras/catalogo/animales/pulpo-stick-720x1280-60.mp4|muestras/catalogo/animales/pulpo-insideout-720x1280-60.mp4",
+   "test": "tests/animales.test.mjs::fondo.agua",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=fondo.agua",
+   "escena": "escena=pulpo"
+  },
+  {
+   "id": "fondo.laboratorio",
+   "familia": "fondos",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "fondoLaboratorio",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "laboratorio",
+    "lab"
+   ],
+   "parametros": "insideOut claro (video 1); stick de noche",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::fondo.laboratorio",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=fondo.laboratorio",
+   "escena": "escena=pieza&id=animal.raton"
+  },
+  {
+   "id": "fondo.campo",
+   "familia": "fondos",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "fondoCampo",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "campo",
+    "pradera",
+    "flores",
+    "prado"
+   ],
+   "parametros": "insideOut día claro; stick noche",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::fondo.campo",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=fondo.campo",
+   "escena": "escena=pieza&id=animal.abeja"
+  },
+  {
+   "id": "efecto.flechas",
+   "familia": "efectos",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "flechas",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "flechas",
+    "flechas de aire",
+    "flujo",
+    "corriente",
+    "flechas de agua"
+   ],
+   "parametros": "x0, y0, x1, y1, curva, n, color, ancho",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::efecto.flechas",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=efecto.flechas",
+   "escena": "escena=pieza&id=efecto.flechas",
+   "nota": "cierra los huecos del episodio 1 de la serie (rata topo)"
+  },
+  {
+   "id": "prop.camara-lab",
+   "familia": "props",
+   "mundo": "animales",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/animales.js",
+   "funcion": "camaraLab",
+   "estado": "sombra",
+   "origen": "catálogo fase 4 (animales)",
+   "alias": [
+    "cámara de laboratorio",
+    "cámara sellada",
+    "caja de vidrio",
+    "cámara hermética"
+   ],
+   "parametros": "x, y (piso), s, nivel 0..1 (aguja)",
+   "protagonista": "objeto",
+   "muestra": "muestras/catalogo/animales/hoja-animales-stick-720x1280.jpg|muestras/catalogo/animales/hoja-animales-insideout-720x1280.jpg",
+   "test": "tests/animales.test.mjs::prop.camara-lab",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "cpu": "perf=prop.camara-lab",
+   "escena": "escena=pieza&id=prop.camara-lab",
+   "nota": "cierra los huecos del episodio 1 de la serie (rata topo)"
   }
  ]
 }

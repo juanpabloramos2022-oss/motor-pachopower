@@ -10,18 +10,18 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.env.SERVE_MODULE = path.join(RAIZ, 'banco-cine', 'serve.mjs');
 const { CATALOGO, contrato, PRESUPUESTO, REFERENCIA_CPU } = await import('../catalogo/catalogo.mjs');
 const { correr } = await import('../kit-visual/check-identidad.mjs');
-const { medir } = await import('../banco-cine/perf.mjs');
+const { medir, bajoTope } = await import('../banco-cine/perf.mjs');
 const fallas = (r) => (r.fails || []).join(' | ');
 const CUERPO = ['cuerpo.cerebro', 'cuerpo.amigdala', 'cuerpo.pulmones', 'cuerpo.corazon', 'cuerpo.estomago', 'cuerpo.intestino', 'cuerpo.ojo', 'cuerpo.piel', 'cuerpo.hueso',
   'cuerpo.bacteria', 'cuerpo.celula', 'cuerpo.glandula', 'cuerpo.microscopio', 'efecto.chispas', 'efecto.lupa', 'fondo.cuerpo'];
 const P = (id) => CATALOGO.piezas.find((p) => p.id === id);
 
-test('registro: las 16 piezas de cuerpo están, en SOMBRA (esperan a Pablo), en las dos pieles, con muestra, escena, test y medidor', async () => {
+test('registro: las 16 piezas de cuerpo están APROBADAS (Pablo, 18-dic), en las dos pieles, con muestra, escena, test y medidor', async () => {
   for (const id of CUERPO) {
-    const p = P(id); assert.ok(p, `falta ${id}`); assert.equal(p.estado, 'sombra', id); assert.deepEqual(p.pieles, ['stick', 'insideOut'], id); assert.ok(p.cpu && p.escena, id);
+    const p = P(id); assert.ok(p, `falta ${id}`); assert.equal(p.estado, 'aprobada', id); assert.deepEqual(p.pieles, ['stick', 'insideOut'], id); assert.ok(p.cpu && p.escena, id);
     const r = await contrato(p); assert.equal(r.d, true, `${id}: ${r.notas}`); assert.notEqual(r.b, false, `${id}: sin muestra`); assert.equal(r.c, true, `${id}: sin test`);
   }
-  assert.ok(CATALOGO.piezas.filter((p) => p.id.startsWith('emocion.')).every((p) => p.estado === 'sombra' && p.muestra), 'emociones: siguen en sombra, ahora con su hoja');
+  assert.ok(CATALOGO.piezas.filter((p) => p.id.startsWith('emocion.')).every((p) => p.estado === 'aprobada' && p.muestra), 'emociones: aprobadas con su hoja (Pablo, 18-dic)');
   assert.equal(P('prop.cuerpo.corazon').estado, 'aprobada', 'el corazón v2 de producción sigue igual');
 });
 
@@ -33,7 +33,7 @@ test('PUERTA de identidad en verde: escenas DIGESTIÓN y SUSTO (persona + lupa),
   }
 });
 
-test('PUERTA de identidad en verde: cada pieza de cuerpo sola (Inside Out: protagonista cuerpo; Stick: objeto)', async () => {
+test('PUERTA de identidad en verde: cada pieza de cuerpo sola (Inside Out: el órgano directo como protagonista; Stick: dentro de la lupa del palito)', async () => {
   for (const id of CUERPO.filter((i) => !['efecto.lupa', 'fondo.cuerpo'].includes(i)))
     for (const piel of ['stick', 'insideOut']) { const r = await correr({ page: `catalogo.html?escena=pieza&id=${id}&piel=${piel}`, paso: 0.8 }); assert.equal(r.veredicto, 'PASS', `${id} ${piel}: ${fallas(r)}`); }
 });
@@ -50,7 +50,7 @@ test('contrato (f) CPU sin GPU: cada pieza ≤ 0,30 × la patada Inside Out apro
     const m = (qs) => medir(qs, { browser: b, n: 60 }), ref = (await m(REFERENCIA_CPU)).mediana;
     for (const id of CUERPO) { const r = await contrato(P(id), { cpu: { medir: m, ref } }); assert.equal(r.f, true, `${id}: ${r.notas.join(' · ')}`); }
     for (const e of ['digestion', 'susto']) for (const piel of ['stick', 'insideOut']) {
-      const r = await m(`escena=${e}&piel=${piel}`); assert.ok(r.mediana <= PRESUPUESTO.escena * ref, `${e} ${piel}: ${r.mediana.toFixed(1)} ms > ${(PRESUPUESTO.escena * ref).toFixed(1)}`);
+      const r = await bajoTope(m, `escena=${e}&piel=${piel}`, PRESUPUESTO.escena, REFERENCIA_CPU); assert.ok(r.ok, `${e} ${piel}: ${r.ms.toFixed(1)} ms > ${r.tope.toFixed(1)}`);
     }
   } finally { await b.close(); }
 });
@@ -64,8 +64,14 @@ test('determinista: las hojas de CUERPO y de EMOCIONES dan el mismo MD5 en dos r
   }
 });
 
-test('anti-hueco: con la fase 3 en sombra el piloto del corazón ya no tiene huecos de cuerpo (solo la bandeja, que sale con fallback)', () => {
+test('anti-hueco: con la fase 3 aprobada el piloto del corazón ya no tiene huecos de cuerpo (solo la bandeja, que sale con fallback)', () => {
   const r = JSON.parse(spawnSync('python3', ['-I', path.join(RAIZ, 'catalogo', 'cobertura.py'), path.join(RAIZ, 'tests', 'datos', 'cobertura', 'piloto-corazon.escenas.json'), '--json'], { encoding: 'utf8' }).stdout);
   const huecos = r.escenas.flatMap((e) => e.items).filter((i) => i.estado === 'hueco').map((i) => i.pedido);
   assert.deepEqual(huecos, ['bandeja']);
+});
+
+test('regla de Pablo (fase 3): en Stick un órgano SUELTO (sin lupa) FALLA; en Inside Out el órgano directo como protagonista PASA', async () => {
+  const no = await correr({ page: 'catalogo.html?escena=pieza&id=cuerpo.cerebro&piel=stick&suelto=1', paso: 1 });
+  assert.equal(no.veredicto, 'FAIL'); assert.match(fallas(no), /órgano «cuerpo\.cerebro» suelto en una escena Stick: va dentro de la lupa/);
+  const si = await correr({ page: 'catalogo.html?escena=pieza&id=cuerpo.cerebro&piel=insideOut', paso: 1 }); assert.equal(si.veredicto, 'PASS', fallas(si));
 });

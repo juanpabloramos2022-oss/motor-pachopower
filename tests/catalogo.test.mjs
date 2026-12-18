@@ -96,15 +96,15 @@ test('cobertura ESPACIO (océanos, Stick): con la fase 2 aprobada queda todo CUB
   assert.equal(item(r, 'S7', 'olas').estado, 'hueco'); assert.match(item(r, 'S7', 'olas').construir, /planeta\.mar \(fase 5/); assert.match(item(r, 'S7', 'olas').salida, /FALLBACK BONITO/);
   assert.equal(r.resumen.cubierto, 9);
 });
-test('cobertura CUERPO (piloto corazón, Inside Out): corazón y puño cubiertos; cerebro parcial (fase 3 en sombra); bandeja sale con fallback', () => {
+test('cobertura CUERPO (piloto corazón, Inside Out): corazón y puño cubiertos; cerebro y chispas cubiertos (fase 3 aprobada); bandeja sale con fallback', () => {
   const r = cob('piloto-corazon');
   assert.equal(item(r, 'S2', 'puño').estado, 'cubierto'); assert.equal(item(r, 'S1', 'corazón').estado, 'cubierto');
-  assert.equal(item(r, 'S5', 'cerebro').estado, 'parcial'); assert.equal(item(r, 'S5', 'cerebro').pieza, 'cuerpo.cerebro');   // fase 3 en sombra
+  assert.equal(item(r, 'S5', 'cerebro').estado, 'cubierto'); assert.equal(item(r, 'S5', 'cerebro').pieza, 'cuerpo.cerebro');   // fase 3 aprobada
   assert.equal(item(r, 'S6', 'bandeja').estado, 'hueco'); assert.match(item(r, 'S6', 'bandeja').salida, /FALLBACK BONITO/);
   assert.equal(item(r, 'S1', 'personaje.insideOut.heroe').estado, 'cubierto');
 });
-test('cobertura ANIMAL (rata topo, Inside Out con protagonista animal): la rata topo es hueco de la fase 4; el medidor existe solo en Stick', () => {
+test('cobertura ANIMAL (rata topo, Inside Out con protagonista animal): la rata topo ya existe (fase 4 en sombra); el medidor existe solo en Stick', () => {
   const r = cob('rata-topo');
-  assert.equal(item(r, 'S1', 'rata topo').estado, 'hueco'); assert.match(item(r, 'S1', 'rata topo').construir, /animal\.rata-topo \(fase 4/);
+  assert.equal(item(r, 'S1', 'rata topo').estado, 'parcial'); assert.equal(item(r, 'S1', 'rata topo').pieza, 'animal.rata-topo');   // fase 4 en sombra
   assert.equal(item(r, 'S4', 'medidor').estado, 'parcial'); assert.match(item(r, 'S4', 'medidor').motivo, /existe para stick/);
 });

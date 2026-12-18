@@ -427,8 +427,8 @@
      "animal.pulpo",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
@@ -439,8 +439,8 @@
      "animal.ajolote",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
@@ -451,8 +451,8 @@
      "animal.tardigrado",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
@@ -464,8 +464,8 @@
      "animal.camaron-mantis",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
@@ -476,8 +476,8 @@
      "animal.reno",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
@@ -488,8 +488,8 @@
      "animal.abeja",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
@@ -500,8 +500,8 @@
      "animal.pez",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
@@ -512,8 +512,8 @@
      "animal.dinosaurio-fosil",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
@@ -525,8 +525,8 @@
      "animal.rata-topo",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
@@ -538,12 +538,112 @@
      "animal.raton",
      "props",
      [
-      "insideOut",
-      "stick"
+      "stick",
+      "insideOut"
      ],
      "animal",
      [
       "ratón"
+     ]
+    ],
+    [
+     "planeta.nieve",
+     "fondos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "nieve"
+     ]
+    ],
+    [
+     "planeta.madriguera",
+     "fondos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "madriguera",
+      "subterráneo"
+     ]
+    ],
+    [
+     "fondo.agua",
+     "fondos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "agua",
+      "mar profundo",
+      "bajo el agua",
+      "fondo del mar",
+      "acuario"
+     ]
+    ],
+    [
+     "fondo.laboratorio",
+     "fondos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "laboratorio",
+      "lab"
+     ]
+    ],
+    [
+     "fondo.campo",
+     "fondos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "campo",
+      "pradera",
+      "flores",
+      "prado"
+     ]
+    ],
+    [
+     "efecto.flechas",
+     "efectos",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "flechas",
+      "flechas de aire",
+      "flujo",
+      "corriente",
+      "flechas de agua"
+     ]
+    ],
+    [
+     "prop.camara-lab",
+     "props",
+     [
+      "stick",
+      "insideOut"
+     ],
+     "objeto",
+     [
+      "cámara de laboratorio",
+      "cámara sellada",
+      "caja de vidrio",
+      "cámara hermética"
      ]
     ]
    ]
@@ -692,19 +792,6 @@
      ]
     ],
     [
-     "planeta.nieve",
-     "fondos",
-     [
-      "stick",
-      "insideOut",
-      "paperAtlas"
-     ],
-     "objeto",
-     [
-      "nieve"
-     ]
-    ],
-    [
      "planeta.volcan",
      "fondos",
      [
@@ -755,20 +842,6 @@
      [
       "túnel",
       "cavar"
-     ]
-    ],
-    [
-     "planeta.madriguera",
-     "fondos",
-     [
-      "stick",
-      "insideOut",
-      "paperAtlas"
-     ],
-     "objeto",
-     [
-      "madriguera",
-      "subterráneo"
      ]
     ]
    ]

@@ -22,3 +22,12 @@ if (process.argv[1]?.endsWith('perf.mjs')) {
   const r = await medir(a.find((x) => !x.startsWith('--')), { n: f('n', 120), rs: f('rs', 1) });
   console.log(JSON.stringify(Object.fromEntries(Object.entries(r).map(([k, v]) => [k, +v.toFixed(2)]))));
 }
+
+/** ¿cuesta ≤ factor × la referencia? Mide pieza y referencia juntas; si no entra, repite (hasta `intentos`) y se queda con la mejor
+ *  razón: la carga de otros procesos solo puede INFLAR un tiempo, nunca achicarlo, así que la mejor razón es la honesta. */
+export async function bajoTope(m, qs, factor, refQs, intentos = 3) {
+  let mejor = null;
+  for (let k = 0; k < intentos; k++) { const ref = (await m(refQs)).mediana, r = await m(qs), razon = r.mediana / ref;
+    if (!mejor || razon < mejor.razon) mejor = { razon, ms: r.mediana, tope: factor * ref, primero: r.primero }; if (razon <= factor) break; }
+  return { ...mejor, ok: mejor.razon <= factor };
+}

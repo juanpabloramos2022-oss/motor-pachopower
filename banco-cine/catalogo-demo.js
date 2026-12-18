@@ -2,7 +2,7 @@
 //   escena=patada&piel=stick|insideOut   PRUEBA REINA: «uno patea, el otro cae» (4,6 s), con puerta de identidad
 //   hoja=acciones&piel=stick|insideOut   hoja de la familia ACCIONES: las 19 acciones en su momento clave
 //   accion=<id>&piel=...                 una acción sola en bucle (muestra de pieza para el contrato)
-import { W, H, setCtx, lerp, seg, eob } from './core/lib.js';
+import { W, H, setCtx, lerp, seg, eob, rnd, TAU } from './core/lib.js';
 import { accion, faseEn, ACCIONES, LISTA_ACCIONES, stickPose, insideOutPose, RASGOS, REPOSO } from './core/acciones.js';
 import { heroeStick, heroeInsideOut, poseBase } from './core/figura.js';
 import { compilar, conActuacion } from './core/actuacion.js';
@@ -16,6 +16,7 @@ import { cohete, rover, brazoRover, estelas, telescopio, planeta, sol, agujeroNe
 import { eio, clamp } from './core/lib.js';
 import { cerebro, amigdala, pulmones, corazon as corazonC, estomago, intestino, ojo, pielCapas, hueso, bacteria, celula, glandula, microscopio, chispas, lupa, fondoCuerpo, PIEZAS_CUERPO, FONDOS_CUERPO } from './core/cuerpo.js';
 import { EMOCIONES } from './core/actuacion.js';
+import { ajolote, raton, rataTopo, pulpo, pez, abeja, reno, tardigrado, camaronMantis, fosil, flechas, camaraLab, fondoAgua, fondoLaboratorio, fondoCampo, fondoMadriguera, fondoNieve, PIEZAS_ANIMALES, FONDOS_ANIMALES, HABITAT } from './core/animales.js';
 
 const Q = new URLSearchParams(location.search), PIEL = Q.get('piel') === 'insideOut' ? 'insideOut' : 'stick';
 const cv = document.getElementById('cv'), RS = +(Q.get('rs') || 1);
@@ -154,12 +155,13 @@ function perf(t) {
   g.setTransform(RS, 0, 0, RS, 0, 0); g.fillStyle = '#14213D'; g.fillRect(0, 0, W, H);
   if (FONDOS_ESPACIO[PERF]) return FONDOS_ESPACIO[PERF](t, { piel: PIEL });
   if (FONDOS_CUERPO[PERF]) return FONDOS_CUERPO[PERF](t, { piel: PIEL, tipo: 'sangre' });
-  const fn = PIEZAS_ESPACIO[PERF] || PIEZAS_CUERPO[PERF];
+  if (FONDOS_ANIMALES[PERF]) return FONDOS_ANIMALES[PERF](t, { piel: PIEL });
+  const fn = PIEZAS_ESPACIO[PERF] || PIEZAS_CUERPO[PERF] || PIEZAS_ANIMALES[PERF];
   if (PERF === 'vacio' || !fn) return;
   // tamaño de PROTAGONISTA (el más caro con que se usa en escena)
   const o = { 'espacio.cohete': { y: 1300, s: 1, fuego: 1, humo: 1 }, 'espacio.rover': { y: 1200, s: 1.3, taladro: 1 }, 'espacio.telescopio': { y: 1200, s: 1.2 }, 'espacio.planeta': { r: 300 }, 'espacio.sol': { r: 170 }, 'espacio.agujero-negro': { r: 110 }, 'espacio.galaxia': { r: 380 }, 'espacio.sonda': { s: 1.2 }, 'espacio.meteorito': { s: 1.2 }, 'espacio.destello': { r: 200 },
     'cuerpo.cerebro': { s: 1.8, amigdala: 1 }, 'cuerpo.amigdala': { s: 3 }, 'cuerpo.pulmones': { s: 1.8 }, 'cuerpo.corazon': { s: 1.5 }, 'cuerpo.estomago': { s: 1.6 }, 'cuerpo.intestino': { s: 1.6 }, 'cuerpo.ojo': { r: 300 },
-    'cuerpo.piel': { s: 1.6 }, 'cuerpo.hueso': { s: 1.4 }, 'cuerpo.bacteria': { s: 1.6 }, 'cuerpo.celula': { r: 300 }, 'cuerpo.glandula': { s: 1.6 }, 'cuerpo.microscopio': { y: 1250, s: 1.6 }, 'efecto.chispas': { r: 260 }, 'efecto.lupa': { r: 300 } }[PERF] || {};
+    'cuerpo.piel': { s: 1.6 }, 'cuerpo.hueso': { s: 1.4 }, 'cuerpo.bacteria': { s: 1.6 }, 'cuerpo.celula': { r: 300 }, 'cuerpo.glandula': { s: 1.6 }, 'cuerpo.microscopio': { y: 1250, s: 1.6 }, 'efecto.chispas': { r: 260 }, 'efecto.lupa': { r: 300 }, ...POS_ANIMAL }[PERF] || {};
   fn(t, { x: 540, y: 900, piel: PIEL, protagonista: true, ...o });
 }
 // ---------- ESCENA COHETE: ignición → despegue → la cámara lo sigue hasta el espacio (4,8 s) ----------
@@ -275,12 +277,73 @@ function escenaSusto(t) {
   });
   subtitulo(t, CH_SUS);
 }
+// =============================================================================================
+// FASE 4 · ANIMALES DE LA SERIE
+// =============================================================================================
+function hojaAnimales(t = 1.3) {
+  g.setTransform(RS, 0, 0, RS, 0, 0);
+  if (io) { g.fillStyle = '#EEF1F4'; g.fillRect(0, 0, W, H); } else nocheCanal(0.5, {});
+  const o = { piel: PIEL };
+  const celdas = [
+    ['ajolote', 'fondo.agua', () => ajolote(t, { ...o, x: -10, y: 90, s: 0.62 })], ['ratón', 'fondo.laboratorio', () => raton(t, { ...o, x: -10, y: 90, s: 0.6 })], ['rata topo', 'planeta.madriguera', () => rataTopo(t, { ...o, x: -20, y: 70, s: 0.62, cava: 0.6 })],
+    ['pulpo', 'fondo.agua', () => pulpo(t, { ...o, x: 0, y: 45, s: 0.5 })], ['pez', 'fondo.agua', () => pez(t, { ...o, x: 0, y: 0, s: 0.75 })], ['abeja', 'fondo.campo', () => abeja(t, { ...o, x: 0, y: 0, s: 0.85 })],
+    ['reno', 'planeta.nieve', () => reno(t, { ...o, x: -30, y: 120, s: 0.5 })], ['tardígrado', 'fondo.agua', () => tardigrado(t, { ...o, x: -10, y: 70, s: 0.65 })], ['camarón mantis', 'fondo.agua', () => camaronMantis(t, { ...o, x: 20, y: 80, s: 0.55, golpe: 0.3 })],
+    ['fósil', 'planeta.madriguera', () => fosil(t, { ...o, x: 0, y: 0, s: 0.48 })], ['flechas', 'planeta.madriguera', () => flechas(t, { ...o, x0: -130, y0: 40, x1: 130, y1: 40, curva: -80 })], ['cámara de lab', 'fondo.laboratorio', () => camaraLab(t, { ...o, x: 0, y: 100, s: 0.42 })],
+    ['fondo agua', 'fondo.agua', null], ['fondo laboratorio', 'fondo.laboratorio', null], ['fondo campo', 'fondo.campo', null], ['madriguera', 'planeta.madriguera', null], ['nieve', 'planeta.nieve', null],
+  ];
+  const cols = 3, cw = W / cols, ch = (H - 130) / 6;
+  celdas.forEach(([nom, fondo, fn], i) => {
+    const x0 = (i % cols) * cw, y0 = 130 + Math.floor(i / cols) * ch;
+    g.save(); g.beginPath(); g.roundRect(x0 + 8, y0 + 8, cw - 16, ch - 16, 18); g.clip();
+    g.save(); g.translate(x0 + cw / 2, y0 + ch / 2); g.scale(fn ? 0.33 : 0.28, fn ? 0.33 : 0.28); g.translate(-540, fn ? -960 : -1000); FONDOS_ANIMALES[fondo](t, { piel: PIEL }); g.restore();
+    if (fn) { g.translate(x0 + cw / 2, y0 + ch * 0.44); g.scale(0.84, 0.84); fn(); }
+    g.restore();
+    g.save(); g.strokeStyle = io ? 'rgba(27,34,48,0.18)' : 'rgba(255,246,222,0.16)'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0 + 8, y0 + 8, cw - 16, ch - 16, 18); g.stroke();
+    g.font = '800 30px Inter'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = '#1A1A1E'; g.strokeText(nom, x0 + cw / 2, y0 + ch - 28); g.fillStyle = '#FFFFFF'; g.fillText(nom, x0 + cw / 2, y0 + ch - 28); g.restore();
+  });
+  g.save(); g.font = '900 50px Inter'; g.textAlign = 'center'; g.fillStyle = io ? '#1B2230' : '#FFD43B'; g.fillText(`ANIMALES · ${io ? 'INSIDE OUT' : 'STICK'}`, W / 2, 82); g.restore();
+}
+// ---------- ESCENA PULPO: entra nadando a chorro → lupa: sus tres corazones laten (5,2 s) ----------
+const DUR_PUL = 5.2, CH_PUL = [bloque('El *pulpo', 0, 2.2), bloque('tiene tres *corazones.', 2.2, DUR_PUL)];
+function escenaPulpo(t) {
+  g.setTransform(RS, 0, 0, RS, 0, 0); g.globalAlpha = 1;
+  const llega = eio(clamp(t / 1.8)), x = lerp(-200, 330, llega), y = lerp(980, 900, llega) + Math.sin(t * 1.6) * 10;
+  escenaProd(() => {
+    fondoAgua(t, { piel: PIEL });
+    pulpo(t, { x, y, s: 1.35, piel: PIEL, nada: 1 - clamp((t - 1.6) / 0.6), protagonista: true });
+    lupa(t, { x: 750, y: 560, r: 250, desde: [x + 40, y - 120], aparece: clamp((t - 2.0) / 0.45), piel: PIEL,
+      contenido: (l) => { fondoCuerpo(l, { piel: PIEL, tipo: 'sangre' }); for (const [cx, cy, k, bpm] of [[0, -60, 0.55, 60], [-115, 95, 0.4, 66], [115, 95, 0.4, 66]]) corazonC(l + cx * 0.001, { x: cx, y: cy, s: k, piel: PIEL, bpm }); } });
+  });
+  subtitulo(t, CH_PUL);
+}
+// ---------- ESCENA RATA TOPO: avanza por el túnel y cava con los dientes (5 s) ----------
+const DUR_RTP = 5.0, CH_RTP = [bloque('La *rata topo', 0, 2.2), bloque('cava con los *dientes.', 2.2, DUR_RTP)];
+function escenaRataTopo(t) {
+  g.setTransform(RS, 0, 0, RS, 0, 0); g.globalAlpha = 1;
+  const llega = eio(clamp(t / 2.0)), x = lerp(1250, 480, llega), cava = clamp((t - 2.2) / 0.3);
+  escenaProd(() => {
+    g.translate(0, -250);                                                                                              // el túnel sube al centro del cuadro
+    fondoMadriguera(t, { piel: PIEL });
+    g.fillStyle = io ? '#5A3A2A' : '#2A1E1A'; g.beginPath(); g.ellipse(140, 1090, 120, 140, 0, 0, TAU); g.fill();        // la pared de tierra que cava
+    if (cava > 0) { g.fillStyle = io ? '#C8946A' : '#6A4A3A'; for (let i = 0; i < 12; i++) { const ph = (t * 1.4 + rnd(i * 2.3)) % 1; g.globalAlpha = cava * (1 - ph); g.beginPath(); g.arc(240 + ph * 160 * (0.5 + rnd(i)), 1120 - Math.sin(ph * Math.PI) * 140 * rnd(i * 3), 6 + rnd(i) * 8, 0, TAU); g.fill(); } g.globalAlpha = 1; }
+    contactShadow(x, 1240, 380, 0.3);
+    rataTopo(t, { x, y: 1236, s: 1.6, piel: PIEL, dir: -1, paso: (1 - llega) * 20 + (cava > 0 ? t * 3 : 0), cava, protagonista: true });
+  });
+  subtitulo(t, CH_RTP);
+}
 // ---------- ESCENA DE PIEZA: cada pieza sola como protagonista, con subtítulo (su muestra para la puerta de identidad) ----------
-const PIEZA_ID = Q.get('id'), DUR_PIEZA = 2.4, CUERPO = /^(cuerpo|efecto)\./.test(PIEZA_ID || '');
+// tamaño de PROTAGONISTA de cada animal (escena de pieza y medidor de CPU)
+const POS_ANIMAL = { 'animal.ajolote': { x: 500, y: 1180, s: 1.7 }, 'animal.raton': { x: 500, y: 1240, s: 1.7 }, 'animal.rata-topo': { x: 470, y: 1236, s: 1.7 }, 'animal.pulpo': { x: 540, y: 760, s: 2.0 },
+  'animal.pez': { x: 520, y: 760, s: 2.2 }, 'animal.abeja': { x: 520, y: 740, s: 2.4 }, 'animal.reno': { x: 470, y: 1240, s: 1.7 }, 'animal.tardigrado': { x: 500, y: 1180, s: 1.8 },
+  'animal.camaron-mantis': { x: 560, y: 1150, s: 1.6 }, 'animal.dinosaurio-fosil': { x: 540, y: 1060, s: 1.5 },
+  'prop.camara-lab': { x: 540, y: 1240, s: 1.5 }, 'efecto.flechas': { x: 540, y: 1090, ancho: 1.6 } };
+const PIEZA_ID = Q.get('id'), DUR_PIEZA = 2.4, ANIMAL = /^animal\./.test(Q.get('id') || '') || !!HABITAT[Q.get('id')], CUERPO = /^(cuerpo|efecto)\./.test(PIEZA_ID || ''), ORGANO = /^cuerpo\./.test(PIEZA_ID || '');
 const NOMBRE_PIEZA = { 'espacio.telescopio': 'El *telescopio', 'espacio.sol': 'El *Sol', 'espacio.agujero-negro': 'Agujero *negro', 'espacio.meteorito': 'Un *meteorito', 'espacio.galaxia': 'Una *galaxia',
   'espacio.sonda': 'Una *sonda', 'espacio.planeta': 'La *Tierra', 'espacio.destello': 'Un *destello', 'espacio.cohete': 'El *cohete', 'espacio.rover': 'El *rover',
   'cuerpo.cerebro': 'Tu *cerebro', 'cuerpo.amigdala': 'La *amígdala', 'cuerpo.pulmones': 'Tus *pulmones', 'cuerpo.corazon': 'Tu *corazón', 'cuerpo.estomago': 'Tu *estómago', 'cuerpo.intestino': 'El *intestino',
-  'cuerpo.ojo': 'Tu *ojo', 'cuerpo.piel': 'Tu *piel', 'cuerpo.hueso': 'Un *hueso', 'cuerpo.bacteria': 'Una *bacteria', 'cuerpo.celula': 'Una *célula', 'cuerpo.glandula': 'La *saliva', 'cuerpo.microscopio': 'El *microscopio', 'efecto.chispas': 'Un *impulso' };
+  'cuerpo.ojo': 'Tu *ojo', 'cuerpo.piel': 'Tu *piel', 'cuerpo.hueso': 'Un *hueso', 'cuerpo.bacteria': 'Una *bacteria', 'cuerpo.celula': 'Una *célula', 'cuerpo.glandula': 'La *saliva', 'cuerpo.microscopio': 'El *microscopio', 'efecto.chispas': 'Un *impulso',
+  'animal.ajolote': 'El *ajolote', 'animal.raton': 'El *ratón', 'animal.rata-topo': 'La *rata topo', 'animal.pulpo': 'El *pulpo', 'animal.pez': 'Un *pez', 'animal.abeja': 'La *abeja', 'animal.reno': 'El *reno',
+  'animal.tardigrado': 'El *tardígrado', 'animal.camaron-mantis': 'Camarón *mantis', 'animal.dinosaurio-fosil': 'Un *fósil', 'efecto.flechas': 'El *aire', 'prop.camara-lab': 'Una *cámara' };
 const POS_PIEZA = { 'espacio.telescopio': { y: 1180, s: 1.3 }, 'espacio.sol': { y: 760, r: 190 }, 'espacio.agujero-negro': { y: 760, r: 130 }, 'espacio.meteorito': { y: 700, s: 1.3, ang: 2.5 },
   'espacio.galaxia': { y: 760, r: 400 }, 'espacio.sonda': { y: 760, s: 1.25, propulsor: 0.7 }, 'espacio.planeta': { y: 760, r: 330 }, 'espacio.destello': { y: 760, r: 260 }, 'espacio.cohete': { y: 1200 }, 'espacio.rover': { y: 1180, s: 1.3 },
   'cuerpo.cerebro': { y: 760, s: 2.0, amigdala: 0.8 }, 'cuerpo.amigdala': { y: 760, s: 3.5 }, 'cuerpo.pulmones': { y: 760, s: 1.9 }, 'cuerpo.corazon': { y: 760, s: 1.6 }, 'cuerpo.estomago': { y: 760, s: 1.7 }, 'cuerpo.intestino': { y: 760, s: 1.7 },
@@ -288,9 +351,14 @@ const POS_PIEZA = { 'espacio.telescopio': { y: 1180, s: 1.3 }, 'espacio.sol': { 
 function escenaPieza(t) {
   g.setTransform(RS, 0, 0, RS, 0, 0); g.globalAlpha = 1;
   escenaProd(() => {
-    if (CUERPO) fondoCuerpo(t, { piel: PIEL }); else fondoEspacio(t, { piel: PIEL });
+    if (ANIMAL) FONDOS_ANIMALES[HABITAT[PIEZA_ID]](t, { piel: PIEL }); else if (ORGANO && !io) mundo(t, [690, 600]); else if (CUERPO) fondoCuerpo(t, { piel: PIEL }); else fondoEspacio(t, { piel: PIEL });   // Stick: el mundo del palito; el tejido solo dentro de la lupa
     if (PIEZA_ID === 'espacio.telescopio' || PIEZA_ID === 'espacio.rover' || PIEZA_ID === 'cuerpo.microscopio') suelo(1240);
-    const fn = PIEZAS_ESPACIO[PIEZA_ID] || PIEZAS_CUERPO[PIEZA_ID]; if (fn) fn(t, { x: 540, piel: PIEL, protagonista: true, ...POS_PIEZA[PIEZA_ID], ...(PIEZA_ID === 'espacio.destello' ? { t0: 0.3, dur: 1.8 } : {}) });
+    const fn = PIEZAS_ESPACIO[PIEZA_ID] || PIEZAS_CUERPO[PIEZA_ID] || PIEZAS_ANIMALES[PIEZA_ID], oo = { x: 540, piel: PIEL, protagonista: true, ...POS_PIEZA[PIEZA_ID], ...POS_ANIMAL[PIEZA_ID], ...(PIEZA_ID === 'espacio.destello' ? { t0: 0.3, dur: 1.8 } : {}) };
+    if (fn && ORGANO && !io && !Q.get('suelto')) {   // Stick: el órgano SIEMPRE dentro de la lupa (?suelto=1 = trampa para probar el veto) que sale del palito (Pablo, fase 3)
+      contactShadow(230, 1168, 200, 0.3); stickPose(accion('señalar', 0.8), { x: 230, y: 1160, h: 580, dir: 1 });
+      const k = PIEZA_ID === 'cuerpo.microscopio' ? 0.42 : 0.5;
+      lupa(t, { x: 690, y: 600, r: 300, desde: [320, 740], piel: PIEL, contenido: (l) => { fondoCuerpo(l, { piel: PIEL }); fn(l, { ...oo, x: 0, y: PIEZA_ID === 'cuerpo.microscopio' ? 220 : 0, s: (oo.s || 1) * k, r: oo.r ? oo.r * k : undefined }); } });
+    } else if (fn) fn(t, oo);
   });
   subtitulo(t, [bloque(NOMBRE_PIEZA[PIEZA_ID] || PIEZA_ID, 0, DUR_PIEZA)]);
 }
@@ -330,20 +398,23 @@ function hojaCasco() {
   g.font = '800 32px Inter'; for (const [x, l] of [[170, 'stick'], [390, 'stick + casco'], [650, 'inside out'], [900, 'IO + casco']]) g.fillText(l, x, 1360); g.restore();
 }
 
-const draw = ESCENA === 'digestion' ? escenaDigestion : ESCENA === 'susto' ? escenaSusto : HOJA === 'cuerpo' ? () => hojaCuerpo() : HOJA === 'emociones' ? () => hojaEmociones() : ESCENA === 'astronauta' ? escenaAstronauta : ESCENA === 'pieza' ? escenaPieza : ESCENA === 'cohete' ? escenaCohete : ESCENA === 'rover' ? escenaRover : PERF ? perf : HOJA === 'espacio' ? () => hojaEspacio() : HOJA === 'casco' ? hojaCasco : ESCENA === 'patada' ? patada : ESCENA === 'director' ? director : ESCENA === 'fallback' ? fallback : HOJA === 'secundarios' ? secundarios : HOJA ? hoja : una;
-const DUR = ESCENA === 'digestion' ? DUR_DIG : ESCENA === 'susto' ? DUR_SUS : ESCENA === 'astronauta' ? DUR_ASTRO : ESCENA === 'pieza' ? DUR_PIEZA : ESCENA === 'cohete' ? DUR_COHETE : ESCENA === 'rover' ? DUR_ROVER : PERF ? 2 : ESCENA === 'patada' ? DUR_PATADA : ESCENA === 'director' ? 5.2 : ESCENA === 'fallback' ? 3 : HOJA ? 1 : (ACCIONES[ACC]?.dur || 2) * 2;
+const draw = ESCENA === 'pulpo' ? escenaPulpo : ESCENA === 'ratatopo' ? escenaRataTopo : HOJA === 'animales' ? () => hojaAnimales() : ESCENA === 'digestion' ? escenaDigestion : ESCENA === 'susto' ? escenaSusto : HOJA === 'cuerpo' ? () => hojaCuerpo() : HOJA === 'emociones' ? () => hojaEmociones() : ESCENA === 'astronauta' ? escenaAstronauta : ESCENA === 'pieza' ? escenaPieza : ESCENA === 'cohete' ? escenaCohete : ESCENA === 'rover' ? escenaRover : PERF ? perf : HOJA === 'espacio' ? () => hojaEspacio() : HOJA === 'casco' ? hojaCasco : ESCENA === 'patada' ? patada : ESCENA === 'director' ? director : ESCENA === 'fallback' ? fallback : HOJA === 'secundarios' ? secundarios : HOJA ? hoja : una;
+const DUR = ESCENA === 'pulpo' ? DUR_PUL : ESCENA === 'ratatopo' ? DUR_RTP : ESCENA === 'digestion' ? DUR_DIG : ESCENA === 'susto' ? DUR_SUS : ESCENA === 'astronauta' ? DUR_ASTRO : ESCENA === 'pieza' ? DUR_PIEZA : ESCENA === 'cohete' ? DUR_COHETE : ESCENA === 'rover' ? DUR_ROVER : PERF ? 2 : ESCENA === 'patada' ? DUR_PATADA : ESCENA === 'director' ? 5.2 : ESCENA === 'fallback' ? 3 : HOJA ? 1 : (ACCIONES[ACC]?.dur || 2) * 2;
 window.OP = { ready: true, duration: () => DUR, draw, frame: (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); },
   fase: (t) => ({ a: faseEn('patear', t - T0), b: faseEn('recibir-patada', t - T0) }),
-  decl: () => ({ video: `catalogo-${ESCENA || ACC}-${PIEL}`, formato: PIEL, subtitulo: { estilo: 'marcador', zona: 'bottom' }, frame0: { clave: { patada: 'patea', director: 'director', fallback: '16', cohete: 'Ignición', rover: 'rover', astronauta: 'aquí', digestion: 'pan', susto: 'susto', pieza: (NOMBRE_PIEZA[PIEZA_ID] || '').split('*')[1] }[ESCENA] || ACC },
+  decl: () => ({ video: `catalogo-${ESCENA || ACC}-${PIEL}`, formato: PIEL, subtitulo: { estilo: 'marcador', zona: 'bottom' }, frame0: { clave: { patada: 'patea', director: 'director', fallback: '16', cohete: 'Ignición', rover: 'rover', astronauta: 'aquí', digestion: 'pan', susto: 'susto', pulpo: 'pulpo', ratatopo: 'rata', pieza: ((NOMBRE_PIEZA[PIEZA_ID] || '').split('*')[1] || '').split(' ')[0] }[ESCENA] || ACC },
     escenas: ESCENAS_DECL() }) };
-const TEMA = Q.get('tema') || ({ cohete: 'espacio', rover: 'espacio', pieza: CUERPO ? 'cuerpo' : 'espacio', astronauta: 'espacio', digestion: 'cuerpo', susto: 'cuerpo' }[ESCENA] || 'general');   // ?tema= fuerza otro (prueba del veto)
+const MUNDO_HAB = { 'fondo.agua': 'oscuro', 'planeta.madriguera': 'oscuro', 'fondo.laboratorio': 'claro', 'fondo.campo': 'claro', 'planeta.nieve': 'claro' };
+const MUNDO_PIEZA = () => ANIMAL ? (io ? MUNDO_HAB[HABITAT[PIEZA_ID]] : 'oscuro') : CUERPO && io ? 'claro' : 'oscuro';
+const TEMA = Q.get('tema') || ({ cohete: 'espacio', rover: 'espacio', pieza: ANIMAL ? 'animales' : CUERPO ? 'cuerpo' : 'espacio', pulpo: 'animales', ratatopo: 'animales', astronauta: 'espacio', digestion: 'cuerpo', susto: 'cuerpo' }[ESCENA] || 'general');   // ?tema= fuerza otro (prueba del veto)
 function ESCENAS_DECL() {
   const e = (id, t0, t1, protagonista, mundo) => ({ id, t0, t1, formato: PIEL, piel: PIEL, protagonista, mundo, tema: TEMA });
   if (ESCENA === 'astronauta') return [e('S1', 0, DUR, 'persona', 'oscuro')];
+  if (ESCENA === 'pulpo' || ESCENA === 'ratatopo') return [e('S1', 0, DUR, 'animal', 'oscuro')];
   if (ESCENA === 'digestion' || ESCENA === 'susto') return [e('S1', 0, DUR, 'persona', io ? 'claro' : 'oscuro')];
   if (ESCENA === 'cohete') return io ? [e('S1', 0, COH_T_A, 'objeto', 'claro'), e('S2', COH_T_A, COH_T_B + 0.15, 'objeto', 'transicion'), e('S3', COH_T_B + 0.15, DUR, 'objeto', 'oscuro')] : [e('S1', 0, DUR, 'objeto', 'oscuro')];
   if (ESCENA === 'rover') return [e('S1', 0, DUR, 'objeto', io ? 'claro' : 'oscuro')];
-  if (ESCENA === 'pieza') return [e('S1', 0, DUR, CUERPO ? (io ? 'cuerpo' : 'objeto') : 'objeto', CUERPO && io ? 'claro' : 'oscuro')];
+  if (ESCENA === 'pieza') return [e('S1', 0, DUR, ANIMAL ? (/^animal\./.test(PIEZA_ID) ? 'animal' : 'objeto') : CUERPO ? (io ? 'cuerpo' : (ORGANO ? 'persona' : 'objeto')) : 'objeto', MUNDO_PIEZA())];
   return [e('S1', 0, DUR, 'persona', PIEL === 'stick' || ESCENA === 'fallback' ? 'oscuro' : 'claro')];
 }
 instrumentarOP(window.OP, draw, cv);
