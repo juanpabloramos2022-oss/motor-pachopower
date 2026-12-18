@@ -2,6 +2,30 @@
 
 Mejoras del motor de «Ahora ya lo sabes» (Canvas 2D puro, determinista, sin GPU, $0). Nada de este repo publica ni sube nada.
 
+## Tanda 3 · seis frentes (2026-12-18), leer primero `PLAN-TANDA3-MEJORAS.md`
+
+| carpeta | qué hay |
+|---|---|
+| `kit-visual/` | nuevas: `actuacion.js` (director de actuación), `portada.js` (frame 0), `mapa.js` (motor de mapas); cambiadas: `figura.js` (gestos y canales), `puerta-entrega.py` (loudness/TP + `--stems`) |
+| `sonido/` | `mezcla.py` (sonido de cine por código) y `verificar_audio.py` (puerta de sonido) |
+| `guionista/` | rasgos, curva, aprendizaje honesto, experimentos y linter de guion |
+| `portadas/` | `titulos.py` (títulos por red, vetos, rotación, plan de medición) |
+| `mapas/` | `preparar.py` y `datos/` (Natural Earth, dominio público) |
+| `series/` | fábrica de series (arco, nacimiento/muerte, calendario, anti-secuestro) |
+| `banco-cine/` | bancos A/B: actuación + sonido (`render.mjs`), frame 0 (`portadas.mjs`), mapas (`mapas.mjs`) |
+| `tests/` | tests node (`node --test tests/*.test.mjs`) y Python (`python3 -I -m unittest discover -s tests -p 'test_*.py'`) |
+| `muestras/tanda3/` | muestras < 9 MB: actuación A/B, máster con sonido, sonido A/B, stems, frame 0, mapas A/B |
+
+```bash
+node banco-cine/render.mjs checks | bench | video B out.mp4      # actuación (A hoy vs B director)
+python3 -I sonido/mezcla.py --datos banco-cine/data --guion banco-cine/guion.json --cues banco-cine/data/cues.json --out /tmp/B.wav --stems /tmp/stems
+python3 -I sonido/verificar_audio.py /tmp/B.wav --stems /tmp/stems
+node banco-cine/portadas.mjs [--stick]                           # frame 0 hoy vs 3 composiciones, medido por píxeles
+python3 -I portadas/titulos.py banco-cine/guion.json --historial <carpeta boveda>
+node banco-cine/mapas.mjs checks | sheet B | video B | bench      # mapas (A zoom ingenuo vs B cámara con intención)
+sh armar-entrega.sh                                             # ZIP de solo código + ZIP de documentos, aparte
+```
+
 ## Tanda 2 · motion (2026-12-18), leer primero `PLAN-MOTION-PACHOPOWER.md`
 
 | carpeta | qué hay |
