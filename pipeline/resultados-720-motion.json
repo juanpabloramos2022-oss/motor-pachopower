@@ -1,0 +1,30 @@
+{
+ "fecha": "2026-12-18T06:32:10.741Z",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "ncpu": 4,
+ "ramGiB": 15.7,
+ "node": "v22.23.5",
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "variante": "motion",
+ "p720": {
+  "nativo": {
+   "ms_fot": 127.19172284666666,
+   "ssim": 0.9250936,
+   "psnr": 37.1769736,
+   "mb": 5.203577041625977
+  },
+  "render720_up1080": {
+   "ms_fot": 73.81037515999999,
+   "ssim": 0.8582766,
+   "psnr": 32.0675622,
+   "mb": 4.025932312011719
+  },
+  "render720_entrega720": {
+   "ms_fot": 68.75117502666666,
+   "ssim": 0.8552706000000001,
+   "psnr": 31.9103828,
+   "mb": 2.049663543701172
+  },
+  "dibujo720": 25.244444444444444
+ }
+}

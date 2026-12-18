@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><canvas id="cv" width="1080" height="1920"></canvas>
+<script type="module">
+// costo por skill: ms/fotograma de cada pieza sola sobre un fondo, rasterizado forzado (Chromium sin GPU)
+import { setCtx } from './core/lib.js';
+import { impacto, odometro, aguja, revelado, trazo, FORMAS, morphPair, morphPath, versus, estela } from './core/skills-motion.js';
+import { heroeInsideOut, heroeStick, poseBase, corazon, puno } from './core/figura.js';
+import { focoLuz } from './core/enfoque.js';
+const cv = document.getElementById('cv'), c = cv.getContext('2d'); setCtx(c);
+const sync = () => c.getImageData(0, 0, 1, 1);
+const bg = () => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = '#E9E1D2'; c.fillRect(0, 0, 1080, 1920); };
+const T = (f, n = 90) => { for (let i = 0; i < 6; i++) { bg(); f(i / 30); sync(); } let t0 = performance.now(); for (let i = 0; i < n; i++) { bg(); sync(); } const base = performance.now() - t0;
+  t0 = performance.now(); for (let i = 0; i < n; i++) { bg(); f((i % 30) / 30 + 0.05); sync(); } return Math.max(0, (performance.now() - t0 - base) / n); };
+const pts = [[150, 1500], [300, 1200], [520, 1300], [700, 900], [930, 800]];
+const m = morphPair('corazon-puno', FORMAS.corazon, FORMAS.puno);
+const pose = (t) => poseBase(t, { talk: 0.5 });
+const R = {
+  'impacto (destello+aro+rayas)': T((t) => impacto(t, 0.05, { x: 540, y: 900, r: 160 })),
+  'odómetro 6 dígitos': T((t) => odometro(540, 900, Math.round(t * 100000))),
+  'aguja (solo estado)': T((t) => aguja(t, 0, 0, 425)),
+  'revelado barrido': T((t) => revelado(t * 0.5, 0, { x: 140, y: 600, w: 800, h: 500 }, () => { c.fillStyle = '#3A6'; c.fillRect(140, 600, 800, 500); })),
+  'trazo con brillo': T((t) => trazo(t, 0, pts, { width: 14 })),
+  'morph corazón→puño': T((t) => { c.save(); c.translate(540, 900); c.scale(2, 2); morphPath(m, t); c.fillStyle = '#E5485F'; c.fill(); c.restore(); }),
+  'versus (estados)': T((t) => versus(t, 0)),
+  'estela (cinta 10 tramos)': T((t) => estela(t, (u) => [540 + Math.cos(u * 6) * 300, 900 + Math.sin(u * 6) * 300], { minSpeed: 0 })),
+  'héroe Inside Out v2': T((t) => heroeInsideOut(t, 540, 1500, 0.92, pose)),
+  'héroe Stick Story v2': T((t) => heroeStick(t, 540, 1500, 0.92, pose)),
+  'corazón material (sprite)': T((t) => corazon(540, 900, 1, Math.sin(t * 9) * 0.5, 1)),
+  'puño (sprite)': T((t) => puno(540, 900, 1)),
+  'foco de luz (horneado)': T((t) => focoLuz({ el: 'x', x: 540 + t * 60, y: 900, r: 120, peso: 1, canales: ['luz'] })),
+  'foco de luz (vivo)': T((t) => focoLuz({ el: 'x', x: 540 + t * 60, y: 900, r: 120, peso: 1, canales: ['luz'] }, { rapido: false })),
+};
+window.R = Object.fromEntries(Object.entries(R).map(([k, v]) => [k, +v.toFixed(2)]));
+</script></body></html>
