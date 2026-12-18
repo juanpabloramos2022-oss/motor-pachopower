@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-18",
- "commit": "22a67628600df7ba1e4169bf107ceaac1965add5",
+ "commit": "fe826390bb6b4cdd2a367bc342cbb3816e572d8c",
  "catalogo": "catalogo-v6-2026-12-18",
  "modulos": {
   "kit-visual/accesorios.js": "29ce0815a0ba49a473ca87b4068c8aeb",
@@ -20,7 +20,7 @@
   "kit-visual/kit-stick.js": "75e9101032b648fb8e1c1fd37a56661f",
   "kit-visual/lib.js": "023f122494a37603f2cff4db1781062b",
   "kit-visual/motion.js": "4dfb3bd363ccf46b795f4afa38c265b2",
-  "kit-visual/zonas-datos.js": "d974388ed82bb4fce0da8e98a9faebd8",
+  "kit-visual/zonas-datos.js": "234ecde48c7289aba64d66490fbe2309",
   "kit-visual/zonas.js": "f5a990523f8abb531d09a4fb43fac165"
  },
  "piezas": {
