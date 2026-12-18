@@ -443,3 +443,9 @@ probando cada capa en Muse antes de copiarla. Ensayo final desde el ZIP extraíd
   responder. Arreglo en el runner de la puerta (`check-identidad.mjs`): cada llamada a DevTools tiene tope (180 s,
   `IDENTIDAD_TOPE_CDP`) y, si Chromium se cuelga o se cae, la corrida se repite una vez con un navegador nuevo. Ninguna regla cambió;
   el sello (`aprobado.lock.json`) se renovó con ese archivo.
+
+## Ensayo final de la entrega (catálogo completo, desde el ZIP extraído, como en Muse)
+- `node --test tests/*.test.mjs`: **96 pasan, 1 se salta** (la muestra del rehecho no va en el ZIP). Python: 24/24, guionista 26/26, series 25/25.
+- `integrar --aplicar`, sin opciones: requisitos OK · sello OK · capas **0 → 1 → 2 → 3 → 4 → 5 → 7 → 6**, cada una con sus pruebas en
+  verde antes de copiarse (13 · 12 · 8 · 8 · 7 · 7 · 7 · 12 pruebas), las 8 adoptadas con su OK de adopción y verificadas byte a byte;
+  **unos 10 minutos** en un contenedor de 4 núcleos sin GPU.
