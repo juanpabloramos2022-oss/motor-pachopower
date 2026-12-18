@@ -14,9 +14,9 @@ const { correr } = await import('../kit-visual/check-identidad.mjs');
 
 // ---------- unitarios del veto (muestras sintéticas: rápidos y exactos) ----------
 const texto = (txt, o = {}) => ({ txt, capa: 'subtitulo', familia: 'Inter', peso: 900, size: 132, caja: { x: 150, y: 340, w: 640, h: 130 }, rellenos: ['#FFFFFF'], contornos: [{ color: '#1B2230', ancho: 29 }], alfa: 1, ...o });
-const heroe = (o = {}) => ({ piel: 'stick', caja: { x: 100, y: 800, w: 400, h: 760 }, colores: { '#1B2230': 12, '#FFFFFF': 1 }, sprites: 0, ...o });
-const muestra = (t, o = {}) => ({ t, heroes: [heroe()], textos: [texto(t < 1 ? '100.000 VECES' : 'LATE')], oclusion: 0, mascara: { noExplicado: 0.01, rayosX: 0, tinta: 0.8 },
-  mundo: { luminancia: 0.6, contrasteTinta: 9 }, tercio: { cobertura: 0.8, detalle: 0.06, movimiento: 2 }, ...o });
+const heroe = (o = {}) => ({ piel: 'stick', caja: { x: 100, y: 800, w: 400, h: 760 }, colores: { '#1C1C22': 12, '#FFFFFF': 1 }, sprites: 0, ...o });
+const muestra = (t, o = {}) => ({ t, heroes: [heroe()], textos: [texto(t < 1 ? '100.000 VECES' : 'LATE')], oclusion: 0, mascara: { noExplicado: 0.01, rayosX: 0, tinta: 0.8, blanco: 0.04 },
+  mundo: { luminancia: 0.6, contrasteTinta: 9, separacion: 60 }, tercio: { cobertura: 0.8, detalle: 0.06, movimiento: 2 }, ...o });
 const DECL = { formato: 'stick', frame0: { clave: '100.000' }, escenas: [{ id: 'S1', t0: 0, t1: 10, formato: 'stick', piel: 'stick', mundo: 'claro', heroe: true }] };
 const fallas = (r) => r.fails.join(' | ');
 
@@ -29,19 +29,23 @@ test('veto: formato declarado ≠ piel renderizada, escena con otro formato, per
 });
 
 test('veto: Stick con relleno de color, sprite pegado, ropa encima (oclusión) o píxeles fuera de paleta', () => {
-  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { heroes: [heroe({ colores: { '#1B2230': 9, '#6B2C91': 3 } })] })])), /relleno de color en el Stick: #6B2C91/);
+  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { heroes: [heroe({ colores: { '#1C1C22': 9, '#6B2C91': 3 } })] })])), /relleno de color en el Stick: #6B2C91/);
+  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { mascara: { noExplicado: 0.01, rayosX: 0, tinta: 0.5, blanco: 0.26 } })])), /cabeza blanca/);
+  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { heroes: [heroe({ cap: '#6B2C91' })] })])), /accesorio «#6B2C91» sin aprobación de Pablo/);
   assert.match(fallas(checkIdentidad(DECL, [muestra(0, { heroes: [heroe({ sprites: 2 })] })])), /sprites/);
   assert.match(fallas(checkIdentidad(DECL, [muestra(0, { oclusion: 0.4 })])), /40 % del palito queda tapado/);
-  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { mascara: { noExplicado: 0.3, rayosX: 0, tinta: 0.4 } })])), /fuera de la paleta stick/);
+  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { mascara: { noExplicado: 0.3, rayosX: 0, tinta: 0.4, blanco: 0.02 } })])), /fuera de la paleta stick/);
 });
 
-test('veto: Inside Out sin rayos X; mundo claro/oscuro mal declarado o sin declarar; tinta ilegible de noche', () => {
+test('veto: Inside Out sin rayos X; mundo claro/oscuro mal declarado o sin declarar; palito que se pierde en el fondo', () => {
   const io = { ...DECL, formato: 'insideOut', escenas: [{ ...DECL.escenas[0], formato: 'insideOut', piel: 'insideOut' }] };
   assert.match(fallas(checkIdentidad(io, [muestra(0, { heroes: [heroe({ piel: 'insideOut' })], mascara: { noExplicado: 0.02, rayosX: 0.05 } })])), /piel rayos X ausente/);
-  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { mundo: { luminancia: 0.05, contrasteTinta: 9 } })])), /declarada clara y mide/);
+  assert.match(fallas(checkIdentidad(DECL, [muestra(0, { mundo: { luminancia: 0.05, contrasteTinta: 9, separacion: 60 } })])), /declarada clara y mide/);
   assert.match(fallas(checkIdentidad({ ...DECL, escenas: [{ ...DECL.escenas[0], mundo: undefined }] }, [muestra(0)])), /mundo sin declarar/);
+  // el video 3 real es noche cerrada (contraste de luminancia ≈ 1,3:1) y se lee por silueta: eso PASA
   const noche = { ...DECL, escenas: [{ ...DECL.escenas[0], mundo: 'oscuro' }] };
-  assert.match(fallas(checkIdentidad(noche, [muestra(0, { mundo: { luminancia: 0.02, contrasteTinta: 1.4 } })])), /halo claro detrás/);
+  assert.equal(checkIdentidad(noche, [muestra(0, { mundo: { luminancia: 0.02, contrasteTinta: 1.3, separacion: 33 } })]).veredicto, 'PASS');
+  assert.match(fallas(checkIdentidad(noche, [muestra(0, { mundo: { luminancia: 0.02, contrasteTinta: 1.1, separacion: 12 } })])), /silueta ilegible/);
 });
 
 test('veto: firma base del subtítulo, dos capas de texto, texto fuera de márgenes', () => {
@@ -60,27 +64,38 @@ test('veto: tercio inferior vacío y plantilla de frame 0 (gancho con la clave, 
   const vac = (t) => muestra(t, { tercio: { cobertura: 0.1, detalle: 0.02, movimiento: 1 } });
   assert.match(fallas(checkIdentidad(DECL, [vac(0), vac(2), vac(4)])), /tercio inferior vacío/);
   assert.match(fallas(checkIdentidad(DECL, [muestra(0, { textos: [texto('LATE UNAS')] })])), /no muestra la anomalía/);
+  // el gancho chico en el frame 0 (pop-in de captions.js) es ALERTA, no FAIL: así sale el video 3 que le gusta a Pablo
+  const chico = checkIdentidad(DECL, [muestra(0, { textos: [texto('100.000 VECES', { size: 86 })] })]);
+  assert.notEqual(chico.veredicto, 'FAIL'); assert.match(chico.alertas.join(' '), /pop-in/);
+  // la palabra clave en tinta sobre la caja amarilla (marcador de producción) no lleva contorno y pasa la firma
+  assert.equal(checkIdentidad(DECL, [muestra(0), muestra(2, { textos: [texto('computadora', { rellenos: ['#1C1C22'], contornos: [] })] })]).veredicto, 'PASS');
   assert.match(fallas(checkIdentidad(DECL, [muestra(0, { heroes: [heroe({ caja: { x: 100, y: 1200, w: 200, h: 380 } })] })])), /héroe diminuto/);
   assert.match(fallas(checkIdentidad(DECL, [muestra(0.5)])), /falta la muestra del frame 0/);
-  assert.equal(CONTRATO.formatos.stick.accesorios.includes('casco-bizantino'), true);
+  assert.deepEqual(CONTRATO.formatos.stick.accesorios, []);   // ningún accesorio aprobado todavía (decide Pablo con muestra)
 });
 
 // ---------- aceptación: páginas reales en Chromium (registro + máscara + mundo + tercio) ----------
 const caso = (c) => correr({ page: `casos.html?caso=${c}`, paso: 1 });
 test('ACEPTACIÓN: video 2 de hoy (fuego griego) FAIL por identidad; videos 1 y 3 PASS', async () => {
   const [v1, v2, v3] = [await caso('v1'), await caso('v2'), await caso('v3')];
-  assert.equal(v1.veredicto, 'PASS', fallas(v1));
-  assert.equal(v3.veredicto, 'PASS', fallas(v3));
+  assert.notEqual(v1.veredicto, 'FAIL', fallas(v1));
+  assert.notEqual(v3.veredicto, 'FAIL', fallas(v3));
   assert.equal(v2.veredicto, 'FAIL');
   assert.match(fallas(v2), /ninguna piel del kit lo dibujó/);       // la causa es la identidad, no otra cosa
   assert.match(fallas(v2), /frame 0 sin el héroe en su piel/);
 });
 
-test('el fuego griego rehecho en sombra (Stick + accesorios) PASA; las dos trampas (toga encima, tinta púrpura) FALLAN', async () => {
-  const [b, c, d] = [await caso('v2b'), await caso('v2c'), await caso('v2d')];
-  assert.equal(b.veredicto, 'PASS', fallas(b));
+test('fuego griego rehecho en sombra (Stick del canal, sin accesorios) PASA; trampas: toga encima, cabeza blanca, gorro → FALLAN', async () => {
+  const [b, c, d, e] = [await caso('v2b'), await caso('v2c'), await caso('v2d'), await caso('v2e')];
+  assert.notEqual(b.veredicto, 'FAIL', fallas(b));
   assert.match(fallas(c), /palito queda tapado/);
-  assert.match(fallas(d), /relleno de color en el Stick: #6B2C91/);
+  assert.match(fallas(d), /cabeza blanca/);                     // el Stick de las tandas 2–3 que Pablo rechazó
+  assert.match(fallas(e), /accesorio .* sin aprobación de Pablo/);
+});
+
+test('control: el héroe de PRODUCCIÓN del video 3 (person() de kit-stick.js, mismos parámetros que shots.js) pasa', async () => {
+  const r = await caso('v3'); assert.notEqual(r.veredicto, 'FAIL', fallas(r));
+  assert.ok(r.muestras.every((m) => m.heroes.every((h) => h.piel === 'stick')));
 });
 
 test('banco de actuación: el veto caza el tercio inferior vacío de la tanda 3 y pasa el arreglado (ambas pieles)', async () => {
@@ -106,3 +121,12 @@ test('reales (si IDENTIDAD_REALES apunta a v1/v2/v3 .mp4 + .decl.json): v2 FAIL,
   assert.equal(run('v2').veredicto, 'FAIL'); assert.notEqual(run('v1').veredicto, 'FAIL'); assert.notEqual(run('v3').veredicto, 'FAIL');
 });
 void fs;
+
+// ---------- calibración contra el video 3 REAL (si está el MP4: IDENTIDAD_VIDEO3=/ruta/video-03-liviano.mp4) ----------
+const V3 = process.env.IDENTIDAD_VIDEO3;
+test('video 3 real (Anticitera, modo MP4): el palito se detecta solo y NO falla', { skip: !V3 }, () => {
+  const decl = path.join(RAIZ, 'tests', 'datos', 'video3-real.decl.json');
+  const r = spawnSync('python3', ['-I', path.join(RAIZ, 'kit-visual', 'check-identidad.py'), '--mp4', V3, '--decl', decl], { encoding: 'utf8' });
+  const d = JSON.parse(r.stdout); assert.notEqual(d.veredicto, 'FAIL', d.fails.join(' | '));
+  assert.ok(d.medidas.every((m) => m.caja_detectada !== false));
+});

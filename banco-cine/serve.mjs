@@ -3,7 +3,8 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 export const BANCO = path.dirname(fileURLToPath(import.meta.url));
 const KIT = path.resolve(BANCO, '../kit-visual'), BM = path.resolve(BANCO, '../banco-motion');
-const STUB = { 'lib.js': path.join(BM, 'lib-stub.js'), 'captions.js': path.join(BM, 'captions.js'), 'timing.js': path.join(BANCO, 'timing-data.js') };
+// lib.js ya NO es el stub: kit-visual/lib.js es el de producción (video 3), byte a byte. Solo captions/timing son del banco.
+const STUB = { 'captions.js': path.join(BM, 'captions.js'), 'timing.js': path.join(BANCO, 'timing-data.js') };
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 export function resolve(u) {
   if (u.startsWith('/core/')) { const f = u.slice(6); return STUB[f] || path.join(KIT, f); }

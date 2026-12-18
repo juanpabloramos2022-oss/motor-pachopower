@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const STUB = pathToFileURL(path.join(RAIZ, 'banco-motion', 'lib-stub.js')).href;
+const STUB = pathToFileURL(path.join(RAIZ, 'kit-visual', 'lib.js')).href;   // lib.js de producción (video 3)
 registerHooks({
   resolve(spec, ctx, next) {
     if (spec === './lib.js' && ctx.parentURL?.includes('/kit-visual/')) return { url: STUB, shortCircuit: true };

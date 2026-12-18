@@ -1,0 +1,3 @@
+{"video": "video-03-anticitera (real)", "formato": "stick", "subtitulo": {"zona": "bottom"},
+ "escenas": [{"id": "S1", "t0": 0, "t1": 10, "mundo": "oscuro"}, {"id": "S2", "t0": 10, "t1": 20, "mundo": "oscuro"}, {"id": "S3", "t0": 20, "t1": 30, "mundo": "oscuro"},
+  {"id": "S4", "t0": 30, "t1": 40, "mundo": "oscuro"}, {"id": "S5", "t0": 40, "t1": 50, "mundo": "oscuro"}, {"id": "S6", "t0": 50, "t1": 65, "mundo": "oscuro"}]}

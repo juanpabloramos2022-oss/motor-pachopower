@@ -22,25 +22,28 @@ import { UI_ZONES, CAP_ZONES } from './caption-zone.js';
 // =============================================================================================
 // 1 · CONTRATO (datos: lo que el veto exige, en un solo lugar)
 // =============================================================================================
-export const TINTA = '#1B2230';
+export const TINTA = '#1C1C22';                       // P.ink de kit-stick.js (producción)
+export const TINTAS = ['#1C1C22', '#1A1A1E', '#1B2230'];   // tintas del canal: kit Stick, lib.js, kit Inside Out
 export const CONTRATO = {
   version: 'identidad-v1-2026-12-18',
   formatos: {
     stick: {
       piel: 'stick',
-      regla: 'la gente siempre tinta negra; el color vive en el mundo, los props y el dato',
-      // paleta CERRADA del héroe (y de cualquier persona del video): tinta, cabeza papel, boca, sombra de contacto,
-      // y SOLO para el accesorio histórico: dorado y bronce oscuro
-      paleta: { tinta: TINTA, papel: '#FFFFFF', boca: '#7A2433', lengua: '#FF8FA3', sombra: '#14100C', oro: '#E0A526', oroClaro: '#FFD43B', bronce: '#8A5A1E' },
+      regla: 'el Stick del CANAL = person() de kit-stick.js (video 3): cabeza de tinta, ojos y boca blancos, trazo negro uniforme; el color vive en el mundo, los props y el dato',
+      // paleta CERRADA del héroe (y de cualquier persona del video): tinta (P.ink de kit.js y C.ink de lib.js) y la cara blanca
+      paleta: { tinta: '#1C1C22', tinta2: '#1A1A1E', cara: '#FFFFFF' },
       maxNoExplicado: 0.04,      // ≤ 4 % de los píxeles del héroe fuera de la paleta (bordes con antialias incluidos)
+      maxBlanco: 0.12,           // la cara es MÍNIMA: más blanco que esto = cabeza blanca (el Stick rechazado) o cara grande
       oclusionMax: 0.12,         // ≤ 12 % del palito tapado por algo dibujado encima (más = ropa o disfraz sobre la tinta)
-      accesorios: ['casco-griego', 'casco-bizantino', 'casco-vikingo', 'corona', 'gorro-marinero', 'escudo', 'laurel', 'sombrero-explorador'],
+      separacionMin: 24,         // la tinta se lee por SILUETA: distancia RGB (L1) tinta↔fondo ≥ 24 (video 3 real: mínimo 33, mediana ~60)
+      accesorios: [],            // ninguno aprobado: cualquier accesorio (person({cap}), casco, corona…) espera el OK de Pablo con muestra
     },
     insideOut: {
       piel: 'insideOut',
       regla: 'piel rayos X fija: traje azul noche, huesos cian, cabeza y manos piel; paleta cerrada',
-      paleta: { traje: '#17305A', trajeSombra: '#0F2142', hueso: '#7FE3F5', zapato: '#26304A', corbata: '#E5485C', piel: '#F4C9A2',
-        pielSombra: '#D9A57C', pelo: '#5A3A22', blanco: '#FFFFFF', iris: '#5B3A24', pupila: '#111111', tinta: TINTA, boca: '#7A2433', sombra: '#14100C', luz: '#BFE3FF' },
+      // colores de figura.js + lib.js de PRODUCCIÓN (C.skin #E8B89A, C.hair #3B2A20, C.mouth #6B2A2A, C.ink #1A1A1E)
+      paleta: { traje: '#17305A', trajeSombra: '#0F2142', hueso: '#7FE3F5', zapato: '#26304A', corbata: '#E5485C', piel: '#E8B89A',
+        pielSombra: '#D49C7E', pelo: '#3B2A20', blanco: '#FFFFFF', iris: '#5B3A24', pupila: '#111111', tinta: '#1A1A1E', boca: '#6B2A2A', sombra: '#14100C', luz: '#BFE3FF', rosa: '#E57A8A' },
       maxNoExplicado: 0.10,      // la piel Inside Out tiene degradés y luz de borde: más tolerancia, misma lógica
       minRayosX: 0.25,           // ≥ 25 % del héroe en traje azul noche + huesos cian (si no, no es la piel del canal)
     },
@@ -50,9 +53,8 @@ export const CONTRATO = {
   mundo: {
     // claro/oscuro se DECLARA por escena. Se mide la MEDIANA de la luminancia relativa del fotograma (sRGB → lineal).
     claroMin: 0.25, oscuroMax: 0.12,
-    // un Stick de noche sigue leyéndose: la tinta necesita fondo claro detrás (halo, luna, lámpara). Contraste
-    // tinta↔anillo de fondo alrededor del héroe ≥ 3:1 (WCAG para gráficos).
-    contrasteTintaMin: 3,
+    // (la legibilidad de la tinta se mide por SEPARACIÓN de color con su fondo: ver formatos.stick.separacionMin.
+    //  Un 3:1 de luminancia reprobaba al propio video 3, que es noche cerrada y se lee por silueta.)
     transicionMax: 3,          // un paso claro↔oscuro (p. ej. del globo de noche al país de día) se declara «transicion», ≤ 3 s
   },
   subtitulo: {
@@ -60,7 +62,9 @@ export const CONTRATO = {
     //  Inter 900 (Anton solo en gancho/payoff gigante de ronald-caja), relleno blanco o dorado, contorno tinta,
     //  zona top/bottom de caption-zone.js, ancho ≤ 800, una sola capa de texto por fotograma.
     fuentes: ['Inter'], fuentesAcento: ['Anton'], pesoMin: 800,
-    rellenos: ['#FFFFFF', '#FFD43B'], acentosRotacion: ['#4FD1E8'], contorno: TINTA, sizeMin: 90,
+    rellenos: ['#FFFFFF', '#FFD43B', '#1C1C22', '#1A1A1E'], acentosRotacion: ['#4FD1E8'], contornos: ['#1A1A1E', '#1C1C22', '#1B2230'], sizeMin: 60,   // 60 = 65 % × 92: el pop-in de captions.js arranca cada bloque al 65 % y el ajuste de ancho lo achica otro poco
+    // (video 3, marcador de producción: blanco con contorno C.ink de 30 px; la palabra clave en TINTA sobre caja amarilla,
+    //  sin contorno. Mayúsculas o minúsculas de oración: la firma no depende de la caja de las letras.)
     zonas: [CAP_ZONES.top.cy, CAP_ZONES.bottom.cy], toleranciaZona: 200,
     // modo 'base' = FAIL si rompe la firma común (lo que hoy ya cumplen los 5 estilos); 'unica' = propuesta para
     // Pablo: además FAIL si el acento no es dorado (prohíbe la alternancia cian del versus). Por defecto 'base'.
@@ -92,6 +96,13 @@ export function activarRegistro(g) {
   if (!g || g[MARCA]) return; g[MARCA] = true;
   const envolver = (nombre, anotar) => { const orig = g[nombre].bind(g); g[nombre] = function (...a) { if (REG.activo && REG.frame) anotar(a); return orig(...a); }; };
   const nota = (tipo, estilo) => { const b = pila[pila.length - 1]; if (!b) return; const c = colorDe(estilo); b.colores[c] = (b.colores[c] || 0) + 1; b[tipo] = (b[tipo] || 0) + 1; };
+  // prueba de oclusión: con PRUEBA.magenta, la TINTA que dibuja un héroe del kit sale magenta (sin tocar kit-stick.js)
+  const enHeroe = () => pila.some((b) => b.tipo === 'heroe');
+  const magenta = (prop, orig) => function (...a) {
+    if (!(PRUEBA.magenta && enHeroe() && TINTAS.includes(colorDe(g[prop])))) return orig(...a);
+    const prev = g[prop]; g[prop] = '#FF00FF'; try { return orig(...a); } finally { g[prop] = prev; }
+  };
+  for (const [nombre, prop] of [['fill', 'fillStyle'], ['fillRect', 'fillStyle'], ['stroke', 'strokeStyle']]) g[nombre] = magenta(prop, g[nombre].bind(g));
   envolver('fill', () => nota('fills', g.fillStyle));
   envolver('fillRect', () => nota('fills', g.fillStyle));
   envolver('stroke', () => nota('strokes', g.strokeStyle));
@@ -147,7 +158,7 @@ export function analizarHeroe(con, sin, W, H, formato, { paso = 2, umbral = 14, 
   const pal = Object.values(F.paleta).map(hex);
   // un poco de luz/sombra sobre la paleta (shade ±25 %), porque las pieles usan sombra y brillo
   const palExt = pal.flatMap((c) => [c, c.map((v) => v * 0.78), c.map((v) => v + (255 - v) * 0.25)]);
-  let n = 0, noExp = 0, rayosX = 0, tinta = 0; const inkC = hex(TINTA), navy = hex('#17305A'), navy2 = hex('#0F2142'), cian = hex('#7FE3F5');
+  let n = 0, noExp = 0, rayosX = 0, tinta = 0, blanco = 0; const inkC = hex(TINTA), navy = hex('#17305A'), navy2 = hex('#0F2142'), cian = hex('#7FE3F5');
   const cerca = (p, c, d) => Math.abs(p[0] - c[0]) + Math.abs(p[1] - c[1]) + Math.abs(p[2] - c[2]) < d;
   for (let y = 0; y < H; y += paso) for (let x = 0; x < W; x += paso) {
     const i = (y * W + x) * 4, p = [con[i], con[i + 1], con[i + 2]], f = [sin[i], sin[i + 1], sin[i + 2]];
@@ -156,8 +167,9 @@ export function analizarHeroe(con, sin, W, H, formato, { paso = 2, umbral = 14, 
     if (residuo(p, f, palExt) > tolerancia) noExp++;
     if (cerca(p, navy, 60) || cerca(p, navy2, 50) || cerca(p, cian, 70)) rayosX++;
     if (cerca(p, inkC, 70)) tinta++;
+    if (p[0] > 225 && p[1] > 225 && p[2] > 225) blanco++;
   }
-  return { pixeles: n * paso * paso, noExplicado: n ? +(noExp / n).toFixed(4) : 0, rayosX: n ? +(rayosX / n).toFixed(4) : 0, tinta: n ? +(tinta / n).toFixed(4) : 0 };
+  return { pixeles: n * paso * paso, noExplicado: n ? +(noExp / n).toFixed(4) : 0, rayosX: n ? +(rayosX / n).toFixed(4) : 0, tinta: n ? +(tinta / n).toFixed(4) : 0, blanco: n ? +(blanco / n).toFixed(4) : 0 };
 }
 /** luminancia media del fotograma (mundo claro/oscuro) y contraste tinta↔fondo alrededor de una caja */
 export function medirMundo(px, W, H, caja = null, excluir = []) {
@@ -167,11 +179,13 @@ export function medirMundo(px, W, H, caja = null, excluir = []) {
   const ls = []; for (let y = 0; y < H; y += 6) for (let x = 0; x < W; x += 6) { if (ex.some((e) => x >= e[0] && x < e[2] && y >= e[1] && y < e[3])) continue; const i = (y * W + x) * 4; ls.push(lumRel(px[i], px[i + 1], px[i + 2])); }
   ls.sort((a, b) => a - b); const out = { luminancia: +ls[ls.length >> 1].toFixed(4) };
   if (caja) {   // anillo de 24 px alrededor de la caja del héroe: el fondo contra el que se lee la tinta
-    let a = 0, m = 0; const k = W / 1080, r = 24 * k, x0 = caja.x * k, y0 = caja.y * k, x1 = (caja.x + caja.w) * k, y1 = (caja.y + caja.h) * k;
+    let a = 0, m = 0; const rs = [], k = W / 1080, r = 24 * k, x0 = caja.x * k, y0 = caja.y * k, x1 = (caja.x + caja.w) * k, y1 = (caja.y + caja.h) * k;
     for (let y = Math.max(0, y0 - r); y < Math.min(H, y1 + r); y += 3) for (let x = Math.max(0, x0 - r); x < Math.min(W, x1 + r); x += 3) {
       if (x >= x0 && x < x1 && y >= y0 && y < y1) continue; const i = (Math.floor(y) * W + Math.floor(x)) * 4; a += lumRel(px[i], px[i + 1], px[i + 2]); m++;
+      const ti = hex(TINTA); rs.push(Math.abs(px[i] - ti[0]) + Math.abs(px[i + 1] - ti[1]) + Math.abs(px[i + 2] - ti[2]));
     }
     const lf = m ? a / m : 0, li = lumRel(...hex(TINTA)); out.fondoHeroe = +lf.toFixed(4); out.contrasteTinta = +((Math.max(lf, li) + 0.05) / (Math.min(lf, li) + 0.05)).toFixed(2);
+    rs.sort((p, q) => p - q); out.separacion = rs.length ? rs[rs.length >> 1] : null;   // mediana de la distancia L1 tinta↔fondo del anillo
   }
   return out;
 }
@@ -204,15 +218,15 @@ export function instrumentarOP(OP, draw, cv) {
     let prev = null; if (tPrevio != null) { draw(tPrevio); prev = g.getImageData(0, 0, W, H).data.slice(); }
     let oclusion = null;
     if (frame.heroes.some((h) => h.piel === 'stick')) {
-      PRUEBA.magenta = true; draw(t); const a = contarMagenta(g.getImageData(0, 0, W, H).data);
-      PRUEBA.diferir = true; PRUEBA.diferidos = []; draw(t); for (const f of PRUEBA.diferidos) f(); PRUEBA.diferir = false; PRUEBA.diferidos = [];
-      const b = contarMagenta(g.getImageData(0, 0, W, H).data); PRUEBA.magenta = false;
+      REG.activo = true; PRUEBA.magenta = true; nuevoFotograma(t); draw(t); const a = contarMagenta(g.getImageData(0, 0, W, H).data);
+      PRUEBA.diferir = true; PRUEBA.diferidos = []; nuevoFotograma(t); draw(t); for (const f of PRUEBA.diferidos) f(); PRUEBA.diferir = false; PRUEBA.diferidos = [];
+      const b = contarMagenta(g.getImageData(0, 0, W, H).data); PRUEBA.magenta = false; REG.activo = false;
       oclusion = b ? +(1 - a / b).toFixed(4) : null;
     }
     draw(t);
     const fmt = formato || frame.heroes[0]?.piel || 'stick';
     const caja = frame.heroes[0]?.caja || null;
-    return { t, heroes: frame.heroes.map((h) => ({ piel: h.piel, accesorio: h.accesorio || null, caja: h.caja, colores: h.colores, sprites: h.sprites || 0 })),
+    return { t, heroes: frame.heroes.map((h) => ({ piel: h.piel, accesorio: h.accesorio || null, cap: h.cap || null, caja: h.caja, colores: h.colores, sprites: h.sprites || 0 })),
       oclusion, textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
   };
   return OP;
@@ -245,7 +259,7 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
     if (e.accesorio && fmt === 'stick' && !FM.accesorios.includes(e.accesorio)) F(`escena ${e.id}: accesorio «${e.accesorio}» fuera del catálogo Stick (${FM.accesorios.join(', ')})`);
   }
   const escenaDe = (t) => escenas.find((e) => t >= e.t0 && t < e.t1) || escenas[escenas.length - 1] || {};
-  const peores = { noExplicado: 0, rayosXmin: 1 }, cuenta = { sinPiel: 0, pielAjena: 0, tapado: 0, mundo: 0, contraste: 0, tercioVacio: 0, firma: 0, margen: 0, capas: 0 };
+  const peores = { noExplicado: 0, rayosXmin: 1 }, cuenta = { sinPiel: 0, pielAjena: 0, tapado: 0, cabezaBlanca: 0, accesorio: 0, mundo: 0, contraste: 0, tercioVacio: 0, firma: 0, margen: 0, capas: 0 };
   const ejemplo = {};
   const nota = (k, t, msg) => { cuenta[k]++; if (!ejemplo[k]) ejemplo[k] = { t, msg }; };
   for (const m of muestras) {
@@ -270,8 +284,11 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
     if (!FM.piel) { /* mapa: océano/tierra cambian la luminancia con la cámara; manda su propia paleta (mapa.js) */ }
     else if (e.mundo === 'claro' && L < C.mundo.claroMin) nota('mundo', m.t, `escena ${e.id} declarada clara y mide ${L}`);
     else if (e.mundo === 'oscuro' && L > C.mundo.oscuroMax) nota('mundo', m.t, `escena ${e.id} declarada oscura y mide ${L}`);
-    if (fmt === 'stick' && m.heroes.length && m.mundo.contrasteTinta != null && m.mundo.contrasteTinta < C.mundo.contrasteTintaMin)
-      nota('contraste', m.t, `tinta contra fondo ${m.mundo.contrasteTinta}:1 (< ${C.mundo.contrasteTintaMin}): de noche la tinta necesita halo claro detrás`);
+    if (fmt === 'stick' && m.heroes.length && m.mundo.separacion != null && m.mundo.separacion < FM.separacionMin)
+      nota('contraste', m.t, `la tinta se separa ${m.mundo.separacion} del fondo (< ${FM.separacionMin}): silueta ilegible, el palito se pierde en el mundo`);
+    if (fmt === 'stick' && m.heroes.length && m.mascara.blanco > FM.maxBlanco)
+      nota('cabezaBlanca', m.t, `${(m.mascara.blanco * 100).toFixed(0)} % del héroe es blanco (máx. ${FM.maxBlanco * 100} %): cabeza blanca o cara grande, no es el Stick del canal (cabeza de tinta)`);
+    if (fmt === 'stick') for (const h of m.heroes) if (h.cap || (h.accesorio && !FM.accesorios.includes(h.accesorio))) nota('accesorio', m.t, `accesorio «${h.cap || h.accesorio}» sin aprobación de Pablo (cambia la silueta)`);
     // tercio inferior
     const T = C.tercioInferior;
     if (m.tercio.cobertura < T.coberturaMin && (m.tercio.movimiento == null || m.tercio.movimiento < T.movimientoMin)) nota('tercioVacio', m.t, `tercio inferior vacío (cobertura ${(m.tercio.cobertura * 100).toFixed(0)} % del ancho, movimiento ${m.tercio.movimiento})`);
@@ -285,6 +302,8 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
   }
   const n = muestras.length;
   if (cuenta.sinPiel) F(`${ejemplo.sinPiel.msg} — ${cuenta.sinPiel}/${n} muestras (t=${ejemplo.sinPiel.t.toFixed(2)})`);
+  if (cuenta.cabezaBlanca) F(`${ejemplo.cabezaBlanca.msg} — ${cuenta.cabezaBlanca} muestras`);
+  if (cuenta.accesorio) F(`${ejemplo.accesorio.msg} — ${cuenta.accesorio} muestras`);
   if (cuenta.tapado) F(`${ejemplo.tapado.msg} — ${cuenta.tapado} muestras (t=${ejemplo.tapado.t.toFixed(2)})`);
   if (cuenta.pielAjena) F(`${ejemplo.pielAjena.msg} — ${cuenta.pielAjena} muestras`);
   if (FM.piel && muestras.some((m) => m.heroes.length)) {
@@ -303,10 +322,12 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
   if (!m0 || m0.t > 0.05) F('falta la muestra del frame 0 (t = 0)');
   else {
     const f0 = decl.frame0 || {}, sub0 = m0.textos.filter((x) => x.capa !== 'etiqueta');
-    const arriba = sub0.filter((x) => x.caja.y + x.caja.h / 2 < 960);
-    if (!arriba.length) F('frame 0 sin gancho arriba');
+    const arriba = sub0;   // el gancho vive en la zona de subtítulo que toque (el video 3 lo trae ABAJO): basta con que esté
+    if (!arriba.length) F('frame 0 sin gancho (texto del subtítulo en el fotograma 0)');
     else {
-      if (Math.max(...arriba.map((x) => x.size)) < C.frame0.sizeMin) F(`frame 0: gancho a ${Math.max(...arriba.map((x) => x.size)).toFixed(0)} px (< ${C.frame0.sizeMin})`);
+      // ALERTA (no FAIL): el video 3 que le gusta a Pablo trae el gancho del frame 0 al 65 % por el pop-in de captions.js.
+      // Propuesta (decide Pablo): en drawCaption, sin pop-in cuando c.s === 0 → el frame 0 sale a tamaño completo.
+      if (Math.max(...arriba.map((x) => x.size)) < C.frame0.sizeMin) A(`frame 0: gancho a ${Math.max(...arriba.map((x) => x.size)).toFixed(0)} px (< ${C.frame0.sizeMin}): el pop-in de captions.js lo achica en el fotograma 0`);
       const txt0 = norm(arriba.map((x) => x.txt).join(' '));
       if (f0.clave && !txt0.split(' ').includes(norm(f0.clave))) F(`frame 0: el gancho no muestra la anomalía «${f0.clave}»`);
     }
@@ -342,7 +363,8 @@ function firma(subs, S, modo, esFrame0) {
     if (x.size < S.sizeMin) return `subtítulo a ${x.size.toFixed(0)} px (< ${S.sizeMin})`;
     const permitidos = modo === 'unica' ? S.rellenos : [...S.rellenos, ...S.acentosRotacion];
     const malos = x.rellenos.filter((c) => !permitidos.includes(c)); if (malos.length) return `relleno ${malos[0]} (firma: blanco + dorado${modo === 'unica' ? '' : ' [+ cian del versus]'})`;
-    if (!x.contornos.some((k) => k.color === S.contorno && k.ancho >= x.size * 0.12)) return `sin contorno tinta grueso en «${x.txt}»`;
+    const enMarcador = S.contornos.includes(x.rellenos[0]) && !x.contornos.length;   // palabra clave en tinta sobre la caja amarilla
+    if (!enMarcador && !x.contornos.some((k) => S.contornos.includes(k.color) && k.ancho >= x.size * 0.12)) return `sin contorno tinta grueso en «${x.txt}»`;
   }
   return null;
 }

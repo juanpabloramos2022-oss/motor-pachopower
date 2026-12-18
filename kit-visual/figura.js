@@ -13,6 +13,7 @@ import { ctx, C, TAU, clamp, lerp, rnd } from './lib.js';
 import { talkMouth } from './fx.js';
 import { EASE, pulseAt } from './motion.js';
 import { abrirBloque, cerrarBloque, cajaEsqueleto, OCULTAR, PRUEBA } from './identidad.js';
+import { person } from './kit-stick.js';   // piel Stick del CANAL: kit.js de producción del video 3, sin cambios
 
 // =============================================================================================
 // 0 · utilidades
@@ -335,12 +336,71 @@ export function parpadeo(t, seed = 0, saccades = []) {
 // =============================================================================================
 // 4 · piel Stick Story: el MISMO esqueleto, trazo de tinta con grosor variable
 // =============================================================================================
+/**
+ * HÉROE STICK DEL CANAL (tanda 4). Dibuja con person() de kit-stick.js —el kit.js de producción del video 3
+ * (Anticitera), byte a byte—: cabeza de tinta, ojos y boca blancos, trazo negro uniforme. Este adaptador solo
+ * traduce la pose del director de actuación (esqueleto + IK) a los parámetros de person(): ángulos de brazos y
+ * piernas, mood, mirada, parpadeo e inclinación. No dibuja nada propio.
+ * o: { mirada, dir (1 mira a la derecha), glow, h (alto en px; por defecto 692·s = 540 a s 0,78 como el video 3) }
+ * Accesorios (o.cap de person) NO se pasan: cambian la silueta y requieren aprobación de Pablo.
+ */
 export function heroeStick(t, x, y, s, poseFn, o = {}) {
   const P = PROP, p = poseFn(t); p.t = t;
   if (o.mirada) { const eye = [x, y - (P.pie + P.muslo + P.canilla + P.torso + P.cuello + P.cabeza) * s]; const m = cadenaMirada(t, o.mirada, eye);
     p.look = m.look; p.headRot = (p.headRot || 0) + m.headRot; p.headTilt += m.headTilt; p.lean += m.lean; }
-  if (PRUEBA.diferir && !o.__diferido) { const T = ctx.getTransform(), a = ctx.globalAlpha; PRUEBA.diferidos.push(() => { ctx.save(); ctx.setTransform(T); ctx.globalAlpha = a; heroeStick(t, x, y, s, poseFn, { ...o, __diferido: true }); ctx.restore(); }); return esqueleto(x, y, s, poseFn(t)); }
-  const J = esqueleto(x, y, s, p), g = ctx, ink = PRUEBA.magenta ? '#FF00FF' : o.tinta || C.ink, W0 = 20 * s;
+  const J = esqueleto(x, y, s, p);
+  if (PRUEBA.diferir && !o.__diferido) { const T = ctx.getTransform(), a = ctx.globalAlpha; PRUEBA.diferidos.push(() => { ctx.save(); ctx.setTransform(T); ctx.globalAlpha = a; heroeStick(t, x, y, s, () => p, { ...o, mirada: null, __diferido: true }); ctx.restore(); }); return J; }
+  if (OCULTAR.heroe) return J;
+  const d = o.dir ?? 1, h = o.h ?? 692 * s;
+  const ang = (a, b) => Math.atan2((b[0] - a[0]) * d, b[1] - a[1]) * 180 / Math.PI;   // grados desde «abajo», + hacia donde mira
+  const par = (a, b, c) => { const a1 = ang(a, b); return [a1, ang(b, c) - a1]; };
+  const delante = d > 0 ? 1 : 0, atras = 1 - delante;
+  // brazos: el gesto del director se traduce al VOCABULARIO DE ÁNGULOS de producción (person() nace los dos brazos
+  // de un solo punto; copiar ángulos de un esqueleto con hombros anchos da «orejas de conejo»). Se mezcla de gesto a
+  // gesto con el mismo peso A.p que usa el director. Señalar a un punto: el brazo apunta desde el hombro de person().
+  const shP = [x, y - h * 0.75];
+  const brazo = (k) => {
+    const A = k ? p.armR : p.armL, cual = k === delante ? 'delante' : 'atras';
+    if (A?.target) { const a1 = ang(shP, A.target), pr = presetStick('reposo', cual), u = clamp(A.p ?? 1, 0, 1); return [lerp(pr[0], a1, u), lerp(pr[1], 8, u)]; }
+    const a = presetStick(A?.modo || 'reposo', cual), b = presetStick(typeof A?.de === 'string' ? A.de : 'reposo', cual), u = A?.p == null ? 1 : clamp(A.p, -0.2, 1.2);
+    return [lerp(b[0], a[0], u), lerp(b[1], a[1], u)];
+  };
+  const pierna = (k) => { const Lg = J.legs[k], [a1, a2] = par(Lg.hip, Lg.knee, Lg.ankle); return [a1, -a2]; };
+  const lid = parpadeo(t, p.blinkSeed || 0, p.saccades || []);
+  const B = abrirBloque('heroe', { piel: 'stick', variante: 'canal' });
+  person({ x, y: y - (p.lift || 0) * s, h, dir: d, glow: o.glow,
+    arms: { L: brazo(atras), R: brazo(delante) }, legs: { L: pierna(atras), R: pierna(delante) },
+    look: [clamp(p.look?.[0] ?? d * 0.3, -1, 1), clamp(p.look?.[1] ?? 0, -1, 1)], mood: moodStick(p), lean: (p.lean || 0) * 57.3 * 0.6, blink: lid > 0.5 ? 1 : 0 });
+  cerrarBloque(B, { caja: { x: x - h * 0.34, y: y - h * 0.77 - h * 0.105 * 2.3, w: h * 0.68, h: h * 0.77 + h * 0.105 * 2.3 + 10 } });
+  return J;
+}
+/** ángulos [hombro, codo] de person() por gesto, en el vocabulario de shots.js del video 3 (grados desde abajo,
+ *  + hacia donde mira). 'delante' = brazo del lado al que mira; 'atras' = el otro. */
+const PRESET_STICK = {
+  reposo: [[10, 16], [-8, 12]], muestra: [[58, 24], [-14, 18]], aparta: [[92, 18], [-14, 18]], boca: [[18, 140], [-10, 14]],
+  defensa: [[58, 6], [-58, 6]], abiertas: [[118, -14], [-118, 14]], arriba: [[136, -12], [-136, 12]], suelta: [[22, 0], [-22, 0]],
+  encoge: [[48, 92], [-48, -92]], cadera: [[38, -86], [-38, 86]], pecho: [[22, 0], [-22, 0]], barbilla: [[38, -86], [-38, 86]],
+  saluda: [[150, 24], [-8, 12]], cabeza: [[118, -14], [-118, 14]], cubre: [[58, 6], [-58, 6]],
+};
+export function presetStick(modo, cual) { const p = PRESET_STICK[modo] || PRESET_STICK.reposo; return cual === 'delante' ? p[0] : p[1]; }
+/** la cara de person() tiene moods discretos (como en producción): se eligen desde los canales del director */
+export function moodStick(p) {
+  const brow = p.brow || 0, smile = p.smile ?? 0.25, o = p.bocaO || 0, lid = p.lid ?? 0.12;
+  if (o >= 0.4 && brow >= 0.6) return 'scared';          // susto / asombro: ojos grandes, boca en O
+  if (brow <= -0.45 && smile <= -0.5) return 'determined'; // asco / enojo
+  if (brow <= -0.2) return 'worried';                      // duda
+  if (lid >= 0.6) return 'sleepy';
+  if (smile >= 0.45) return 'happy';                       // euforia / alivio / gancho
+  return 'calm';
+}
+
+/** TRAMPA DE PRUEBA, no usar en videos: el Stick de cabeza BLANCA de las tandas 2–3 (el que Pablo rechazó). Se
+ *  conserva solo para que el veto de identidad demuestre que lo caza. */
+export function heroeStickCabezaBlanca(t, x, y, s, poseFn, o = {}) {
+  const P = PROP, p = poseFn(t); p.t = t;
+  if (o.mirada) { const eye = [x, y - (P.pie + P.muslo + P.canilla + P.torso + P.cuello + P.cabeza) * s]; const m = cadenaMirada(t, o.mirada, eye);
+    p.look = m.look; p.headRot = (p.headRot || 0) + m.headRot; p.headTilt += m.headTilt; p.lean += m.lean; }
+  const J = esqueleto(x, y, s, p), g = ctx, ink = o.tinta || C.ink, W0 = 20 * s;
   if (OCULTAR.heroe) return J;
   const BLOQ = abrirBloque('heroe', { piel: 'stick', accesorio: o.accesorio || null });
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = ink; g.fillStyle = ink;
@@ -369,49 +429,11 @@ export function heroeStick(t, x, y, s, poseFn, o = {}) {
     if (A.mano === 'señala') { tube(g, 0, 0, 13 * s, 40 * s, 0, 7 * s); g.fill(); } else { g.beginPath(); g.arc(4 * s, 0, 15 * s, 0, TAU); g.fill(); }
     g.restore();
   }
-  if (o.accesorio) accesorioStick(g, J, o.accesorio, s, R);
   cerrarBloque(BLOQ, { caja: cajaEsqueleto(J) });
   return J;
 }
 
-/** ACCESORIO HISTÓRICO del Stick (tanda 4): la época se dice con UN objeto en tinta + dorado, nunca vistiendo al
- *  palito. Catálogo cerrado (identidad.js CONTRATO.formatos.stick.accesorios). Colores: tinta, oro, bronce, papel. */
-export const ACCESORIOS_STICK = ['casco-griego', 'casco-bizantino', 'casco-vikingo', 'corona', 'gorro-marinero', 'escudo', 'laurel', 'sombrero-explorador'];
-const ORO = '#E0A526', ORO2 = '#FFD43B', BRONCE = '#8A5A1E';
-function accesorioStick(g, J, tipo, s, R) {
-  const { c, tilt } = J.head, ink = C.ink;
-  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
-  if (tipo === 'escudo') {                       // escudo redondo en el antebrazo izquierdo
-    const a = J.arms[0], m = [(a.el[0] + a.wr[0]) / 2, (a.el[1] + a.wr[1]) / 2], r = 62 * s;
-    g.fillStyle = ORO; g.strokeStyle = ink; g.lineWidth = 9 * s; g.beginPath(); g.arc(m[0], m[1], r, 0, TAU); g.fill(); g.stroke();
-    g.fillStyle = BRONCE; g.beginPath(); g.arc(m[0], m[1], r * 0.28, 0, TAU); g.fill(); g.stroke();
-    g.restore(); return;
-  }
-  g.translate(c[0], c[1] + 20 * s); g.rotate(tilt); g.strokeStyle = ink; g.lineWidth = 9 * s;
-  const casquete = () => { g.beginPath(); g.arc(0, 0, R * 1.04, Math.PI * 1.02, Math.PI * 1.98); g.closePath(); };
-  if (tipo === 'casco-griego' || tipo === 'casco-bizantino') {
-    casquete(); g.fillStyle = ORO; g.fill(); g.stroke();
-    g.fillStyle = BRONCE; g.beginPath(); g.rect(-R * 1.08, -R * 0.12, R * 2.16, R * 0.16); g.fill(); g.stroke();      // ala
-    if (tipo === 'casco-griego') { g.fillStyle = ink; g.beginPath(); g.moveTo(-R * 0.9, -R * 0.95); g.quadraticCurveTo(0, -R * 1.75, R * 0.95, -R * 0.85); g.quadraticCurveTo(0, -R * 1.25, -R * 0.9, -R * 0.95); g.fill(); }   // cimera
-    else { g.fillStyle = ORO2; g.beginPath(); g.moveTo(0, -R * 1.05); g.lineTo(-R * 0.14, -R * 1.45); g.lineTo(0, -R * 1.62); g.lineTo(R * 0.14, -R * 1.45); g.closePath(); g.fill(); g.stroke(); }   // remate bizantino
-  } else if (tipo === 'casco-vikingo') {
-    casquete(); g.fillStyle = BRONCE; g.fill(); g.stroke();
-    for (const sd of [-1, 1]) { g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(sd * R * 0.8, -R * 0.45); g.quadraticCurveTo(sd * R * 1.6, -R * 0.7, sd * R * 1.35, -R * 1.45); g.quadraticCurveTo(sd * R * 1.15, -R * 0.85, sd * R * 0.6, -R * 0.75); g.closePath(); g.fill(); g.stroke(); }
-  } else if (tipo === 'corona') {
-    g.fillStyle = ORO; g.beginPath(); g.moveTo(-R * 0.7, -R * 0.78); for (let i = 0; i <= 4; i++) { const x = -R * 0.7 + i * R * 0.35; g.lineTo(x, -R * (i % 2 ? 1.2 : 1.42)); } g.lineTo(R * 0.7, -R * 0.78); g.closePath(); g.fill(); g.stroke();
-  } else if (tipo === 'gorro-marinero') {
-    g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(-R * 0.8, -R * 0.62); g.quadraticCurveTo(-R * 0.85, -R * 1.25, 0, -R * 1.28); g.quadraticCurveTo(R * 0.85, -R * 1.25, R * 0.8, -R * 0.62); g.closePath(); g.fill(); g.stroke();   // copa blanca SOBRE la cabeza
-    g.fillStyle = ink; g.beginPath(); g.roundRect(-R * 0.86, -R * 0.74, R * 1.72, R * 0.2, R * 0.05); g.fill();   // cinta negra
-    g.beginPath(); g.moveTo(R * 0.55, -R * 0.6); g.lineTo(R * 0.75, -R * 0.25); g.lineTo(R * 0.86, -R * 0.62); g.fill();   // cintas sueltas
-  } else if (tipo === 'laurel') {
-    g.fillStyle = ORO; for (const sd of [-1, 1]) for (let i = 0; i < 5; i++) { const a = Math.PI * (1.15 + i * 0.09) * (sd < 0 ? 1 : 1); const x = Math.cos(sd < 0 ? a : Math.PI * 3 - a) * R * 1.02, y = Math.sin(a) * R * 1.02;
-      g.beginPath(); g.ellipse(x, y, R * 0.13, R * 0.06, a, 0, TAU); g.fill(); g.stroke(); }
-  } else if (tipo === 'sombrero-explorador') {
-    g.fillStyle = BRONCE; g.beginPath(); g.ellipse(0, -R * 0.72, R * 1.5, R * 0.22, 0, 0, TAU); g.fill(); g.stroke();
-    g.beginPath(); g.arc(0, -R * 0.72, R * 0.75, Math.PI, TAU); g.closePath(); g.fill(); g.stroke();
-  }
-  g.restore();
-}
+
 
 // =============================================================================================
 // 5 · materiales procedurales (tile pre-renderizado UNA vez; el patrón viaja pegado al objeto)

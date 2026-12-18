@@ -10,9 +10,10 @@ Dos entradas posibles:
 
 Modo MP4, por escena (3 muestras): dentro de la caja del héroe se separa el fondo (paleta del anillo de 24 px
 alrededor de la caja) de lo que es figura.
-  · Stick: la figura tiene que ser tinta (o papel de la cabeza). Píxeles de figura que no son tinta, papel ni mezcla
-    tinta↔fondo = «relleno ajeno» (ropa, piel, color). FAIL si > 12 % de la caja; FAIL si hay > 3 % de tono de piel
-    humana (regla RGB de Kovac) — el Stick no tiene piel.
+  · Stick (si no hay caja declarada, el palito se DETECTA: componente de tinta neutra más alto, ≥ 14 % del cuadro):
+    la figura es tinta con cara blanca mínima. FAIL si > 20 % de la caja es «relleno ajeno» (ni tinta ni cara ni mezcla
+    con el fondo: ropa, piel, color), si hay > 3 % de tono de piel humana (Kovac), si > 20 % de la figura es blanca
+    (cabeza blanca) o si la tinta se separa < 24 (L1) del fondo. Calibrado contra el video 3 real (Anticitera).
   · Inside Out: FAIL si el traje azul noche + huesos cian no llega al 8 % de la caja.
   · Mundo claro/oscuro: mediana de luminancia fuera de la franja del subtítulo.  · Tercio inferior: detalle y movimiento.
   · Frame 0 y firma del subtítulo: NO verificables sin registro → se informan como ALERTA (no se inventa un PASS).
@@ -23,9 +24,9 @@ from pathlib import Path
 
 W, H = 540, 960                    # análisis a media resolución; las cajas vienen en px de 1080×1920
 K = W / 1080
-TINTA = (0x1B, 0x22, 0x30)
+TINTA = (0x1C, 0x1C, 0x22)          # P.ink de kit-stick.js (video 3)
 NAVY, NAVY2, CIAN = (0x17, 0x30, 0x5A), (0x0F, 0x21, 0x42), (0x7F, 0xE3, 0xF5)
-U = {"stick_ajeno_max": 0.12, "stick_piel_max": 0.03, "io_rayos_min": 0.08, "claro_min": 0.25, "oscuro_max": 0.12,
+U = {"stick_ajeno_max": 0.2, "stick_piel_max": 0.03, "stick_blanco_max": 0.2, "stick_separacion_min": 24, "io_rayos_min": 0.08, "claro_min": 0.25, "oscuro_max": 0.12,
      "tercio_detalle_min": 0.018, "tercio_mov_min": 1.2, "tercio_vacio_max": 0.5}
 
 
@@ -55,9 +56,10 @@ def d1(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1]) + abs(a[2] - b[2])
 
 
-def piel_humana(p):   # Kovac et al. 2003, luz diurna
+def piel_humana(p):   # Kovac et al. 2003 (luz diurna) + saturación de piel real: madera y bronce no son piel
     r, g, b = p
-    return r > 95 and g > 40 and b > 20 and max(p) - min(p) > 15 and abs(r - g) > 15 and r > g and r > b
+    s = (max(p) - min(p)) / max(p) if max(p) else 0
+    return r > 95 and g > 40 and b > 20 and max(p) - min(p) > 15 and abs(r - g) > 15 and r > g and r > b and 0.15 <= s <= 0.55
 
 
 def mezcla(p, a, b):  # residuo de p contra la mezcla α·a + (1−α)·b
@@ -84,20 +86,82 @@ def paleta_anillo(b, caja, n=8, ancho=24):
     return [c for c in pal if min(d1(c, q) for q in piel) > 60][:n]
 
 
+def detectar_palito(b):
+    """caja (px 1080×1920) del palito más alto: componente conexo de píxeles de TINTA (L1 < 32 contra P.ink y neutros) cuya
+    altura sea ≥ 14 % del cuadro. Sin cajas declaradas, así se encuentra al héroe Stick en un MP4."""
+    paso, w, h = 2, W // 2, H // 2
+    tinta = bytearray(w * h)
+    for y in range(h):
+        for x in range(w):
+            q = px(b, x * paso, y * paso)
+            if d1(q, TINTA) < 32 and max(q) - min(q) < 16:      # tinta = oscura Y NEUTRA (el azul noche del mundo no lo es)
+                tinta[y * w + x] = 1
+    visto, mejor = bytearray(w * h), None
+    for i0 in range(w * h):
+        if not tinta[i0] or visto[i0]:
+            continue
+        pila, x0, y0, x1, y1, n, pts = [i0], w, h, 0, 0, 0, []
+        visto[i0] = 1
+        while pila:
+            i = pila.pop(); y, x = divmod(i, w); n += 1; pts.append((x, y))
+            x0, y0, x1, y1 = min(x0, x), min(y0, y), max(x1, x), max(y1, y)
+            for j in (i - 1, i + 1, i - w, i + w):
+                if 0 <= j < w * h and tinta[j] and not visto[j] and abs((j % w) - x) <= 1:
+                    visto[j] = 1; pila.append(j)
+        alto = (y1 - y0 + 1) / h
+        if alto >= 0.14 and (mejor is None or alto > mejor[0]):
+            # el cuerpo de person() ocupa ±0,34 de su altura alrededor de la CABEZA: si el brazo toca un objeto de tinta
+            # (el eje de un dial), la caja no se estira hasta él
+            cab = [x for x, y in pts if y <= y0 + (y1 - y0) * 0.18]
+            hx = sum(cab) / len(cab); half = (y1 - y0 + 1) * 0.36
+            mejor = (alto, max(x0, hx - half), y0, min(x1, hx + half), y1)
+    if not mejor:
+        return None
+    _, x0, y0, x1, y1 = mejor; f = paso / K
+    # franja pegada a la tinta (±8 celdas de 2 px = ±16 px a 540): ahí estaría una toga o ropa dibujada encima
+    r, cerca = 8, bytearray(w * h)
+    for y in range(max(0, int(y0) - r), min(h, int(y1) + r + 1)):
+        for x in range(max(0, int(x0) - r), min(w, int(x1) + r + 1)):
+            if tinta[y * w + x]:
+                for yy in range(max(0, y - r), min(h, y + r + 1), 2):
+                    base = yy * w
+                    for xx in range(max(0, x - r), min(w, x + r + 1), 2):
+                        cerca[base + xx] = 1
+    return {"x": x0 * f - 12, "y": y0 * f - 12, "w": (x1 - x0 + 1) * f + 24, "h": (y1 - y0 + 1) * f + 24,
+            "_cerca": lambda X, Y: cerca[min(h - 1, Y // paso) * w + min(w - 1, X // paso)] or cerca[min(h - 1, Y // paso + 1) * w + min(w - 1, X // paso)]}
+
+
+def separacion(b, caja):
+    x0, y0 = int(caja["x"] * K), int(caja["y"] * K); x1, y1 = int((caja["x"] + caja["w"]) * K), int((caja["y"] + caja["h"]) * K)
+    r, ds = 12, []
+    for y in range(max(0, y0 - r), min(H, y1 + r), 2):
+        for x in range(max(0, x0 - r), min(W, x1 + r), 2):
+            if not (x0 <= x < x1 and y0 <= y < y1):
+                ds.append(d1(px(b, x, y), TINTA))
+    ds.sort()
+    return ds[len(ds) // 2] if ds else None
+
+
 def analizar_caja(b, caja, formato):
     pal = paleta_anillo(b, caja)
     x0, y0 = max(0, int(caja["x"] * K)), max(0, int(caja["y"] * K))
     x1, y1 = min(W, int((caja["x"] + caja["w"]) * K)), min(H, int((caja["y"] + caja["h"]) * K))
-    n = ajeno = piel = rayos = 0
+    n = ajeno = piel = rayos = figura = blanco = 0
+    cerca = caja.get("_cerca")
     for y in range(y0, y1, 2):
         for x in range(x0, x1, 2):
+            if cerca and not cerca(x, y):
+                continue                                         # palito detectado: solo la franja pegada a la tinta
             p = px(b, x, y); n += 1
             if any(d1(p, c) < 46 for c in pal):
                 continue                                         # fondo
+            figura += 1
+            if min(p) > 225:
+                blanco += 1
             if piel_humana(p) and not any(d1(p, c) < 90 for c in pal):
                 piel += 1
-            if d1(p, NAVY) < 70 or d1(p, NAVY2) < 60 or d1(p, CIAN) < 80:
-                rayos += 1
+            if (formato != "stick" and (d1(p, NAVY) < 70 or d1(p, NAVY2) < 60)) or d1(p, CIAN) < 80:
+                rayos += 1                                       # en Stick solo cuenta el cian de los huesos: el azul noche es del MUNDO
             if formato == "stick":
                 if d1(p, TINTA) < 80 or min(p) > 225:
                     continue                                     # tinta o papel de la cabeza
@@ -105,7 +169,8 @@ def analizar_caja(b, caja, formato):
                     continue                                     # borde suavizado tinta/papel sobre el fondo
                 ajeno += 1
     n = max(1, n)
-    return {"ajeno": round(ajeno / n, 4), "piel": round(piel / n, 4), "rayosX": round(rayos / n, 4)}
+    return {"ajeno": round(ajeno / n, 4), "piel": round(piel / n, 4), "rayosX": round(rayos / n, 4), "blanco": round(blanco / max(1, figura), 4),
+            "separacion": separacion(b, caja)}
 
 
 def mundo(b, zona):
@@ -146,24 +211,34 @@ def modo_mp4(mp4, decl, script=None):
         ts = [e["t0"] + (e["t1"] - e["t0"]) * f for f in (0.2, 0.5, 0.8)]
         for t in ts:
             b = frame(mp4, t); o = frame(mp4, max(0.0, t - 0.5)); m = {"escena": e["id"], "t": round(t, 3)}
-            if caja and fmt != "mapa" and e.get("heroe", True):
-                m.update(analizar_caja(b, caja, fmt))
+            c = caja
+            if not c and fmt == "stick" and e.get("heroe", True):
+                c = detectar_palito(b); m["caja_detectada"] = bool(c)
+            if c and fmt != "mapa" and e.get("heroe", True):
+                m.update(analizar_caja(b, c, fmt))
             m["mundo"] = mundo(b, zona); m["tercio_detalle"], m["tercio_mov"] = tercio(b, o)
             medidas.append(m); total += 1
             if m["tercio_detalle"] < U["tercio_detalle_min"] and m["tercio_mov"] < U["tercio_mov_min"]:
                 vacios += 1
         if fmt != "mapa" and e.get("heroe", True):
             ms = [m for m in medidas if m["escena"] == e["id"] and "ajeno" in m]
-            if not caja:
-                fails.append(f"escena {e['id']}: sin caja de héroe declarada (heroeCaja o hero del script): fail-closed")
+            if not ms:
+                fails.append(f"escena {e['id']}: no se encontró al héroe (ni caja declarada ni palito de tinta detectable): fail-closed")
             elif fmt == "stick":
                 aj, pi, rx = max(m["ajeno"] for m in ms), max(m["piel"] for m in ms), max(m["rayosX"] for m in ms)
+                bl = max(m["blanco"] for m in ms); seps = [m["separacion"] for m in ms if m.get("separacion") is not None]
+                if bl > U["stick_blanco_max"]:
+                    fails.append(f"escena {e['id']}: {bl * 100:.0f} % de la figura es blanca: cabeza blanca, no es el Stick del canal (cabeza de tinta)")
+                if seps and min(seps) < U["stick_separacion_min"]:
+                    fails.append(f"escena {e['id']}: la tinta se separa {min(seps)} del fondo (< {U['stick_separacion_min']}): silueta ilegible")
+                if len(ms) < 3:
+                    alertas.append(f"escena {e['id']}: héroe visible solo en {len(ms)}/3 muestras")
                 if aj > U["stick_ajeno_max"]:
                     fails.append(f"escena {e['id']}: {aj * 100:.0f} % de la caja del héroe es relleno ajeno a la tinta (ropa/color) en un Stick")
                 if pi > U["stick_piel_max"]:
                     fails.append(f"escena {e['id']}: {pi * 100:.1f} % de tono de piel humana en la caja del héroe: el Stick no tiene piel")
-                if rx > 0.15:
-                    fails.append(f"escena {e['id']}: piel rayos X ({rx * 100:.0f} %) en un video Stick")
+                if rx > 0.08:
+                    fails.append(f"escena {e['id']}: huesos cian de la piel rayos X ({rx * 100:.0f} %) en un video Stick")
             elif fmt == "insideOut":
                 rx = min(m["rayosX"] for m in ms)
                 if rx < U["io_rayos_min"]:
