@@ -1,0 +1,77 @@
+{
+ "fecha": "2026-12-18T06:24:35.427Z",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "ncpu": 4,
+ "ramGiB": 15.7,
+ "node": "v22.23.5",
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "variante": "motion",
+ "paralelo": {
+  "frames": 303,
+  "res": {
+   "1 proceso · JPEG CDP · veryfast (hoy)": {
+    "wall_s": 37.639040646,
+    "ms_fot": 124.22125625742575,
+    "ram_MB": 966,
+    "mp4_MB": 11.898717880249023,
+    "determinista": "SI"
+   },
+   "2 procesos · JPEG CDP": {
+    "wall_s": 23.980467637,
+    "ms_fot": 79.1434575478548,
+    "ram_MB": 1681,
+    "mp4_MB": 12.031570434570312,
+    "determinista": "SI"
+   },
+   "1 proceso · JPEG POST binario": {
+    "wall_s": 29.78288256500001,
+    "ms_fot": 98.29334179867989,
+    "ram_MB": 1004,
+    "mp4_MB": 11.898717880249023,
+    "determinista": "SI"
+   },
+   "2 procesos · JPEG POST": {
+    "wall_s": 19.522128675,
+    "ms_fot": 64.42946757425743,
+    "ram_MB": 1686,
+    "mp4_MB": 12.031570434570312,
+    "determinista": "SI"
+   },
+   "3 procesos · JPEG POST": {
+    "wall_s": 18.050325096999995,
+    "ms_fot": 59.572030023102286,
+    "ram_MB": 2382,
+    "mp4_MB": 12.048651695251465,
+    "determinista": "SI"
+   },
+   "4 procesos · JPEG POST": {
+    "wall_s": 16.64055507599999,
+    "ms_fot": 54.91932368316828,
+    "ram_MB": 2669,
+    "mp4_MB": 11.957489013671875,
+    "determinista": "SI"
+   },
+   "1 proceso · RGBA POST": {
+    "wall_s": 33.07172527699999,
+    "ms_fot": 109.14760817491747,
+    "ram_MB": 1374,
+    "mp4_MB": 9.402567863464355,
+    "determinista": "SI (vs RGBA 1 proc.)"
+   },
+   "2 procesos · RGBA POST": {
+    "wall_s": 21.332324649000018,
+    "ms_fot": 70.40371171287134,
+    "ram_MB": 2436,
+    "mp4_MB": 9.596056938171387,
+    "determinista": "SI (vs RGBA 1 proc.)"
+   },
+   "3 procesos · RGBA POST": {
+    "wall_s": 20.62265436700001,
+    "ms_fot": 68.0615655676568,
+    "ram_MB": 3147,
+    "mp4_MB": 9.541121482849121,
+    "determinista": "SI (vs RGBA 1 proc.)"
+   }
+  }
+ }
+}

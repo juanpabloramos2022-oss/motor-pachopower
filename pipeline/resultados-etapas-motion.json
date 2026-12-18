@@ -1,0 +1,38 @@
+{
+ "fecha": "2026-12-18T06:18:36.210Z",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "ncpu": 4,
+ "ramGiB": 15.7,
+ "node": "v22.23.5",
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "variante": "motion",
+ "etapas": {
+  "dibujo": 34.851111111106974,
+  "dibujo_jpeg93": 60.00555555555555,
+  "dibujo_jpeg80": 55.7066666666677,
+  "dibujo_png": 129.54666666666355,
+  "dibujo_rgba": 40.10333333333644,
+  "dibujo_toBlob_jpeg93": 57.128333333336435,
+  "jpeg93_bytes": 499199.25,
+  "png_bytes": 4092904.5,
+  "webcodecs": {
+   "h264": true,
+   "vp9": true,
+   "av1": true
+  },
+  "webcodecs_ms": {
+   "h264": {
+    "ms_con_dibujo": 39.7,
+    "kbps": 11350
+   },
+   "h264_high": {
+    "ms_con_dibujo": 39.3,
+    "kbps": 11321
+   },
+   "vp9": {
+    "ms_con_dibujo": 39.5,
+    "kbps": 11081
+   }
+  }
+ }
+}

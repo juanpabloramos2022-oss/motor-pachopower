@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-18T06:19:22.174Z",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "ncpu": 4,
+ "ramGiB": 15.7,
+ "node": "v22.23.5",
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "variante": "motion",
+ "transporte": {
+  "cdp_base64_jpeg": 111.66000354166665,
+  "post_blob_jpeg": 63.859914324999984,
+  "post_rgba": 70.08740120833333,
+  "cdp_base64_png": 372.45855969999985
+ }
+}

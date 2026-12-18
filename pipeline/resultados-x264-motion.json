@@ -1,0 +1,51 @@
+{
+ "fecha": "2026-12-18T06:20:03.981Z",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "ncpu": 4,
+ "ramGiB": 15.7,
+ "node": "v22.23.5",
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "variante": "motion",
+ "x264": {
+  "jpeg→x264 ultrafast crf18": {
+   "ms": 13.13271482222222,
+   "cpu_ms": 22.37037037037037,
+   "kb_s": 3393.9280598958335
+  },
+  "jpeg→x264 superfast crf18": {
+   "ms": 15.795501477777785,
+   "cpu_ms": 37.592592592592595,
+   "kb_s": 2480.1550564236113
+  },
+  "jpeg→x264 veryfast crf18 (hoy)": {
+   "ms": 18.222559829629635,
+   "cpu_ms": 49.370370370370374,
+   "kb_s": 986.1181640625
+  },
+  "jpeg→x264 faster crf18": {
+   "ms": 23.532572096296295,
+   "cpu_ms": 78,
+   "kb_s": 1120.934353298611
+  },
+  "jpeg→x264 medium crf18": {
+   "ms": 32.68198744074074,
+   "cpu_ms": 106.85185185185185,
+   "kb_s": 1149.1528862847222
+  },
+  "rgba→x264 veryfast crf18": {
+   "ms": 12.190964755555534,
+   "cpu_ms": 32.44444444444444,
+   "kb_s": 755.5777994791666
+  },
+  "jpeg→x264 veryfast 1 hilo": {
+   "ms": 40.705505181481456,
+   "cpu_ms": 40.55555555555556,
+   "kb_s": 996.4542100694445
+  },
+  "jpeg decode solo (-f null)": {
+   "ms": 9.070603074074057,
+   "cpu_ms": 9.296296296296296,
+   "kb_s": 0
+  }
+ }
+}
