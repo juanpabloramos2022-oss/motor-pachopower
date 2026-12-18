@@ -1,0 +1,1820 @@
+{
+ "version": "catalogo-v0-2026-12-18",
+ "regla": "pieza sin contrato = no existe para producción. Estados: aprobada (producción u OK de Pablo con muestra), sombra (construida y probada, espera OK), propuesta (bloqueada: decide Pablo)",
+ "familias": [
+  "personajes",
+  "acciones",
+  "props",
+  "fondos",
+  "efectos",
+  "transiciones",
+  "motor",
+  "accesorios"
+ ],
+ "piezas": [
+  {
+   "id": "personaje.stick.person",
+   "familia": "personajes",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "person",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "persona",
+    "palito",
+    "stick",
+    "humano",
+    "científico",
+    "persona stick"
+   ],
+   "parametros": "x,y,h,dir,mood(calm|happy|worried|scared|determined|sleepy),walk,arms,legs,look,lean,hold,blink,glow (cap = accesorio: NO aprobado)",
+   "pieles": [
+    "stick"
+   ],
+   "muestra": "muestras/hoja-veredicto-pablo-stick.jpg",
+   "test": "tests/identidad.test.mjs::control"
+  },
+  {
+   "id": "personaje.stick.bigHead",
+   "familia": "personajes",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "bigHead",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "primer plano",
+    "cara grande"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick"
+   ]
+  },
+  {
+   "id": "personaje.stick.director",
+   "familia": "personajes",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/figura.js",
+   "funcion": "heroeStick",
+   "estado": "aprobada",
+   "origen": "tanda 4 (hoja aprobada por Pablo 18-dic)",
+   "alias": [
+    "persona que actúa"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick"
+   ],
+   "muestra": "muestras/hoja-veredicto-pablo-stick.jpg",
+   "test": "tests/identidad.test.mjs::fuego griego rehecho",
+   "nota": "adaptador: el director de actuación mueve person() sin tocarlo",
+   "escena": "escena=director"
+  },
+  {
+   "id": "personaje.insideOut.heroe",
+   "familia": "personajes",
+   "mundo": "general",
+   "estilos": [
+    "insideOut"
+   ],
+   "modulo": "kit-visual/figura.js",
+   "funcion": "heroeInsideOut",
+   "estado": "aprobada",
+   "origen": "produccion: Inside Out (figura.js)",
+   "alias": [
+    "persona",
+    "humano rayos x",
+    "persona inside out"
+   ],
+   "parametros": "",
+   "pieles": [
+    "insideOut"
+   ],
+   "muestra": "muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs"
+  },
+  {
+   "id": "personaje.secundario",
+   "familia": "personajes",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "stickPose|insideOutPose",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "secundario",
+    "otro personaje",
+    "amigo",
+    "rival",
+    "emperador",
+    "marinero",
+    "vikingo",
+    "romano"
+   ],
+   "parametros": "misma piel; varía solo escala (h) y UN rasgo aprobado: pelo | barba | moño",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-secundarios-stick-720x1280.jpg|muestras/catalogo/hoja-secundarios-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::secundarios",
+   "nota": "un rol histórico (emperador, marinero) es un secundario con rasgo: NUNCA ropa ni accesorio sin OK de Pablo",
+   "escena": "escena=patada"
+  },
+  {
+   "id": "accion.patear",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('patear')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "patear",
+    "patada",
+    "pateo"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=patear"
+  },
+  {
+   "id": "accion.recibir-patada",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('recibir-patada')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "recibir-patada",
+    "recibe patada",
+    "golpeado"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=recibir-patada"
+  },
+  {
+   "id": "accion.caer-espaldas",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('caer-espaldas')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "caer-espaldas",
+    "caer",
+    "caída",
+    "se cae"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=caer-espaldas"
+  },
+  {
+   "id": "accion.caer-frente",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('caer-frente')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "caer-frente",
+    "cae de frente",
+    "tropezar"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=caer-frente"
+  },
+  {
+   "id": "accion.resbalar",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('resbalar')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "resbalar",
+    "resbala",
+    "resbalón"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=resbalar"
+  },
+  {
+   "id": "accion.empujar",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('empujar')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "empujar",
+    "empuja"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=empujar"
+  },
+  {
+   "id": "accion.ser-empujado",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('ser-empujado')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "ser-empujado",
+    "empujado"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=ser-empujado"
+  },
+  {
+   "id": "accion.cargar",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('cargar')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "cargar",
+    "carga",
+    "levanta peso",
+    "peso"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=cargar"
+  },
+  {
+   "id": "accion.señalar",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('señalar')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "señalar",
+    "señala",
+    "apunta"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=señalar"
+  },
+  {
+   "id": "accion.nadar",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('nadar')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "nadar",
+    "nada",
+    "bucear"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=nadar"
+  },
+  {
+   "id": "accion.volar",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('volar')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "volar",
+    "flotar",
+    "vuela",
+    "ingravidez"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=volar"
+  },
+  {
+   "id": "accion.saltar",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('saltar')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "saltar",
+    "salta",
+    "brinca"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=saltar"
+  },
+  {
+   "id": "accion.correr",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('correr')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "correr",
+    "corre",
+    "huye"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=correr"
+  },
+  {
+   "id": "accion.sentarse",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('sentarse')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "sentarse",
+    "sentado",
+    "se sienta"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=sentarse"
+  },
+  {
+   "id": "accion.dormir",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('dormir')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "dormir",
+    "duerme",
+    "acostado",
+    "acostarse"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=dormir"
+  },
+  {
+   "id": "accion.comer",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('comer')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "comer",
+    "come",
+    "mastica"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=comer"
+  },
+  {
+   "id": "accion.beber",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('beber')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "beber",
+    "bebe",
+    "toma agua"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=beber"
+  },
+  {
+   "id": "accion.escribir",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('escribir')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "escribir",
+    "escribe",
+    "anota"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=escribir"
+  },
+  {
+   "id": "accion.mirar-telescopio",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('mirar-telescopio')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "mirar-telescopio",
+    "telescopio",
+    "observa el cielo"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=mirar-telescopio"
+  },
+  {
+   "id": "accion.mirar-microscopio",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "accion('mirar-microscopio')",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "mirar-microscopio",
+    "microscopio",
+    "observa"
+   ],
+   "parametros": "fases: antic → contacto → reacción → asentamiento",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg|muestras/catalogo/hoja-acciones-insideout-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=mirar-microscopio"
+  },
+  {
+   "id": "emocion.neutro",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/actuacion.js",
+   "funcion": "EMOCIONES.neutro",
+   "estado": "sombra",
+   "origen": "tanda 3 (director de actuación)",
+   "alias": [
+    "neutro"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs",
+   "escena": "escena=director"
+  },
+  {
+   "id": "emocion.curiosidad",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/actuacion.js",
+   "funcion": "EMOCIONES.curiosidad",
+   "estado": "sombra",
+   "origen": "tanda 3 (director de actuación)",
+   "alias": [
+    "curiosidad"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs",
+   "escena": "escena=director"
+  },
+  {
+   "id": "emocion.duda",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/actuacion.js",
+   "funcion": "EMOCIONES.duda",
+   "estado": "sombra",
+   "origen": "tanda 3 (director de actuación)",
+   "alias": [
+    "duda"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs",
+   "escena": "escena=director"
+  },
+  {
+   "id": "emocion.susto",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/actuacion.js",
+   "funcion": "EMOCIONES.susto",
+   "estado": "sombra",
+   "origen": "tanda 3 (director de actuación)",
+   "alias": [
+    "susto"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs",
+   "escena": "escena=director"
+  },
+  {
+   "id": "emocion.asombro",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/actuacion.js",
+   "funcion": "EMOCIONES.asombro",
+   "estado": "sombra",
+   "origen": "tanda 3 (director de actuación)",
+   "alias": [
+    "asombro"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs",
+   "escena": "escena=director"
+  },
+  {
+   "id": "emocion.alivio",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/actuacion.js",
+   "funcion": "EMOCIONES.alivio",
+   "estado": "sombra",
+   "origen": "tanda 3 (director de actuación)",
+   "alias": [
+    "alivio"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs",
+   "escena": "escena=director"
+  },
+  {
+   "id": "emocion.euforia",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/actuacion.js",
+   "funcion": "EMOCIONES.euforia",
+   "estado": "sombra",
+   "origen": "tanda 3 (director de actuación)",
+   "alias": [
+    "euforia"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs",
+   "escena": "escena=director"
+  },
+  {
+   "id": "emocion.asco",
+   "familia": "acciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/actuacion.js",
+   "funcion": "EMOCIONES.asco",
+   "estado": "sombra",
+   "origen": "tanda 3 (director de actuación)",
+   "alias": [
+    "asco"
+   ],
+   "parametros": "",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg|muestras/tanda4/galeria-insideout-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs",
+   "escena": "escena=director"
+  },
+  {
+   "id": "prop.domestico.phone",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "phone",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "teléfono",
+    "celular",
+    "móvil"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.bottle",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "bottle",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "botella"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.can",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "can",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "lata"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.flashlight",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "flashlight",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "linterna"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.backpack",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "backpack",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "mochila"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.fridge",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "fridge",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "nevera",
+    "refrigerador"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.couch",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "couch",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "sofá",
+    "sillón"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.lamp",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "lamp",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "lámpara"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.door",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "door",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "puerta"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.windowPane",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "windowPane",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "ventana"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.frameArt",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "frameArt",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "cuadro"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.plant",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "plant",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "planta"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.domestico.counter",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "counter",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "encimera",
+    "mesón"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "prop.mano.caja",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "PROPS_MANO.caja",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "caja",
+    "paquete"
+   ],
+   "parametros": "",
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=cargar",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ]
+  },
+  {
+   "id": "prop.mano.pan",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "PROPS_MANO.pan",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "pan",
+    "comida"
+   ],
+   "parametros": "",
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=comer",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ]
+  },
+  {
+   "id": "prop.mano.taza",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "PROPS_MANO.taza",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "taza",
+    "vaso"
+   ],
+   "parametros": "",
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=beber",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ]
+  },
+  {
+   "id": "prop.mano.lapiz",
+   "familia": "props",
+   "mundo": "domestico",
+   "estilos": [
+    "stick",
+    "insideOut"
+   ],
+   "modulo": "kit-visual/acciones.js",
+   "funcion": "PROPS_MANO.lapiz",
+   "estado": "sombra",
+   "origen": "catálogo fase 1",
+   "alias": [
+    "lápiz",
+    "lapicero"
+   ],
+   "parametros": "",
+   "muestra": "muestras/catalogo/hoja-acciones-stick-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::acciones",
+   "escena": "accion=escribir",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ]
+  },
+  {
+   "id": "prop.cuerpo.corazon",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "insideOut"
+   ],
+   "modulo": "kit-visual/figura.js",
+   "funcion": "corazon",
+   "estado": "aprobada",
+   "origen": "produccion: Inside Out",
+   "alias": [
+    "corazón",
+    "latido"
+   ],
+   "parametros": "",
+   "muestra": "muestras/tanda3/master-corazon-1080x1920-60.mp4"
+  },
+  {
+   "id": "prop.cuerpo.puno",
+   "familia": "props",
+   "mundo": "cuerpo",
+   "estilos": [
+    "insideOut"
+   ],
+   "modulo": "kit-visual/figura.js",
+   "funcion": "puno",
+   "estado": "aprobada",
+   "origen": "produccion: Inside Out",
+   "alias": [
+    "puño",
+    "mano cerrada"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "fondo.interior.livingRoom",
+   "familia": "fondos",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "livingRoom",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "sala",
+    "living"
+   ],
+   "parametros": "o = { night, lampOn }"
+  },
+  {
+   "id": "fondo.interior.kitchen",
+   "familia": "fondos",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "kitchen",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "cocina"
+   ],
+   "parametros": "o = { night, lampOn }"
+  },
+  {
+   "id": "fondo.interior.hallway",
+   "familia": "fondos",
+   "mundo": "domestico",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "hallway",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "pasillo",
+    "puertas"
+   ],
+   "parametros": "o = { night, lampOn }"
+  },
+  {
+   "id": "fondo.nocheCanal",
+   "familia": "fondos",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/fondos.js",
+   "funcion": "nocheCanal",
+   "estado": "sombra",
+   "origen": "produccion: shots.js del video 3 (NIGHT + stars + columns + ground), empaquetado",
+   "alias": [
+    "noche",
+    "exterior noche",
+    "cielo estrellado"
+   ],
+   "parametros": "",
+   "muestra": "muestras/catalogo/prueba-patada-stick-720x1280-60.mp4",
+   "test": "tests/catalogo.test.mjs::PRUEBA REINA",
+   "escena": "escena=patada",
+   "pieles": [
+    "stick"
+   ]
+  },
+  {
+   "id": "fondo.interiorIO",
+   "familia": "fondos",
+   "mundo": "general",
+   "estilos": [
+    "insideOut"
+   ],
+   "modulo": "kit-visual/fondos.js",
+   "funcion": "interiorIO",
+   "estado": "sombra",
+   "origen": "banco de actuación (fx de producción)",
+   "alias": [
+    "interior",
+    "cuarto",
+    "habitación"
+   ],
+   "parametros": "",
+   "muestra": "muestras/catalogo/prueba-patada-insideout-720x1280-60.mp4",
+   "test": "tests/catalogo.test.mjs::PRUEBA REINA",
+   "escena": "escena=patada",
+   "pieles": [
+    "insideOut"
+   ]
+  },
+  {
+   "id": "fondo.dato",
+   "familia": "fondos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas"
+   ],
+   "modulo": "kit-visual/fondos.js",
+   "funcion": "fondoDato",
+   "estado": "sombra",
+   "origen": "catálogo fase 0",
+   "alias": [
+    "dato",
+    "fondo dato",
+    "cifra"
+   ],
+   "parametros": "colores, foco, luzColor",
+   "escena": "escena=fallback",
+   "muestra": "muestras/catalogo/fallback-stick-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::fallback",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ]
+  },
+  {
+   "id": "grafico.stepCard",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "stepCard",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "paso",
+    "tarjeta"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "grafico.check",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "check",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "correcto",
+    "visto bueno"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "grafico.cross",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "cross",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "incorrecto",
+    "tachado"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "grafico.counterPill",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "counterPill",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "contador",
+    "medidor",
+    "porcentaje",
+    "cifra"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "grafico.thought",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "thought",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "pensamiento",
+    "idea"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "grafico.cinemaBars",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "kit-visual/kit-stick.js",
+   "funcion": "cinemaBars",
+   "estado": "aprobada",
+   "origen": "produccion: video 3 Anticitera (kit.js)",
+   "alias": [
+    "barras de cine",
+    "dramático"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "efecto.glow",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/fx.js",
+   "funcion": "glow",
+   "estado": "aprobada",
+   "origen": "produccion: fx / skills-motion",
+   "alias": [
+    "brillo",
+    "luz"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "efecto.contactShadow",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/fx.js",
+   "funcion": "contactShadow",
+   "estado": "aprobada",
+   "origen": "produccion: fx / skills-motion",
+   "alias": [
+    "sombra"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "efecto.grain",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/fx.js",
+   "funcion": "grain",
+   "estado": "aprobada",
+   "origen": "produccion: fx / skills-motion",
+   "alias": [
+    "grano"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "efecto.vignette",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/fx.js",
+   "funcion": "vignette",
+   "estado": "aprobada",
+   "origen": "produccion: fx / skills-motion",
+   "alias": [
+    "viñeta"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "efecto.impacto",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/skills-motion.js",
+   "funcion": "impacto",
+   "estado": "aprobada",
+   "origen": "produccion: fx / skills-motion",
+   "alias": [
+    "golpe",
+    "impacto",
+    "choque"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "efecto.fallback-bonito",
+   "familia": "efectos",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas"
+   ],
+   "modulo": "kit-visual/fallback.js",
+   "funcion": "fallbackBonito",
+   "estado": "sombra",
+   "origen": "catálogo fase 0",
+   "alias": [
+    "fallback",
+    "silueta",
+    "dato gigante"
+   ],
+   "parametros": "silueta (círculo, planeta, gota, célula, estrella, rombo), dato, foco, sonido diegético sugerido",
+   "nota": "cuando no hay gráfico dominado: se ve intencional, nunca pobre",
+   "escena": "escena=fallback",
+   "muestra": "muestras/catalogo/fallback-stick-720x1280.jpg",
+   "test": "tests/catalogo.test.mjs::fallback",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ]
+  },
+  {
+   "id": "transicion.fade",
+   "familia": "transiciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/fx.js",
+   "funcion": "transition('fade')",
+   "estado": "aprobada",
+   "origen": "produccion: fx.js",
+   "alias": [
+    "fundido"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "transicion.circle",
+   "familia": "transiciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/fx.js",
+   "funcion": "transition('circle')",
+   "estado": "aprobada",
+   "origen": "produccion: fx.js",
+   "alias": [
+    "iris",
+    "círculo"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "transicion.wipe",
+   "familia": "transiciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/fx.js",
+   "funcion": "transition('wipe')",
+   "estado": "aprobada",
+   "origen": "produccion: fx.js",
+   "alias": [
+    "barrido"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "transicion.zoom",
+   "familia": "transiciones",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/fx.js",
+   "funcion": "transition('zoom')",
+   "estado": "aprobada",
+   "origen": "produccion: fx.js",
+   "alias": [
+    "zoom"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "motor.caption-zone",
+   "familia": "motor",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/caption-zone.js",
+   "funcion": "*",
+   "estado": "aprobada",
+   "origen": "produccion",
+   "alias": [
+    "subtítulo",
+    "zona"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "motor.continuidad",
+   "familia": "motor",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/continuidad.js",
+   "funcion": "*",
+   "estado": "aprobada",
+   "origen": "produccion",
+   "alias": [
+    "continuidad",
+    "match cut"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "motor.enfoque",
+   "familia": "motor",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/enfoque.js",
+   "funcion": "*",
+   "estado": "aprobada",
+   "origen": "produccion",
+   "alias": [
+    "foco",
+    "mirada"
+   ],
+   "parametros": ""
+  },
+  {
+   "id": "motor.identidad",
+   "familia": "motor",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/identidad.js",
+   "funcion": "*",
+   "estado": "sombra",
+   "origen": "tanda 4",
+   "alias": [
+    "veto identidad"
+   ],
+   "parametros": "",
+   "muestra": "muestras/hoja-veredicto-pablo-stick.jpg",
+   "test": "tests/identidad.test.mjs"
+  },
+  {
+   "id": "motor.mapa",
+   "familia": "motor",
+   "mundo": "general",
+   "estilos": [
+    "mapShorts",
+    "paperAtlas"
+   ],
+   "modulo": "kit-visual/mapa.js",
+   "funcion": "*",
+   "estado": "sombra",
+   "origen": "tanda 3",
+   "alias": [
+    "mapa",
+    "globo",
+    "ruta"
+   ],
+   "parametros": "",
+   "muestra": "muestras/tanda4/mapa-corregido-720x1280-60.mp4",
+   "test": "tests/mapa.test.mjs"
+  },
+  {
+   "id": "motor.portada",
+   "familia": "motor",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/portada.js",
+   "funcion": "*",
+   "estado": "sombra",
+   "origen": "tanda 3",
+   "alias": [
+    "frame 0",
+    "portada"
+   ],
+   "parametros": "",
+   "muestra": "muestras/tanda4/frame0-plantilla-stick-720x1280.jpg",
+   "test": "tests/portada.test.mjs"
+  },
+  {
+   "id": "motor.actuacion",
+   "familia": "motor",
+   "mundo": "general",
+   "estilos": [
+    "stick",
+    "insideOut",
+    "paperAtlas",
+    "mapShorts"
+   ],
+   "modulo": "kit-visual/actuacion.js",
+   "funcion": "*",
+   "estado": "sombra",
+   "origen": "tanda 3",
+   "alias": [
+    "actuación"
+   ],
+   "parametros": "",
+   "muestra": "muestras/tanda4/galeria-stick-720x1280.jpg",
+   "test": "tests/actuacion.test.mjs"
+  },
+  {
+   "id": "accesorio.casco-burbuja",
+   "familia": "accesorios",
+   "mundo": "espacio",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "-",
+   "funcion": "-",
+   "estado": "propuesta",
+   "origen": "pedido de catálogo fase 2",
+   "alias": [
+    "casco",
+    "astronauta",
+    "casco de astronauta",
+    "escafandra"
+   ],
+   "parametros": "",
+   "nota": "cambia la silueta del palito: FAIL hasta muestra aprobada por Pablo"
+  },
+  {
+   "id": "accesorio.gorro-corona-casco",
+   "familia": "accesorios",
+   "mundo": "historia",
+   "estilos": [
+    "stick"
+   ],
+   "modulo": "-",
+   "funcion": "-",
+   "estado": "propuesta",
+   "origen": "tanda 4",
+   "alias": [
+    "gorro",
+    "corona",
+    "casco",
+    "yelmo",
+    "sombrero"
+   ],
+   "parametros": "",
+   "nota": "ninguno aprobado (Pablo, 18-dic)"
+  }
+ ]
+}

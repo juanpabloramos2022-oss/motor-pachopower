@@ -1,0 +1,152 @@
+{
+ "guion": "video-03 océanos / OSIRIS-APEX (17-dic, espacio)",
+ "formato": "stick",
+ "mundo": "espacio",
+ "escenas": [
+  {
+   "id": "S1",
+   "lineas": [
+    1
+   ],
+   "protagonista": {
+    "tipo": "objeto",
+    "pieza": "tierra"
+   },
+   "efectos": [
+    "destello"
+   ],
+   "fondo": "espacio"
+  },
+  {
+   "id": "S2",
+   "lineas": [
+    2,
+    3
+   ],
+   "protagonista": {
+    "tipo": "objeto",
+    "pieza": "sonda"
+   },
+   "fondo": "espacio"
+  },
+  {
+   "id": "S3",
+   "lineas": [
+    4,
+    5,
+    6
+   ],
+   "protagonista": {
+    "tipo": "objeto",
+    "pieza": "planeta"
+   },
+   "props": [
+    "sonda"
+   ],
+   "fondo": "fondo dato"
+  },
+  {
+   "id": "S4",
+   "lineas": [
+    7,
+    8,
+    9
+   ],
+   "protagonista": {
+    "tipo": "objeto",
+    "pieza": "sonda"
+   },
+   "efectos": [
+    "destello"
+   ],
+   "fondo": "espacio"
+  },
+  {
+   "id": "S5",
+   "lineas": [
+    10
+   ],
+   "protagonista": {
+    "tipo": "persona"
+   },
+   "accion": "señalar",
+   "props": [
+    "casco de astronauta"
+   ],
+   "fondo": "espacio"
+  },
+  {
+   "id": "S6",
+   "lineas": [
+    11,
+    12
+   ],
+   "protagonista": {
+    "tipo": "objeto",
+    "pieza": "media luna"
+   },
+   "props": [
+    "sol",
+    "sonda"
+   ],
+   "fondo": "espacio"
+  },
+  {
+   "id": "S7",
+   "lineas": [
+    13,
+    14
+   ],
+   "protagonista": {
+    "tipo": "persona"
+   },
+   "accion": "señalar",
+   "props": [
+    "sol"
+   ],
+   "fondo": "olas",
+   "mundo": "planeta"
+  },
+  {
+   "id": "S8",
+   "lineas": [
+    15
+   ],
+   "protagonista": {
+    "tipo": "objeto",
+    "pieza": "tierra"
+   },
+   "efectos": [
+    "destello"
+   ],
+   "fondo": "espacio"
+  },
+  {
+   "id": "S9",
+   "lineas": [
+    16,
+    17
+   ],
+   "protagonista": {
+    "tipo": "persona"
+   },
+   "accion": "mirar-telescopio",
+   "props": [
+    "telescopio"
+   ],
+   "fondo": "noche"
+  },
+  {
+   "id": "S10",
+   "lineas": [
+    18,
+    19
+   ],
+   "protagonista": {
+    "tipo": "objeto",
+    "pieza": "tierra"
+   },
+   "fondo": "espacio"
+  }
+ ]
+}

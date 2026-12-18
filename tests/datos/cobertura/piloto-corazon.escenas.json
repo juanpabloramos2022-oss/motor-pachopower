@@ -1,0 +1,114 @@
+{
+ "guion": "piloto corazón (verificado, cuerpo)",
+ "formato": "insideOut",
+ "mundo": "cuerpo",
+ "escenas": [
+  {
+   "id": "S1",
+   "lineas": [
+    1
+   ],
+   "protagonista": {
+    "tipo": "persona"
+   },
+   "props": [
+    "corazón"
+   ],
+   "fondo": "interior"
+  },
+  {
+   "id": "S2",
+   "lineas": [
+    2
+   ],
+   "protagonista": {
+    "tipo": "persona"
+   },
+   "props": [
+    "corazón",
+    "puño"
+   ],
+   "fondo": "interior"
+  },
+  {
+   "id": "S3",
+   "lineas": [
+    3
+   ],
+   "protagonista": {
+    "tipo": "cuerpo",
+    "pieza": "corazón"
+   },
+   "fondo": "fondo dato"
+  },
+  {
+   "id": "S4",
+   "lineas": [
+    4
+   ],
+   "protagonista": {
+    "tipo": "persona"
+   },
+   "accion": "duda",
+   "props": [
+    "corazón"
+   ],
+   "fondo": "interior"
+  },
+  {
+   "id": "S5",
+   "lineas": [
+    5
+   ],
+   "protagonista": {
+    "tipo": "cuerpo",
+    "pieza": "cerebro"
+   },
+   "props": [
+    "corazón"
+   ],
+   "fondo": "interior"
+  },
+  {
+   "id": "S6",
+   "lineas": [
+    6
+   ],
+   "protagonista": {
+    "tipo": "cuerpo",
+    "pieza": "corazón"
+   },
+   "props": [
+    "bandeja"
+   ],
+   "fondo": "interior"
+  },
+  {
+   "id": "S7",
+   "lineas": [
+    7
+   ],
+   "protagonista": {
+    "tipo": "cuerpo",
+    "pieza": "corazón"
+   },
+   "efectos": [
+    "chispas eléctricas"
+   ],
+   "fondo": "interior"
+  },
+  {
+   "id": "S8",
+   "lineas": [
+    8
+   ],
+   "protagonista": {
+    "tipo": "persona"
+   },
+   "props": [
+    "corazón"
+   ],
+   "fondo": "interior"
+  }
+ ]
+}

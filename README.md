@@ -2,6 +2,16 @@
 
 Mejoras del motor de «Ahora ya lo sabes» (Canvas 2D puro, determinista, sin GPU, $0). Nada de este repo publica ni sube nada.
 
+## Catálogo · fases 0 y 1 (2026-12-18), leer `PLAN-CATALOGO.md` y `catalogo/LEEME.md`
+
+Registro de piezas con contrato ejecutable, cobertura anti-hueco por guion y rig único de acciones (misma pose en Stick e Inside Out).
+```bash
+node catalogo/catalogo.mjs contrato                                   # contrato de cada pieza
+python3 -I catalogo/cobertura.py tests/datos/cobertura/oceanos.escenas.json   # cubierto / parcial / bloqueado / hueco
+node banco-cine/catalogo.mjs video "escena=patada&piel=insideOut" out.mp4     # prueba reina 720×1280 a 60 fps
+sh armar-entrega.sh catalogo
+```
+
 ## Tanda 4 · identidad visual (2026-12-18), leer `PLAN-TANDA4-IDENTIDAD.md`
 
 Contrato de identidad por formato y protagonista (`kit-visual/identidad.js`), veto en la puerta (`kit-visual/check-identidad.mjs` modo registro,

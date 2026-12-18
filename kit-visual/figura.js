@@ -74,7 +74,7 @@ export function esqueleto(x, y, s, p) {
   const J = { s, lean, hip: L(hx, hipY), neck: L(shX, shY - 6), sh: [L(shX - P.hombro, shY + 14 - hom), L(shX + P.hombro, shY + 14 - hom)] };
   // piernas: pies clavados, rodillas por IK (dobla hacia afuera)
   J.legs = [0, 1].map((k) => {
-    const sd = k ? 1 : -1, hp = [hx + sd * P.cadera, hipY], ft = [p.feet[k], ankY];
+    const sd = k ? 1 : -1, hp = [hx + sd * P.cadera, hipY], ft = [p.feet[k], ankY - (p.pieAlto?.[k] || 0)];   // pieAlto: un pie en el aire (patada, paso)
     const r = ik2(hp[0], hp[1], ft[0], ft[1], P.muslo, P.canilla, sd);   // rodilla hacia afuera
     return { hip: L(...hp), knee: L(r.ex, r.ey), ankle: L(r.hx, r.hy), sd };
   });

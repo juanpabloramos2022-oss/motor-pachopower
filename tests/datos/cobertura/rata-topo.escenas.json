@@ -1,0 +1,101 @@
+{
+ "guion": "video-02 rata topo desnuda (17-dic, animal)",
+ "formato": "insideOut",
+ "mundo": "animal",
+ "escenas": [
+  {
+   "id": "S1",
+   "lineas": [
+    1,
+    2
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "rata topo"
+   },
+   "fondo": "madriguera"
+  },
+  {
+   "id": "S2",
+   "lineas": [
+    3,
+    4
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "rata topo"
+   },
+   "props": [
+    "pulmones"
+   ],
+   "efectos": [
+    "flechas de aire"
+   ],
+   "fondo": "madriguera"
+  },
+  {
+   "id": "S3",
+   "lineas": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "rata topo"
+   },
+   "props": [
+    "cámara de laboratorio"
+   ],
+   "fondo": "interior"
+  },
+  {
+   "id": "S4",
+   "lineas": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "rata topo"
+   },
+   "props": [
+    "medidor"
+   ],
+   "fondo": "fondo dato"
+  },
+  {
+   "id": "S5",
+   "lineas": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "rata topo"
+   },
+   "props": [
+    "piel"
+   ],
+   "fondo": "madriguera"
+  },
+  {
+   "id": "S6",
+   "lineas": [
+    17,
+    18,
+    19
+   ],
+   "protagonista": {
+    "tipo": "animal",
+    "pieza": "rata topo"
+   },
+   "fondo": "madriguera"
+  }
+ ]
+}
