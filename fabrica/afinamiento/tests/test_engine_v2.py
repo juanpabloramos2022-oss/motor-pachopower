@@ -127,8 +127,14 @@ def test_F11_lectura_de_33h_no_es_ventana_24h():
     assert any("edad fuera de ventana" in e for e in validate_record(r))
     assert classify(r, {"n": 21, "views": 500})["veredicto"].startswith("sin_dato")
 
+class Omitido(Exception):
+    pass
+
 def test_umbrales_codigo_igual_a_estado():
-    estado = json.loads((HERE.parent / "estado-afinamiento.json").read_text())
+    f = HERE.parent / "estado-afinamiento.json"
+    if not f.exists():  # paquete solo-código: se corre donde vive el estado
+        raise Omitido("sin estado-afinamiento.json junto a engine.py")
+    estado = json.loads(f.read_text())
     canon = estado["umbrales_canonicos"]
     for k, v in canon.items():
         assert UMBRALES.get(k) == v, f"umbral divergente {k}: estado={v} engine={UMBRALES.get(k)}"
@@ -140,9 +146,11 @@ def test_explotar_sin_hit_confirmado_no_existe():
 if __name__ == "__main__":
     import traceback
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
-    fallos = 0
+    fallos = omitidos = 0
     for t in tests:
         try: t(); print("PASS", t.__name__)
+        except Omitido as e: omitidos += 1; print("OMITIDO", t.__name__, "-", e)
         except Exception: fallos += 1; print("FAIL", t.__name__); traceback.print_exc()
-    print(f"{len(tests)-fallos}/{len(tests)} PASS")
+    n = len(tests) - omitidos
+    print(f"{n-fallos}/{n} PASS" + (f" ({omitidos} omitido)" if omitidos else ""))
     sys.exit(1 if fallos else 0)

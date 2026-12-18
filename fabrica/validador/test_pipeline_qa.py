@@ -21,11 +21,16 @@ sys.path.insert(0, str(HERE))
 
 import media_analyzer as ma  # noqa: E402
 import pre_publish_validator as ppv  # noqa: E402
-import publish_orchestrator as po  # noqa: E402
-
 SPEC = json.loads((HERE / "validator_spec.json").read_text(encoding="utf-8"))
-SCHEDULE = json.loads(
-    (HERE / "schedule_config.neon-propuesta.json").read_text(encoding="utf-8"))
+
+# El orquestador archivado y su calendario son opcionales: el paquete
+# solo-código no los trae y sus 5 pruebas se omiten.
+_SCHEDULE_FILE = HERE / "schedule_config.neon-propuesta.json"
+try:
+    import publish_orchestrator as po  # noqa: E402
+    SCHEDULE = json.loads(_SCHEDULE_FILE.read_text(encoding="utf-8"))
+except (ImportError, FileNotFoundError):
+    po = SCHEDULE = None
 NOW = datetime(2026, 12, 18, 17, 0, tzinfo=timezone.utc)
 
 
@@ -298,6 +303,7 @@ class TestCliExitCodes(unittest.TestCase):
         self.assertEqual(payload["verdict"], "BLOCK")
 
 
+@unittest.skipUnless(po is not None, "orquestador archivado no incluido")
 class TestOrchestrator(unittest.TestCase):
     def setUp(self):
         self.engine = po.ScheduleEngine(copy.deepcopy(SCHEDULE))
