@@ -417,5 +417,19 @@ una capa exige antes las capas de las que depende por imports):
 - Los módulos usan `./lib.js`, `./figura.js`, `./identidad.js`… en `src/core/`: van todos juntos por capas.
 
 ## Pruebas del cierre
-- En el repo, con los MP4 reales: ver el informe de entrega. Desde el ZIP final extraído (como en Muse): misma suite, y además
-  `integrar --aplicar` completo (con las pruebas de cada capa) sobre una carpeta de motor de prueba.
+- En el repo, con los MP4 reales: `node --test tests/*.test.mjs` **97/97**; Python: tests 24/24, guionista 26/26, series 25/25.
+- Desde el ZIP final extraído, como en Muse: **96 pasan, 1 se salta** (la muestra del rehecho no va en el ZIP), Python igual.
+- **Ensayo completo de integración** desde el ZIP extraído sobre una carpeta de motor de prueba:
+  `integrar --aplicar` → requisitos OK · sello OK · capa 0 (13 pruebas, 40 s) · capa 1 (12, 14 s) · capa 2 (8, 89 s) · capa 3 (8, 115 s) ·
+  capa 4 (7, 93 s) · capa 6 (12, 13 s): **todas adoptadas y verificadas byte a byte, ~6 min en total** en este contenedor de 4 núcleos.
+  Luego `--capas=5,7` (historia, receta y pedidos): pruebas OK y adoptadas; `deshacer 7` la retiró y `verificar` siguió en OK.
+- En el ensayo, la prueba de la capa 3 se quedó esperando dentro del primer runner (sola pasaba): se corrigió corriendo cada capa en un
+  proceso aparte, sin stdin, con registro en `<motor>/.catalogo-pruebas/capa-N.log` y corte a los 40 min. Con eso pasó completo.
+- Las pruebas de la capa 0 que usan los MP4 reales del canal se saltan si no están; en Muse se pueden activar con
+  `IDENTIDAD_REALES=<carpeta con video-01/02-liviano.mp4>` e `IDENTIDAD_VIDEO3=<video-03-liviano.mp4>`.
+
+## Cobertura al cierre (los 4 guiones de prueba)
+- Océanos / OSIRIS-APEX (Stick): **10/10 escenas cubiertas**.
+- Piloto corazón (Inside Out): 7 cubiertas; 1 hueco, la «bandeja» (no es de ninguna fase): sale con fallback bonito o se pide con contrato.
+- Rata topo (Inside Out): 5 cubiertas; 1 parcial, el «medidor», que existe solo en Stick (adaptarlo a Inside Out es un pedido con contrato).
+- Plantilla rover en Marte: cubierta. Plan de la serie, episodios 2–7 (21 al 31-dic): **sin pedidos pendientes**.
