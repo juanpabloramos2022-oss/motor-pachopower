@@ -1,0 +1,3 @@
+{"fecha":"2026-12-18","tipo":"sistema","decision":"afinamiento v1 instalado: engine determinista + ledger + ciclo de vida de reglas","evidencia":"19/19 tests adversariales; validador Neón 24/24","dueno":"pacho","rollback":"borrar afinamiento/ y seccion manual; produccion intacta"}
+{"fecha":"2026-12-18","tipo":"correccion","decision":"correcciones retencion 17-dic bajan de regla a hipotesis probando (n=2, proxy, edades desiguales)","evidencia":"auditoria adversarial P0-1","dueno":"verificador"}
+{"fecha":"2026-12-18","tipo":"umbrales","decision":"umbrales canonicos v1 unificados; skills/crons referencian afinamiento/README","evidencia":"auditoria P1-6","dueno":"verificador"}

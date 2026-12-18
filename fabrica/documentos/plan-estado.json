@@ -1,0 +1,336 @@
+{
+  "meta": {
+    "fecha_inicio_plan": "2026-12-18",
+    "conteo_dia21_desde": "2026-12-17",
+    "realineacion": "2027-01-06 10:30 America/Bogota",
+    "fuente_vigente": "MANUAL-EQUIPO-UNICO.md + plan-contenido-mes-2026-12-18.md (secciones fechadas 2026-12-17 mandan sobre texto viejo)"
+  },
+  "fase": "F1-base",
+  "acumulado": {
+    "publicados": 3,
+    "publicaciones_red": 12,
+    "ok_pablo": 1,
+    "sin_ok": 0,
+    "nota": "primer dia 2026-12-17, paquete aprobado 09:00; plan del mes arranca 2026-12-18"
+  },
+  "rendimiento": {
+    "mediana_por_red_slot": {},
+    "base": "sin base (<7 videos comparables por red x slot): no se calcula mediana ni indice; lectura solo por guardarrailes y comparacion mismo dia a edades distintas (no comparable directa)",
+    "hits": [],
+    "flops": [],
+    "veredicto": "sin hit/flop declarable hoy: edades 2.5-9h, decision principal a 24h y confirmacion 72h segun plan",
+    "ultima_lectura": "2026-12-17 21:37 America/Bogota",
+    "fuentes": "Instagram insights-media/list + perfil; Facebook pages posts list; TikTok pagina publica de cada video; YouTube sin conteo disponible (Metricool analytics 0 filas y pagina publica sin vistas en la lectura) = dato faltante, no cero; Metricool analytics del dia devolvio 0 filas/0.0 en las 4 redes (rezago)",
+    "registros_2026_12_17": [
+      {
+        "video": "Lewisuchus",
+        "slot": "12:30",
+        "red": "instagram",
+        "edad_h_aprox": 9.1,
+        "views": 293,
+        "likes": 8,
+        "comentarios_audiencia": 0,
+        "compartidos": 0,
+        "guardados": 1,
+        "seguidores_atribuidos": 3,
+        "pct_no_seguidores": 100,
+        "skip_rate_pct": 32.5,
+        "visto_vs_deslizado_proxy_pct": 67.5,
+        "avg_watch_s": 16,
+        "duracion_s": 60,
+        "pct_visto_proxy": 26.7,
+        "compartidos_por_1000": 0.0,
+        "comentarios_audiencia_por_1000": 0.0,
+        "seguidores_por_1000": 10.24,
+        "indice_vs_mediana": null
+      },
+      {
+        "video": "rata topo desnuda (semilla serie)",
+        "slot": "16:30",
+        "red": "instagram",
+        "edad_h_aprox": 5.1,
+        "views": 1128,
+        "likes": 47,
+        "comentarios_audiencia": 0,
+        "compartidos": 0,
+        "guardados": 2,
+        "reposts": 1,
+        "seguidores_atribuidos": 0,
+        "pct_no_seguidores": 100,
+        "skip_rate_pct": 25,
+        "visto_vs_deslizado_proxy_pct": 75,
+        "avg_watch_s": 21,
+        "duracion_s": 61,
+        "pct_visto_proxy": 34.4,
+        "compartidos_por_1000": 0.0,
+        "comentarios_audiencia_por_1000": 0.0,
+        "seguidores_por_1000": 0.0,
+        "indice_vs_mediana": null
+      },
+      {
+        "video": "oceanos OSIRIS-APEX",
+        "slot": "19:00",
+        "red": "instagram",
+        "edad_h_aprox": 2.5,
+        "views": 0,
+        "likes": 0,
+        "comentarios_audiencia": 0,
+        "compartidos": 0,
+        "nota": "views 0 en insights a 2.5h: rezago de medicion probable, no flop; re-medir 24h",
+        "compartidos_por_1000": null,
+        "comentarios_audiencia_por_1000": null,
+        "seguidores_por_1000": null,
+        "indice_vs_mediana": null
+      },
+      {
+        "video": "Lewisuchus",
+        "slot": "12:30",
+        "red": "facebook",
+        "edad_h_aprox": 7.0,
+        "views": 184,
+        "reacciones": 0,
+        "comentarios_audiencia": 0,
+        "compartidos": 0,
+        "compartidos_por_1000": 0.0,
+        "comentarios_audiencia_por_1000": 0.0,
+        "seguidores_por_1000": null,
+        "indice_vs_mediana": null
+      },
+      {
+        "video": "rata topo desnuda (semilla serie)",
+        "slot": "16:30",
+        "red": "facebook",
+        "edad_h_aprox": 5.1,
+        "views": 235,
+        "reacciones": 0,
+        "comentarios_audiencia": 0,
+        "compartidos": 0,
+        "compartidos_por_1000": 0.0,
+        "comentarios_audiencia_por_1000": 0.0,
+        "seguidores_por_1000": null,
+        "indice_vs_mediana": null
+      },
+      {
+        "video": "oceanos OSIRIS-APEX",
+        "slot": "19:00",
+        "red": "facebook",
+        "edad_h_aprox": 2.5,
+        "views": 84,
+        "reacciones": 1,
+        "comentarios_audiencia": 0,
+        "compartidos": 0,
+        "compartidos_por_1000": 0.0,
+        "comentarios_audiencia_por_1000": 0.0,
+        "seguidores_por_1000": null,
+        "indice_vs_mediana": null
+      },
+      {
+        "video": "Lewisuchus",
+        "slot": "12:30",
+        "red": "tiktok",
+        "edad_h_aprox": 9.1,
+        "views": 894,
+        "likes": 105,
+        "comentarios_audiencia": 0,
+        "compartidos": 0,
+        "guardados": 9,
+        "compartidos_por_1000": 0.0,
+        "comentarios_audiencia_por_1000": 0.0,
+        "seguidores_por_1000": null,
+        "indice_vs_mediana": null
+      },
+      {
+        "video": "rata topo desnuda (semilla serie)",
+        "slot": "16:30",
+        "red": "tiktok",
+        "edad_h_aprox": 5.1,
+        "views": 359,
+        "likes": 20,
+        "comentarios_audiencia": 0,
+        "compartidos": 0,
+        "guardados": 1,
+        "compartidos_por_1000": 0.0,
+        "comentarios_audiencia_por_1000": 0.0,
+        "seguidores_por_1000": null,
+        "indice_vs_mediana": null
+      },
+      {
+        "video": "oceanos OSIRIS-APEX",
+        "slot": "19:00",
+        "red": "tiktok",
+        "edad_h_aprox": 2.5,
+        "views": 119,
+        "likes": 2,
+        "comentarios_audiencia": 0,
+        "compartidos": 0,
+        "guardados": 0,
+        "compartidos_por_1000": 0.0,
+        "comentarios_audiencia_por_1000": 0.0,
+        "seguidores_por_1000": null,
+        "indice_vs_mediana": null
+      }
+    ],
+    "youtube": {
+      "views": null,
+      "motivo": "sin dato disponible en esta corrida; re-medir 24h via Metricool/Studio"
+    },
+    "escenario_activo": null,
+    "escenario_nota": "ninguno declarado: sin base y edades desiguales; senal a vigilar a 24h = rata topo fuerte en IG/FB pero Lewisuchus mas fuerte en TikTok (posible escenario 3 si se confirma a igual edad)",
+    "decision_manana": "no matar ni escalar temas por hoy; serie Animales sigue SIN_VALIDAR hasta revision 2026-12-18 11:00 y confirmacion 72h; retencion %visto proxy roja en IG (27-34%) la trabaja retencion 21:50"
+  },
+  "retencion": {
+    "ultima_lectura": "2026-12-17 21:50 America/Bogota",
+    "fuente": "analista 21:30 (Instagram insights: skip_rate + avg_watch); sin curva en ninguna red; FB/TK/YT sin %visto ni visto/deslizado = null",
+    "segundo_exacto_fuga": null,
+    "proxy_declarado": "tiempo medio visto IG cruzado con frase del guion; no es curva ni segundo exacto",
+    "registros": [
+      {
+        "video": "Lewisuchus",
+        "slot": "12:30",
+        "red": "instagram",
+        "visto_vs_deslizado_proxy_pct": 67.5,
+        "pct_visto_proxy": 26.7,
+        "avg_watch_s": 16,
+        "duracion_s": 60,
+        "segundo_fuga": null,
+        "zona_media_salida_proxy_s": 16,
+        "frase_zona": "Se llama Lewisuchus, de Talampaya, en Argentina (12.9-16.3s); re-gancho recien 27.1s"
+      },
+      {
+        "video": "rata topo desnuda (semilla serie)",
+        "slot": "16:30",
+        "red": "instagram",
+        "visto_vs_deslizado_proxy_pct": 75,
+        "pct_visto_proxy": 34.4,
+        "avg_watch_s": 21,
+        "duracion_s": 61,
+        "segundo_fuga": null,
+        "zona_media_salida_proxy_s": 21,
+        "frase_zona": "metodo de camaras (18.2-23.0s); primer numero 5,3% recien 27.1s"
+      },
+      {
+        "video": "oceanos OSIRIS-APEX",
+        "slot": "19:00",
+        "red": null,
+        "visto_vs_deslizado_proxy_pct": null,
+        "pct_visto_proxy": null,
+        "segundo_fuga": null,
+        "motivo": "IG views 0 a 2.5h rezago probable; re-medir 24h"
+      }
+    ],
+    "diagnostico": "visto verde/fuerte + %visto rojo = gancho promete, guion tarda en pagar; salida media en contexto/metodo antes del payoff; circuit breaker no activado (visto>=67.5%, 100% no seguidores IG)",
+    "correcciones_manana": [
+      "Primer payoff (dato/numero mas raro) antes del segundo 15; nombre/lugar/fecha/metodo despues o comprimidos",
+      "Re-gancho a los 15-20s (no 23-27s) con cambio visual visible en esa frase",
+      "Escalera de payoffs cada ~12-15s; no guardar todos los numeros para el ultimo tercio; marcas de tiempo en guion antes de producir"
+    ],
+    "candidato_hit": null,
+    "candidato_hit_motivo": "sin mediana (<7 comparables red x slot) no se marca hit; senal a vigilar: rata topo retuvo mas que Lewisuchus mismo dia IG (34.4 vs 26.7 %visto, 75 vs 67.5 visto/deslizado, edades distintas); angulo hermano animal/cuerpo rompe regla si confirma 24/72h; serie SIN_VALIDAR",
+    "archivo": "retencion.md + equipo/2026-12-17/retencion-2150.md"
+  },
+  "series": {
+    "animales_rompen_regla": "SIN_VALIDAR"
+  },
+  "riesgos": {
+    "circuit_breaker": {},
+    "reserva": "2 en conteo, 1 corta (34s): rellenar segundo equivalente 55-70s"
+  },
+  "decisiones_pablo": [
+    "parrilla 12:30/16:30/19:00 sin cascada/jitter/dias2",
+    "Trial Reel IG 16:30 ley desde 2026-12-18, fallback feed si inelegible, activacion al desbloquear (verificar 200 vs 1000)",
+    "pachopower+subtitulos arriba/abajo desde 2026-12-18",
+    "OK unico paquete manana",
+    "Probador Meta 06:45",
+    "Guardametas Facebook",
+    "2 autoreparaciones diarias 09:20 y 22:30"
+  ],
+  "alertas": [
+    "analista 2026-12-17: YouTube sin conteo disponible y Metricool analytics en 0 (rezago); IG oceanos views 0 a 2.5h probable rezago, re-medir 24h antes de juzgar"
+  ],
+  "log": [
+    {
+      "fecha": "2026-12-17",
+      "evento": "plan creado e integrado"
+    },
+    {
+      "fecha": "2026-12-17 21:37 America/Bogota",
+      "evento": "analista 21:30 primer dia: IG rata 1128/Lewisuchus 293/oceanos 0(rezago), FB 235/184/84, TK Lewisuchus 894/rata 359/oceanos 119, YT sin dato; sin base, sin hit/flop, sin escenario; IG 3 seguidores, Trial inelegible, fallback feed 18-dic"
+    },
+    {
+      "fecha": "2026-12-17 21:50 America/Bogota",
+      "evento": "retencion: sin curva (segundo fuga null, proxy avg_watch IG); Lewisuchus visto 67.5%/%visto 26.7% zona ~16s, rata 75%/34.4% zona ~21s, oceanos sin dato; 3 correcciones manana; sin hit por falta de mediana; circuit breaker no activado"
+    },
+    {
+      "fecha": "2026-12-17 22:30 America/Bogota",
+      "evento": "verificador/autoreparacion #2: primer dia completo 3x4 publicado con OK; probador-meta y autoreparacion-0920 sin corrida (creados tarde, arrancan 18-dic 06:45/09:20); corregidos plan-estado produccion/reportes/autoreparacion null y plan 17-ene publica normal; errores: metadatos identicos 4 redes, validador no corrido en paquete hoy, reserva 2a corta, primer comentario IG Lewisuchus pendiente y TikTok 0/3 visible; Trial inelegible 3 seguidores, fallback feed 18-dic"
+    },
+    {
+      "fecha": "2026-12-18",
+      "evento": "sistema afinamiento autonomo v1 instalado e integrado manual/skills/estado; sin publicar, produccion intacta"
+    }
+  ],
+  "probador_meta": {
+    "elegibilidad_trial": "inelegible_por_seguidores_verificado_2026-12-17",
+    "seguidores_ig_aprox": 3,
+    "experimento_hoy": null,
+    "veredicto_24h": null,
+    "veredicto_72h": null,
+    "seguidores_ig_verificados": "3 al 2026-12-17 21:36 America/Bogota (perfil @ahora.ya.losabes); umbral 200 (Metricool) / 1000 programar (blog) aun por confirmar, en ambos casos inelegible",
+    "trial_hoy": "2026-12-17 16:30 fue feed normal (ley Trial desde 2026-12-18); 1128 views, 100% no seguidores, 0 seguidores atribuidos",
+    "fallback_manana": "2026-12-18 16:30 IG: intentar Trial segun ley y si rechaza por elegibilidad, REEL feed mismo slot sin duplicar, registrar y reportar; activar Trial automatico al llegar a elegibilidad"
+  },
+  "guardametas_facebook": {
+    "nivel": null,
+    "tareas_semana": [],
+    "fuente": "panel_no_legible_por_conector; reconstruido con insights FB 2026-12-17 18:20",
+    "ultima_lectura": "2026-12-17 18:20 America/Bogota",
+    "estado_diario": {
+      "seguidores_snapshot": 0,
+      "insights_ventana": "2026-12-10 a 2026-12-16: views 2, unique_viewers 1, profile_visits 2, new_followers 0, published_content 1 (photo), engagement no_data",
+      "hoy_2026_12_17": "2 reels publicados (14:39 Lewisuchus 181 views 1 comentario; 16:30 rata topo 151 views 1 comentario) + 1 foto 08:32; tercer reel 19:00 pendiente a la hora del chequeo",
+      "ritmo": "reels cubiertos por parrilla 21/sem si OK diario; comentarios a comunidad 20:00 (1 por reel hoy)",
+      "huecos_posibles_sin_tarea_confirmada": [
+        "historias",
+        "publicacion_foto",
+        "responder_comentarios",
+        "seguidores",
+        "vistas"
+      ],
+      "propuesta_paquete_manana": "max 1 historia/foto opcional reutilizando portada/pregunta del video, solo con OK pablo, sin relleno",
+      "riesgo": "sin tareas exactas registradas (agente creado 2026-12-17, no hubo lectura lunes); pedir captura panel lunes 2026-12-21 06:20 si sigue faltando; no inventar metas",
+      "alerta_mitad_semana": "no aplica hoy jueves sin tareas confirmadas; proxima evaluacion miercoles con tareas del lunes"
+    }
+  },
+  "autoreparacion": {
+    "pasada_manana_0920": "sin corrida: cron creado 2026-12-17 tarde, primera corrida 2026-12-18 09:20",
+    "pasada_noche_2230": "2026-12-17 22:30 ejecutada; ver autoreparacion-log.md",
+    "log": "autoreparacion-log.md"
+  },
+  "produccion": {
+    "paquete_hoy": "2026-12-17: 3 videos (Lewisuchus 12:30, rata topo 16:30, oceanos OSIRIS-APEX 19:00) masters v2; equipo/2026-12-17/estratega-0700-paquete.md",
+    "ok_pablo": "Aprobados todos 2026-12-17 09:00 America/Bogota (equipo/2026-12-17/APROBACION-PABLO.md)",
+    "programado_metricool": "3 salidas publicadas en 4 redes; links en boveda/publicaciones-2026-12-17*.json; 12:30 FB 14:39 y YT 15:11 tardios sin duplicar",
+    "reserva": "2 en conteo: huesos 64s completo + cuerpo brilla 34s corto (no equivalente 55-70s, hueco a rellenar)",
+    "validador": "sin evidencia de corrida sobre paquete 2026-12-17 (validador creado 16:07, despues del paquete; verificador ciego PASS 07:51); obligatorio antes del paquete 2026-12-18, BLOCK/PAUSE no entra"
+  },
+  "reportes": {
+    "mediodia_1200": "corrido 2026-12-17 12:00 succeeded (cron.runs)",
+    "final_2230": "este reporte verificador 2026-12-17 22:30; registro-equipo-diario.md"
+  },
+  "umbrales_unificados": {
+    "hit": "indice>=2.0 con retencion (plan adaptativo manda); 3x = hit fuerte repetidor",
+    "flop": "<0.5x",
+    "serie": "70/30 techo, no cuota"
+  },
+  "cierre_bucle": "penultima frase de valor -> 'ahora ya lo sabes' -> ultima frase incompleta 'ahora ya sabes que...' y la primera linea la completa al reiniciar; sin doble cierre",
+  "dia_2027_01_17": "publica normal 3 evergreen/reserva con OK; revision ciclo no pausa canal",
+  "afinamiento": {
+    "version": "v1-2026-12-18",
+    "carpeta": "afinamiento/",
+    "engine": "afinamiento/engine.py",
+    "tests": "19/19",
+    "estado": "afinamiento/estado-afinamiento.json",
+    "ledger": "afinamiento/ledger.jsonl",
+    "regla": "decision 24h, hipotesis hasta evidencia, umbrales canonicos unicos"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "registros": [
+    {
+      "video_id": "Lewisuchus",
+      "fecha": "2026-12-17",
+      "slot": "12:30",
+      "red": "instagram",
+      "mundo": "historia-animal",
+      "formato": "stick-story",
+      "arco": "escala",
+      "tipo_gancho": "anomalia",
+      "protagonista": "animal",
+      "duracion_s": 60,
+      "etiqueta": "explorar",
+      "serie": false,
+      "evergreen_o_noticia": "evergreen",
+      "nota_edad": "lectura a 9.1h, NO ventana 24h: no entra a mediana ni veredicto",
+      "metricas": {},
+      "lectura_temprana": {
+        "edad_h": 9.1,
+        "views": 293,
+        "visto_deslizado_pct": 67.5,
+        "pct_visto": 26.7
+      }
+    },
+    {
+      "video_id": "rata topo desnuda (semilla serie)",
+      "fecha": "2026-12-17",
+      "slot": "16:30",
+      "red": "instagram",
+      "mundo": "cuerpo-animal",
+      "formato": "inside-out",
+      "arco": "paradoja",
+      "tipo_gancho": "anomalia",
+      "protagonista": "animal",
+      "duracion_s": 61,
+      "etiqueta": "explorar",
+      "serie": true,
+      "evergreen_o_noticia": "evergreen",
+      "nota_edad": "lectura a 5.1h, NO ventana 24h: no entra a mediana ni veredicto",
+      "metricas": {},
+      "lectura_temprana": {
+        "edad_h": 5.1,
+        "views": 1128,
+        "visto_deslizado_pct": 75,
+        "pct_visto": 34.4
+      }
+    },
+    {
+      "video_id": "oceanos OSIRIS-APEX",
+      "fecha": "2026-12-17",
+      "slot": "19:00",
+      "red": "instagram",
+      "mundo": "espacio",
+      "formato": "stick-story",
+      "arco": "paradoja",
+      "tipo_gancho": "anomalia",
+      "protagonista": "objeto",
+      "duracion_s": 61,
+      "etiqueta": "explorar",
+      "serie": false,
+      "evergreen_o_noticia": "evergreen",
+      "nota_edad": "lectura a 2.5h, NO ventana 24h: no entra a mediana ni veredicto",
+      "metricas": {},
+      "lectura_temprana": {
+        "edad_h": 2.5,
+        "views": 0,
+        "visto_deslizado_pct": null,
+        "pct_visto": null
+      }
+    },
+    {
+      "video_id": "Lewisuchus",
+      "fecha": "2026-12-17",
+      "slot": "12:30",
+      "red": "facebook",
+      "mundo": "historia-animal",
+      "formato": "stick-story",
+      "arco": "escala",
+      "tipo_gancho": "anomalia",
+      "protagonista": "animal",
+      "duracion_s": 61,
+      "etiqueta": "explorar",
+      "serie": false,
+      "evergreen_o_noticia": "evergreen",
+      "nota_edad": "lectura a 7.0h, NO ventana 24h: no entra a mediana ni veredicto",
+      "metricas": {},
+      "lectura_temprana": {
+        "edad_h": 7.0,
+        "views": 184,
+        "visto_deslizado_pct": null,
+        "pct_visto": null
+      }
+    },
+    {
+      "video_id": "rata topo desnuda (semilla serie)",
+      "fecha": "2026-12-17",
+      "slot": "16:30",
+      "red": "facebook",
+      "mundo": "cuerpo-animal",
+      "formato": "inside-out",
+      "arco": "paradoja",
+      "tipo_gancho": "anomalia",
+      "protagonista": "animal",
+      "duracion_s": 61,
+      "etiqueta": "explorar",
+      "serie": true,
+      "evergreen_o_noticia": "evergreen",
+      "nota_edad": "lectura a 5.1h, NO ventana 24h: no entra a mediana ni veredicto",
+      "metricas": {},
+      "lectura_temprana": {
+        "edad_h": 5.1,
+        "views": 235,
+        "visto_deslizado_pct": null,
+        "pct_visto": null
+      }
+    },
+    {
+      "video_id": "oceanos OSIRIS-APEX",
+      "fecha": "2026-12-17",
+      "slot": "19:00",
+      "red": "facebook",
+      "mundo": "espacio",
+      "formato": "stick-story",
+      "arco": "paradoja",
+      "tipo_gancho": "anomalia",
+      "protagonista": "objeto",
+      "duracion_s": 61,
+      "etiqueta": "explorar",
+      "serie": false,
+      "evergreen_o_noticia": "evergreen",
+      "nota_edad": "lectura a 2.5h, NO ventana 24h: no entra a mediana ni veredicto",
+      "metricas": {},
+      "lectura_temprana": {
+        "edad_h": 2.5,
+        "views": 84,
+        "visto_deslizado_pct": null,
+        "pct_visto": null
+      }
+    },
+    {
+      "video_id": "Lewisuchus",
+      "fecha": "2026-12-17",
+      "slot": "12:30",
+      "red": "tiktok",
+      "mundo": "historia-animal",
+      "formato": "stick-story",
+      "arco": "escala",
+      "tipo_gancho": "anomalia",
+      "protagonista": "animal",
+      "duracion_s": 61,
+      "etiqueta": "explorar",
+      "serie": false,
+      "evergreen_o_noticia": "evergreen",
+      "nota_edad": "lectura a 9.1h, NO ventana 24h: no entra a mediana ni veredicto",
+      "metricas": {},
+      "lectura_temprana": {
+        "edad_h": 9.1,
+        "views": 894,
+        "visto_deslizado_pct": null,
+        "pct_visto": null
+      }
+    },
+    {
+      "video_id": "rata topo desnuda (semilla serie)",
+      "fecha": "2026-12-17",
+      "slot": "16:30",
+      "red": "tiktok",
+      "mundo": "cuerpo-animal",
+      "formato": "inside-out",
+      "arco": "paradoja",
+      "tipo_gancho": "anomalia",
+      "protagonista": "animal",
+      "duracion_s": 61,
+      "etiqueta": "explorar",
+      "serie": true,
+      "evergreen_o_noticia": "evergreen",
+      "nota_edad": "lectura a 5.1h, NO ventana 24h: no entra a mediana ni veredicto",
+      "metricas": {},
+      "lectura_temprana": {
+        "edad_h": 5.1,
+        "views": 359,
+        "visto_deslizado_pct": null,
+        "pct_visto": null
+      }
+    },
+    {
+      "video_id": "oceanos OSIRIS-APEX",
+      "fecha": "2026-12-17",
+      "slot": "19:00",
+      "red": "tiktok",
+      "mundo": "espacio",
+      "formato": "stick-story",
+      "arco": "paradoja",
+      "tipo_gancho": "anomalia",
+      "protagonista": "objeto",
+      "duracion_s": 61,
+      "etiqueta": "explorar",
+      "serie": false,
+      "evergreen_o_noticia": "evergreen",
+      "nota_edad": "lectura a 2.5h, NO ventana 24h: no entra a mediana ni veredicto",
+      "metricas": {},
+      "lectura_temprana": {
+        "edad_h": 2.5,
+        "views": 119,
+        "visto_deslizado_pct": null,
+        "pct_visto": null
+      }
+    }
+  ]
+}

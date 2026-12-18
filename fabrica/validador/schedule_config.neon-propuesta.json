@@ -1,0 +1,651 @@
+{
+  "estado": "propuesta_pendiente_palabra_pablo",
+  "vigente_actual": {
+    "descripcion": "Lo que MANDA hoy (orden pablo 2026-12-16): 3 videos diarios en las 4 redes a las 12:30 / 16:30 / 19:00 America/Bogota, solo publicar con el OK de pablo al paquete de la mañana. Este archivo NO cambia eso.",
+    "horarios_bogota": [
+      "12:30",
+      "16:30",
+      "19:00"
+    ],
+    "piezas_por_dia": 3,
+    "redes": [
+      "youtube_shorts",
+      "instagram_reels",
+      "facebook_reels",
+      "tiktok"
+    ]
+  },
+  "propuesta_neon": {
+    "descripcion": "Calendario Neón extracción 09: 19 piezas/semana (L-V 3/día, S-D 2/día sin mediodía), cascada por red con offset, jitter positivo determinista 2-12 min, ventana móvil 24h con diferimiento + buffer 5 min, IG feed 2 + trial 1 separados, downgrade 3->2 quitando mediodía, recalibración cada 21 días o 55 piezas con ajuste máximo ±60 min.",
+    "piezas_por_semana": 19
+  },
+  "timezone": "America/Bogota",
+  "jitter_policy": {
+    "enabled": true,
+    "min_minutes": 2,
+    "max_minutes": 12,
+    "seed_template": "{iso_date}:{platform}:{piece}:{surface}",
+    "nota": "Jitter solo positivo y determinista (SHA-256 de la semilla): mismo día/red/pieza = mismo jitter, auditable."
+  },
+  "rolling_24h_policy": {
+    "window_hours": 24.0,
+    "safety_buffer_minutes": 5,
+    "count_statuses": [
+      "PUBLISHED",
+      "IN_FLIGHT"
+    ],
+    "nota": "Si un slot viola tope 24h o espaciado, se difiere (defer) hasta el primer hueco válido + buffer."
+  },
+  "platforms": {
+    "youtube_shorts": {
+      "offset_min": 0,
+      "max_posts_rolling_24h": 3,
+      "min_spacing_hours": 4,
+      "per_surface_limits_24h": {
+        "feed": 3
+      },
+      "min_spacing_hours_by_surface": {
+        "feed": 4
+      }
+    },
+    "instagram_reels": {
+      "offset_min": 10,
+      "max_posts_rolling_24h": 3,
+      "min_spacing_hours": 3,
+      "per_surface_limits_24h": {
+        "feed": 2,
+        "trial_reels": 1
+      },
+      "min_spacing_hours_by_surface": {
+        "feed": 6,
+        "trial_reels": 3
+      }
+    },
+    "facebook_reels": {
+      "offset_min": 20,
+      "max_posts_rolling_24h": 3,
+      "min_spacing_hours": 4,
+      "per_surface_limits_24h": {
+        "feed": 3
+      },
+      "min_spacing_hours_by_surface": {
+        "feed": 4
+      }
+    },
+    "tiktok": {
+      "offset_min": 30,
+      "max_posts_rolling_24h": 3,
+      "min_spacing_hours": 4,
+      "per_surface_limits_24h": {
+        "feed": 3
+      },
+      "min_spacing_hours_by_surface": {
+        "feed": 4
+      }
+    }
+  },
+  "cross_platform_cascade_order": [
+    "youtube_shorts",
+    "instagram_reels",
+    "facebook_reels",
+    "tiktok"
+  ],
+  "weekly_schedule": {
+    "monday": {
+      "slots": {
+        "youtube_shorts": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:30"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "16:45"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:15"
+          }
+        ],
+        "instagram_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:40"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "trial_reels",
+            "base_time": "16:55"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:25"
+          }
+        ],
+        "facebook_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:50"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:05"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:35"
+          }
+        ],
+        "tiktok": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "13:00"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:15"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:45"
+          }
+        ]
+      }
+    },
+    "tuesday": {
+      "slots": {
+        "youtube_shorts": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:30"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "16:45"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:15"
+          }
+        ],
+        "instagram_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:40"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "trial_reels",
+            "base_time": "16:55"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:25"
+          }
+        ],
+        "facebook_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:50"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:05"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:35"
+          }
+        ],
+        "tiktok": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "13:00"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:15"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:45"
+          }
+        ]
+      }
+    },
+    "wednesday": {
+      "slots": {
+        "youtube_shorts": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:30"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "16:45"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:15"
+          }
+        ],
+        "instagram_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:40"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "trial_reels",
+            "base_time": "16:55"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:25"
+          }
+        ],
+        "facebook_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:50"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:05"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:35"
+          }
+        ],
+        "tiktok": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "13:00"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:15"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:45"
+          }
+        ]
+      }
+    },
+    "thursday": {
+      "slots": {
+        "youtube_shorts": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:30"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "16:45"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:15"
+          }
+        ],
+        "instagram_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:40"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "trial_reels",
+            "base_time": "16:55"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:25"
+          }
+        ],
+        "facebook_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:50"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:05"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:35"
+          }
+        ],
+        "tiktok": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "13:00"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:15"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:45"
+          }
+        ]
+      }
+    },
+    "friday": {
+      "slots": {
+        "youtube_shorts": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:30"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "16:45"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:15"
+          }
+        ],
+        "instagram_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:40"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "trial_reels",
+            "base_time": "16:55"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:25"
+          }
+        ],
+        "facebook_reels": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "12:50"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:05"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:35"
+          }
+        ],
+        "tiktok": [
+          {
+            "piece": "A",
+            "slot_role": "midday",
+            "surface": "feed",
+            "base_time": "13:00"
+          },
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:15"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:45"
+          }
+        ]
+      }
+    },
+    "saturday": {
+      "slots": {
+        "youtube_shorts": [
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "16:45"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:15"
+          }
+        ],
+        "instagram_reels": [
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "trial_reels",
+            "base_time": "16:55"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:25"
+          }
+        ],
+        "facebook_reels": [
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:05"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:35"
+          }
+        ],
+        "tiktok": [
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:15"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:45"
+          }
+        ]
+      }
+    },
+    "sunday": {
+      "slots": {
+        "youtube_shorts": [
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "16:45"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:15"
+          }
+        ],
+        "instagram_reels": [
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "trial_reels",
+            "base_time": "16:55"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:25"
+          }
+        ],
+        "facebook_reels": [
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:05"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:35"
+          }
+        ],
+        "tiktok": [
+          {
+            "piece": "B",
+            "slot_role": "afternoon",
+            "surface": "feed",
+            "base_time": "17:15"
+          },
+          {
+            "piece": "C",
+            "slot_role": "evening",
+            "surface": "feed",
+            "base_time": "19:45"
+          }
+        ]
+      }
+    }
+  },
+  "batch_operations": {
+    "downgrade_from_3_to_2": {
+      "drop_slot_role": "midday",
+      "remap_available_pieces": {
+        "afternoon": "A",
+        "evening": "B"
+      },
+      "nota": "Si solo hay 2 piezas buenas, se cae el mediodía; nunca bajar calidad para llenar el tercer slot."
+    }
+  },
+  "recalibracion": {
+    "cada_dias": 21,
+    "min_piezas_para_recalibrar": 55,
+    "ajuste_maximo_minutos": 60,
+    "nota": "Mover horarios solo con datos (retención/alcance por slot) y máximo ±60 min por ciclo. Requiere palabra de pablo igual que la propuesta completa."
+  }
+}

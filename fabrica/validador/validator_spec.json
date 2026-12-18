@@ -1,0 +1,412 @@
+{
+  "canal": "Ahora ya lo sabes",
+  "decision_policy": {
+    "alerts_to_block": 3,
+    "alerts_to_review": 1,
+    "exit_codes": {
+      "BLOCK": 20,
+      "PASS": 0,
+      "PAUSE_PIPELINE": 30,
+      "REVIEW": 10
+    },
+    "fail_closed": true,
+    "human_signoff_field": "human_signoff_approved",
+    "human_signoff_meaning": "OK de pablo al paquete de la mañana (un solo OK = los 3 videos del día). Sin ese OK el veredicto máximo es REVIEW: nada se publica.",
+    "precedencia": "PAUSE_PIPELINE > BLOCK (veto) > REVIEW (alerta) > PASS",
+    "require_final_human_signoff": true
+  },
+  "fuente": "Extracción Neón 04 (umbrales) adaptada por orden de pablo 2026-12-17: TikTok incluido, divulgación IA en todas las redes, signoff = OK del paquete de la mañana de pablo.",
+  "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "facebook_reels",
+    "tiktok"
+  ],
+  "rules": [
+    {
+      "code": "SCR-01",
+      "description": "Coseno de texto y, si hay embeddings en ambos, coseno de embeddings; manda el mayor. >=0.78 veto, >=0.72 alerta, contra los últimos 40.",
+      "layer": "SCR",
+      "name": "Similitud de guion vs historial",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "alert_similarity": 0.72,
+        "history_window": 40,
+        "veto_similarity": 0.78
+      }
+    },
+    {
+      "code": "SCR-02",
+      "description": "Las primeras 4 palabras normalizadas del hook no pueden repetirse en 14 días.",
+      "layer": "SCR",
+      "name": "Hook de apertura no repetido",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "hook_words": 4,
+        "lookback_days": 14
+      }
+    },
+    {
+      "code": "SCR-03",
+      "description": "Mismo arco máximo 1 seguido (no repetir arco en videos consecutivos) y <=40% de los últimos 10.",
+      "layer": "SCR",
+      "name": "Arco narrativo no saturado",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "alerta",
+      "thresholds": {
+        "history_window": 10,
+        "max_consecutive_same_arc": 1,
+        "max_share_in_window": 0.4
+      }
+    },
+    {
+      "code": "SCR-04",
+      "description": ">=1 claim verificable (veto si 0) y filler_ratio <=0.15 (alerta si se pasa).",
+      "layer": "SCR",
+      "name": "Claims verificables y poco relleno",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "max_filler_ratio": 0.15,
+        "min_verifiable_claims": 1
+      }
+    },
+    {
+      "code": "VIS-01",
+      "description": "Cero assets de terceros sin transformar; >=85% de assets originales. visual_assets es LISTA de objetos {asset_id, origin, transformed, phash}.",
+      "layer": "VIS",
+      "name": "Origen de assets visuales",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "max_untransformed_third_party": 0,
+        "min_original_ratio": 0.85
+      }
+    },
+    {
+      "code": "VIS-02",
+      "description": "Distancia Hamming del pHash a cualquier asset de los últimos 20 >=10. Casi-duplicado (dist<10) en 1 video = alerta; en >=2 o match exacto = veto (reuso >1/20).",
+      "layer": "VIS",
+      "name": "pHash: no reusar fotogramas",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "history_window": 20,
+        "max_reuse_in_window": 1,
+        "min_hamming_distance": 10
+      }
+    },
+    {
+      "code": "VIS-03",
+      "description": "Cambio visual promedio <=3.5s, tramo estático máximo <=4.5s, SSIM entre fotogramas consecutivos <=0.92.",
+      "layer": "VIS",
+      "name": "Dinámica visual",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "alerta",
+      "thresholds": {
+        "max_avg_seconds_between_visual_changes": 3.5,
+        "max_consecutive_ssim": 0.92,
+        "max_static_seconds": 4.5
+      }
+    },
+    {
+      "code": "VIS-04",
+      "description": "1080x1920@30 exacto de master, confianza de watermark <=0.15, letterbox/borde falso <=0.05.",
+      "layer": "VIS",
+      "name": "Tech de video y sin watermark",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "fps": 30,
+        "fps_tolerance": 1.0,
+        "height": 1920,
+        "max_letterbox_or_fake_border_ratio": 0.05,
+        "max_watermark_confidence": 0.15,
+        "width": 1080
+      }
+    },
+    {
+      "code": "VIS-05",
+      "description": "opening_motion_score >=0.12 y margen seguro de subtítulo >=8% (heurísticas del analyzer, a calibrar).",
+      "layer": "VIS",
+      "name": "Motion de apertura y margen de subtítulo",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "alerta",
+      "thresholds": {
+        "min_opening_motion_score": 0.12,
+        "min_subtitle_safe_margin_pct": 8.0
+      }
+    },
+    {
+      "code": "AUD-01",
+      "description": "LUFS integrado entre -14.5 y -13.5 (alerta fuera de rango), true peak <=-1.5 dBTP (veto), 48kHz estéreo (alerta).",
+      "layer": "AUD",
+      "name": "Loudness y formato de audio",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "channels": 2,
+        "max_integrated_lufs": -13.5,
+        "max_true_peak_dbtp": -1.5,
+        "min_integrated_lufs": -14.5,
+        "sample_rate_hz": 48000
+      }
+    },
+    {
+      "code": "AUD-02",
+      "description": "Variación prosódica >=0.25, >=2 pausas naturales, silencio máximo <=1.2s.",
+      "layer": "AUD",
+      "name": "Prosodia de la voz",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "alerta",
+      "thresholds": {
+        "max_silence_seconds": 1.2,
+        "min_natural_pauses": 2,
+        "min_prosody_variation_score": 0.25
+      }
+    },
+    {
+      "code": "AUD-03",
+      "description": "Mismo BGM máximo 1 seguido y <=3 usos en los últimos 20.",
+      "layer": "AUD",
+      "name": "BGM no repetido",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "alerta",
+      "thresholds": {
+        "history_window": 20,
+        "max_consecutive_same_bgm": 1,
+        "max_uses_in_window": 3
+      }
+    },
+    {
+      "code": "AUD-04",
+      "description": "Adaptado: divulgación IA obligatoria en las 4 redes (no solo YouTube), práctica del canal: isAiGenerated / contains_synthetic_media / etiqueta IA según red. Campo canónico candidate.ai_disclosure_applied=true.",
+      "layer": "AUD",
+      "name": "Divulgación de IA en todas las redes",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "require_ai_disclosure_all_platforms": true
+      }
+    },
+    {
+      "code": "MET-01",
+      "description": "Similitud de título <=0.70 y mismo prefijo de 2 palabras máximo 2 veces en los últimos 20.",
+      "layer": "MET",
+      "name": "Título no repetido",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "alerta",
+      "thresholds": {
+        "history_window": 20,
+        "max_same_prefix_in_window": 2,
+        "max_title_similarity": 0.7,
+        "title_prefix_words": 2
+      }
+    },
+    {
+      "code": "MET-02",
+      "description": "Similitud de descripción <=0.75 y entre 3 y 5 hashtags.",
+      "layer": "MET",
+      "name": "Descripción y hashtags",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "alerta",
+      "thresholds": {
+        "history_window": 20,
+        "max_description_similarity": 0.75,
+        "max_hashtags": 5,
+        "min_hashtags": 3
+      }
+    },
+    {
+      "code": "MET-03",
+      "description": "El título promete lo que el video cumple: promise_alignment_score >=0.75 (lo aporta el juez/guionista; sin dato = alerta fail-closed).",
+      "layer": "MET",
+      "name": "Promise alignment título-contenido",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "alerta",
+      "thresholds": {
+        "min_promise_alignment_score": 0.75
+      }
+    },
+    {
+      "code": "PUB-01",
+      "description": "Ventana móvil 24h y espaciado mínimo por red. Adaptado: TikTok {max 3/24h, min 4h}; Instagram feed 2/24h con 6h (Trial aparte, ver surface_overrides).",
+      "layer": "PUB",
+      "name": "Ritmo de publicación por red",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "youtube_shorts": {
+          "max_posts_per_24h": 3,
+          "min_hours_between_posts": 2.5
+        },
+        "instagram_reels": {
+          "max_posts_per_24h": 3,
+          "min_hours_between_posts": 2.5,
+          "feed_max_per_24h": 2,
+          "trial_excluded_from_feed": true,
+          "fallback_feed_allowed_if_trial_ineligible": true
+        },
+        "facebook_reels": {
+          "max_posts_per_24h": 3,
+          "min_hours_between_posts": 2.5
+        },
+        "tiktok": {
+          "max_posts_per_24h": 3,
+          "min_hours_between_posts": 2.5
+        }
+      },
+      "note": "Alineado parrilla pablo 12:30/16:30/19:00 (min 2.5h). Espaciado Neon 5h queda chequeo registrado, no veto. Fallback IG feed permitido si Trial inelegible."
+    },
+    {
+      "code": "PUB-02",
+      "description": "candidate.publishing_auth_method debe ser vía oficial (API oficial, Metricool conectado, nativo de la plataforma o app oficial manual). Automatización no oficial = veto.",
+      "layer": "PUB",
+      "name": "Publicación solo por vía oficial",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "veto",
+      "thresholds": {
+        "allowed_auth_methods": [
+          "official_api",
+          "metricool",
+          "platform_native",
+          "manual_official_app"
+        ]
+      }
+    },
+    {
+      "code": "PUB-03",
+      "description": "Si los últimos N videos seguidos (N=consecutive_low_retention, leído de thresholds; fallback history_window) tienen retención <0.30, se PAUSA el pipeline de esa red. Sin datos de retención no dispara (breaker por evidencia).",
+      "layer": "PUB",
+      "name": "Circuit breaker de retención",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "pausa",
+      "thresholds": {
+        "consecutive_low_retention": 3,
+        "history_window": 10,
+        "low_retention_threshold": 0.3
+      }
+    },
+    {
+      "code": "PUB-04",
+      "description": "platform_state: cuenta no saludable, caída de alcance >=50% o strikes de política >0 = PAUSA. Sin platform_state = alerta fail-closed (revisar a mano), no pausa automática.",
+      "layer": "PUB",
+      "name": "Circuit breaker de alcance/estado de cuenta",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "facebook_reels",
+        "tiktok"
+      ],
+      "severity": "pausa",
+      "thresholds": {
+        "healthy_account_statuses": [
+          "ok",
+          "active",
+          "good",
+          "healthy"
+        ],
+        "max_policy_strikes": 0,
+        "max_reach_drop_ratio": 0.5
+      }
+    }
+  ],
+  "spec_version": "1.0.0-neon-adaptado-2026-12-17"
+}
