@@ -1,0 +1,88 @@
+[
+ {
+  "variante": "A",
+  "texto": "LATE / UNAS",
+  "size": 150,
+  "composicion": "hoy",
+  "estaticos": [
+   {
+    "nivel": "FAIL",
+    "msg": "la palabra clave «100.000» no está en el texto del frame 0"
+   }
+  ],
+  "medidas": {
+   "contraste": 8.84,
+   "alto_letra_cuadricula_px": 36.3,
+   "foco": 0.854,
+   "desv_luminancia": 55.9
+  },
+  "vetos": [],
+  "ms_dibujo": 18.55,
+  "ms_medir": 45,
+  "determinista": true,
+  "md5": "9292222a3c40",
+  "veredicto": "FAIL"
+ },
+ {
+  "variante": "escala",
+  "texto": "LATE UNAS / 100.000 / VECES",
+  "size": 138,
+  "composicion": "escala",
+  "estaticos": [],
+  "medidas": {
+   "contraste": 8.94,
+   "alto_letra_cuadricula_px": 34.3,
+   "foco": 0.868,
+   "desv_luminancia": 57.1
+  },
+  "vetos": [],
+  "ms_dibujo": 24.78,
+  "ms_medir": 63.5,
+  "determinista": true,
+  "md5": "8653bf8065c1",
+  "veredicto": "PASS"
+ },
+ {
+  "variante": "reaccion",
+  "texto": "LATE UNAS / 100.000 / VECES",
+  "size": 140,
+  "composicion": "reaccion",
+  "estaticos": [],
+  "medidas": {
+   "contraste": 8.94,
+   "alto_letra_cuadricula_px": 34.7,
+   "foco": 0.898,
+   "desv_luminancia": 58.7
+  },
+  "vetos": [],
+  "ms_dibujo": 19.73,
+  "ms_medir": 28.2,
+  "determinista": true,
+  "md5": "706d32b0c6b6",
+  "veredicto": "PASS"
+ },
+ {
+  "variante": "dato",
+  "texto": "LATE UNAS / 100.000 / VECES",
+  "size": 108,
+  "composicion": "dato",
+  "estaticos": [
+   {
+    "nivel": "ALERTA",
+    "msg": "texto a 108 px: legible pero chico en la cuadrícula; acortar el gancho"
+   }
+  ],
+  "medidas": {
+   "contraste": 6.25,
+   "alto_letra_cuadricula_px": 27,
+   "foco": 0.861,
+   "desv_luminancia": 54.5
+  },
+  "vetos": [],
+  "ms_dibujo": 20.17,
+  "ms_medir": 31.6,
+  "determinista": true,
+  "md5": "6372812f7a02",
+  "veredicto": "ALERTA"
+ }
+]

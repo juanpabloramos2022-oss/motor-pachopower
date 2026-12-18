@@ -4,6 +4,9 @@
  "estilo": "inside-out",
  "mundo": "cuerpo",
  "lead": 0.25, "outro": 0.35,
+ "metadatos": {"sujeto": "tu corazón", "tema": "corazón humano", "dato": "tu corazón late 100.000 veces al día",
+               "dato_corto": "100.000 latidos al día", "pregunta": "¿quién le da la orden?", "contraste": "del tamaño de tu puño",
+               "emoji": "❤️", "clave": "100.000", "mundo": "cuerpo"},
  "lines": [
   {"text": "Late unas 100.000 veces diarias tu corazón incansable.", "tts": "Late unas cien mil veces diarias tu corazón incansable.", "caps": "LATE UNAS | *100.000 VECES | DIARIAS TU CORAZÓN | INCANSABLE", "rol": "gancho", "gap_ms": 180,
    "actua": ["neutro .5 @0.0 mira:corazon", "asombro .8 @w:100.000 mira:corazon manos:cabeza timing:doble-toma"]},
