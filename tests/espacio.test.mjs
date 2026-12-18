@@ -15,13 +15,13 @@ const fallas = (r) => (r.fails || []).join(' | ');
 const ESPACIO = ['espacio.cohete', 'espacio.rover', 'espacio.telescopio', 'espacio.planeta', 'espacio.sol', 'espacio.agujero-negro', 'espacio.meteorito', 'espacio.galaxia', 'espacio.sonda', 'espacio.destello', 'fondo.espacio', 'fondo.marte', 'fondo.plataforma'];
 const P = (id) => CATALOGO.piezas.find((p) => p.id === id);
 
-test('registro: las 13 piezas de espacio están, en sombra (esperan a Pablo), en las dos pieles, con muestra, escena o medidor', async () => {
+test('registro: las 13 piezas de espacio están APROBADAS (Pablo, 18-dic), en las dos pieles, con muestra, escena o medidor', async () => {
   for (const id of ESPACIO) {
     const p = P(id); assert.ok(p, `falta ${id}`);
-    assert.equal(p.estado, 'sombra', id); assert.deepEqual(p.pieles, ['stick', 'insideOut'], id); assert.ok(p.cpu, `${id}: sin medidor de CPU`);
+    assert.equal(p.estado, 'aprobada', id); assert.deepEqual(p.pieles, ['stick', 'insideOut'], id); assert.ok(p.cpu, `${id}: sin medidor de CPU`);
     const r = await contrato(p); assert.equal(r.d, true, `${id}: ${r.notas}`); assert.notEqual(r.b, false, `${id}: sin muestra`); assert.equal(r.c, true, `${id}: sin test`);
   }
-  assert.equal(P('accesorio.casco-burbuja').estado, 'propuesta', 'el casco sigue siendo propuesta: decide Pablo con la muestra');
+  const casco = P('accesorio.casco-burbuja'); assert.equal(casco.estado, 'aprobada'); assert.deepEqual(casco.temas, ['espacio'], 'el casco está aprobado SOLO para espacio');
 });
 
 test('rover: el brazo extendido llega al suelo delante; plegado queda delante del chasis (geometría pura, determinista)', async () => {
@@ -67,9 +67,22 @@ test('determinista: la hoja de ESPACIO da el mismo MD5 en dos renders (Stick e I
 });
 
 const cob = (g) => { const r = spawnSync('python3', ['-I', path.join(RAIZ, 'catalogo', 'cobertura.py'), path.join(RAIZ, 'tests', 'datos', 'cobertura', `${g}.escenas.json`), '--json'], { encoding: 'utf8' }); return JSON.parse(r.stdout); };
-test('anti-hueco: la plantilla de rover en Marte queda sin huecos (todo PARCIAL: falta solo el OK de Pablo a la hoja de espacio)', () => {
-  const r = cob('rover-marte'); assert.equal(r.veredicto, 'PARCIAL');
+test('anti-hueco: la plantilla de rover en Marte queda CUBIERTA (la fase 2 está aprobada)', () => {
+  const r = cob('rover-marte'); assert.equal(r.veredicto, 'CUBIERTO');
   const items = r.escenas.flatMap((e) => e.items);
   assert.ok(items.every((i) => i.estado !== 'hueco' && i.estado !== 'bloqueado'), JSON.stringify(items.filter((i) => i.estado === 'hueco')));
-  assert.ok(items.filter((i) => i.estado === 'parcial').every((i) => /^(espacio|fondo)\./.test(i.pieza)), 'lo parcial es solo la fase 2');
+  assert.ok(items.every((i) => i.estado === 'cubierto'), JSON.stringify(items.filter((i) => i.estado !== 'cubierto')));
+});
+
+test('casco burbuja: aprobado SOLO en espacio — astronauta PASA en las dos pieles; el mismo casco en otro tema FALLA; la cobertura lo bloquea fuera de espacio', async () => {
+  for (const piel of ['stick', 'insideOut']) {
+    const ok = await correr({ page: `catalogo.html?escena=astronauta&piel=${piel}`, paso: 0.5 }); assert.equal(ok.veredicto, 'PASS', `${piel}: ${fallas(ok)}`);
+    assert.ok(ok.muestras.some((m) => (m.accesorios || []).includes('casco-burbuja')), 'el casco se registra como accesorio');
+    for (const tema of ['cuerpo', 'historia']) { const no = await correr({ page: `catalogo.html?escena=astronauta&piel=${piel}&tema=${tema}`, paso: 1 }); assert.equal(no.veredicto, 'FAIL'); assert.match(fallas(no), /casco-burbuja» aprobado solo para espacio/); }
+  }
+  const tmp = fs.mkdtempSync(path.join(RAIZ, 'banco-cine', 'out-test-')), g = path.join(tmp, 'g.json');
+  const guion = (mundo) => ({ guion: 'prueba casco', formato: 'stick', mundo, escenas: [{ id: 'S1', protagonista: { tipo: 'persona' }, accion: 'señalar', props: ['casco de astronauta'], fondo: 'noche' }] });
+  const correrCob = (mundo) => { fs.writeFileSync(g, JSON.stringify(guion(mundo))); const r = spawnSync('python3', ['-I', path.join(RAIZ, 'catalogo', 'cobertura.py'), g, '--json'], { encoding: 'utf8' }); return JSON.parse(r.stdout).escenas[0].items.find((i) => i.pedido === 'casco de astronauta'); };
+  assert.equal(correrCob('espacio').estado, 'cubierto'); const fuera = correrCob('historia'); assert.equal(fuera.estado, 'bloqueado'); assert.match(fuera.motivo, /solo para espacio/);
+  fs.rmSync(tmp, { recursive: true, force: true });
 });

@@ -1,5 +1,5 @@
 {
- "version": "catalogo-v2-2026-12-18",
+ "version": "catalogo-v3-2026-12-18",
  "regla": "pieza sin contrato = no existe para producción. Estados: aprobada (producción u OK de Pablo con muestra), sombra (construida y probada, espera OK), propuesta (bloqueada: decide Pablo)",
  "familias": [
   "personajes",
@@ -1812,19 +1812,28 @@
     "stick",
     "insideOut"
    ],
-   "modulo": "-",
-   "funcion": "-",
-   "estado": "propuesta",
-   "origen": "pedido de catálogo fase 2",
+   "modulo": "kit-visual/accesorios.js",
+   "funcion": "cascoBurbuja",
+   "estado": "aprobada",
+   "origen": "catálogo fase 2 (muestra de propuesta aprobada)",
    "alias": [
     "casco",
     "astronauta",
     "casco de astronauta",
     "escafandra"
    ],
-   "parametros": "",
-   "nota": "propuesta con muestra (fase 2): decide Pablo; mientras tanto la puerta lo veta",
-   "muestra": "muestras/catalogo/espacio/propuesta-casco-burbuja-720x1280.jpg"
+   "parametros": "stickPose/insideOutPose({ accesorio: 'casco-burbuja' }); la escena declara tema 'espacio'",
+   "muestra": "muestras/catalogo/espacio/propuesta-casco-burbuja-720x1280.jpg|muestras/catalogo/espacio/astronauta-stick-720x1280-60.mp4|muestras/catalogo/espacio/astronauta-insideout-720x1280-60.mp4",
+   "temas": [
+    "espacio"
+   ],
+   "escena": "escena=astronauta",
+   "pieles": [
+    "stick",
+    "insideOut"
+   ],
+   "test": "tests/espacio.test.mjs::casco burbuja",
+   "aprobacion": "Pablo 2026-12-18: SOLO escenas de espacio, en las dos pieles; en cualquier otro tema sigue vetado"
   },
   {
    "id": "accesorio.gorro-corona-casco",
@@ -1857,7 +1866,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "cohete",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "cohete",
@@ -1873,7 +1882,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.cohete",
-   "escena": "escena=cohete"
+   "escena": "escena=cohete",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "espacio.rover",
@@ -1885,7 +1895,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "rover",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "rover",
@@ -1902,7 +1912,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.rover",
-   "escena": "escena=rover"
+   "escena": "escena=rover",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "espacio.telescopio",
@@ -1914,7 +1925,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "telescopio",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "telescopio",
@@ -1929,7 +1940,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.telescopio",
-   "escena": "escena=pieza&id=espacio.telescopio"
+   "escena": "escena=pieza&id=espacio.telescopio",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "espacio.planeta",
@@ -1941,7 +1953,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "planeta",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "planeta",
@@ -1961,7 +1973,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.planeta",
-   "escena": "escena=cohete"
+   "escena": "escena=cohete",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "espacio.sol",
@@ -1973,7 +1986,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "sol",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "sol",
@@ -1988,7 +2001,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.sol",
-   "escena": "escena=pieza&id=espacio.sol"
+   "escena": "escena=pieza&id=espacio.sol",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "espacio.agujero-negro",
@@ -2000,7 +2014,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "agujeroNegro",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "agujero negro",
@@ -2015,7 +2029,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.agujero-negro",
-   "escena": "escena=pieza&id=espacio.agujero-negro"
+   "escena": "escena=pieza&id=espacio.agujero-negro",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "espacio.meteorito",
@@ -2027,7 +2042,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "meteorito",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "meteorito",
@@ -2043,7 +2058,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.meteorito",
-   "escena": "escena=pieza&id=espacio.meteorito"
+   "escena": "escena=pieza&id=espacio.meteorito",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "espacio.galaxia",
@@ -2055,7 +2071,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "galaxia",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "galaxia",
@@ -2070,7 +2086,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.galaxia",
-   "escena": "escena=pieza&id=espacio.galaxia"
+   "escena": "escena=pieza&id=espacio.galaxia",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "espacio.sonda",
@@ -2082,7 +2099,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "sonda",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "nave",
@@ -2099,7 +2116,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.sonda",
-   "escena": "escena=pieza&id=espacio.sonda"
+   "escena": "escena=pieza&id=espacio.sonda",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "espacio.destello",
@@ -2111,7 +2129,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "destello",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "destello",
@@ -2126,7 +2144,8 @@
     "insideOut"
    ],
    "cpu": "perf=espacio.destello",
-   "escena": "escena=rover"
+   "escena": "escena=rover",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "fondo.espacio",
@@ -2138,7 +2157,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "fondoEspacio",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "espacio",
@@ -2153,7 +2172,8 @@
     "insideOut"
    ],
    "cpu": "perf=fondo.espacio",
-   "escena": "escena=cohete"
+   "escena": "escena=cohete",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "fondo.marte",
@@ -2165,7 +2185,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "fondoMarte",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "marte superficie",
@@ -2182,7 +2202,8 @@
     "insideOut"
    ],
    "cpu": "perf=fondo.marte",
-   "escena": "escena=rover"
+   "escena": "escena=rover",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   },
   {
    "id": "fondo.plataforma",
@@ -2194,7 +2215,7 @@
    ],
    "modulo": "kit-visual/espacio.js",
    "funcion": "fondoPlataforma",
-   "estado": "sombra",
+   "estado": "aprobada",
    "origen": "catálogo fase 2 (espacio)",
    "alias": [
     "plataforma de lanzamiento",
@@ -2210,7 +2231,8 @@
     "insideOut"
    ],
    "cpu": "perf=fondo.plataforma",
-   "escena": "escena=cohete"
+   "escena": "escena=cohete",
+   "aprobacion": "Pablo 2026-12-18 (veredicto fase 2: producción para Perseverance 19-dic y Curiosity 23-dic)"
   }
  ]
 }

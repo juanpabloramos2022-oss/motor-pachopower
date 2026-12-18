@@ -215,6 +215,21 @@ function escenaPieza(t) {
   });
   subtitulo(t, [bloque(NOMBRE_PIEZA[PIEZA_ID] || PIEZA_ID, 0, DUR_PIEZA)]);
 }
+// ---------- ASTRONAUTA: el héroe del canal con el casco burbuja (aprobado SOLO en espacio) señala la Tierra (4 s) ----------
+const DUR_ASTRO = 4.0, CH_ASTRO = [bloque('Desde *aquí', 0, 2.0), bloque('se ve la *Tierra.', 2.0, DUR_ASTRO)];
+function escenaAstronauta(t) {
+  g.setTransform(RS, 0, 0, RS, 0, 0); g.globalAlpha = 1;
+  escenaProd(() => {
+    fondoEspacio(t, { piel: PIEL, cam: [0, -t * 40] });
+    planeta(t, { x: 760, y: 640, r: 230, piel: PIEL, tipo: 'tierra', giro: 0.08 });
+    planeta(t, { x: 540, y: 1900, r: 760, piel: PIEL, tipo: 'luna', giro: 0 });              // suelo lunar
+    const p = accion('señalar', clamp(t - 0.3, 0, 0.8)), flota = Math.sin(t * 1.6) * 6;
+    contactShadow(300, 1172, 200, 0.3);
+    if (io) insideOutPose(p, { x: 300, y: 1165 + flota, s: 0.74, dir: 1, t, accesorio: 'casco-burbuja', luz: { x: 760, y: 640, color: '#BFE3FF' } });
+    else stickPose(p, { x: 300, y: 1165 + flota, h: 520, dir: 1, accesorio: 'casco-burbuja' });
+  });
+  subtitulo(t, CH_ASTRO);
+}
 // ---------- PROPUESTA (no aprobada): casco burbuja de astronauta sobre el héroe del canal ----------
 function cascoBurbuja(cx, cy, r) {
   const B = abrirBloque('prop', { id: 'accesorio.casco-burbuja', propuesta: true });
@@ -236,14 +251,16 @@ function hojaCasco() {
   g.font = '800 32px Inter'; for (const [x, l] of [[170, 'stick'], [390, 'stick + casco'], [650, 'inside out'], [900, 'IO + casco']]) g.fillText(l, x, 1360); g.restore();
 }
 
-const draw = ESCENA === 'pieza' ? escenaPieza : ESCENA === 'cohete' ? escenaCohete : ESCENA === 'rover' ? escenaRover : PERF ? perf : HOJA === 'espacio' ? () => hojaEspacio() : HOJA === 'casco' ? hojaCasco : ESCENA === 'patada' ? patada : ESCENA === 'director' ? director : ESCENA === 'fallback' ? fallback : HOJA === 'secundarios' ? secundarios : HOJA ? hoja : una;
-const DUR = ESCENA === 'pieza' ? DUR_PIEZA : ESCENA === 'cohete' ? DUR_COHETE : ESCENA === 'rover' ? DUR_ROVER : PERF ? 2 : ESCENA === 'patada' ? DUR_PATADA : ESCENA === 'director' ? 5.2 : ESCENA === 'fallback' ? 3 : HOJA ? 1 : (ACCIONES[ACC]?.dur || 2) * 2;
+const draw = ESCENA === 'astronauta' ? escenaAstronauta : ESCENA === 'pieza' ? escenaPieza : ESCENA === 'cohete' ? escenaCohete : ESCENA === 'rover' ? escenaRover : PERF ? perf : HOJA === 'espacio' ? () => hojaEspacio() : HOJA === 'casco' ? hojaCasco : ESCENA === 'patada' ? patada : ESCENA === 'director' ? director : ESCENA === 'fallback' ? fallback : HOJA === 'secundarios' ? secundarios : HOJA ? hoja : una;
+const DUR = ESCENA === 'astronauta' ? DUR_ASTRO : ESCENA === 'pieza' ? DUR_PIEZA : ESCENA === 'cohete' ? DUR_COHETE : ESCENA === 'rover' ? DUR_ROVER : PERF ? 2 : ESCENA === 'patada' ? DUR_PATADA : ESCENA === 'director' ? 5.2 : ESCENA === 'fallback' ? 3 : HOJA ? 1 : (ACCIONES[ACC]?.dur || 2) * 2;
 window.OP = { ready: true, duration: () => DUR, draw, frame: (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); },
   fase: (t) => ({ a: faseEn('patear', t - T0), b: faseEn('recibir-patada', t - T0) }),
-  decl: () => ({ video: `catalogo-${ESCENA || ACC}-${PIEL}`, formato: PIEL, subtitulo: { estilo: 'marcador', zona: 'bottom' }, frame0: { clave: { patada: 'patea', director: 'director', fallback: '16', cohete: 'Ignición', rover: 'rover', pieza: (NOMBRE_PIEZA[PIEZA_ID] || '').split('*')[1] }[ESCENA] || ACC },
+  decl: () => ({ video: `catalogo-${ESCENA || ACC}-${PIEL}`, formato: PIEL, subtitulo: { estilo: 'marcador', zona: 'bottom' }, frame0: { clave: { patada: 'patea', director: 'director', fallback: '16', cohete: 'Ignición', rover: 'rover', astronauta: 'aquí', pieza: (NOMBRE_PIEZA[PIEZA_ID] || '').split('*')[1] }[ESCENA] || ACC },
     escenas: ESCENAS_DECL() }) };
+const TEMA = Q.get('tema') || ({ cohete: 'espacio', rover: 'espacio', pieza: 'espacio', astronauta: 'espacio' }[ESCENA] || 'general');   // ?tema= fuerza otro (prueba del veto)
 function ESCENAS_DECL() {
-  const e = (id, t0, t1, protagonista, mundo) => ({ id, t0, t1, formato: PIEL, piel: PIEL, protagonista, mundo });
+  const e = (id, t0, t1, protagonista, mundo) => ({ id, t0, t1, formato: PIEL, piel: PIEL, protagonista, mundo, tema: TEMA });
+  if (ESCENA === 'astronauta') return [e('S1', 0, DUR, 'persona', 'oscuro')];
   if (ESCENA === 'cohete') return io ? [e('S1', 0, COH_T_A, 'objeto', 'claro'), e('S2', COH_T_A, COH_T_B + 0.15, 'objeto', 'transicion'), e('S3', COH_T_B + 0.15, DUR, 'objeto', 'oscuro')] : [e('S1', 0, DUR, 'objeto', 'oscuro')];
   if (ESCENA === 'rover') return [e('S1', 0, DUR, 'objeto', io ? 'claro' : 'oscuro')];
   if (ESCENA === 'pieza') return [e('S1', 0, DUR, 'objeto', 'oscuro')];

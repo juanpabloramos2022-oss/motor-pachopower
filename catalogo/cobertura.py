@@ -57,6 +57,9 @@ def clasificar(pedido, formato, idx, plan, mundo="general", rol=None):
         if p["estado"] == "propuesta":
             return {"pedido": pedido, "estado": "bloqueado", "pieza": p["id"], "motivo": p.get("nota", "propuesta: decide Pablo con muestra"),
                     "salida": "sin muestra aprobada por Pablo no se usa: reescribir la escena sin el accesorio (la acción y el mundo cuentan la época)"}
+        if p.get("temas") and p["estado"] == "aprobada" and mundo not in p["temas"]:
+            return {"pedido": pedido, "estado": "bloqueado", "pieza": p["id"], "motivo": f"aprobado por Pablo solo para {', '.join(p['temas'])} (esta escena: {mundo})",
+                    "salida": "fuera de su tema sigue vetado: reescribir la escena sin el accesorio"}
         if formato not in p["estilos"]:
             return {"pedido": pedido, "estado": "parcial", "pieza": p["id"], "motivo": f"existe para {', '.join(p['estilos'])}, no para {formato}",
                     "salida": "adaptar la pieza al estilo con contrato (identidad + muestra) antes de usarla"}

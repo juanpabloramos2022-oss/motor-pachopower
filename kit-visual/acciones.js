@@ -11,6 +11,7 @@
 // Ningún accesorio: gorro, casco y corona siguen esperando muestra aprobada por Pablo.
 import { ctx } from './lib.js';
 import { person } from './kit-stick.js';
+import { dibujarAccesorio } from './accesorios.js';
 import { heroeInsideOut, poseBase, PROP } from './figura.js';
 import { abrirBloque, cerrarBloque, OCULTAR, PRUEBA } from './identidad.js';
 
@@ -164,6 +165,10 @@ export function stickPose(pose, o) {
     person({ x: px, y: py, h, dir, mood: pose.mood, look: pose.look, lean: pose.lean, blink: o.blink || 0,
       arms: { L: pose.brazos.a, R: pose.brazos.d }, legs: { L: pose.piernas.a, R: pose.piernas.d }, hold });
     rasgoStick(g, rasgo, px, py, h, dir, pose.lean || 0);
+    if (o.accesorio) {   // aprobado solo por tema (la puerta lo valida): sobre la cabeza de person(), siguiendo su inclinación
+      const r = h * 0.105, hipY = py - h * 0.46; g.save(); g.translate(px, hipY); g.rotate(rad((pose.lean || 0) * dir)); g.translate(-px, -hipY);
+      dibujarAccesorio(o.accesorio, px + dir * r * 0.08, py - h * 0.77 - r * 1.12, r, 'stick'); g.restore();
+    }
   });
   cerrarBloque(B, { caja: cajaCuerpo(x + (pose.dx || 0) * h * dir, y, h) });
 }
@@ -189,6 +194,7 @@ export function insideOutPose(pose, o) {
     const J = heroeInsideOut(t, px, py, s, poseFn, { luz: o.luz });
     if (J && !OCULTAR.heroe) {
       if (rasgo) rasgoIO(g, rasgo, J, s);
+      if (o.accesorio) dibujarAccesorio(o.accesorio, J.head.c[0], J.head.c[1], J.head.r, 'insideOut');
       if (pose.hold && PROPS_MANO[pose.hold]) { const w = J.arms[kd].wr, pb = abrirBloque('prop', { id: 'mano.' + pose.hold }); g.save(); g.translate(w[0], w[1]); PROPS_MANO[pose.hold](g, s / 0.78); g.restore(); cerrarBloque(pb); }
     }
     salida = J;

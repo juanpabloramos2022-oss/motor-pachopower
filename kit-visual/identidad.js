@@ -36,7 +36,7 @@ export const CONTRATO = {
       maxBlanco: 0.12,           // la cara es MÍNIMA: más blanco que esto = cabeza blanca (el Stick rechazado) o cara grande
       oclusionMax: 0.12,         // ≤ 12 % del palito tapado por algo dibujado encima (más = ropa o disfraz sobre la tinta)
       separacionMin: 24,         // la tinta se lee por SILUETA: distancia RGB (L1) tinta↔fondo ≥ 24 (video 3 real: mínimo 33, mediana ~60)
-      accesorios: [],            // ninguno aprobado: cualquier accesorio (person({cap}), casco, corona…) espera el OK de Pablo con muestra
+      accesorios: [],            // ninguno aprobado EN GENERAL: los aprobados por tema están en CONTRATO.accesoriosPorTema
     },
     insideOut: {
       piel: 'insideOut',
@@ -54,6 +54,11 @@ export const CONTRATO = {
   formatosSinHeroe: {
     mapShorts: { piel: null, regla: 'el mapa es el protagonista: etiquetas con veto, título dentro de márgenes' },
     paperAtlas: { piel: null, regla: 'papel recortado y pergamino del kit Paper Atlas; mapa u objeto como protagonista' },
+  },
+  // ACCESORIOS aprobados por Pablo SOLO para un tema (fuera de ese tema siguen vetados). La escena declara `tema`
+  // (o el video entero, decl.tema). Pablo 18-dic: casco burbuja aprobado solo en escenas de espacio, en las dos pieles.
+  accesoriosPorTema: {
+    'casco-burbuja': { temas: ['espacio'], formatos: ['stick', 'insideOut'], aprobado: 'Pablo 2026-12-18 (veredicto fase 2)' },
   },
   // secundarios: misma piel, varía solo la escala y UN rasgo (tinta en Stick, pelo en Inside Out) — aprobados por Pablo 18-dic
   rasgosAprobados: ['pelo', 'barba', 'moño'],
@@ -244,7 +249,7 @@ export function instrumentarOP(OP, draw, cv) {
     const fmt = formato || frame.heroes[0]?.piel || 'stick';
     const caja = frame.heroes[0]?.caja || null;
     return { t, heroes: frame.heroes.map((h) => ({ piel: h.piel, accesorio: h.accesorio || null, cap: h.cap || null, rasgo: h.rasgo || null, caja: h.caja, colores: h.colores, sprites: h.sprites || 0 })),
-      oclusion, piezas: frame.bloques.filter((b) => b.tipo === 'pieza').map((b) => ({ id: b.id, estilo: b.estilo || null })), textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
+      oclusion, piezas: frame.bloques.filter((b) => b.tipo === 'pieza').map((b) => ({ id: b.id, estilo: b.estilo || null })), accesorios: frame.bloques.filter((b) => b.tipo === 'accesorio').map((b) => b.id), textos: agruparTextos(frame.textos), mascara: frame.heroes.length ? analizarHeroe(con, sin, W, H, fmt) : { pixeles: 0, noExplicado: 0, rayosX: 0, tinta: 0 }, mundo: medirMundo(con, W, H, caja, frame.textos.map((x) => x.caja)), tercio: medirTercio(con, W, H, prev) };
   };
   return OP;
 }
@@ -278,9 +283,12 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
     if (e.piel && FM.piel && e.piel !== FM.piel) F(`escena ${e.id}: piel declarada «${e.piel}» ≠ piel del formato «${FM.piel}»`);
     if (!['claro', 'oscuro', 'transicion', 'libre'].includes(e.mundo)) F(`escena ${e.id}: mundo sin declarar (claro/oscuro)`);
     if (e.mundo === 'transicion' && e.t1 - e.t0 > C.mundo.transicionMax) F(`escena ${e.id}: «transicion» de ${(e.t1 - e.t0).toFixed(1)} s (máx. ${C.mundo.transicionMax} s): declarar claro u oscuro`);
-    if (e.accesorio && fmt === 'stick' && !FM.accesorios.includes(e.accesorio)) F(`escena ${e.id}: accesorio «${e.accesorio}» fuera del catálogo Stick (${FM.accesorios.join(', ')})`);
   }
   const escenaDe = (t) => escenas.find((e) => t >= e.t0 && t < e.t1) || escenas[escenas.length - 1] || {};
+  /** ¿accesorio aprobado aquí? general del formato, o aprobado por Pablo para el TEMA de esta escena */
+  const accOK = (acc, e) => { if ((FM.accesorios || []).includes(acc)) return true; const r = C.accesoriosPorTema?.[acc]; return !!(r && r.formatos.includes(fmt) && r.temas.includes(e.tema || decl.tema)); };
+  const accMsg = (acc, e) => { const r = C.accesoriosPorTema?.[acc]; return r ? `accesorio «${acc}» aprobado solo para ${r.temas.join(', ')} (esta escena: ${e.tema || decl.tema || 'sin tema'})` : `accesorio «${acc}» sin aprobación de Pablo (cambia la silueta)`; };
+  for (const e of escenas) if (e.accesorio && !accOK(e.accesorio, e)) F(`escena ${e.id}: ${accMsg(e.accesorio, e)}`);
   const ejemplo = {};
   const nota = (k, t, msg) => { cuenta[k]++; if (!ejemplo[k]) ejemplo[k] = { t, msg }; };
   for (const m of muestras) {
@@ -312,7 +320,8 @@ export function checkIdentidad(decl, muestras, { contrato = CONTRATO } = {}) {
       nota('contraste', m.t, `la tinta se separa ${m.mundo.separacion} del fondo (< ${FM.separacionMin}): silueta ilegible, el palito se pierde en el mundo`);
     if (fmt === 'stick' && m.heroes.length && m.mascara.blanco > FM.maxBlanco)
       nota('cabezaBlanca', m.t, `${(m.mascara.blanco * 100).toFixed(0)} % del héroe es blanco (máx. ${FM.maxBlanco * 100} %): cabeza blanca o cara grande, no es el Stick del canal (cabeza de tinta)`);
-    if (fmt === 'stick') for (const h of m.heroes) if (h.cap || (h.accesorio && !FM.accesorios.includes(h.accesorio))) nota('accesorio', m.t, `accesorio «${h.cap || h.accesorio}» sin aprobación de Pablo (cambia la silueta)`);
+    if (FM.piel) for (const h of m.heroes) { const acc = h.cap || h.accesorio; if (acc && !accOK(acc, e)) nota('accesorio', m.t, accMsg(acc, e)); }
+    for (const acc of m.accesorios || []) if (!accOK(acc, e)) nota('accesorio', m.t, accMsg(acc, e));
     for (const h of m.heroes) if (h.rasgo && !C.rasgosAprobados.includes(h.rasgo)) nota('accesorio', m.t, `rasgo «${h.rasgo}» no aprobado (aprobados: ${C.rasgosAprobados.join(', ')})`);
     // tercio inferior
     const T = C.tercioInferior;
