@@ -3,7 +3,7 @@
 //   node tools/capture.mjs cues                          write data/cues.json (the sound cues, for tools/mix.py)
 //   node tools/capture.mjs sheet review/all.jpg [step=0.5] [cols=9]   contact sheet, a frame every `step` s, time-stamped
 //   node tools/capture.mjs frames review/full "1.2,8.4"  full-size JPEGs of those times
-//   node tools/capture.mjs video renders/out.mp4 [start end] [--draft]   the film (30 fps) with data/mix.wav if it exists
+//   node tools/capture.mjs video renders/out.mp4 [start end] [--draft] [--mudo]   the film (30 fps) with data/mix.wav (obligatorio salvo --mudo); escribe .partial y renombra solo si los fotogramas cuadran
 //   node tools/capture.mjs preview                       serve the project and print a URL to watch it in a browser
 // CHROME=/path/to/chrome overrides the browser.
 import { spawn, spawnSync } from 'node:child_process';
@@ -72,6 +72,26 @@ async function openPage(port) {
 const jpg = (d) => Buffer.from(d.slice(d.indexOf(',') + 1), 'base64');
 const FRAME = (t, q, label) => `(() => { const d = OP.frame(${t}, ${q}); ${label ? `const cv = document.getElementById('cv'), c = cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.fillStyle = '#000'; c.fillRect(0, 0, 250, 86); c.fillStyle = '#fff'; c.font = '700 60px sans-serif'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText('${(+t).toFixed(2)}', 14, 64); return cv.toDataURL('image/jpeg', ${q});` : 'return d;'} })()`;
 
+// duración de un WAV PCM leyendo su cabecera (null si no se puede leer)
+function wavSeconds(file) {
+  try {
+    const b = fs.readFileSync(file); if (b.toString('ascii', 0, 4) !== 'RIFF') return null;
+    let o = 12, rate = null, data = null;
+    while (o + 8 <= b.length) {
+      const id = b.toString('ascii', o, o + 4), sz = b.readUInt32LE(o + 4);
+      if (id === 'fmt ') rate = b.readUInt32LE(o + 16); // byteRate
+      if (id === 'data') { data = sz; break; }
+      o += 8 + sz + (sz % 2);
+    }
+    return rate && data != null ? data / rate : null;
+  } catch { return null; }
+}
+// fotogramas reales del MP4 según ffprobe (null si no se puede contar)
+function countFrames(file) {
+  const r = spawnSync('ffprobe', ['-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', file]);
+  const v = parseInt(String(r.stdout).trim(), 10); return Number.isFinite(v) ? v : null;
+}
+
 const srv = await serve(mode === 'preview' ? 8765 : 0), port = srv.address().port;
 if (mode === 'preview') { console.log(`open http://127.0.0.1:${port}/  (Ctrl+C to stop)`); }
 else {
@@ -103,20 +123,45 @@ else {
       fs.rmSync(tmp, { recursive: true, force: true });
       if (r.status) throw new Error('ffmpeg: ' + r.stderr); console.log(`${out} (${n} frames, every ${step} s)`);
     } else if (mode === 'video') {
+      // Auditoría 2026-12-18: (1) un render que muere a mitad dejaba un MP4 válido y CORTO con el
+      // nombre final; ahora se escribe a .partial.mp4 y solo se renombra si ffprobe confirma los
+      // fotogramas. (2) Sin data/mix.wav salía un master MUDO con un aviso en consola; ahora es
+      // error salvo --mudo explícito (pruebas). (3) mix.wav más corto/largo que el film recortaba
+      // en silencio la costura del bucle por -shortest; ahora se mide antes.
       const out = path.resolve(ROOT, rest[0] || 'renders/video.mp4'); fs.mkdirSync(path.dirname(out), { recursive: true });
       const mix = path.join(ROOT, 'data/mix.wav'), hasMix = fs.existsSync(mix), a0 = rest[1] ? +rest[1] : 0, a1 = rest[2] ? Math.min(+rest[2], dur) : dur, n = Math.round((a1 - a0) * FPS);
+      const audit = await P.ev('OP.captionAudit ? OP.captionAudit() : null');
+      if (audit === null) console.warn('AVISO: el proyecto no expone OP.captionAudit (main.js viejo del piloto): el subtítulo NO se auditó sobre los shots que se dibujan');
+      else if (!audit.ok && !flags.has('--sin-veto-subtitulos')) throw new Error('VETO subtítulos sobre los shots reales: ' + JSON.stringify(audit.fails.slice(0, 5)));
+      else if (audit.sweeps && audit.sweeps.length) console.warn(`AVISO: ${audit.sweeps.length} viajes de subtítulo cruzan al protagonista (ver check-captions --estricto)`);
+      if (!hasMix && !flags.has('--mudo')) throw new Error('falta data/mix.wav: no se renderiza un master mudo (usa --mudo solo para pruebas)');
+      if (hasMix && !rest[1]) {
+        const wd = wavSeconds(mix);
+        if (wd != null && Math.abs(wd - dur) > 1.5 / FPS) throw new Error(`mix.wav dura ${wd.toFixed(3)} s y el film ${dur.toFixed(3)} s: -shortest cortaría la costura del bucle`);
+      }
+      const part = out.replace(/\.mp4$/i, '') + '.partial.mp4';
+      fs.rmSync(part, { force: true });
       const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
         ...(hasMix ? ['-ss', String(a0), '-t', String(a1 - a0), '-i', mix] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']), '-map', '0:v', '-map', '1:a',
         '-c:v', 'libx264', '-preset', flags.has('--draft') ? 'ultrafast' : 'veryfast', '-crf', flags.has('--draft') ? '28' : '18', '-pix_fmt', 'yuv420p',
-        '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+        '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', part], { stdio: ['pipe', 'inherit', 'inherit'] });
+      const closed = new Promise((r) => ff.on('close', r));
       const t0 = Date.now();
-      for (let i = 0; i < n; i++) {
-        const b = jpg(await P.ev(FRAME(a0 + i / FPS, flags.has('--draft') ? 0.8 : 0.93)));
-        if (!ff.stdin.write(b)) await new Promise((r) => ff.stdin.once('drain', r));
-        if (i % 150 === 0) process.stdout.write(`\r${i}/${n} frames`);
+      try {
+        for (let i = 0; i < n; i++) {
+          const b = jpg(await P.ev(FRAME(a0 + i / FPS, flags.has('--draft') ? 0.8 : 0.93)));
+          if (!ff.stdin.write(b)) await new Promise((r) => ff.stdin.once('drain', r));
+          if (i % 150 === 0) process.stdout.write(`\r${i}/${n} frames`);
+        }
+      } catch (e) {
+        ff.stdin.destroy(); ff.kill('SIGKILL'); await closed; fs.rmSync(part, { force: true });
+        throw new Error(`render abortado, sin archivo final: ${e.message}`);
       }
-      ff.stdin.end(); await new Promise((r) => ff.on('close', r));
-      console.log(`\r${out} (${n} frames, ${hasMix ? 'with data/mix.wav' : 'SILENT: no data/mix.wav'}, ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+      ff.stdin.end(); const code = await closed;
+      const got = countFrames(part);
+      if (code !== 0 || got !== n) { fs.rmSync(part, { force: true }); throw new Error(`ffmpeg code ${code}, fotogramas ${got}/${n}: sin archivo final`); }
+      fs.renameSync(part, out);
+      console.log(`\r${out} (${n}/${n} frames verificados, ${hasMix ? 'with data/mix.wav' : 'MUDO (--mudo)'}, ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
     } else console.log('modes: check · cues · sheet · frames · video · preview');
   } finally { P.close(); srv.close(); }
 }

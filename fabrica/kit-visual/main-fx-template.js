@@ -5,7 +5,7 @@ import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots } from './shots.js';
 import { transition, grain, channelTint, vignette, loadAmp } from './core/fx.js';
-import { captionYAt } from './core/caption-zone.js';
+import { captionYAt, assertCaptionSafe } from './core/caption-zone.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
@@ -61,6 +61,10 @@ function draw(t) {
     OP._shots = shots; OP.script = script;
     OP.duration = () => T.dur;
     OP.draw = draw;
+    // auditoría 2026-12-18: el veto (check-captions sobre script.json) y el render (captionYAt sobre
+    // los shots) leían DOS declaraciones distintas. capture.mjs exige esta auditoría sobre lo que de
+    // verdad se dibuja antes de escribir un solo fotograma.
+    OP.captionAudit = () => { const r = assertCaptionSafe(shots); return { ok: r.ok, fails: r.fails, sweeps: r.sweeps }; };
     OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
     OP.shots = () => shots.map((s, i) => ({ id: s.id, at: +s.at.toFixed(3), end: +(i < shots.length - 1 ? shots[i + 1].at : T.dur).toFixed(3), note: s.note || '' }));
     OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));

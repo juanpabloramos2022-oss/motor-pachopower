@@ -16,9 +16,13 @@ const scenes = (script.lines || script.scenes || []).map((ln, i) => ({
   capLines: ln.capLines || 2,
 }));
 if (!scenes.length) { console.error('FAIL: script sin lines/scenes'); process.exit(1); }
-const { ok, fails, resolved } = assertCaptionSafe(scenes);
+const estricto = process.argv.includes('--estricto');
+const { ok, fails, resolved, sweeps } = assertCaptionSafe(scenes, { estricto });
 resolved.forEach((r, i) => console.log(`${scenes[i].id} subtitulo=${r.zone}`));
+// auditoría 2026-12-18: el viaje de 0,28 s entre zonas cruza el centro de la pantalla
+sweeps.forEach((w) => console.warn(`${estricto ? 'FAIL' : 'AVISO'} viaje ${w.scene} ${w.desde}→${w.hacia} tapa ${w.contra} ${w.ms} ms`));
 if (!ok) {
+  if (!fails.length) console.error('VETO --estricto: el subtítulo cruza al protagonista al cambiar de zona.');
   fails.forEach((f) => console.error(`FAIL ${f.scene} zona=${f.zone} tapa=${f.contra} solape=${f.solape}px2`));
   console.error('VETO: recomponer la escena (mover/achicar protagonista o cambiar capZone), no renderizar.');
   process.exit(1);

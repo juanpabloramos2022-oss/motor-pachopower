@@ -79,9 +79,36 @@ export function resolveCaptionZones(scenes = []) {
   });
 }
 
+/** Auditoría 2026-12-18: el veto revisaba solo las dos posiciones de llegada. Al cambiar de zona
+ *  el subtítulo VIAJA 0,28 s de y=405 a y=1360 (955 px) cruzando el centro, donde vive el
+ *  protagonista: tapa la acción en cada cambio, y con «ambas libres → alterna» eso pasa en casi
+ *  cada escena. transitSweeps mide cuánto tiempo la caja en viaje pisa lo protegido. */
+export const TRAVEL_S = 0.28;
+export function transitSweeps(scenes = [], step = 0.01) {
+  const resolved = resolveCaptionZones(scenes), out = [];
+  for (let i = 1; i < scenes.length; i++) {
+    const z0 = resolved[i - 1].zone, z1 = resolved[i].zone;
+    if (z0 === z1) continue;
+    const lines = scenes[i].capLines || 2, y0 = CAP_ZONES[z0].cy, y1 = CAP_ZONES[z1].cy;
+    const prot = [...protectedBoxes(scenes[i - 1]), ...protectedBoxes(scenes[i])];
+    const hit = {};
+    for (let u = step / 2; u < 1; u += step) {
+      const e = u * u * (3 - 2 * u), cy = y0 + (y1 - y0) * e, b = captionBox(z1, lines);
+      const box = { ...b, y: cy - b.h / 2 };
+      const ids = new Set(prot.filter((p) => overlapArea(box, p) > 0).map((p) => p.id));
+      for (const id of ids) hit[id] = (hit[id] || 0) + step * TRAVEL_S;
+    }
+    for (const [contra, s] of Object.entries(hit))
+      out.push({ scene: scenes[i].id || ('S' + (i + 1)), desde: z0, hacia: z1, contra, ms: Math.round(s * 1000) });
+  }
+  return out;
+}
+
 /** VETO automático antes de renderizar. scenes: [{id, capZone?, hero/heroes/dataBox, capLines?}].
- *  Devuelve {ok, fails:[{scene, zone, contra, solape}]}. ok=false = no renderizar. */
-export function assertCaptionSafe(scenes = []) {
+ *  Devuelve {ok, fails:[{scene, zone, contra, solape}], sweeps}. ok=false = no renderizar.
+ *  opts.estricto: un viaje que cruza lo protegido también es FAIL (decisión de pablo: ver
+ *  AUDITORIA §decisiones; por defecto se informa como aviso para no frenar producción). */
+export function assertCaptionSafe(scenes = [], opts = {}) {
   const resolved = resolveCaptionZones(scenes);
   const fails = [];
   scenes.forEach((sc, i) => {
@@ -94,7 +121,8 @@ export function assertCaptionSafe(scenes = []) {
       fails.push({ scene: sc.id || ('S' + (i + 1)), zone, contra: 'sin-hero-declarado', solape: 0 });
     }
   });
-  return { ok: fails.length === 0, fails, resolved };
+  const sweeps = transitSweeps(scenes);
+  return { ok: fails.length === 0 && !(opts.estricto && sweeps.length), fails, resolved, sweeps };
 }
 
 /** Y del subtítulo en el tiempo t con transición limpia entre zonas: al cambiar de escena

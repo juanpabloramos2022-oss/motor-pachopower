@@ -15,7 +15,7 @@ Informe origen: `~/workspace/ahora-ya-lo-sabes/investigacion-motor-visual-2026-1
      escena anterior (en su último instante) → entrante; sin `trans` = corte de siempre.
    - tras la escena y antes del subtítulo: `channelTint()`, `vignette(script.fx.vignette)`,
      `grain(script.fx.grain, frame)` según `script.json` → `"fx": {"grain":0.09,"tint":true,"vignette":0.32}`.
-   (El `main.js` del piloto es la plantilla exacta.)
+   (Plantilla: `main-fx-template.js`. OJO auditoría 2026-12-18: el `main.js` del piloto llama `drawCaption(t)` SIN `captionYAt` = subtítulo fijo abajo, la causa del caso Lewisuchus; no copiarlo como plantilla.)
 3. `kit.js`: importar `{ talkMouth, shadeVolume }`; boca `mouth:'talk'` + `talk: ampAt(t)` en `man()`;
    `shadeVolume(pathFn, x, y, r)` tras rellenar órganos/props para volumen.
 4. `tools/build_audio.py` del piloto genera además `data/amp.json` (amplitud RMS cada 40 ms)
