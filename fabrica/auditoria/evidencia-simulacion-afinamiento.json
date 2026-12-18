@@ -1,0 +1,68 @@
+{
+ "estable_v1_veredictos": {
+  "debil": 217,
+  "falso_hit": 27,
+  "flop": 8
+ },
+ "estable_v2_veredictos": {
+  "debil": 72,
+  "flop": 4,
+  "hit": 2,
+  "normal": 81,
+  "prometedor": 54,
+  "sin_base_lectura_guardarrail": 36,
+  "superhit": 3
+ },
+ "estable_v1_pct_retencion_roja": 100.0,
+ "estable_v2_pct_retencion_roja": 9.5,
+ "estable_v1_alertas_mundo": [
+  "mundo_agotado",
+  "retencion_roja_semanal"
+ ],
+ "estable_v2_alertas_mundo": [],
+ "crece_8pct_dia_v1_veredictos": {
+  "debil": 189,
+  "falso_hit": 41,
+  "flop": 22
+ },
+ "crece_8pct_dia_v2_veredictos": {
+  "debil": 37,
+  "falso_hit": 2,
+  "flop": 1,
+  "hit": 5,
+  "joya_oculta": 1,
+  "normal": 51,
+  "prometedor": 113,
+  "sin_base_lectura_guardarrail": 36,
+  "superhit": 6
+ },
+ "crece_8pct_dia_v1_pct_retencion_roja": 100.0,
+ "crece_8pct_dia_v2_pct_retencion_roja": 9.5,
+ "crece_8pct_dia_v1_alertas_mundo": [
+  "mundo_agotado",
+  "retencion_roja_semanal"
+ ],
+ "crece_8pct_dia_v2_alertas_mundo": [],
+ "regla_nula_promovida_v1_crec0.0": 1.0,
+ "regla_nula_promovida_v2_crec0.0": 0.03,
+ "regla_nula_promovida_v1_crec0.05": 1.0,
+ "regla_nula_promovida_v2_crec0.05": 0.03333333333333333,
+ "semilla_ig_pct_visto": [
+  26.7,
+  34.4
+ ],
+ "semilla_ig_rojo_con_umbral_v1_55": [
+  true,
+  true
+ ],
+ "semilla_errores_registro_v2": {
+  "Lewisuchus|instagram": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ],
+  "rata topo desnuda (semilla serie)|instagram": [
+   "feature faltante: motor_version",
+   "feature faltante: tipo_publicacion"
+  ]
+ }
+}

@@ -7,6 +7,7 @@ def rec(**kw):
          "mundo":"animales","formato":"stick-story","arco":"paradoja",
          "tipo_gancho":"anomalia","protagonista":"animal","duracion_s":60,
          "etiqueta":"explotar","serie":False,"evergreen_o_noticia":"evergreen",
+         "motor_version":"pachopower","tipo_publicacion":"feed",
          "metricas":{"24h":{"views":1000,"visto_deslizado_pct":70,"pct_visto":80,
                             "compartidos_1000":5,"seguidores_1000":2,"guardados_1000":3,
                             "comentarios_1000":1,"pct_no_seguidores":90}}}
@@ -58,14 +59,18 @@ def test_regla_no_promueve_con_anecdota():
     assert estado=="probando"
 
 def test_regla_promueve_con_evidencia_multired():
-    ev=[{"aplicada":True,"gano":True,"red":r} for r in ["tiktok","instagram","youtube","facebook"]]+ \
-       [{"aplicada":True,"gano":False,"red":"tiktok"}]*2
-    estado,_=rule_transition({"estado":"probando"},ev)
-    assert estado=="vigente"
+    # v2: 4 de 6 contra una mediana sale por azar 34% de las veces -> ya NO promueve
+    ev=[{"aplicada":True,"gano":True,"red":r,"video_id":f"a{i}"} for i,r in enumerate(["tiktok","instagram","youtube","facebook"])]+ \
+       [{"aplicada":True,"gano":False,"red":"tiktok","video_id":f"b{i}"} for i in range(2)]
+    assert rule_transition({"estado":"probando"},ev)[0]=="probando"
+    # 7 de 8 videos distintos en >=2 redes: p_azar=0.035 -> vigente
+    ev=[{"aplicada":True,"gano":True,"red":["tiktok","instagram"][i%2],"video_id":f"v{i}"} for i in range(7)]+ \
+       [{"aplicada":True,"gano":False,"red":"tiktok","video_id":"v7"}]
+    assert rule_transition({"estado":"probando"},ev)[0]=="vigente"
 
 def test_regla_vigente_se_degrada():
-    ev=[{"aplicada":True,"gano":True,"red":"tiktok"}]*6+ \
-       [{"aplicada":True,"gano":False,"red":"tiktok"}]*6
+    ev=[{"aplicada":True,"gano":True,"red":"tiktok","video_id":f"g{i}"} for i in range(6)]+ \
+       [{"aplicada":True,"gano":False,"red":"tiktok","video_id":f"p{i}"} for i in range(6)]
     estado,_=rule_transition({"estado":"vigente"},ev)
     assert estado=="degradada"
 
