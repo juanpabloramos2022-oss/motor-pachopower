@@ -1,0 +1,11 @@
+{
+ "nota": "Huella de los últimos guiones publicados o producidos (la llena el estratega al aprobar cada guion). cuentas.mjs check --historial compara contra los últimos 6. Las de 18-dic las anotó Claude desde los guiones del paquete v6.",
+ "videos": [
+  { "id": "video-01-perseverance-hoy", "fecha": "2026-12-18", "gancho4": "Un robot fabricó oxígeno", "muletillas": ["pero espera"],
+    "huella": { "gancho": "hazaña-imposible", "promesa": "ninguna", "bucles": "pero-espera", "hilo": "ninguno", "mundo": "marte-noche-stick", "payoff": "dato-numero", "arco": "cronologia" } },
+  { "id": "video-02-pulpo-hoy", "fecha": "2026-12-18", "gancho4": "Un pulpo late con", "muletillas": ["pero espera"],
+    "huella": { "gancho": "conteo-raro", "promesa": "ninguna", "bucles": "pero-espera", "hilo": "ninguno", "mundo": "fondo-marino-insideout", "payoff": "revelacion-de-causa", "arco": "mecanismo" } },
+  { "id": "video-03-amigdala-hoy", "fecha": "2026-12-18", "gancho4": "Tu miedo llega antes", "muletillas": ["pero espera"],
+    "huella": { "gancho": "tu-cuerpo-te-engana", "promesa": "ninguna", "bucles": "pero-espera", "hilo": "ninguno", "mundo": "cerebro-insideout", "payoff": "experimento", "arco": "paradoja" } }
+ ]
+}

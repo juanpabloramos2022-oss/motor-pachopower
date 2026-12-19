@@ -1,0 +1,207 @@
+{
+ "id": "video-02-pulpo-hoy",
+ "title": "Un pulpo late con tres corazones",
+ "nota": "Guion producido 18-dic tal cual, con tiempos reales de VOZ-3 (NOTA). Anotación abre/paga/premio hecha por Claude con la misma vara que los guiones nuevos; sin promesa, hilo ni huella porque el sistema de hoy no los declara.",
+ "fuente": "paquete-v6/muestras/nuevos-motor/video-02-pulpo-script.json",
+ "lead": 0.25,
+ "outro": 0.4,
+ "cuentas": {
+  "sin_hilo": null
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Un pulpo late con tres corazones.",
+   "tts": "Un pulpo late con tres corazones.",
+   "t": [
+    0.25,
+    2.98
+   ],
+   "abre": [
+    "tres"
+   ]
+  },
+  {
+   "id": "L02",
+   "text": "No es un error: cada uno tiene un trabajo.",
+   "tts": "No es un error: cada uno tiene un trabajo.",
+   "t": [
+    3.16,
+    6.12
+   ],
+   "premio": 1,
+   "paga": {
+    "tres": "parcial"
+   }
+  },
+  {
+   "id": "L03",
+   "text": "Dos corazones branquiales empujan sangre a las branquias.",
+   "tts": "Dos corazones branquiales empujan sangre a las branquias.",
+   "t": [
+    6.3,
+    10.16
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L04",
+   "text": "Ahí la sangre recoge el oxígeno del agua.",
+   "tts": "Ahí la sangre recoge el oxígeno del agua.",
+   "t": [
+    10.35,
+    12.96
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L05",
+   "text": "El tercer corazón, el sistémico, la reparte al cuerpo.",
+   "tts": "El tercer corazón, el sistémico, la reparte al cuerpo.",
+   "t": [
+    13.13,
+    17.13
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L06",
+   "text": "Es el más grande y el más muscular de los tres.",
+   "tts": "Es el más grande y el más muscular de los tres.",
+   "t": [
+    17.32,
+    20.55
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L07",
+   "text": "Y su sangre no es roja: es azul.",
+   "tts": "Y su sangre no es roja: es azul.",
+   "t": [
+    20.73,
+    23.72
+   ],
+   "premio": 2
+  },
+  {
+   "id": "L08",
+   "text": "Transporta oxígeno con hemocianina, una proteína con cobre.",
+   "tts": "Transporta oxígeno con hemocianina, una proteína con cobre.",
+   "t": [
+    23.94,
+    27.89
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L09",
+   "text": "La tuya usa hemoglobina, con hierro.",
+   "tts": "La tuya usa hemoglobina, con hierro.",
+   "t": [
+    28.08,
+    30.86
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L10",
+   "text": "Pero espera: ¿por qué necesita tres bombas?",
+   "tts": "Pero espera: ¿por qué necesita tres bombas?",
+   "t": [
+    31.06,
+    34.29
+   ],
+   "reabre": [
+    "tres"
+   ]
+  },
+  {
+   "id": "L11",
+   "text": "Al pasar por las branquias, la sangre pierde presión.",
+   "tts": "Al pasar por las branquias, la sangre pierde presión.",
+   "t": [
+    34.57,
+    37.72
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L12",
+   "text": "El corazón sistémico la vuelve a presurizar.",
+   "tts": "El corazón sistémico la vuelve a presurizar.",
+   "t": [
+    37.9,
+    41.1
+   ],
+   "premio": 1,
+   "paga": {
+    "tres": "parcial"
+   }
+  },
+  {
+   "id": "L13",
+   "text": "Así llega con fuerza a brazos y cerebro.",
+   "tts": "Así llega con fuerza a brazos y cerebro.",
+   "t": [
+    41.28,
+    44.01
+   ],
+   "premio": 1,
+   "paga": {
+    "tres": "total"
+   }
+  },
+  {
+   "id": "L14",
+   "text": "Pero al nadar a chorro, ese corazón se detiene.",
+   "tts": "Pero al nadar a chorro, ese corazón se detiene.",
+   "t": [
+    44.2,
+    47.47
+   ],
+   "premio": 3,
+   "payoff": true
+  },
+  {
+   "id": "L15",
+   "text": "El manto aprieta tanto que la sangre no puede volver.",
+   "tts": "El manto aprieta tanto que la sangre no puede volver.",
+   "t": [
+    47.73,
+    51.48
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L16",
+   "text": "Sin llenarse, el corazón principal deja de latir.",
+   "tts": "Sin llenarse, el corazón principal deja de latir.",
+   "t": [
+    51.67,
+    55.05
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L17",
+   "text": "Por eso prefiere caminar por el fondo con sus brazos.",
+   "tts": "Por eso prefiere caminar por el fondo con sus brazos.",
+   "t": [
+    55.27,
+    58.23
+   ],
+   "premio": 2,
+   "cierre": true
+  },
+  {
+   "id": "L18",
+   "text": "Ahora ya sabes que...",
+   "tts": "Ahora ya sabes que...",
+   "t": [
+    58.59,
+    60.18
+   ]
+  }
+ ]
+}

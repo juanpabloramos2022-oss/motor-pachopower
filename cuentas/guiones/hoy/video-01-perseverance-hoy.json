@@ -1,0 +1,204 @@
+{
+ "id": "video-01-perseverance-hoy",
+ "title": "Un robot fabricó oxígeno en Marte",
+ "nota": "Guion producido 18-dic tal cual, con tiempos reales de VOZ-3 (NOTA). Anotación abre/paga/premio hecha por Claude con la misma vara que los guiones nuevos; sin promesa, hilo ni huella porque el sistema de hoy no los declara.",
+ "fuente": "paquete-v6/muestras/nuevos-motor/video-01-perseverance-script.json",
+ "lead": 0.25,
+ "outro": 0.4,
+ "cuentas": {
+  "sin_hilo": null
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Un robot fabricó oxígeno en Marte.",
+   "tts": "Un robot fabricó oxígeno en Marte.",
+   "t": [
+    0.25,
+    2.96
+   ],
+   "abre": [
+    "como"
+   ]
+  },
+  {
+   "id": "L02",
+   "text": "Pero no respiraba: lo extrajo del aire marciano.",
+   "tts": "Pero no respiraba: lo extrajo del aire marciano.",
+   "t": [
+    3.14,
+    6.36
+   ],
+   "premio": 1,
+   "paga": {
+    "como": "parcial"
+   }
+  },
+  {
+   "id": "L03",
+   "text": "Se llama Perseverance y pesa como un carro pequeño.",
+   "tts": "Se llama Perseverance y pesa como un carro pequeño.",
+   "t": [
+    6.54,
+    9.91
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L04",
+   "text": "Aterrizó en el cráter Jezero el 18 de febrero de 2021.",
+   "tts": "Aterrizó en el cráter Jezero el dieciocho de febrero de dos mil veintiuno.",
+   "t": [
+    10.09,
+    14.72
+   ]
+  },
+  {
+   "id": "L05",
+   "text": "Jezero guardaba un lago y un delta de río.",
+   "tts": "Jezero guardaba un lago y un delta de río.",
+   "t": [
+    14.9,
+    17.9
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L06",
+   "text": "Por eso busca señales de vida microbiana antigua.",
+   "tts": "Por eso busca señales de vida microbiana antigua.",
+   "t": [
+    18.08,
+    21.22
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L07",
+   "text": "Pero espera: ¿cómo llegó sin conductor?",
+   "tts": "Pero espera: ¿cómo llegó sin conductor?",
+   "t": [
+    21.4,
+    24.53
+   ],
+   "abre": [
+    "conductor"
+   ]
+  },
+  {
+   "id": "L08",
+   "text": "Bajó colgado de una grúa con cohetes.",
+   "tts": "Bajó colgado de una grúa con cohetes.",
+   "t": [
+    24.83,
+    27.56
+   ],
+   "premio": 2,
+   "paga": {
+    "conductor": "total"
+   }
+  },
+  {
+   "id": "L09",
+   "text": "Sus seis ruedas ruedan sobre rocas afiladas.",
+   "tts": "Sus seis ruedas ruedan sobre rocas afiladas.",
+   "t": [
+    27.74,
+    30.72
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L10",
+   "text": "Su brazo taladra rocas y guarda cilindros.",
+   "tts": "Su brazo taladra rocas y guarda cilindros.",
+   "t": [
+    30.9,
+    34.07
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L11",
+   "text": "Cada muestra queda sellada en un tubo de titanio.",
+   "tts": "Cada muestra queda sellada en un tubo de titanio.",
+   "t": [
+    34.25,
+    37.15
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L12",
+   "text": "Diez tubos esperan juntos como copia de seguridad.",
+   "tts": "Diez tubos esperan juntos como copia de seguridad.",
+   "t": [
+    37.33,
+    40.37
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L13",
+   "text": "MOXIE produjo 122 gramos de oxígeno marciano.",
+   "tts": "MOXIE produjo ciento veintidós gramos de oxígeno marciano.",
+   "t": [
+    40.55,
+    44.45
+   ],
+   "premio": 3,
+   "paga": {
+    "como": "total"
+   },
+   "payoff": true
+  },
+  {
+   "id": "L14",
+   "text": "Ingenuity voló 72 veces, no solo cinco.",
+   "tts": "Ingenuity voló setenta y dos veces, no solo cinco.",
+   "t": [
+    44.63,
+    48.21
+   ],
+   "premio": 2
+  },
+  {
+   "id": "L15",
+   "text": "Era un helicóptero de apenas 1,8 kilos.",
+   "tts": "Era un helicóptero de apenas uno coma ocho kilos.",
+   "t": [
+    48.39,
+    51.74
+   ],
+   "premio": 1
+  },
+  {
+   "id": "L16",
+   "text": "Perseverance sigue explorando el borde de Jezero.",
+   "tts": "Perseverance sigue explorando el borde de Jezero.",
+   "t": [
+    51.92,
+    55.08
+   ]
+  },
+  {
+   "id": "L17",
+   "text": "Sus tubos aún esperan un viaje a la Tierra.",
+   "tts": "Sus tubos aún esperan un viaje a la Tierra.",
+   "t": [
+    55.26,
+    58.13
+   ],
+   "cierre": true
+  },
+  {
+   "id": "L18",
+   "text": "Ahora ya sabes que...",
+   "tts": "Ahora ya sabes que...",
+   "t": [
+    58.31,
+    60.13
+   ]
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1390" font-family="Inter,Arial,sans-serif"><rect width="100%" height="100%" fill="#FBF8F2"/>
+<line x1="210" y1="40" x2="210" y2="1380" stroke="#E6E0D4"/><text x="210" y="30" font-size="15" text-anchor="middle" fill="#7A7468">0s</text>
+<line x1="293.33333333333337" y1="40" x2="293.33333333333337" y2="1380" stroke="#E6E0D4"/><text x="293.33333333333337" y="30" font-size="15" text-anchor="middle" fill="#7A7468">5s</text>
+<line x1="376.6666666666667" y1="40" x2="376.6666666666667" y2="1380" stroke="#E6E0D4"/><text x="376.6666666666667" y="30" font-size="15" text-anchor="middle" fill="#7A7468">10s</text>
+<line x1="460" y1="40" x2="460" y2="1380" stroke="#E6E0D4"/><text x="460" y="30" font-size="15" text-anchor="middle" fill="#7A7468">15s</text>
+<line x1="543.3333333333334" y1="40" x2="543.3333333333334" y2="1380" stroke="#E6E0D4"/><text x="543.3333333333334" y="30" font-size="15" text-anchor="middle" fill="#7A7468">20s</text>
+<line x1="626.6666666666667" y1="40" x2="626.6666666666667" y2="1380" stroke="#E6E0D4"/><text x="626.6666666666667" y="30" font-size="15" text-anchor="middle" fill="#7A7468">25s</text>
+<line x1="710" y1="40" x2="710" y2="1380" stroke="#E6E0D4"/><text x="710" y="30" font-size="15" text-anchor="middle" fill="#7A7468">30s</text>
+<line x1="793.3333333333334" y1="40" x2="793.3333333333334" y2="1380" stroke="#E6E0D4"/><text x="793.3333333333334" y="30" font-size="15" text-anchor="middle" fill="#7A7468">35s</text>
+<line x1="876.6666666666667" y1="40" x2="876.6666666666667" y2="1380" stroke="#E6E0D4"/><text x="876.6666666666667" y="30" font-size="15" text-anchor="middle" fill="#7A7468">40s</text>
+<line x1="960" y1="40" x2="960" y2="1380" stroke="#E6E0D4"/><text x="960" y="30" font-size="15" text-anchor="middle" fill="#7A7468">45s</text>
+<line x1="1043.3333333333335" y1="40" x2="1043.3333333333335" y2="1380" stroke="#E6E0D4"/><text x="1043.3333333333335" y="30" font-size="15" text-anchor="middle" fill="#7A7468">50s</text>
+<line x1="1126.6666666666667" y1="40" x2="1126.6666666666667" y2="1380" stroke="#E6E0D4"/><text x="1126.6666666666667" y="30" font-size="15" text-anchor="middle" fill="#7A7468">55s</text>
+<line x1="1210" y1="40" x2="1210" y2="1380" stroke="#E6E0D4"/><text x="1210" y="30" font-size="15" text-anchor="middle" fill="#7A7468">60s</text>
+<line x1="1293.3333333333335" y1="40" x2="1293.3333333333335" y2="1380" stroke="#E6E0D4"/><text x="1293.3333333333335" y="30" font-size="15" text-anchor="middle" fill="#7A7468">65s</text>
+<line x1="1376.6666666666667" y1="40" x2="1376.6666666666667" y2="1380" stroke="#E6E0D4"/><text x="1376.6666666666667" y="30" font-size="15" text-anchor="middle" fill="#7A7468">70s</text>
+<line x1="1460" y1="40" x2="1460" y2="1380" stroke="#E6E0D4"/><text x="1460" y="30" font-size="15" text-anchor="middle" fill="#7A7468">75s</text>
+<rect x="476.6666666666667" y="60" width="83.33333333333331" height="300" fill="#F7D9D9" opacity="0.7"/>
+<text x="12" y="84" font-size="20" font-weight="800" fill="#1C1C22">Perseverance · HOY</text><text x="12" y="110" font-size="16" fill="#C62828">FAIL · 6 fallos</text>
+<text x="12" y="134" font-size="14" fill="#7A7468">60.5 s</text>
+<line x1="210" y1="210" x2="1218.8333333333335" y2="210" stroke="#1C1C22" stroke-width="2"/>
+<rect x="311" y="176" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="370.1666666666667" y="176" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="503.3333333333333" y="176" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="558.6666666666667" y="176" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="664.3333333333334" y="142" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="717" y="176" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="772.8333333333334" y="176" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="824.1666666666667" y="176" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="877.8333333333334" y="176" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="945.8333333333335" y="108" width="10" height="102" rx="3" fill="#D62839"/>
+<rect x="1008.5000000000001" y="142" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="1067.3333333333335" y="176" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<text x="885.8333333333334" y="98" font-size="14" font-weight="700" fill="#D62839">payoff</text>
+<rect x="214.16666666666666" y="243" width="736.6666666666669" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="208.16666666666666" y="255" font-size="13" text-anchor="end" fill="#5A5448">como</text>
+<rect x="311" y="245" width="10" height="10" transform="rotate(45 316 250)" fill="#1C1C22"/>
+<rect x="566.6666666666667" y="265" width="102.66666666666663" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="560.6666666666667" y="277" font-size="13" text-anchor="end" fill="#5A5448">conductor</text>
+<rect x="476.6666666666667" y="390" width="83.33333333333331" height="300" fill="#F7D9D9" opacity="0.7"/>
+<text x="12" y="414" font-size="20" font-weight="800" fill="#1C1C22">Perseverance · CUENTAS</text><text x="12" y="440" font-size="16" fill="#2E7D32">PASS · 0 fallos</text>
+<text x="12" y="464" font-size="14" fill="#7A7468">60.9 s</text>
+<line x1="210" y1="540" x2="1225.0966666666668" y2="540" stroke="#1C1C22" stroke-width="2"/>
+<rect x="361.21000000000004" y="472" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="422.44583333333344" y="506" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="481.9075000000001" y="472" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="544.1175000000001" y="472" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="590.1341666666667" y="506" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="636.1508333333334" y="472" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="699.1608333333335" y="472" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="750.5000000000001" y="472" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="861.5266666666668" y="506" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="914.6400000000001" y="472" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="967.7533333333334" y="506" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="1052.6125000000002" y="438" width="10" height="102" rx="3" fill="#D62839"/>
+<rect x="1117.3966666666668" y="472" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<text x="261.9575" y="562" font-size="14" font-weight="700" fill="#6A1B9A">promesa</text>
+<text x="978.0866666666667" y="428" font-size="14" font-weight="700" fill="#D62839">payoff</text>
+<rect x="214.16666666666666" y="573" width="334.95083333333343" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="208.16666666666666" y="585" font-size="13" text-anchor="end" fill="#5A5448">como</text>
+<rect x="422.44583333333344" y="575" width="10" height="10" transform="rotate(45 427.44583333333344 580)" fill="#1C1C22"/>
+<rect x="261.9575" y="595" width="493.54250000000013" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="255.95749999999998" y="607" font-size="13" text-anchor="end" fill="#5A5448">cuanto</text>
+<rect x="590.1341666666667" y="597" width="10" height="10" transform="rotate(45 595.1341666666667 602)" fill="#1C1C22"/>
+<rect x="699.1608333333335" y="597" width="10" height="10" transform="rotate(45 704.1608333333335 602)" fill="#1C1C22"/>
+<rect x="261.9575" y="617" width="795.6550000000002" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="255.95749999999998" y="629" font-size="13" text-anchor="end" fill="#5A5448">para</text>
+<rect x="914.6400000000001" y="619" width="10" height="10" transform="rotate(45 919.6400000000001 624)" fill="#1C1C22"/>
+<rect x="430.4458333333334" y="639" width="118.67166666666668" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="424.4458333333334" y="651" font-size="13" text-anchor="end" fill="#5A5448">calor</text>
+<rect x="758.5000000000001" y="661" width="299.11250000000007" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="752.5000000000001" y="673" font-size="13" text-anchor="end" fill="#5A5448">poco</text>
+<rect x="861.5266666666668" y="663" width="10" height="10" transform="rotate(45 866.5266666666668 668)" fill="#1C1C22"/>
+<rect x="476.6666666666667" y="720" width="83.33333333333331" height="300" fill="#F7D9D9" opacity="0.7"/>
+<text x="12" y="744" font-size="20" font-weight="800" fill="#1C1C22">Pulpo · HOY</text><text x="12" y="770" font-size="16" fill="#C62828">FAIL · 7 fallos</text>
+<text x="12" y="794" font-size="14" fill="#7A7468">60.6 s</text>
+<line x1="210" y1="870" x2="1219.6666666666667" y2="870" stroke="#1C1C22" stroke-width="2"/>
+<rect x="307" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="374.33333333333337" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="421" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="490.5" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="547.5" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="600.3333333333333" y="802" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="669.8333333333334" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="719.3333333333334" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="833.6666666666667" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="890.0000000000001" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="938.5" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="996.1666666666667" y="768" width="10" height="102" rx="3" fill="#D62839"/>
+<rect x="1063" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="1122.5" y="836" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="1175.5" y="802" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<text x="946.6666666666667" y="758" font-size="14" font-weight="700" fill="#D62839">payoff</text>
+<rect x="214.16666666666666" y="903" width="729.3333333333334" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="208.16666666666666" y="915" font-size="13" text-anchor="end" fill="#5A5448">tres</text>
+<circle cx="727.6666666666666" cy="910" r="6" fill="#fff" stroke="#1C1C22" stroke-width="2"/>
+<rect x="307" y="905" width="10" height="10" transform="rotate(45 312 910)" fill="#1C1C22"/>
+<rect x="890.0000000000001" y="905" width="10" height="10" transform="rotate(45 895.0000000000001 910)" fill="#1C1C22"/>
+<rect x="476.6666666666667" y="1050" width="83.33333333333331" height="300" fill="#F7D9D9" opacity="0.7"/>
+<text x="12" y="1074" font-size="20" font-weight="800" fill="#1C1C22">Pulpo · CUENTAS</text><text x="12" y="1100" font-size="16" fill="#2E7D32">PASS · 0 fallos</text>
+<text x="12" y="1124" font-size="14" fill="#7A7468">53.2 s</text>
+<line x1="210" y1="1200" x2="1096.2491666666667" y2="1200" stroke="#1C1C22" stroke-width="2"/>
+<rect x="361.4875" y="1132" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="410.3041666666667" y="1132" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="522.3566666666668" y="1132" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="579.2958333333333" y="1132" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="621.7641666666667" y="1166" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="669.5550000000001" y="1166" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="717.3458333333333" y="1132" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="775.2591666666667" y="1166" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="833.5058333333334" y="1098" width="10" height="102" rx="3" fill="#D62839"/>
+<rect x="888.3933333333333" y="1132" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<rect x="931.8875" y="1166" width="10" height="34" rx="3" fill="#9BB7D4"/>
+<rect x="986.7750000000001" y="1132" width="10" height="68" rx="3" fill="#3A7BD5"/>
+<text x="258.4091666666667" y="1222" font-size="14" font-weight="700" fill="#6A1B9A">promesa</text>
+<text x="785.5925000000001" y="1088" font-size="14" font-weight="700" fill="#D62839">payoff</text>
+<rect x="214.16666666666666" y="1233" width="370.1291666666667" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="208.16666666666666" y="1245" font-size="13" text-anchor="end" fill="#5A5448">tres</text>
+<circle cx="418.3041666666667" cy="1240" r="6" fill="#fff" stroke="#1C1C22" stroke-width="2"/>
+<rect x="522.3566666666668" y="1235" width="10" height="10" transform="rotate(45 527.3566666666668 1240)" fill="#1C1C22"/>
+<rect x="258.4091666666667" y="1255" width="580.0966666666667" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="252.4091666666667" y="1267" font-size="13" text-anchor="end" fill="#5A5448">cual</text>
+<rect x="717.3458333333333" y="1257" width="10" height="10" transform="rotate(45 722.3458333333333 1262)" fill="#1C1C22"/>
+<rect x="775.2591666666667" y="1257" width="10" height="10" transform="rotate(45 780.2591666666667 1262)" fill="#1C1C22"/>
+<rect x="311.52250000000004" y="1277" width="103.78166666666664" height="14" rx="7" fill="#F2B23E" opacity="0.85"/><text x="305.52250000000004" y="1289" font-size="13" text-anchor="end" fill="#5A5448">azul</text>
+<text x="1480" y="1376" font-size="13" text-anchor="end" fill="#7A7468">barras arriba: premio (1 detalle · 2 dato fuerte · 3 payoff) · barras abajo: preguntas abiertas (◆ pago parcial, ○ reabre) · rosa: zona de fuga medida 16–21 s</text></svg>

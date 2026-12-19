@@ -1,0 +1,234 @@
+{
+ "id": "pulpo-corazones-cuentas",
+ "titulo": "Este pulpo tiene tres corazones",
+ "dur": 53.17,
+ "estado": "PASS",
+ "fuente_tiempos": [
+  "modelo"
+ ],
+ "huella": {
+  "gancho": "conteo-raro",
+  "promesa": "reto-cual-y-cuando",
+  "bucles": "pistas-que-descartan",
+  "hilo": "gota-que-viaja",
+  "mundo": "fondo-marino-insideout",
+  "payoff": "revelacion-de-causa",
+  "arco": "mecanismo"
+ },
+ "eventos": [
+  {
+   "t": 0.25,
+   "tipo": "abre",
+   "q": "tres",
+   "id": "L01"
+  },
+  {
+   "t": 0.25,
+   "tipo": "hilo",
+   "estado": "gota",
+   "id": "L01"
+  },
+  {
+   "t": 2.9,
+   "tipo": "promesa",
+   "id": "L02"
+  },
+  {
+   "t": 2.9,
+   "tipo": "abre",
+   "q": "cual",
+   "id": "L02"
+  },
+  {
+   "t": 6.09,
+   "tipo": "abre",
+   "q": "azul",
+   "id": "L03"
+  },
+  {
+   "t": 9.39,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L03"
+  },
+  {
+   "t": 6.09,
+   "tipo": "hilo",
+   "estado": "azul",
+   "id": "L03"
+  },
+  {
+   "t": 12.32,
+   "tipo": "paga-total",
+   "q": "azul",
+   "id": "L04"
+  },
+  {
+   "t": 12.32,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L04"
+  },
+  {
+   "t": 9.57,
+   "tipo": "hilo",
+   "estado": "cobre",
+   "id": "L04"
+  },
+  {
+   "t": 12.5,
+   "tipo": "reabre",
+   "q": "tres",
+   "id": "L05"
+  },
+  {
+   "t": 12.5,
+   "tipo": "hilo",
+   "estado": "tres",
+   "id": "L05"
+  },
+  {
+   "t": 19.04,
+   "tipo": "paga-parcial",
+   "q": "tres",
+   "id": "L06"
+  },
+  {
+   "t": 19.04,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L06"
+  },
+  {
+   "t": 15.65,
+   "tipo": "hilo",
+   "estado": "floja",
+   "id": "L06"
+  },
+  {
+   "t": 22.46,
+   "tipo": "paga-total",
+   "q": "tres",
+   "id": "L07"
+  },
+  {
+   "t": 22.46,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L07"
+  },
+  {
+   "t": 19.22,
+   "tipo": "hilo",
+   "estado": "disparada",
+   "id": "L07"
+  },
+  {
+   "t": 25.01,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L08"
+  },
+  {
+   "t": 27.87,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L09"
+  },
+  {
+   "t": 25.19,
+   "tipo": "hilo",
+   "estado": "cuerpo",
+   "id": "L09"
+  },
+  {
+   "t": 30.74,
+   "tipo": "paga-parcial",
+   "q": "cual",
+   "id": "L10"
+  },
+  {
+   "t": 30.74,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L10"
+  },
+  {
+   "t": 28.05,
+   "tipo": "hilo",
+   "estado": "grande",
+   "id": "L10"
+  },
+  {
+   "t": 34.22,
+   "tipo": "paga-parcial",
+   "q": "cual",
+   "id": "L11"
+  },
+  {
+   "t": 34.22,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L11"
+  },
+  {
+   "t": 37.71,
+   "tipo": "paga-total",
+   "q": "cual",
+   "id": "L12"
+  },
+  {
+   "t": 37.71,
+   "tipo": "premio",
+   "nivel": 3,
+   "id": "L12"
+  },
+  {
+   "t": 34.54,
+   "tipo": "payoff",
+   "id": "L12"
+  },
+  {
+   "t": 34.54,
+   "tipo": "hilo",
+   "estado": "quieta",
+   "id": "L12"
+  },
+  {
+   "t": 41,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L13"
+  },
+  {
+   "t": 37.89,
+   "tipo": "hilo",
+   "estado": "atrapada",
+   "id": "L13"
+  },
+  {
+   "t": 43.61,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L14"
+  },
+  {
+   "t": 46.91,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L15"
+  },
+  {
+   "t": 43.79,
+   "tipo": "hilo",
+   "estado": "caminando",
+   "id": "L15"
+  },
+  {
+   "t": 47.09,
+   "tipo": "hilo",
+   "estado": "gota",
+   "id": "L16"
+  }
+ ]
+}
