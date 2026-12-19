@@ -1,0 +1,88 @@
+{
+ "id": "prueba7",
+ "title": "Prueba motor v7",
+ "escenas": "prueba7",
+ "contrato": "ve",
+ "piel": "stick",
+ "protagonista": "persona: Stick de prueba (no es un video)",
+ "caption_style": "karaoke",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "voz guía mbrola, prueba técnica",
+ "portada_t": 0.5,
+ "sources": [
+  "prueba técnica del motor, sin datos"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "text": "El explorador camina por el bosque.",
+   "caps": "El *explorador | camina por | el *bosque.",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "explorador"
+    },
+    {
+     "que": "lugar",
+     "en": "bosque"
+    },
+    {
+     "que": "etiqueta",
+     "en": "bosque",
+     "texto": "¿A DÓNDE?"
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "text": "De pronto encuentra una caja enorme, vieja, cerrada y llena de polvo antiguo.",
+   "caps": "De pronto | *encuentra una | caja enorme, | vieja, cerrada | y llena de | polvo antiguo.",
+   "ve": [
+    {
+     "que": "accion",
+     "en": "encuentra"
+    },
+    {
+     "que": "objeto",
+     "en": "caja"
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "text": "Dentro brillan tres luces.",
+   "caps": "*Dentro brillan | tres luces.",
+   "ve": [
+    {
+     "que": "lugar",
+     "en": "Dentro"
+    },
+    {
+     "que": "etiqueta",
+     "en": "Dentro",
+     "texto": "ADENTRO"
+    },
+    {
+     "que": "numero",
+     "en": "tres"
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "text": "Y el explorador vuelve al bosque.",
+   "caps": "Y el *explorador | vuelve | al bosque.",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "explorador"
+    },
+    {
+     "que": "lugar",
+     "en": "bosque"
+    }
+   ]
+  }
+ ]
+}

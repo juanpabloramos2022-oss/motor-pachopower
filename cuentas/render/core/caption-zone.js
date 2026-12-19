@@ -27,6 +27,7 @@ export const UI_ZONES = [
 export const CAP_ZONES = {
   top:    { id: 'top',    cx: 470, cy: 405,  maxW: 800, size: 132 },
   bottom: { id: 'bottom', cx: 470, cy: 1360, maxW: 800, size: 132 },
+  top7:   { id: 'top7',   cx: 470, cy: 380,  maxW: 800, size: 88 },   // v7: subtítulo de 88 px fijo arriba (plan v7, 7b.1); solo lo usa motor7
 };
 
 /** caja estimada del subtítulo en una zona (lines = 1 o 2 renglones). Conservadora a propósito:

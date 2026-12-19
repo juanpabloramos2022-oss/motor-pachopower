@@ -31,7 +31,7 @@ for (const L of G.lines) {
 const { lineas, dur } = tiempos(G, { voz: VOZ });
 // palabras: reales con --words (words.json de build_audio.py), si no repartidas por sílabas + pausa en comas
 const words = palabras(G, lineas, wordsF ? JSON.parse(fs.readFileSync(wordsF, 'utf8')) : null);
-fs.writeFileSync(path.join(OUT, 'timing.json'), JSON.stringify({ dur: +dur.toFixed(3), fuente: vozDir ? 'VOZ-3' : 'guia-estirada-a-modelo-VOZ-3', lines: lineas.map((x, i) => ({ i, text: G.lines[i].text, start: +x.s.toFixed(3), end: +x.e.toFixed(3) })), words }, null, 1));
+fs.writeFileSync(path.join(OUT, 'timing.json'), JSON.stringify({ dur: +dur.toFixed(3), fuente: vozDir ? 'VOZ-3' : 'guia-estirada-a-modelo-VOZ-3', words_reales: !!wordsF, lines: lineas.map((x, i) => ({ i, text: G.lines[i].text, start: +x.s.toFixed(3), end: +x.e.toFixed(3) })), words }, null, 1));
 fs.writeFileSync(path.join(OUT, 'guion.json'), JSON.stringify(G, null, 1));
 
 // 3 · mezcla: voz + capa de sonido de las cuentas (pregunta = subida corta, premio = toque, payoff = acorde) + cama baja

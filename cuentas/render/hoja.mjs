@@ -39,12 +39,24 @@ try {
     console.log(`subtítulos fundido 0,28 s (alfa en 0 · 0,14 · 0,28 s de cada cambio): ${fa.length ? 'FAIL [v6/fundido] ' + fa.join(', ') : 'OK en ' + nf + ' cambios de zona'}`); if (fa.length) bad.push('fundido');
     if (bad.length) process.exitCode = 1;
   }
+  let beats7 = null;
+  if (pl[0].v === 7) {   // tanda 7b: beats, avisos, cajas REALES (solape, tamaño), saltos de luminancia y color del mundo
+    beats7 = await p.evaluate(() => OP.beats()); const res = await p.evaluate(() => OP.resumen()), av = await p.evaluate(() => OP.avisos()), bad7 = [];
+    console.log(`v7: ${res.beats} beats, lugares [${res.lugares}], mediana de beat ${res.mediana} s, corte ${res.corte}, objeto ${res.objeto}`);
+    for (const x of av) console.log('REVIEW ' + x);
+    const me = await p.evaluate(() => OP.medidas());
+    for (const b of beats7) { const m = me.beats.find((q) => q.id === b.id); console.log(`  ${b.id} ${b.at}–${b.end} (${b.dur} s) ${b.lugar}/${b.encuadre}/${b.trans ?? '—'} piezas [${b.piezas}]${b.etiqueta ? ' etiqueta «' + b.etiqueta + '»' : ''}${b.destellos ? ' destello' : ''}  cajas reales: ` + (m.cajas.map((c) => `${c.id} ${c.caja.w}×${c.caja.h}${c.recorte != null ? ' (' + (100 * c.recorte).toFixed(0) + ' % del recorte)' : ''}${c.size ? ' ' + c.size + ' px' : ''}`).join(' · ') || '—')); }
+    for (const f of me.fails) { console.log('FAIL ' + f); bad7.push(f); }
+    const sa = await p.evaluate(() => OP.saltos()); for (const x of sa) { console.log(`salto ${x.id} ${x.tipo}: luminancia ${x.lum} dif ${x.dif} (≤ 0,25)` + (x.ok ? '' : `  FAIL [v7/antidestello] ${x.id}`)); if (!x.ok) bad7.push(x.id); }
+    const mc = await p.evaluate(() => OP.mundoColor()); for (const m of mc) console.log(`mundo-color ${m.lugar}: dom ${m.dom} media [${m.media}] dist ${m.dist} (≤ 0,15) cerca ${(100 * m.share).toFixed(0)} % (≥ 30)` + (m.ok ? '' : '  REVIEW [v7/mundo-color]: el color real no es el declarado'));
+    if (bad7.length) process.exitCode = 1;
+  }
   // tanda 5: tamaño de subtítulo. fit < 0,82 = chunk tan largo que se encoge. FAIL solo en mundo v5; --fit-review (guiones migrados, cuyo texto no se toca) lo deja como REVIEW.
   const fits = await p.evaluate(() => OP.fits()), minFit = Math.min(...fits.map((f) => f.fit)), bajos = fits.filter((f) => f.fit < 0.82);
   console.log(`fit mínimo de subtítulo: ${minFit}` + (bajos.length ? `  [${bajos.map((f) => `${f.s}s «${f.text}» ${f.fit}`).join(' | ')}]` : ''));
-  if (bajos.length && pl[0].v === 6) { console.log(`FAIL [v6/fit] chunks que encogen el texto (fit < 0,82): ${bajos.map((f) => f.s + 's').join(', ')}: parte el chunk con | en caps`); process.exitCode = 1; }
+  if (bajos.length && pl[0].v >= 6) { console.log(`FAIL [v6/fit] chunks que encogen el texto (fit < 0,82): ${bajos.map((f) => f.s + 's').join(', ')}: parte el chunk con | en caps`); process.exitCode = 1; }
   else if (bajos.length && pl[0].v === 5) { if (a.includes('--fit-review')) console.log('REVIEW (diálogo): chunks largos en guion migrado, texto intacto'); else { console.log('FAIL fit: parte el chunk con | en caps'); process.exitCode = 1; } }
-  const ts = tsUser || [0, ...pl.slice(1).map((x) => Math.min(x.end - 0.1, Math.max(x.kw + 0.7, (x.at + x.end) / 2))), dur - 0.05];
+  const ts = tsUser || (beats7 ? [0, ...beats7.slice(1).map((b) => Math.min(b.end - 0.1, Math.max(b.at + 0.9, (b.at + b.end) / 2))), dur - 0.05] : [0, ...pl.slice(1).map((x) => Math.min(x.end - 0.1, Math.max(x.kw + 0.7, (x.at + x.end) / 2))), dur - 0.05]);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hoja-'));
   for (const [k, t] of ts.entries()) {
     const d = await p.evaluate(([t]) => { OP.draw(t); const cv = document.getElementById('cv'), c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = 'rgba(0,0,0,0.7)'; c.fillRect(0, 0, 150, 44); c.fillStyle = '#fff'; c.font = '700 30px sans-serif'; c.fillText(t.toFixed(2), 10, 32); return cv.toDataURL('image/jpeg', 0.85); }, [t]);

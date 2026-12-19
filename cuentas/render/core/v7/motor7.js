@@ -1,0 +1,160 @@
+// motor7.js (tanda 7b.3) — motor «plano-historia» v7 (2D). arrancar7(...) expone la MISMA API `OP` que v5/v6 (duration, draw, frame, veto, planos, fits, captions, bench)
+// más OP.beats(), OP.cajas(t) (cajas REALES por píxeles) y OP.soloPieza(id). main.js solo llama aquí si E.mundo.v === 7.
+// Orden de dibujo: cámara → lugar (capas d ≤ 1, vivo, luz v6) → sombras → piezas de capa media → sujetos con luz de borde → capa de frente y partículas → atmósfera → transición → fx → etiqueta → subtítulo.
+// `?off=` (se mide qué paga): borde, sombra, frente, particulas, trans, horno, luz, ahorros.
+import { W, H, ctx, clamp, lerp, eob, TAU, rnd } from '../lib.js';
+import { T } from '../timing.js';
+import { buildCaptions, drawCaption, captionList, captionFits } from '../captions.js';
+import { grain, vinetaRapida, atmosphereRapida, atmosphere, channelTintRapido, channelTint, vignette } from '../fx.js';
+import { paralajeHorno } from '../../paralaje.js';
+import { hornoActivo, horno } from '../horno.js';
+import { luz, luzActiva } from '../luz.js';
+import { CAP_ZONES, captionBox, overlapArea, UI_ZONES } from '../caption-zone.js';
+import { planificar7, TRANS } from './plano7.js';
+import { sombra, sujeto, dibujarDestello, luminancia } from './luz7.js';
+import { SUELO } from './lugares.js';
+
+const eio = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const TD = { barrido: 0.3, empuje: 0.4, objeto: 0.45 }, VELO_T = 0.08, VELO_A = 0.85, ZONA = CAP_ZONES.top7, ETQ = { y: 580, x: 470, maxW: 860, size: 76 }, CROP = { x: 0, y: 240, w: 1080, h: 1440 };
+
+export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
+  if (OFF.has('horno')) hornoActivo(false); if (OFF.has('luz')) luzActiva(false);
+  const tj = await (await fetch(`./build/${ID}/timing.json?x=${Date.now()}`)).json();
+  buildCaptions(G);
+  const { beats: BT, avisos, resumen } = planificar7(G, E, T, { palabrasReales: !!tj.words_reales }), L = E.lugares, M = E.mundo;
+  const OCULTAS = new Set(), CALIENTES = new Set(); let SOLO = null, SIN_ETQ = false, SIN_FX = false, SIN_CAP = false, MEDIDAS = null;
+  const pix = () => ctx.getImageData(0, 0, cv.width, cv.height).data;
+  const cic = (per) => T.dur / Math.max(1, Math.round(T.dur / per));
+  const beatEn = (t) => { let j = BT.length - 1; while (j > 0 && BT[j].at > t) j--; return j; };
+
+  // ---------- etiqueta: una por beat, banda y 520–640, de 54 px o más (se achica para caber en 860 px) ----------
+  const fuente = (px) => `900 ${px}px Inter`;
+  ctx.save(); ctx.letterSpacing = '-1px';
+  BT.forEach((b) => { if (!b.etiqueta) return; const tx = b.etiqueta.texto.toUpperCase(); ctx.font = fuente(ETQ.size); const w = ctx.measureText(tx).width; b.etiqueta.size = Math.round(ETQ.size * Math.min(1, ETQ.maxW / w)); b.etiqueta.w = Math.min(w, ETQ.maxW) + 70; });
+  ctx.restore();
+  function dibujarEtiqueta(t, b) {
+    const e = b.etiqueta; if (!e || SIN_ETQ || t < e.t) return;
+    const u = clamp((t - e.t) / 0.3), tx = e.texto.toUpperCase();
+    ctx.save(); ctx.globalAlpha = eio(u); ctx.translate(ETQ.x, ETQ.y + 24 * (1 - eob(u))); ctx.font = fuente(e.size); ctx.letterSpacing = '-1px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.fillStyle = 'rgba(10,14,24,0.62)'; ctx.beginPath(); ctx.roundRect(-e.w / 2, -e.size * 0.78, e.w, e.size * 1.56, 38); ctx.fill();
+    ctx.lineWidth = 12; ctx.strokeStyle = '#1C1C22'; ctx.strokeText(tx, 0, 4); ctx.fillStyle = '#FFFFFF'; ctx.fillText(tx, 0, 4); ctx.letterSpacing = '0px'; ctx.restore();
+  }
+
+  // ---------- partículas (motas lentas, función pura de t) ----------
+  function motas(t) {
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    for (let i = 0; i < 24; i++) { const r = (k) => rnd(i * 5 + k), v = 26 + 22 * r(1), x = (r(2) * 1300 - 110 + Math.sin(t * 0.5 + i) * 18 - t * (8 + 6 * r(3))) % 1300, y = ((r(4) * 2200 - v * t) % 2200 + 2200) % 2200 - 140;
+      ctx.beginPath(); ctx.arc(((x % 1300) + 1300) % 1300 - 110, y, 4 + 5 * r(5), 0, TAU); ctx.fill(); }
+    ctx.restore();
+  }
+
+  // ---------- una escena (un beat) ----------
+  const hidden = (p) => OCULTAS.has(p.id) || (SOLO && SOLO !== p.id);
+  function entrada(p, b, S, fn) {   // la pieza entra en su palabra: alfa y rebote suave de 0,35 s alrededor de su base
+    if (hidden(p)) return; const t0 = b.tp[p.id]; if (S.t < t0) return;
+    const u = t0 <= 1e-6 ? 1 : clamp((S.t - t0) / 0.35), cx = p.caja.x + p.caja.w / 2, by = p.base ?? SUELO, k = 0.82 + 0.18 * eob(u);   // lo que ya está en el fotograma 0 (gancho) nace completo: sin pop-in
+    ctx.save(); ctx.globalAlpha *= eio(u); ctx.translate(cx, by); ctx.scale(k, k); ctx.translate(-cx, -by); fn({ ...S, tPieza: t0, u }); ctx.restore();
+  }
+  function escena(t, b, atm = true) {
+    const lug = L[b.lugar], ph = TAU * t, u = eio(clamp((t - b.at) / Math.max(1e-3, b.end - b.at)));
+    const cam = [lerp(b.cam0[0], b.cam1[0], u) + 8 * Math.sin(ph / cic(9.1)), lerp(b.cam0[1], b.cam1[1], u) + 6 * Math.sin(ph / cic(8.3)), lerp(b.cam0[2], b.cam1[2], u) * (1 + 0.012 * Math.sin(ph / cic(7.2)))];
+    const S = { t, at: b.at, end: b.end, lt: t - b.at, cam, suelo: SUELO, cic, clave: lug.clave, beat: b };
+    ctx.save(); ctx.fillStyle = lug.tono.dom; ctx.fillRect(-1, -1, W + 2, H + 2); ctx.restore();   // red de seguridad: ningún píxel conserva el fotograma anterior aunque una capa deje un hueco (pasó con la cámara alta: medido)
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam[2], cam[2]); ctx.translate(-cam[0], -cam[1]);
+    lug.capas.forEach((c, i) => { if (c.d <= 1) paralajeHorno(S, c, `${ID}|${b.lugar}|${i}`, RS); });
+    if (lug.vivo) lug.vivo(S); luz(S, lug.luz, `${ID}|${b.lugar}|luz`);
+    const piezas = b.piezas, de = (capa) => piezas.filter((p) => p.capa === capa);
+    if (!OFF.has('sombra')) for (const p of de('sujeto')) entrada(p, b, S, () => sombra(p.caja, p.base ?? SUELO, lug.clave));
+    for (const p of de('media')) entrada(p, b, S, (S2) => p.dibuja(S2));
+    for (const p of de('sujeto')) entrada(p, b, S, (S2) => sujeto(cv, p.caja, p.base ?? SUELO, lug.clave, lug.suelo, () => p.dibuja(S2), { borde: !OFF.has('borde') }));
+    if (!OFF.has('frente')) lug.capas.forEach((c, i) => { if (c.d > 1) paralajeHorno(S, c, `${ID}|${b.lugar}|${i}`, RS); });
+    for (const p of de('frente')) entrada(p, b, S, (S2) => p.dibuja(S2));
+    if (!OFF.has('particulas')) motas(t);
+    ctx.restore();
+  }
+  const pantallaDe = (b) => { const p = b.piezas.find((q) => q.principal) || b.piezas[0], c = p ? [p.caja.x + p.caja.w / 2, p.caja.y + p.caja.h / 2] : [540, 1100]; return b.objeto ?? [(c[0] - b.cam0[0]) * b.cam0[2] + 540, (c[1] - b.cam0[1]) * b.cam0[2] + 960]; };
+
+  // ---------- fotograma ----------
+  function draw(t) {
+    t = clamp(t, 0, T.dur - 1e-4);
+    ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.letterSpacing = '0px'; ctx.filter = 'none';
+    const j = beatEn(t), b = BT[j], pr = j ? BT[j - 1] : null, nx = BT[j + 1], tr = b.trans, e = TD[tr] ? eio(clamp((t - b.at) / TD[tr])) : 1;
+    if (pr && TD[tr] && !OFF.has('trans') && t - b.at < TD[tr]) {   // transición: el beat anterior sigue vivo debajo mientras el nuevo entra
+      if (tr === 'barrido') { escena(t, pr); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W * e, H); ctx.clip(); escena(t, b); ctx.restore(); ctx.save(); ctx.globalAlpha = 1 - e * e; ctx.fillStyle = L[b.lugar].tono.acento; ctx.fillRect(W * e - 8, 0, 16, H); ctx.restore(); }
+      else if (tr === 'empuje') { ctx.save(); ctx.translate(-W * e, 0); escena(t, pr, false); ctx.restore(); ctx.save(); ctx.translate(W * (1 - e), 0); escena(t, b); ctx.restore(); }
+      else { const [ox, oy] = pantallaDe(b), R = e * Math.hypot(W, H); escena(t, pr); ctx.save(); ctx.beginPath(); ctx.arc(ox, oy, R, 0, TAU); ctx.clip(); escena(t, b); ctx.restore(); ctx.save(); ctx.globalAlpha = 1 - e; ctx.strokeStyle = L[b.lugar].tono.acento; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(ox, oy, R, 0, TAU); ctx.stroke(); ctx.restore(); }
+    } else escena(t, b);
+    ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1;
+    { const v = OFF.has('trans') ? null : tr === 'color' && t - b.at < VELO_T ? { a: 1 - (t - b.at) / VELO_T, c: L[b.lugar].tono.dom } : nx && nx.trans === 'color' && nx.at - t < VELO_T ? { a: 1 - (nx.at - t) / VELO_T, c: L[nx.lugar].tono.dom } : null;   // transición color: velo del dom del lugar nuevo, rampa a ambos lados del corte
+      if (v) { ctx.globalAlpha = VELO_A * v.a; ctx.fillStyle = v.c; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; } }
+    if (!SIN_FX) { const f = E.fx || {}; if (f.tint) (OFF.has('ahorros') ? channelTint : channelTintRapido)(); if (f.vignette) (OFF.has('ahorros') ? vignette : vinetaRapida)(f.vignette); if (f.grain) grain(f.grain, 7); }
+    for (const d of b.destellos) dibujarDestello(t, d.t, d, W, H);
+    dibujarEtiqueta(t, b);
+    if (!SIN_CAP) { ctx.globalAlpha = 1; drawCaption(t, ZONA.cy, { style: G.caption_style, v5: true, size: ZONA.size }); }
+  }
+
+  // ---------- medidas REALES (píxeles): cajas de piezas y etiqueta, solape, tamaño ----------
+  const bbox = (A, B2) => {   // caja de lo que cambió entre dos dibujos. Se cuenta por celdas de 16 px con ≥ 20 % de píxeles distintos: el ruido suelto del rasterizado perezoso (píxeles aislados en bordes de degradados) no agranda la caja
+    const w = cv.width, h = cv.height, C = 16, cw = Math.ceil(w / C), ch = Math.ceil(h / C), cnt = new Uint16Array(cw * ch);
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) { const i = (y * w + x) * 4; if (Math.abs(A[i] - B2[i]) + Math.abs(A[i + 1] - B2[i + 1]) + Math.abs(A[i + 2] - B2[i + 2]) > 24) cnt[((y / C) | 0) * cw + ((x / C) | 0)]++; }
+    let n = 0, x0 = cw, y0 = ch, x1 = -1, y1 = -1; for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) if (cnt[cy * cw + cx] >= 13) { n++; if (cx < x0) x0 = cx; if (cx > x1) x1 = cx; if (cy < y0) y0 = cy; if (cy > y1) y1 = cy; }
+    return n ? { x: Math.round(x0 * C / RS), y: Math.round(y0 * C / RS), w: Math.round((x1 - x0 + 1) * C / RS), h: Math.round((y1 - y0 + 1) * C / RS) } : null; };
+  const recorte = (c) => overlapArea(c, CROP) / (CROP.w * CROP.h);
+  const tMed = (b) => Math.min(b.end - 0.06, Math.max(b.at + (TD[b.trans] ?? 0) + 0.05, b.at + 0.55, ...Object.values(b.tp).map((x) => x + 0.5), b.etiqueta ? b.etiqueta.t + 0.45 : 0));
+  OP.cajas = (t) => {
+    const j = beatEn(t), b = BT[j]; if (!CALIENTES.has(b.lugar)) { for (let k = 0; k < 8; k++) draw(t); CALIENTES.add(b.lugar); }   // MEDIDO: el canvas software de Chromium converge tras ~7 dibujos de un lugar (rasterizado perezoso de las capas horneadas); antes de eso dos dibujos iguales difieren en ~1000 px
+    draw(t); const A = pix().slice(), out = [];
+    for (const p of b.piezas) { if (t < b.tp[p.id]) continue; OCULTAS.add(p.id); draw(t); const c = bbox(A, pix()); OCULTAS.delete(p.id); if (c) out.push({ id: p.id, tipo: p.tipo, principal: !!p.principal, caja: c, recorte: +recorte(c).toFixed(3) }); }
+    if (b.etiqueta && t >= b.etiqueta.t) { const e = b.etiqueta; out.push({ id: 'etiqueta', tipo: 'etiqueta', caja: { x: Math.round(ETQ.x - e.w / 2 - 6), y: Math.round(ETQ.y - e.size * 0.78 - 6), w: Math.round(e.w + 12), h: Math.round(e.size * 1.56 + 12) }, size: e.size }); }   // la etiqueta la dibuja el motor con geometría conocida: su caja sale de la declaración, como la del subtítulo
+    draw(t); return out;
+  };
+  OP.soloPieza = (id) => { SOLO = id || null; };
+  const medir = () => {
+    if (MEDIDAS) return MEDIDAS;
+    const sub = captionBox('top7', 2), beats = [], fails = [], veto = [];
+    for (const b of BT) {
+      const t = tMed(b), cs = OP.cajas(t), f = [], v = [], etq = cs.find((c) => c.tipo === 'etiqueta'), ps = cs.filter((c) => c.tipo !== 'etiqueta');
+      for (const c of ps) {
+        if (overlapArea(c.caja, sub) > 0) { f.push(`[v7/solape] ${b.id}: la pieza «${c.id}» toca el subtítulo`); v.push({ beat: b.id, zona: 'top7', contra: c.id }); }
+        if (etq && overlapArea(c.caja, etq.caja) > 0) f.push(`[v7/solape] ${b.id}: la pieza «${c.id}» toca la etiqueta`);
+        for (const u of UI_ZONES) if (overlapArea(c.caja, u) > 0) f.push(`[v7/solape] ${b.id}: la pieza «${c.id}» toca la zona de UI ${u.id}`);
+        if (c.principal && c.recorte < 0.25) f.push(`[v7/tamano] ${b.id}: la pieza principal «${c.id}» ocupa ${(100 * c.recorte).toFixed(1)} % del recorte 3:4 (mínimo 25 %)`);
+        if ((c.tipo === 'numero' || c.tipo === 'fecha') && c.recorte < 0.12) f.push(`[v7/tamano] ${b.id}: el ${c.tipo} «${c.id}» ocupa ${(100 * c.recorte).toFixed(1)} % del recorte 3:4 (mínimo 12 %)`);
+      }
+      if (etq) { if (overlapArea(etq.caja, sub) > 0) f.push(`[v7/solape] ${b.id}: la etiqueta toca el subtítulo`); for (const u of UI_ZONES) if (overlapArea(etq.caja, u) > 0) f.push(`[v7/solape] ${b.id}: la etiqueta toca la zona de UI ${u.id}`); if (etq.size < 54) f.push(`[v7/tamano] ${b.id}: el texto de la etiqueta mide ${etq.size} px (mínimo 54)`); }
+      for (let a = 0; a < ps.length; a++) for (let c = a + 1; c < ps.length; c++) { const s = overlapArea(ps[a].caja, ps[c].caja), m = Math.min(ps[a].caja.w * ps[a].caja.h, ps[c].caja.w * ps[c].caja.h); if (m && s / m > 0.15) f.push(`[v7/solape] ${b.id}: «${ps[a].id}» y «${ps[c].id}» se solapan ${Math.round(100 * s / m)} % (máximo 15 %)`); }
+      beats.push({ id: b.id, t: +t.toFixed(2), cajas: cs, fails: f }); fails.push(...f); veto.push(...v);
+    }
+    return (MEDIDAS = { beats, fails, veto });
+  };
+  OP.medidas = () => medir();
+  const lumFrame = () => { const d = pix(); let s = 0, n = 0; for (let i = 0; i < d.length; i += 16) { s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; n++; } return s / n / 255; };
+  OP.saltos = () => {   // salto de luminancia de los velos de color y de los destellos (≤ 0,25)
+    const out = [];
+    BT.forEach((b, j) => { if (b.trans === 'color' && b.lugar !== BT[j - 1].lugar) { draw(b.at - VELO_T - 0.02); const l0 = lumFrame(); draw(b.at); const l1 = lumFrame(); draw(b.at + VELO_T + 0.02); const l2 = lumFrame(), dif = Math.abs(l1 - (l0 + l2) / 2); out.push({ id: b.id, tipo: 'color', lum: [l0, l1, l2].map((x) => +x.toFixed(3)), dif: +dif.toFixed(3), ok: dif <= 0.25 }); }
+      for (const d of b.destellos) { draw(d.t - 0.03); const l0 = lumFrame(); draw(d.t + 0.06); const l1 = lumFrame(); out.push({ id: b.id, tipo: 'destello', lum: [l0, l1].map((x) => +x.toFixed(3)), dif: +Math.abs(l1 - l0).toFixed(3), ok: Math.abs(l1 - l0) <= 0.25 }); } });
+    return out;
+  };
+  OP.mundoColor = () => {   // color dominante REAL de cada lugar (sin piezas ni etiqueta) contra su tono.dom
+    const out = [], vistos = new Set(), prev = SOLO, fx = SIN_FX; SOLO = '__ninguna__'; SIN_ETQ = true; SIN_CAP = true;
+    for (const b of BT) { if (vistos.has(b.lugar)) continue; vistos.add(b.lugar); draw(Math.min(b.end - 0.05, b.at + 0.75)); const d = pix(), h = L[b.lugar].tono.dom, c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+      let R = 0, Gg = 0, Bb = 0, n = 0, near = 0; for (let i = 0; i < d.length; i += 16) { R += d[i]; Gg += d[i + 1]; Bb += d[i + 2]; n++; if (Math.hypot(d[i] - c[0], d[i + 1] - c[1], d[i + 2] - c[2]) / 441.67 <= 0.2) near++; }
+      const dist = Math.hypot(R / n - c[0], Gg / n - c[1], Bb / n - c[2]) / 441.67; out.push({ lugar: b.lugar, dom: h, media: [R / n, Gg / n, Bb / n].map(Math.round), dist: +dist.toFixed(3), share: +(near / n).toFixed(3), ok: dist <= 0.15 && near / n >= 0.3 }); }
+    SOLO = prev; SIN_ETQ = false; SIN_CAP = false; SIN_FX = fx; return out;
+  };
+
+  // ---------- API OP (la de v5/v6) ----------
+  OP.duration = () => T.dur; OP.draw = draw;
+  OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
+  OP.veto = () => { const m = medir(); return { ok: m.veto.length === 0, fails: m.veto, resolved: [] }; };
+  OP.planos = () => G.lines.map((l, i) => { const bs = BT.filter((b) => b.linea === i); return { id: l.id, at: +bs[0].at.toFixed(3), end: +bs[bs.length - 1].end.toFixed(3), kw: +bs[0].at.toFixed(3), hilo: null, hace: null, cambio: null, cap: 'top7', hero: null, dataBox: null, v: 7, beats: bs.length }; });
+  OP.beats = () => BT.map((b) => ({ id: b.id, linea: b.lid, at: +b.at.toFixed(3), end: +b.end.toFixed(3), dur: +b.dur.toFixed(2), lugar: b.lugar, encuadre: b.encuadre, trans: b.trans, piezas: b.piezas.map((p) => p.id), etiqueta: b.etiqueta ? b.etiqueta.texto : null, destellos: b.destellos.length }));
+  OP.resumen = () => resumen; OP.avisos = () => avisos;
+  OP.fits = () => captionFits({ size: ZONA.size });
+  OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
+  OP.capAlpha = () => 1;
+  OP.horno = () => horno();
+  OP.bench = (n = 600, t0 = 0) => { const dt = 1 / 60, lim = T.dur - 1e-3; for (let k = 0; k < 10; k++) { draw(Math.min(lim, t0 + k * dt)); ctx.getImageData(0, 0, 1, 1); }
+    const a = performance.now(); for (let k = 0; k < n; k++) { draw(Math.min(lim, t0 + (10 + k) * dt)); ctx.getImageData(0, 0, 1, 1); } return (performance.now() - a) / n; };
+  OP.ready = true;
+}

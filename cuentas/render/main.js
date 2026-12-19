@@ -160,6 +160,7 @@ function drawMundo6(t) {
     await loadTiming(`./build/${ID}/timing.json?x=${Date.now()}`);
     G = await (await fetch(`./build/${ID}/guion.json`)).json();
     E = (await import(`./escenas-${G.escenas}.js`)).default;
+    if (E.mundo?.v === 7) { await (await import('./core/v7/motor7.js')).arrancar7({ G, E, OP, cv, RS, OFF, ID }); return; }   // tanda 7: plano-historia (core/v7/); v5 y v6 no pasan por aquí
     buildCaptions(G); if (E.hilo && E.hilo.ajustar) E.hilo.ajustar(T.dur);
     PL = G.lines.map((l, i) => {
       const pl = E.planos[l.id]; if (!pl) throw new Error('falta plano ' + l.id);
