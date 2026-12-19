@@ -80,13 +80,18 @@ const NOCHE = escenario({ dom: '#10183F', muro: ['#060B22', '#121B4A'], panel: '
 // ---------- planos ----------
 const DWm = { x: 560, y: 760, w: 290, h: 620 };                  // columna derecha del héroe (props e hilo)
 const BAL = { x: 560, y: 685, w: 290, h: 235 };                  // balanza sobre el hilo (L08)
-const COL7 = { x: 575, y: 852, w: 220, h: 600 };                 // fragmento de columna del plano monumental (L06)
+const COL7 = { x: 600, y: 852, w: 260, h: 600 };                 // fragmento de columna del plano monumental (L06)
 const LIBRE = { x: 560, y: 700, w: 330, h: 560 };                // plano sin héroe (L12)
 const fragmento = (S) => {   // dos discos llenos de agua entre tres vértebras: «almohadillas llenas de agua»
-  const x = 685, vh = 50, d = 205, vw = 210; let y = 862;
+  const x = 735, vh = 50, d = 205, vw = 170; let y = 862;
   for (let i = 0; i < 3; i++) { ctx.fillStyle = K.crema; ctx.strokeStyle = K.tinta; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(x - vw / 2, y, vw, vh, 10); ctx.fill(); ctx.stroke(); y += vh;
     if (i < 2) { agua(() => { ctx.beginPath(); ctx.roundRect(x - vw / 2 + 10, y, vw - 20, d, 10); }, [x - vw / 2 + 10, y, vw - 20, d], { col: '#4FD1E8', hondo: '#0F5C78' }, S); y += d; } }
 };
+// L12 (sin héroe): la columna flota, así que se le da referencia: su sombra en el piso (lejos = flota) y la regla de lo que creció (línea de la altura aplastada → línea nueva)
+const sombraPiso = (S) => { const u = ease(seg(S.t, S.kw, S.kw + 0.8)); ctx.save(); ctx.fillStyle = `rgba(4,8,30,${(0.35 * u).toFixed(3)})`; ctx.beginPath(); ctx.ellipse(690, SUELO + 10, 70 + 50 * u, 12 + 6 * u, 0, 0, TAU); ctx.fill(); ctx.restore(); };
+const regla = (S) => { const u = ease(seg(S.t, S.kw + 0.2, S.kw + 1.0)); if (u <= 0) return; const yo = 924, yn = lerp(924, 824, u); ctx.save(); ctx.globalAlpha *= u; ctx.lineCap = 'round'; ctx.strokeStyle = K.crema; ctx.lineWidth = 5; ctx.setLineDash([16, 14]);
+  ctx.beginPath(); ctx.moveTo(560, yo); ctx.lineTo(830, yo); ctx.stroke(); ctx.strokeStyle = K.oro; ctx.beginPath(); ctx.moveTo(560, yn); ctx.lineTo(830, yn); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = K.oro; ctx.strokeStyle = K.tinta; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(850, yn - 14); ctx.lineTo(874, yn + 14); ctx.lineTo(826, yn + 14); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = K.oro; ctx.fillRect(842, yn + 14, 16, yo - yn - 14); ctx.restore(); };
 const P = {
   L01: { cap: 'bottom', escenario: 'MANANA', tipo: 'general', datoW: DWm },
   L02: { cap: 'top', escenario: 'MANANA', tipo: 'general', datoW: DWm },
@@ -99,7 +104,7 @@ const P = {
   L09: { cap: 'bottom', escenario: 'TARDE', tipo: 'general', datoW: DWm, props: (S) => reloj(720, 1330, 64, ease(seg(S.t, S.kw, S.end)) * TAU) },
   L10: { cap: 'top', escenario: 'TARDE', tipo: 'general', datoW: DWm, props: (S) => flechasPeso(720, 700, S, 3) },
   L11: { cap: 'bottom', escenario: 'TARDE', tipo: 'general', datoW: DWm, props: (S) => flotantes(720, 1300, S) },
-  L12: { cap: 'top', escenario: 'TARDE', tipo: 'sin-heroe', push: 0.015, datoW: LIBRE, entra: 'funde', props: (S) => { flotantes(720, 1300, S); soles(610, 780, 2, S, S.kw - 1.4); } },
+  L12: { cap: 'top', escenario: 'TARDE', tipo: 'sin-heroe', push: 0.015, datoW: LIBRE, entra: 'funde', props: (S) => { sombraPiso(S); regla(S); flotantes(720, 1300, S); soles(610, 780, 2, S, S.kw - 1.4); } },
   L13: { cap: 'top', escenario: 'NOCHE', tipo: 'general', corte: 'ancla', datoW: DWm, props: (S) => cama(720, 1330) },
   L14: { cap: 'bottom', escenario: 'NOCHE', tipo: 'general', datoW: DWm, props: (S) => cama(720, 1330) },
   L15: { cap: 'top', escenario: 'MANANA', tipo: 'general', corte: 'color', datoW: DWm },

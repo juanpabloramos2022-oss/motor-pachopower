@@ -163,15 +163,15 @@ Sullivan v5 alterna arriba/abajo y repite la zona una vez (L14→L15 `top`) para
 |---|---|---|---|---|---|
 | Sullivan v6 (49,0 s) | master | 83,6 s | 1445 MB | 1191 MB | 83,7 s |
 | Sullivan v6 | liviano | 51,2 s | 1190 MB | 968 MB | — |
-| Más alto v6 (51,2 s) | master | 96 s | 1417 MB | 1127 MB | 86,3 s |
-| Más alto v6 | liviano | 54,7 s | 1164 MB | 939 MB | — |
-- ms/fotograma a 1080: Sullivan 28,2 · Más alto 34,7 (horno 5–7 MB, 2 capas horneadas). Presupuesto +60 %: Sullivan 0 %, Más alto +11 % en master.
+| Más alto v6 (51,2 s) | master | 103,6 s (96 s antes de corregir L06/L12) | 1412 MB | 1177 MB | 86,3 s |
+| Más alto v6 | liviano | 60,8 s (54,7 s antes) | 1158 MB | 936 MB | — |
+- ms/fotograma a 1080: Sullivan 28,2 · Más alto 34,7 (horno 5–7 MB, 2 capas horneadas). Presupuesto +60 %: Sullivan 0 %, Más alto +11 % a +20 % en master (la diferencia entre las dos medidas es ruido de este contenedor, no medido por separado).
 
 ### Defectos que se ven en Inside Out v6 (sin esconder)
-- Contraste del héroe en portada: 3,06 (mínimo 3). Pasa por poco; el traje azul marino contra el cuarto azul es el límite del diseño. Hubo que aclarar el muro de «mañana».
+- Contraste del héroe en portada: 3,27 tras el ajuste de L06 (3,06 antes; mínimo 3). Pasa por poco; el traje azul marino contra el cuarto azul es el límite del diseño. Hubo que aclarar el muro de «mañana».
 - El hilo de Inside Out casi no cambiaba en la clave (discos 24/8/34 px; el estado «goteo» sólo añadía gotitas): en v6 los discos son 42/8/58, el goteo suma un charco y gotas mayores. Es un cambio de v6 al hilo (v5 queda como estaba).
-- Plano monumental L06: el fragmento de columna tapa parte del brazo del héroe (el héroe se reduce y queda pegado a la columna). Legible pero no limpio.
-- Plano sin-héroe L12: la columna flota sobre fondo oscuro sin piso visible; sin alfombra ni referencia, se ve más vacío que v5.
+- Plano monumental L06 (corregido tras 6e): el fragmento tapaba el brazo del héroe; se movió a la derecha y se estrechó (centro x 735, ancho 170, datoW x 600 ancho 260). La mano ya se ve por delante. Queda: la columna pequeña del hilo se superpone al fragmento de agua (se lee como «muestra delante», no es limpio).
+- Plano sin-héroe L12 (corregido tras 6e): se añadió sombra en el piso (lejos = flota) y una regla con la altura aplastada (línea punteada crema) contra la nueva (línea dorada con flecha). Sigue sin héroe ni alfombra en cuadro, pero ya tiene referencias. La sombra es tenue.
 - La actuación de Inside Out en L01 y L16 es mínima por regla de bucle (quieta).
 
 ### No probado
