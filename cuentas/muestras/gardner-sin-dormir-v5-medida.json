@@ -1,0 +1,416 @@
+{
+ "id": "gardner-sin-dormir-v5",
+ "mp4": "gardner-sin-dormir-v5-720x1280-60.mp4",
+ "fotogramas": 3123,
+ "fps": 60,
+ "dur": 52.05,
+ "umbrales": {
+  "pausaS": 0.25,
+  "pausaEps": 0.02,
+  "saltoK": 3,
+  "saltoMin": 3,
+  "costuraMax": 3,
+  "cambioMin": 0.0015,
+  "pixDif": 24
+ },
+ "d_percentiles": {
+  "p05": 0.098,
+  "p50": 0.307,
+  "p95": 5.668,
+  "max": 12.17
+ },
+ "micropausas": [],
+ "mp4_costura_con_subtitulo": 7.49,
+ "fallos": [],
+ "alertas": [],
+ "mp4_picos_aislados": 4,
+ "motor": {
+  "saltos": [],
+  "micropausas": [],
+  "costura": 0.39
+ },
+ "cambio_por_frase": [
+  {
+   "id": "L02",
+   "hace": "señala",
+   "hilo": "grano",
+   "t0": 3.05,
+   "t1": 4.83,
+   "frac": 0.298
+  },
+  {
+   "id": "L03",
+   "hace": "manos-arriba",
+   "hilo": "reloj",
+   "t0": 6.51,
+   "t1": 7.97,
+   "frac": 0.2836
+  },
+  {
+   "id": "L04",
+   "hace": "reposo",
+   "hilo": "reloj",
+   "t0": 9.59,
+   "t1": 10.97,
+   "frac": 0.3044
+  },
+  {
+   "id": "L05",
+   "hace": "mira-arriba",
+   "hilo": "pesado",
+   "t0": 12.46,
+   "t1": 14.13,
+   "frac": 0.2816
+  },
+  {
+   "id": "L06",
+   "hace": "encoge",
+   "hilo": "pesado",
+   "t0": 15.11,
+   "t1": 18.01,
+   "frac": 0.2758
+  },
+  {
+   "id": "L07",
+   "hace": "señala",
+   "hilo": "pesado",
+   "t0": 18.25,
+   "t1": 20.66,
+   "frac": 0.2729
+  },
+  {
+   "id": "L08",
+   "hace": "tambalea",
+   "hilo": "pesado",
+   "t0": 20.8,
+   "t1": 21.88,
+   "frac": 0.2882
+  },
+  {
+   "id": "L09",
+   "hace": "bosteza",
+   "hilo": "lleno",
+   "t0": 24.9,
+   "t1": 27.96,
+   "frac": 0.2973
+  },
+  {
+   "id": "L10",
+   "hace": "cabecea",
+   "hilo": "lleno",
+   "t0": 29.49,
+   "t1": 33.07,
+   "frac": 0.2887
+  },
+  {
+   "id": "L11",
+   "hace": "firme",
+   "hilo": "tope",
+   "t0": 33.27,
+   "t1": 35.99,
+   "frac": 0.2964
+  },
+  {
+   "id": "L12",
+   "hace": "dormir",
+   "hilo": "derrame",
+   "t0": 36.41,
+   "t1": 38.93,
+   "frac": 0.2834
+  },
+  {
+   "id": "L13",
+   "hace": "dormir",
+   "hilo": "pila",
+   "t0": 39.55,
+   "t1": 40.85,
+   "frac": 0.2929
+  },
+  {
+   "id": "L14",
+   "hace": "reposo",
+   "hilo": "pila",
+   "t0": 43.12,
+   "t1": 45.17,
+   "frac": 0.2997
+  },
+  {
+   "id": "L15",
+   "hace": "manos-arriba",
+   "hilo": "grano",
+   "t0": 46.31,
+   "t1": 49.14,
+   "frac": 0.1215
+  }
+ ],
+ "contraste_heroe": [
+  {
+   "id": "L01",
+   "t": 1.5,
+   "ratio": 12.59
+  },
+  {
+   "id": "L02",
+   "t": 4.73,
+   "ratio": 12.47
+  },
+  {
+   "id": "L03",
+   "t": 8,
+   "ratio": 12.37
+  },
+  {
+   "id": "L04",
+   "t": 10.97,
+   "ratio": 12.59
+  },
+  {
+   "id": "L05",
+   "t": 13.73,
+   "ratio": 12.59
+  },
+  {
+   "id": "L06",
+   "t": 16.63,
+   "ratio": 12.6
+  },
+  {
+   "id": "L07",
+   "t": 19.48,
+   "ratio": 12.5
+  },
+  {
+   "id": "L08",
+   "t": 22.8,
+   "ratio": 12.51
+  },
+  {
+   "id": "L09",
+   "t": 27.14,
+   "ratio": 12.5
+  },
+  {
+   "id": "L10",
+   "t": 31.33,
+   "ratio": 12.5
+  },
+  {
+   "id": "L11",
+   "t": 34.79,
+   "ratio": 12.57
+  },
+  {
+   "id": "L12",
+   "t": 37.93,
+   "ratio": 12.4
+  },
+  {
+   "id": "L13",
+   "t": 41.29,
+   "ratio": 12.46
+  },
+  {
+   "id": "L14",
+   "t": 44.67,
+   "ratio": 12.58
+  },
+  {
+   "id": "L15",
+   "t": 47.72,
+   "ratio": 12.5
+  },
+  {
+   "id": "L16",
+   "t": 50.62,
+   "ratio": 12.47
+  }
+ ],
+ "contraste_min": 12.37,
+ "cuadricula": [
+  {
+   "id": "L01",
+   "y0": 354,
+   "y1": 1182,
+   "eje_largo": true,
+   "alto_pct": 57.5
+  },
+  {
+   "id": "L02",
+   "y0": 579,
+   "y1": 1417,
+   "eje_largo": true,
+   "alto_pct": 58.2
+  },
+  {
+   "id": "L03",
+   "y0": 342,
+   "y1": 1186,
+   "eje_largo": true,
+   "alto_pct": 58.6
+  },
+  {
+   "id": "L04",
+   "y0": 579,
+   "y1": 1417,
+   "eje_largo": true,
+   "alto_pct": 58.2
+  },
+  {
+   "id": "L05",
+   "y0": 347,
+   "y1": 1185,
+   "eje_largo": true,
+   "alto_pct": 58.2
+  },
+  {
+   "id": "L06",
+   "y0": 576,
+   "y1": 1420,
+   "eje_largo": true,
+   "alto_pct": 58.6
+  },
+  {
+   "id": "L07",
+   "y0": 347,
+   "y1": 1185,
+   "eje_largo": true,
+   "alto_pct": 58.2
+  },
+  {
+   "id": "L08",
+   "y0": 579,
+   "y1": 1417,
+   "eje_largo": true,
+   "alto_pct": 58.2
+  },
+  {
+   "id": "L09",
+   "y0": 342,
+   "y1": 1186,
+   "eje_largo": true,
+   "alto_pct": 58.6
+  },
+  {
+   "id": "L10",
+   "y0": 576,
+   "y1": 1420,
+   "eje_largo": true,
+   "alto_pct": 58.6
+  },
+  {
+   "id": "L11",
+   "y0": 342,
+   "y1": 1186,
+   "eje_largo": true,
+   "alto_pct": 58.6
+  },
+  {
+   "id": "L12",
+   "y0": 995,
+   "y1": 1159,
+   "eje_largo": true,
+   "alto_pct": 44
+  },
+  {
+   "id": "L13",
+   "y0": 759,
+   "y1": 927,
+   "eje_largo": true,
+   "alto_pct": 44.9
+  },
+  {
+   "id": "L14",
+   "y0": 576,
+   "y1": 1420,
+   "eje_largo": true,
+   "alto_pct": 58.6
+  },
+  {
+   "id": "L15",
+   "y0": 579,
+   "y1": 1417,
+   "eje_largo": true,
+   "alto_pct": 58.2
+  },
+  {
+   "id": "L16",
+   "y0": 354,
+   "y1": 1182,
+   "eje_largo": true,
+   "alto_pct": 57.5
+  }
+ ],
+ "cuadricula_min_alto_pct": 44,
+ "heroe_congelado_t": 2.05,
+ "heroe_congelado_max_fotogramas": 2,
+ "cambio_real": [
+  {
+   "id": "L02",
+   "frac": 0.0263
+  },
+  {
+   "id": "L03",
+   "frac": 0.023
+  },
+  {
+   "id": "L04",
+   "frac": 0.0632
+  },
+  {
+   "id": "L05",
+   "frac": 0.0459
+  },
+  {
+   "id": "L06",
+   "frac": 0.0411
+  },
+  {
+   "id": "L07",
+   "frac": 0.0319
+  },
+  {
+   "id": "L08",
+   "frac": 0.0348
+  },
+  {
+   "id": "L09",
+   "frac": 0.0442
+  },
+  {
+   "id": "L10",
+   "frac": 0.0481
+  },
+  {
+   "id": "L11",
+   "frac": 0.0387
+  },
+  {
+   "id": "L12",
+   "frac": 0.0943
+  },
+  {
+   "id": "L13",
+   "frac": 0.0242
+  },
+  {
+   "id": "L14",
+   "frac": 0.0751
+  },
+  {
+   "id": "L15",
+   "frac": 0.0501
+  }
+ ],
+ "cambio_real_min": 0.023,
+ "v5": true,
+ "identidad": {
+  "veredicto": "ALERTA",
+  "fails": [],
+  "alertas": [
+   "escena L12: protagonista objeto: su pieza de catálogo solo se verifica con registro",
+   "escena L13: protagonista objeto: su pieza de catálogo solo se verifica con registro",
+   "modo MP4: firma del subtítulo y plantilla de frame 0 no verificables sin registro (instrumentarOP)"
+  ]
+ },
+ "veredicto": "OK"
+}

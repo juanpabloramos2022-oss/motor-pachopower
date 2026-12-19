@@ -73,6 +73,7 @@ export function drawCaption(t, cy = CAP.y, opts = {}) {
   const fit = Math.min(1, CAP.maxW / Math.max(...lines.map(width)));
   const boost = gigante ? 1.55 : (ronald && opts.gancho ? 1.18 : 1);
   const sc = (lt < 0.2 && c.s > 0 ? lerp(0.65, 1, eob(seg(lt, 0, 0.2))) : 1) * fit * boost;   // c.s = 0: gancho del frame 0 a TAMAÑO COMPLETO, sin pop-in (Pablo, 18-dic)
+  const base = ctx.getTransform().a;   // escala de render (rs): la sombra v5 se mide en px de dispositivo
   ctx.save(); ctx.translate(CAP.cx, cy); ctx.scale(sc, sc);
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
   const lh = size, y0 = -(lines.length - 1) * lh / 2;
@@ -96,7 +97,7 @@ export function drawCaption(t, cy = CAP.y, opts = {}) {
         ctx.beginPath(); ctx.roundRect(-w.w / 2 - 18, -60, w.w + 36, 120, 20);
         ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore();
       }
-      if (!(marcador && w.hi)) { ctx.lineWidth = 30; ctx.strokeStyle = C.ink; ctx.strokeText(w.txt, 0, 10); ctx.strokeText(w.txt, 0, 0); }
+      if (!(marcador && w.hi)) { ctx.lineWidth = 30; ctx.strokeStyle = C.ink; if (opts.v5) { ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 18 * base; ctx.shadowOffsetY = 8 * base; } ctx.strokeText(w.txt, 0, 10); ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.strokeText(w.txt, 0, 0); }
       ctx.fillStyle = col; ctx.fillText(w.txt, 0, 0);
       if (ronald && (w.hi || gigante)) { // subrayado marcador en la palabra clave
         ctx.fillStyle = C.yellow; ctx.beginPath();
@@ -107,4 +108,13 @@ export function drawCaption(t, cy = CAP.y, opts = {}) {
     });
   });
   ctx.letterSpacing = '0px'; ctx.restore();
+}
+
+/** tanda 5: tamaño relativo (1 = sin encoger) de cada chunk, con la misma partición en 2 renglones que drawCaption. Para el veto de la hoja (fit < 0,82 = chunk demasiado largo). */
+export function captionFits() {
+  const size = CAP.size; ctx.save(); ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '-2px'; const sp = size * 0.36;
+  const out = caps.map((c) => { const ws = c.words.map((w) => ctx.measureText(w.txt).width), width = (a) => a.reduce((x, y) => x + y, 0) + sp * (a.length - 1); let m = width(ws);
+    if (m > CAP.maxW && ws.length > 1) { m = Infinity; for (let i = 1; i < ws.length; i++) m = Math.min(m, Math.max(width(ws.slice(0, i)), width(ws.slice(i)))); }
+    return { s: +c.s.toFixed(2), text: c.words.map((w) => w.txt).join(' '), fit: +Math.min(1, CAP.maxW / m).toFixed(3) }; });
+  ctx.letterSpacing = '0px'; ctx.restore(); return out;
 }

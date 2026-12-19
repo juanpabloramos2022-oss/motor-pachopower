@@ -8,7 +8,7 @@
 // El primer estado del guion debe ser el último (costura del bucle): checkHilo lo verifica.
 import { ctx, clamp, lerp, TAU } from './lib.js';
 import { arc, stretchFromVel, stretchApply } from './motion.js';
-import { glow } from './fx.js';
+import { glow, contactShadow } from './fx.js';
 
 export const DUR = 0.45;                                   // s: lo que tarda el viaje desde la palabra clave
 const eio = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
@@ -32,7 +32,21 @@ export function crearHilo(decl) {
     const ph = (TAU * t) / D.per;
     return { x: x + Math.sin(ph) * D.amp, y: y + Math.sin(ph + 1.3) * D.amp * 0.8, r: lerp(a.r, b.r, u), u };
   };
+  // v5 (tanda 5): estela de 3 copias solo durante el viaje, aplastamiento ÚNICO de 0,18 s al aterrizar (solo el objeto, no periódico) y sombra en el suelo
+  function hilo5(S) {
+    const a = estado(S.antes), b = estado(S.estado), q = en(S, S.t), q0 = en(S, S.t - 1 / 60), viaje = a !== b && q.u > 0 && q.u < 1;
+    const st = a === b ? null : stretchFromVel((q.x - q0.x) * 60, (q.y - q0.y) * 60), suelo = decl.v5.suelo;
+    if (suelo) contactShadow(q.x, suelo, q.r * 1.3, 0.22, clamp((suelo - q.y) / 700));
+    if (viaje) for (const [n, al] of [[9, 0.06], [6, 0.12], [3, 0.22]]) { const qq = en(S, S.t - n / 60); (b.dibujo || esfera)(qq.x, qq.y, qq.r, S, { col: b.col, alfa: al * q.u }); }
+    const ls = a !== b ? S.t - (S.kw + DUR) : -1, sq = ls >= 0 && ls < 0.18 ? 0.12 * Math.sin(Math.PI * ls / 0.18) : 0;
+    ctx.save(); ctx.translate(q.x, q.y); stretchApply(st); ctx.translate(0, q.r); ctx.scale(1 + sq, 1 - sq); ctx.translate(0, -q.r); ctx.translate(-q.x, -q.y);
+    const dib = (e, o) => (e.dibujo || esfera)(q.x, q.y, q.r, S, { col: e.col, ...o });
+    if (a !== b && q.u < 1) dib(a, { alfa: 1 - q.u });
+    dib(b, { alfa: a !== b ? q.u : 1 });
+    ctx.restore();
+  }
   function hilo(S) {
+    if (decl.v5) return hilo5(S);
     const a = estado(S.antes), b = estado(S.estado), q = en(S, S.t), q0 = en(S, S.t - 1 / 60);
     const st = a === b ? null : stretchFromVel((q.x - q0.x) * 60, (q.y - q0.y) * 60);
     ctx.save(); ctx.translate(q.x, q.y); stretchApply(st); ctx.translate(-q.x, -q.y);

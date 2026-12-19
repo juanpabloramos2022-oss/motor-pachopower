@@ -1,0 +1,211 @@
+{
+ "id": "gardner-sin-dormir-v5",
+ "title": "Once días sin dormir",
+ "escenas": "gardner5",
+ "piel": "stick",
+ "protagonista": "persona: Randy Gardner (Stick person() cabeza tinta)",
+ "caption_style": "karaoke",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "VOZ-3 frase por frase (en la muestra: voz guía mbrola, NO es VOZ-3)",
+ "ficha": {
+  "creencia": "Quien no duerme mucho tiempo enloquece y luego duerme días.",
+  "fuerza": "Gardner aguantó 264 h con la mente entera, y su sueño de recuperación fue corto.",
+  "pieza": "El cerebro no cobra toda la deuda de sueño.",
+  "citable": "Once días sin dormir, una noche para arreglarlo."
+ },
+ "sources": [
+  "Gulevich, Dement, Johnson 1966, Arch Gen Psychiatry 15:29-35 «Psychiatric and EEG observations on a case of prolonged (264 hours) wakefulness» (17 años, 264 h; funciones del yo conservadas; sueño de recuperación con etapa 4 no mayor que tras 100 h)",
+  "NPR 2024-01-28 «Lessons from sleeplessness: the 60th anniversary of Randy Gardner's world record» (264,4 h; terminó 8-ene-1964; náuseas y olvido hacia el día 3; Dement lo acompañó con baloncesto y pinball; durmió ~14 h)",
+  "Porkka-Heiskanen et al. 1997, Science 276:1265 (la adenosina del prosencéfalo basal sube con la vigilia prolongada y cae al dormir; en gatos)",
+  "No verificado y por eso NO dicho: alucinaciones, microsueños de Gardner, victoria en pinball."
+ ],
+ "cuentas": {
+  "preguntas": {
+   "aguanto": "¿Cómo aguantó once días?",
+   "que": "¿Qué le hizo a su cabeza?",
+   "cobro": "¿Cuánto sueño cobró después?",
+   "mente": "¿Se rompería su mente?"
+  },
+  "spoiler": [
+   "catorce",
+   "cobró todo"
+  ],
+  "hilo": {
+   "que": "un grano de arena de presión de sueño",
+   "carga": "se vuelve reloj (264 h), se apila pesado (náuseas, olvido), llena el vaso (adenosina), se derrama al dormir y deja una pila corta (14 h); vuelve al grano del fotograma 0"
+  },
+  "huella": {
+   "gancho": "cifra-extrema-humana",
+   "promesa": "mira-que-y-cuanto",
+   "bucles": "pregunta-al-espectador",
+   "hilo": "grano-que-se-llena",
+   "mundo": "cuarto-feria-1964-stick",
+   "payoff": "dato-contraintuitivo",
+   "arco": "cronologia-con-giro"
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Un adolescente no durmió en once días.",
+   "abre": [
+    "aguanto"
+   ],
+   "hilo": "grano",
+   "hace": "firme",
+   "caps": "Un adolescente no | durmió en *once días."
+  },
+  {
+   "id": "L02",
+   "text": "Veamos qué le hizo al cerebro, y cuánto cobró el sueño.",
+   "promesa": true,
+   "abre": [
+    "que",
+    "cobro"
+   ],
+   "hilo": "grano",
+   "hace": "señala",
+   "caps": "Veamos qué le hizo al *cerebro, | y cuánto cobró el sueño."
+  },
+  {
+   "id": "L03",
+   "text": "Su récord fueron doscientas sesenta y cuatro horas.",
+   "premio": 2,
+   "hilo": "reloj",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Su récord fueron | *doscientas sesenta y cuatro horas."
+  },
+  {
+   "id": "L04",
+   "text": "Era una feria de ciencias en San Diego.",
+   "premio": 1,
+   "hilo": "reloj",
+   "hace": "reposo",
+   "caps": "Era una *feria de | ciencias en San Diego."
+  },
+  {
+   "id": "L05",
+   "text": "¿Se rompería su mente por completo?",
+   "abre": [
+    "mente"
+   ],
+   "hilo": "pesado",
+   "hace": "mira-arriba",
+   "caps": "¿Se rompería su *mente por completo?"
+  },
+  {
+   "id": "L06",
+   "text": "Al tercer día llegaron las náuseas, y el olvido.",
+   "premio": 2,
+   "paga": {
+    "que": "parcial"
+   },
+   "hilo": "pesado",
+   "hace": "encoge",
+   "caps": "Al tercer día llegaron | las náuseas, y el *olvido."
+  },
+  {
+   "id": "L07",
+   "text": "Llegó un científico de Stanford.",
+   "premio": 1,
+   "hilo": "pesado",
+   "hace": "señala",
+   "caps": "Llegó un científico de | *Stanford."
+  },
+  {
+   "id": "L08",
+   "text": "Jugaban baloncesto con él, para mantenerlo despierto a toda hora.",
+   "premio": 1,
+   "paga": {
+    "aguanto": "parcial"
+   },
+   "hilo": "pesado",
+   "hace": "tambalea",
+   "caps": "Jugaban *baloncesto con | él, para mantenerlo despierto a toda hora."
+  },
+  {
+   "id": "L09",
+   "text": "Cada hora despierto, el cerebro acumula adenosina, la señal de sueño.",
+   "premio": 2,
+   "hilo": "lleno",
+   "hace": "bosteza",
+   "caps": "Cada hora despierto, el | cerebro acumula *adenosina, | la señal de sueño."
+  },
+  {
+   "id": "L10",
+   "text": "Los médicos anotaron algo raro: su mente seguía entera.",
+   "premio": 2,
+   "paga": {
+    "mente": "total",
+    "que": "parcial"
+   },
+   "hilo": "lleno",
+   "hace": "cabecea",
+   "caps": "Los médicos anotaron algo | raro: su mente seguía *entera."
+  },
+  {
+   "id": "L11",
+   "text": "Aguantó con compañía, y con una meta clara.",
+   "premio": 2,
+   "paga": {
+    "aguanto": "total"
+   },
+   "hilo": "tope",
+   "hace": "firme",
+   "emocion": "determined",
+   "caps": "Aguantó con compañía, | y con una *meta clara."
+  },
+  {
+   "id": "L12",
+   "text": "Cualquiera pensaría que dormiría días enteros.",
+   "premio": 1,
+   "reabre": [
+    "cobro"
+   ],
+   "hilo": "derrame",
+   "hace": "dormir",
+   "gap_ms": 350,
+   "caps": "Cualquiera pensaría que dormiría | *días enteros."
+  },
+  {
+   "id": "L13",
+   "text": "Solo durmió catorce horas: el cerebro no cobró todo.",
+   "premio": 3,
+   "payoff": true,
+   "paga": {
+    "cobro": "total",
+    "que": "total"
+   },
+   "hilo": "pila",
+   "hace": "dormir",
+   "gap_ms": 180,
+   "caps": "Solo durmió *catorce horas: | el cerebro no cobró todo."
+  },
+  {
+   "id": "L14",
+   "text": "El sueño perdido no se devuelve hora por hora.",
+   "premio": 2,
+   "hilo": "pila",
+   "hace": "reposo",
+   "caps": "El sueño perdido no | se *devuelve hora por hora."
+  },
+  {
+   "id": "L15",
+   "text": "Once días despiertos, y bastó una noche.",
+   "cierre": true,
+   "hilo": "grano",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Once días despiertos, | y bastó una *noche."
+  },
+  {
+   "id": "L16",
+   "text": "Ahora ya sabes que...",
+   "hilo": "grano",
+   "hace": "firme",
+   "caps": "Ahora ya *sabes que..."
+  }
+ ]
+}

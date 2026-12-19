@@ -2,12 +2,12 @@
 // hilo visual que cambia de estado en la PALABRA clave de cada frase, subtítulo verbatim de una capa con zona/fundido
 // del motor (caption-zone.js) y fx del canal. API window.OP igual que el main.js de producción (capture-v2 la maneja tal cual).
 //   index.html?g=<id>&rs=0.6667   → build/<id>/timing.json + guion + escenas-<modulo>.js
-import { W, H, setCtx, ctx, clamp, lerp } from './core/lib.js';
+import { W, H, setCtx, ctx, clamp, lerp, eob } from './core/lib.js';
 import { T, loadTiming, lineWords } from './core/timing.js';
-import { buildCaptions, drawCaption, captionList } from './core/captions.js';
-import { grain, channelTint, vignette } from './core/fx.js';
+import { buildCaptions, drawCaption, captionList, captionFits } from './core/captions.js';
+import { grain, channelTint, vignette, glow, contactShadow, atmosphere } from './core/fx.js';
 import { poseDe, mirar, dibujar as dibujarHeroe } from './core/heroe.js';
-import { captionYAt, captionAlphaAt, assertCaptionSafe } from './core/caption-zone.js';
+import { captionYAt, captionAlphaAt, assertCaptionSafe, captionBox, overlapArea, UI_ZONES } from './core/caption-zone.js';
 
 const Q = new URLSearchParams(location.search), ID = Q.get('g'), RS = +(Q.get('rs') || 1), NOCAP = Q.get('nocap') === '1', NOFX = Q.get('nofx') === '1';
 const cv = document.getElementById('cv');
@@ -17,7 +17,7 @@ const OP = (window.OP = { ready: false });
 export const eio = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
 
-let G, E, PL = [], SCN = [];
+let G, E, PL = [], SCN = [], BL = [], V5 = false, SIN_HEROE = false, CAM_FIJA = false;   // V5 = mundo.v === 5 (tanda 5); los dos últimos son ganchos de medida (medir.mjs)
 function estadoEn(t) {
   let i = PL.length - 1; while (i > 0 && PL[i].at > t) i--;
   const p = PL[i], prev = PL[Math.max(0, i - 1)];
@@ -52,6 +52,7 @@ function motas(t) {
     ctx.beginPath(); ctx.arc(((x % 1300) + 1300) % 1300 - 110, y, 4 + 5 * r(5), 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
 }
+const blinkAt = (t) => (BL.some((b) => t >= b && t < b + 0.12) ? 1 : 0);   // v5: parpadeo ligado al pensamiento (kw+0,05 de cada plano y a mitad de los largos), no un metrónomo
 function drawMundo(t) {
   t = clamp(t, 0, T.dur - 1e-4);
   ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.letterSpacing = '0px'; ctx.filter = 'none';
@@ -59,28 +60,42 @@ function drawMundo(t) {
   // cámara: anticipa 0,25 s en el hueco de voz, nunca queda quieta (deriva lenta continua, no depende de la frase)
   let j = PL.length - 1; while (j > 0 && PL[j].at - 0.25 > t) j--;
   const cp = PL[j], cq = PL[Math.max(0, j - 1)], k = j === 0 ? 1 : eio(clamp((t - (cp.at - 0.25)) / 0.85));
-  const c0 = lerpV(cq.cam, cp.cam, k), ph = 2 * Math.PI * t, cic = (per) => T.dur / Math.max(1, Math.round(T.dur / per)),   // periodos que cierran ciclo exacto: frame final = frame 0
-    cam = [c0[0] + 8 * Math.sin(ph / cic(9.1)), c0[1] + 6 * Math.sin(ph / cic(8.3)), c0[2] * (1 + 0.012 * Math.sin(ph / cic(7.2)))];
+  // v5: empuje lento dentro del plano según la historia (payoff/premio 3 > premio 2 > resto); el plano anterior se queda en su empuje final: la mezcla es continua
+  const camPl = (pl) => { if (!V5 || !pl.push) return pl.cam; return [pl.cam[0], pl.cam[1], pl.cam[2] * (1 + pl.push * eio(clamp((t - pl.at) / (pl.end - pl.at))))]; };
+  const c0 = lerpV(camPl(cq), camPl(cp), k), ph = 2 * Math.PI * t, cic = (per) => T.dur / Math.max(1, Math.round(T.dur / per)),   // periodos que cierran ciclo exacto: frame final = frame 0
+    cam = CAM_FIJA ? PL[S.i].cam.slice() : [c0[0] + 8 * Math.sin(ph / cic(9.1)), c0[1] + 6 * Math.sin(ph / cic(8.3)), c0[2] * (1 + 0.012 * Math.sin(ph / cic(7.2)))];
+  S.cam = cam; S.suelo = M.suelo; S.cic = cic;   // para paralaje.js y ciclos exactos en el fondo (tanda 5)
+  // héroe: posición del mundo (puede cambiar por plano) mezclada con la cámara; mira al hilo
+  const hp = (pl) => ({ y: M.suelo, ...M.heroe, ...(pl.heroe || {}) }), h0 = hp(cq), h1 = hp(cp), hx = lerp(h0.x, h1.x, k), hy = lerp(h0.y, h1.y, k);
+  const vis = lerp(h0.visible === false ? 0 : 1, h1.visible === false ? 0 : 1, k), hH = M.heroe.h || (V5 ? 692 * M.heroe.s : 540);
+  let pose = null;
+  if (vis > 0.01) { const q = E.hilo.pos ? E.hilo.pos(S) : { x: hx, y: hy - 300 }; pose = poseDe(S.p, t, mirar([hx, hy - hH * 0.9], q), V5); }
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam[2], cam[2]); ctx.translate(-cam[0], -cam[1]);
   M.fondo(S); motas(t);
-  // props cruzados 0,35 s: el plano anterior sale mientras el nuevo entra (nada desaparece en seco)
-  const fade = S.i > 0 ? eio(clamp(S.lt / 0.35)) : 1;
-  if (fade < 1 && S.prev.props) { const Sp = { ...S, p: S.prev, i: S.i - 1, lt: t - S.prev.at, d: S.prev.end - S.prev.at, kw: S.prev.kw, at: S.prev.at, end: S.prev.end, estado: S.prev.hilo, antes: PL[Math.max(0, S.i - 2)].hilo, u: 1 };
-    ctx.globalAlpha = 1 - fade; S.prev.props(Sp); }
-  ctx.globalAlpha = fade; S.p.props && S.p.props(S); ctx.globalAlpha = 1;
-  // héroe: una sola vez; posición del mundo (puede cambiar por plano) mezclada con la cámara; mira al hilo
-  const hp = (pl) => ({ ...M.heroe, ...(pl.heroe || {}) }), h0 = hp(cq), h1 = hp(cp), hx = lerp(h0.x, h1.x, k), hy = lerp(h0.y, h1.y, k);
-  const vis = lerp(h0.visible === false ? 0 : 1, h1.visible === false ? 0 : 1, k);
-  if (vis > 0.01) {
-    const q = E.hilo.pos ? E.hilo.pos(S) : { x: hx, y: hy - 300 }, cab = [hx, hy - (M.heroe.h || 540) * 0.9];
-    const pose = poseDe(S.p, t, mirar(cab, q));
-    ctx.globalAlpha = vis; dibujarHeroe(pose, { ...h1, x: hx, y: hy, t }); ctx.globalAlpha = 1;
+  // v5: charco de luz detrás del torso (el héroe se separa del fondo; entra en la medida de contraste porque es parte del mundo)
+  if (V5 && pose) { const L = M.luzHeroe ?? (M.heroe.piel === 'insideOut' ? { col: '#7FE3F5', a: 0.12 } : { col: '#FFF3D6', a: 0.35 }); ctx.globalAlpha = vis; glow(hx, hy - hH * 0.45, hH * 0.75, L.col, L.a); ctx.globalAlpha = 1; }
+  if (!V5) {
+    // props cruzados 0,35 s: el plano anterior sale mientras el nuevo entra (nada desaparece en seco)
+    const fade = S.i > 0 ? eio(clamp(S.lt / 0.35)) : 1;
+    if (fade < 1 && S.prev.props) { const Sp = { ...S, p: S.prev, i: S.i - 1, lt: t - S.prev.at, d: S.prev.end - S.prev.at, kw: S.prev.kw, at: S.prev.at, end: S.prev.end, estado: S.prev.hilo, antes: PL[Math.max(0, S.i - 2)].hilo, u: 1 };
+      ctx.globalAlpha = 1 - fade; S.prev.props(Sp); }
+    ctx.globalAlpha = fade; S.p.props && S.p.props(S); ctx.globalAlpha = 1;
+  } else {
+    // v5: el plano nuevo ENTRA subiendo 40 px→0 con rebote suave (eob) y el anterior SALE bajando 24 px; lo declarado `fijo` (mismo id en planos seguidos) no se mueve
+    const u = S.i > 0 ? clamp(S.lt / 0.35) : 1, same = S.i > 0 && S.prev.fijo && S.prev.fijo === S.p.fijo;
+    if (u < 1) { const Sp = { ...S, p: S.prev, i: S.i - 1, lt: t - S.prev.at, d: S.prev.end - S.prev.at, kw: S.prev.kw, at: S.prev.at, end: S.prev.end, estado: S.prev.hilo, antes: PL[Math.max(0, S.i - 2)].hilo, u: 1 };
+      ctx.save(); ctx.globalAlpha = 1 - eio(u); ctx.translate(0, 24 * eio(u)); if (!same && S.prev.fijos) S.prev.fijos(Sp); S.prev.props && S.prev.props(Sp); ctx.restore(); }
+    if (S.p.fijos) { ctx.save(); if (!same) { ctx.globalAlpha = eio(u); ctx.translate(0, 40 * (1 - eob(u))); } S.p.fijos(S); ctx.restore(); }
+    if (S.p.props) { ctx.save(); ctx.globalAlpha = eio(u); ctx.translate(0, 40 * (1 - eob(u))); S.p.props(S); ctx.restore(); }
+    if (M.grade) { ctx.save(); ctx.setTransform(RS, 0, 0, RS, 0, 0); atmosphere(M.grade.top, M.grade.bottom, M.grade.blend || 'multiply'); ctx.restore(); }
+    if (pose) contactShadow(hx + (pose.dx || 0) * hH * (h1.dir || 1), hy + 2, hH * 0.36, 0.34 * vis);
   }
+  if (pose && !SIN_HEROE) { ctx.globalAlpha = vis; dibujarHeroe(pose, { ...h1, x: hx, y: hy, t, blink: V5 ? blinkAt(t) : undefined }); ctx.globalAlpha = 1; }
   E.hilo(S);
   ctx.restore();
   ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1;
   if (!NOFX) { if (E.fx.tint) channelTint(); if (E.fx.vignette) vignette(E.fx.vignette); if (E.fx.grain) grain(E.fx.grain, 7); }
-  if (!NOCAP) { ctx.globalAlpha = captionAlphaAt(t, SCN); drawCaption(t, captionYAt(t, SCN), { style: G.caption_style }); ctx.globalAlpha = 1; }
+  if (!NOCAP) { ctx.globalAlpha = captionAlphaAt(t, SCN); drawCaption(t, captionYAt(t, SCN), { style: G.caption_style, v5: V5 }); ctx.globalAlpha = 1; }
 }
 
 (async () => {
@@ -97,11 +112,51 @@ function drawMundo(t) {
       return { ...pl, id: l.id, hilo: l.hilo, hace: l.hace, emocion: l.emocion, cambio: l.cambio, at: i === 0 ? 0 : ln.start - 0.12, end: i < G.lines.length - 1 ? T.lines[i + 1].start - 0.12 : T.dur, kw: (kwW ? kwW.s : ln.start) - 0.12, words: ws };
     });
     PL.forEach((p, i) => { p.prev = i ? PL[i - 1] : null; });
+    // ---- tanda 5 (solo mundo.v === 5): encuadre automático por zona de subtítulo, héroe a un tercio, empuje por historia, caja REAL del héroe ----
+    V5 = !!(E.mundo && E.mundo.v === 5);
+    if (V5) {
+      const M = E.mundo; if (!M.suelo || !M.heroe) throw new Error('mundo.v 5 exige mundo.suelo y mundo.heroe');
+      const hW = M.heroe.h ?? 692 * M.heroe.s;
+      PL.forEach((p, i) => {
+        const z = p.zoom ?? 1; if (z < 0.96 || z > 1.08) throw new Error(`${p.id}: zoom ${z} fuera de 0,96–1,08`);
+        const l = G.lines[i], Gs = p.cap === 'top' ? 1400 : 1170, hx = p.heroe?.x ?? M.heroe.x, hy = p.heroe?.y ?? M.suelo;
+        { const q = p.prev; if (q && ((q.heroe?.x ?? M.heroe.x) !== hx || (q.heroe?.y ?? M.suelo) !== hy)) p.kwPose = p.at + 0.12; }   // cambia el ancla del héroe (p.ej. de la cama al piso): la pose cambia al entrar el plano
+        p.push = i === 0 || i === PL.length - 1 ? 0 : (l.payoff || l.premio === 3) ? 0.035 : l.premio === 2 ? 0.02 : 0.012;   // el primer y el último plano no empujan (costura del bucle)
+        p.cam = [p.camX ?? hx + 210 / z, M.suelo - (Gs - 960) / z, z];                                                    // héroe a x=330 de pantalla (primer tercio)
+        const cw = p.cajaH?.w ?? 0.38, ch = p.cajaH?.h ?? 1.2;   // 1,2·h cubre los brazos levantados (manos-arriba llega a ~1,14·h)
+          // ancho/alto de la caja en múltiplos de la altura del héroe (0,38 = alcance real de los brazos; el tumbado declara cajaH:{w:.5,h:.5})
+        const caja = (zz) => { const xs = (hx - p.cam[0]) * zz + 540, ys = (hy - p.cam[1]) * zz + 960; return [xs - cw * hW * zz, ys - ch * hW * zz, xs + cw * hW * zz, ys + 12]; };
+        const c1 = caja(z), c2 = caja(z * (1 + p.push)), x0 = Math.min(c1[0], c2[0]), y0 = Math.min(c1[1], c2[1]), x1 = Math.max(c1[2], c2[2]), y1 = Math.max(c1[3], c2[3]);   // con el empuje máximo
+        p.hero = { x: Math.round(x0), y: Math.round(y0), w: Math.round(x1 - x0), h: Math.round(y1 - y0) };
+        if (overlapArea(p.hero, captionBox(p.cap, 2)) > 0) throw new Error(`${p.id}: la caja del héroe ${JSON.stringify(p.hero)} toca el subtítulo (${p.cap}); baja zoom o cambia cap`);
+      });
+      BL = PL.flatMap((p) => [p.kw + 0.05, ...(p.end - p.at > 3.2 ? [(p.at + p.end) / 2] : [])]);
+    }
+    // caja del dato (el hilo, en px de pantalla con la cámara del plano) al inicio de su lectura y al final del plano; `dato:{x,y,w,h}` del plano se une
+    const dataBoxDe = (p) => {
+      const bs = [], z = p.cam[2] * (1 + (p.push || 0));   // con el empuje máximo de la cámara: el dato tiene que caber también ahí
+      if (E.hilo && E.hilo.pos) for (const t of [Math.min(p.kw + 0.6, p.end - 0.05), p.end - 0.05]) { const q = E.hilo.pos(estadoEn(t)), r = 1.6 * q.r * z, cx = (q.x - p.cam[0]) * z + 540, cy = (q.y - p.cam[1]) * z + 960; bs.push([cx - r, cy - r, cx + r, cy + r]); }
+      if (p.dato) bs.push([p.dato.x, p.dato.y, p.dato.x + p.dato.w, p.dato.y + p.dato.h]);   // dato declarado en px de pantalla
+      if (p.datoW) { const w = p.datoW; bs.push([(w.x - p.cam[0]) * z + 540, (w.y - p.cam[1]) * z + 960, (w.x + w.w - p.cam[0]) * z + 540, (w.y + w.h - p.cam[1]) * z + 960]); }   // dato declarado en coordenadas del mundo (el ojo, la columna)
+      if (!bs.length) return null;
+      const x0 = Math.max(0, Math.min(...bs.map((b) => b[0]))), y0 = Math.max(0, Math.min(...bs.map((b) => b[1]))), x1 = Math.min(1080, Math.max(...bs.map((b) => b[2]))), y1 = Math.min(1920, Math.max(...bs.map((b) => b[3])));
+      return x1 > x0 && y1 > y0 ? { x: Math.round(x0), y: Math.round(y0), w: Math.round(x1 - x0), h: Math.round(y1 - y0) } : null;
+    };
+    if (V5) for (const p of PL) {   // composición: dato fuera del subtítulo, de la UI de plataforma y casi fuera del héroe
+      const d = dataBoxDe(p); if (!d) throw new Error(`${p.id}: sin dato visible (hilo.pos o dato)`);
+      if (overlapArea(d, captionBox(p.cap, 2)) > 0) throw new Error(`${p.id}: el dato ${JSON.stringify(d)} toca el subtítulo (${p.cap})`);
+      if (overlapArea(d, p.hero) > 0.15 * d.w * d.h) throw new Error(`${p.id}: el dato se mete en el héroe (>15 %)`);
+      for (const u of UI_ZONES) if (overlapArea(d, u) > 0 || overlapArea(p.hero, u) > 0) throw new Error(`${p.id}: héroe o dato tocan la zona de UI ${u.id}`);
+    }
     SCN = PL.map((p) => ({ id: p.id, at: p.at, capZone: p.cap, hero: p.hero }));
     OP.duration = () => T.dur; OP.draw = draw;
     OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
     OP.veto = () => assertCaptionSafe(SCN);
-    OP.planos = () => PL.map((p) => ({ id: p.id, at: +p.at.toFixed(3), end: +p.end.toFixed(3), kw: +p.kw.toFixed(3), hilo: p.hilo, hace: p.hace || null, cambio: p.cambio || null, cap: p.cap, hero: p.hero }));
+    OP.planos = () => PL.map((p) => ({ id: p.id, at: +p.at.toFixed(3), end: +p.end.toFixed(3), kw: +p.kw.toFixed(3), hilo: p.hilo, hace: p.hace || null, cambio: p.cambio || null, cap: p.cap, hero: p.hero, dataBox: dataBoxDe(p), v: V5 ? 5 : 0 }));
+    OP.heroBox = (t) => PL[estadoEn(t).i].hero;                 // caja de pantalla del protagonista en el plano vigente (medir.mjs)
+    OP.sinHeroe = (b) => { SIN_HEROE = !!b; };                  // ganchos de medida: por defecto false (camino viejo intacto)
+    OP.camFija = (b) => { CAM_FIJA = !!b; };
+    OP.fits = () => captionFits();                              // tamaño relativo de cada chunk de subtítulo (1 = sin encoger)
     OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
     OP.ready = true;
   } catch (e) { OP.bootError = String(e && e.stack || e); console.error(e); }
