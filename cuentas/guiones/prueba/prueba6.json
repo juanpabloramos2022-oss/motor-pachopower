@@ -8,7 +8,7 @@
  "lead": 0.25,
  "outro": 0.7,
  "voice": "voz guía mbrola, prueba técnica",
- "portada_t": 1.0,
+ "portada_t": 3.9,
  "sources": [
   "prueba técnica del motor, sin datos"
  ],
@@ -31,14 +31,14 @@
    "id": "L03",
    "text": "Aquí el objeto ocupa gran parte del cuadro.",
    "caps": "Aquí el *objeto | ocupa gran parte | del cuadro.",
-   "hilo": "pt",
-   "hace": "firme"
+   "hilo": "pt2",
+   "hace": "manos-arriba"
   },
   {
    "id": "L04",
    "text": "Ahora aparece algo monumental.",
    "caps": "Ahora aparece | algo *monumental.",
-   "hilo": "pt",
+   "hilo": "pt2",
    "hace": "señala"
   },
   {
@@ -46,20 +46,20 @@
    "text": "El héroe vuelve a escala normal.",
    "caps": "El *héroe vuelve | a escala normal.",
    "hilo": "pt",
-   "hace": "firme"
+   "hace": "mira-arriba"
   },
   {
    "id": "L06",
    "text": "Vista desde arriba no hay héroe.",
    "caps": "Vista desde *arriba | no hay héroe.",
-   "hilo": "pt",
-   "hace": "firme"
+   "hilo": "pt2",
+   "hace": "encoge"
   },
   {
    "id": "L07",
    "text": "Seguimos desde arriba un momento más.",
    "caps": "Seguimos desde *arriba | un momento más.",
-   "hilo": "pt",
+   "hilo": "pt2",
    "hace": "firme"
   },
   {
@@ -73,8 +73,8 @@
    "id": "L09",
    "text": "Todo cierra igual que empezó.",
    "caps": "Todo *cierra | igual que empezó.",
-   "hilo": "pt",
-   "hace": "firme"
+   "hilo": "pt2",
+   "hace": "manos-arriba"
   },
   {
    "id": "L10",
@@ -83,5 +83,6 @@
    "hilo": "pt",
    "hace": "firme"
   }
- ]
+ ],
+ "portada_titulo": "Un objeto enorme"
 }

@@ -1,0 +1,82 @@
+{
+ "id": "prueba6",
+ "fecha": "2026-12-19T17:24:05.542Z",
+ "entorno": "contenedor (4 vCPU, sin GPU): Muse re-mide en la VM",
+ "off": null,
+ "n": 240,
+ "bench": {
+  "ms_fot_1080": {
+   "medio": 32.3,
+   "por_instante": [
+    33.84,
+    31.54,
+    31.52
+   ]
+  },
+  "horno_ms_fot_1080": {
+   "mb": 54.9,
+   "n": 10,
+   "aciertos": 1512,
+   "fallos": 10,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  },
+  "ms_fot_720": {
+   "medio": 18.54,
+   "por_instante": [
+    19.18,
+    18.3,
+    18.14
+   ]
+  },
+  "horno_ms_fot_720": {
+   "mb": 17.6,
+   "n": 8,
+   "aciertos": 1514,
+   "fallos": 8,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  }
+ },
+ "captura": {
+  "modo": "liviano",
+  "workers": 2,
+  "pared_s": 29.8,
+  "video_s": 27.528,
+  "base_sistema_mb": 451,
+  "pico_sistema_mb": 1239,
+  "pico_rss_total_mb": 2368,
+  "delta_sobre_base_mb": 788,
+  "pico_rss_suma_por_grupo_mb": {
+   "chrome": 2056,
+   "ffmpeg": 211,
+   "node": 112
+  },
+  "pico_pss_suma_por_grupo_mb": {
+   "chrome": 698,
+   "ffmpeg": 203,
+   "node": 91
+  },
+  "pico_proceso_individual_mb": {
+   "chrome": 230,
+   "ffmpeg": 211,
+   "node": 112
+  },
+  "procesos_chrome_max": 22,
+  "muestreo": true,
+  "muestras": 118,
+  "mp4": "cuentas/render/build/prueba6/banco-liviano.mp4",
+  "ultima_linea": "150/1652 fotogramas\r300/1652 fotogramas\r450/1652 fotogramas\r600/1652 fotogramas\r750/1652 fotogramas\r900/1652 fotogramas\r1050/1652 fotogramas\r1200/1652 fotogramas\r1350/1652 fotogramas\r1500/1652 fotogramas\r1650/1652 fotogramas\r/home/user/motor-pachopower/cuentas/render/build/prueba6/banco-liviano.mp4 (1652 fotogramas, 2 workers, transporte jpeg, con data/mix.wav, 28.9 s)"
+ },
+ "horno": {
+  "formula": "puerta: pico_sistema ≤ 2850 y suma PSS ≤ 2850 (MB); RSS solo informativo; HORNO_MB fijo (horno.js)",
+  "pico_sistema_mb": 1239,
+  "suma_pss_mb": 992,
+  "margen_mb": 1611,
+  "pico_rss_total_mb_informativo": 2368,
+  "workers": 2,
+  "veredicto": "OK"
+ }
+}

@@ -24,7 +24,7 @@ export const eio = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3)
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
 
 const ANCLA_T = 0.4, VELO_T = 0.08, VELO_A = 0.85;   // 6c: asiento del mundo tras un corte ancla (s) · rampa del velo de un corte color (s por lado) y su opacidad máxima
-let G, E, PL = [], SCN = [], BL = [], V5 = false, V6 = false, SIN_HEROE = false, SIN_DATO = false, CAM_FIJA = false, HB = null, HH0 = 540;   // V5 = mundo.v === 5 (tanda 5); los dos últimos son ganchos de medida (medir.mjs)
+let G, E, PL = [], SCN = [], BL = [], V5 = false, V6 = false, SIN_HILO = false, SIN_HEROE = false, SIN_DATO = false, CAM_FIJA = false, HB = null, HH0 = 540;   // V5 = mundo.v === 5 (tanda 5); los dos últimos son ganchos de medida (medir.mjs)
 function estadoEn(t) {
   let i = PL.length - 1; while (i > 0 && PL[i].at > t) i--;
   const p = PL[i], prev = PL[Math.max(0, i - 1)];
@@ -144,7 +144,7 @@ function drawMundo6(t) {
   if (M.grade) { ctx.save(); ctx.setTransform(RS, 0, 0, RS, 0, 0); (rapido ? atmosphereRapida : atmosphere)(M.grade.top, M.grade.bottom, M.grade.blend || 'multiply'); ctx.restore(); }
   if (pose) contactShadow(hx + (pose.dx || 0) * hH * (hb.dir || 1), hy + 2, hH * 0.36, 0.34 * vis);
   if (pose && !SIN_HEROE) { ctx.globalAlpha = vis; dibujarHeroe(pose, { ...hb, ...(M.heroe.h ? { h: M.heroe.h * sc } : { s: M.heroe.s * sc }), x: hx, y: hy, t, blink: blinkAt(t) }); ctx.globalAlpha = 1; }
-  E.hilo(S);
+  if (!SIN_HILO) E.hilo(S);   // 6d: SIN_HILO es gancho de medida (OP.hiloCambio)
   if (E.hilo.pos) { const q = E.hilo.pos(S); HB = { x: (q.x - cam[0]) * cam[2] + 540 + (ak ? ao.dx * ak : 0), y: (q.y - cam[1]) * cam[2] + 960 + (ak ? ao.dy * ak : 0), r: q.r * cam[2] }; }   // caja del hilo en pantalla (medir.mjs: anclas de corte)
   ctx.restore();
   ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1;
@@ -239,6 +239,30 @@ function drawMundo6(t) {
         const dist = Math.hypot(R / n - c[0], G / n - c[1], B / n - c[2]) / 441.67, share = near / n;
         out.push({ escenario: p.escenario, dom: h, media: [R / n, G / n, B / n].map(Math.round), dist: +dist.toFixed(3), share: +share.toFixed(3), ok: dist <= MC_DIST && share >= MC_SHARE }); }
       SIN_HEROE = sh; SIN_DATO = sd; return out; };
+    // tanda 6d: mediciones de héroe, hilo y subtítulos para las puertas de hoja.mjs (no corren en el render)
+    OP.capAlpha = (t) => captionAlphaAt(t, SCN);
+    const pix = () => ctx.getImageData(0, 0, cv.width, cv.height).data;
+    const capa = (t, apaga, umbral = 24) => { apaga(true); draw(t); const B = pix(); apaga(false); draw(t); const A = pix(), w = cv.width, h = cv.height, mw = w >> 1, m = new Uint8Array(mw * (h >> 1)); let n = 0, y0 = h, y1 = 0;   // máscara (1 de cada 2 px) de lo que dibuja la capa apagada: |con − sin| > 24
+      for (let y = 0; y + 1 < h; y += 2) for (let x = 0; x + 1 < w; x += 2) { const i = (y * w + x) * 4; if (Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2]) > umbral) { m[(y >> 1) * mw + (x >> 1)] = 1; n++; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+      return { m, n, alto: n ? (y1 - y0) / RS : 0 }; };
+    const xor = (a, b) => { let x = 0; for (let i = 0; i < a.m.length; i++) if (a.m[i] !== b.m[i]) x++; return x / Math.max(1, a.n, b.n); };
+    const media = (v) => (v.length ? v.reduce((x, y) => x + y, 0) / v.length : null);
+    OP.actuacion = () => {   // por frase: energía de la POSE del héroe (función pura de t: no depende de la escala ni de la resolución) cada 0,05 s: antes de la clave (anticipa), en la clave (actúa), después (sigue)
+      const pose = (t) => { const q = poseDe(PL[estadoEn(t).i], t, [0.3, 0], true); return [...q.brazos.a.map((x) => x / 100), ...q.brazos.d.map((x) => x / 100), q.lean / 10]; };   // solo movimiento corporal visible: brazos (px/100) y lean (°/10); mirada y vida en reposo (dx, dy) no cuentan
+      const E = (t) => { const a = pose(t), b = pose(t + 0.05); return Math.sqrt(a.reduce((x, v, k) => x + (b[k] - v) ** 2, 0)); };
+      const media = (v) => (v.length ? v.reduce((x, y) => x + y, 0) / v.length : null), out = [], sh = SIN_HEROE;
+      for (const p of PL) { if (p.tipo === 'sin-heroe') { out.push({ id: p.id, tipo: p.tipo, visible: false }); continue; }
+        const lim = p.end - 0.06, paso = (a, b, d) => { const v = []; for (let t = a; t < b - 1e-6; t += d) v.push(E(Math.min(lim, t))); return v; }, a0 = Math.max(p.at, p.kw - 0.4), a1 = p.kw - 0.05;
+        const ant = a1 - a0 >= 0.15 ? paso(a0, a1, 0.05) : [], act = paso(p.kw - 0.05, p.kw + 0.35, 0.05), seg = paso(p.kw + 0.35, Math.min(lim, p.kw + 0.95), 0.05);
+        const m = capa(Math.min(lim, p.kw + 0.2), (v) => { SIN_HEROE = v; });   // alto real del héroe en pantalla (px de 1080×1920): legibilidad en monumental
+        out.push({ id: p.id, tipo: p.tipo, visible: true, ant: ant.length ? +media(ant).toFixed(3) : null, act: +Math.max(...act).toFixed(3), seg: seg.length ? +media(seg).toFixed(3) : null, alto_px: Math.round(m.alto) }); }
+      SIN_HEROE = sh; return out; };
+    OP.hiloCambio = () => {   // frases donde el hilo cambia de estado: fracción de su silueta que cambia (cámara fija) entre justo antes de la clave y 0,55 s después (cambio) y entre el inicio de la frase y justo antes de la clave (antes: debe ser ≈ 0)
+      const out = [], sd = SIN_DATO, sh = SIN_HEROE, cf = CAM_FIJA; SIN_DATO = true; SIN_HEROE = true; CAM_FIJA = true; const h = (t) => capa(t, (v) => { SIN_HILO = v; }, 90);   // umbral alto: el objeto-hilo sólido, no su resplandor (que depende del fondo)
+      PL.forEach((p, i) => { if (!i || p.hilo === PL[i - 1].hilo) return; const k0 = Math.max(p.at + 0.02, p.kw - 0.4, p.corte === 'ancla' ? p.at + 0.42 : 0), k1 = p.kw - 0.12, a = h(k1), b = h(Math.min(p.end - 0.06, p.kw + 0.55));
+        out.push({ id: p.id, de: PL[i - 1].hilo, a: p.hilo, cambio: +xor(a, b).toFixed(3), antes: k1 - k0 >= 0.1 ? +xor(h(k0), a).toFixed(3) : null, px: [a.n, b.n] }); });
+      SIN_DATO = sd; SIN_HEROE = sh; CAM_FIJA = cf; return out; };
+    OP.costura = () => { const a = OP.hiloBox(0), b = OP.hiloBox(T.dur - 0.02); return { primero: PL[0].hilo, ultimo: PL[PL.length - 1].hilo, dist: a && b ? +Math.hypot(a.x - b.x, a.y - b.y).toFixed(1) : null }; };   // el hilo vuelve a su estado y sitio del primer fotograma
     OP.ready = true;
   } catch (e) { OP.bootError = String(e && e.stack || e); console.error(e); }
 })();

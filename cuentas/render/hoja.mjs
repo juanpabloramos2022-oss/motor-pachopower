@@ -20,10 +20,30 @@ try {
     for (const c of co) console.log(`corte ${c.id} ${c.corte}: ` + (c.corte === 'ancla' ? `hilo salta ${c.dist} px (≤ 40)` : `luminancia ${c.lum} dif ${c.dif} (≤ 0,25)`) + (c.ok ? '' : `  FAIL [v6/${c.corte === 'ancla' ? 'ancla' : 'antidestello'}] ${c.id}`));
     if (mc.some((m) => !m.ok) || co.some((c) => !c.ok)) process.exitCode = 1;
   }
+  if (pl[0].v === 6) {   // tanda 6d: héroe (actuación por frase), hilo (cambia en la clave, vuelve al primer fotograma) y subtítulos (una capa por beat, verbatim, fundido 0,28 s)
+    const G6 = JSON.parse(fs.readFileSync(path.join(RENDER, 'build', id, 'guion.json'), 'utf8')), nl = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, ''), bad = [];
+    const ac = await p.evaluate(() => OP.actuacion()); console.log('actuación por frase (energía: antes · en la clave · después):');
+    ac.forEach((x, i) => { if (!x.visible) { console.log(`  ${x.id} ${x.tipo}: sin héroe`); return; } const quieta = i === 0 || i === ac.length - 1;   // primera y última: el bucle empieza y termina en el estado quieto
+      const m = []; if (!quieta) { if (x.act < 0.15) m.push(`actúa poco en la clave (${x.act} < 0,15)`); if (x.seg != null && x.act < 1.5 * x.seg) m.push(`sigue moviéndose tanto como actúa (seg ${x.seg})`); if (x.ant != null && x.ant > x.act) m.push(`se mueve más antes que en la clave (ant ${x.ant})`); }
+      console.log(`  ${x.id} ${x.tipo}: ${x.ant ?? '—'} · ${x.act} · ${x.seg ?? '—'} · alto ${x.alto_px} px${quieta ? ' (quieta por bucle)' : ''}` + (m.length ? `  FAIL [v6/actuacion] ${m.join('; ')}` : '')); if (m.length) bad.push(x.id); });
+    const hc = await p.evaluate(() => OP.hiloCambio()), co2 = await p.evaluate(() => OP.costura());
+    for (const h of hc) { const m = (h.cambio < 0.1 ? 'FAIL [v6/hilo-cambio] no cambia en la clave. ' : '') + (h.antes != null && h.antes > 0.1 ? 'FAIL [v6/hilo-clave] ya cambia antes de la clave. ' : ''); console.log(`hilo ${h.id}: ${h.de} → ${h.a} cambio ${h.cambio} (≥ 0,10) · antes de la clave ${h.antes ?? '—'} (≤ 0,10)` + (m ? '  ' + m : '')); if (m) bad.push('hilo ' + h.id); }
+    if (!hc.length) console.log('hilo: ningún plano cambia de estado (nada que medir)');
+    const cos = co2.primero === co2.ultimo && co2.dist != null && co2.dist <= 40; console.log(`hilo costura: ${co2.primero} → ${co2.ultimo}, el hilo se desplaza ${co2.dist} px (≤ 40)` + (cos ? '' : '  FAIL [v6/hilo-costura]')); if (!cos) bad.push('costura');
+    const caps = await p.evaluate(() => OP.captions()), solapes = caps.filter((c, k) => k && c.s < caps[k - 1].e - 1e-3);
+    console.log(`subtítulos: ${caps.length} chunks, solapes ${solapes.length} (una capa por beat)` + (solapes.length ? '  FAIL [v6/capas]' : '')); if (solapes.length) bad.push('capas');
+    const tm = JSON.parse(fs.readFileSync(path.join(RENDER, 'build', id, 'timing.json'), 'utf8')), verb = G6.lines.map((l, i) => { const t = caps.filter((c) => c.s >= (i ? tm.lines[i].start - 0.05 : 0) && c.s < tm.lines[i].end).map((c) => c.text.replace(/\*/g, '')).join(' '); return nl(t) === nl(l.text) ? null : `${l.id}: «${t}» ≠ «${l.text}»`; }).filter(Boolean);
+    console.log(`subtítulos verbatim: ${verb.length ? 'FAIL [v6/verbatim] ' + verb.join(' | ') : 'OK (' + G6.lines.length + ' frases)'}`); if (verb.length) bad.push('verbatim');
+    const fa = []; let nf = 0; for (const [k, q] of pl.entries()) { if (!k) continue; const cambia = q.cap !== pl[k - 1].cap, [a0, a1, a2] = await p.evaluate((at) => [OP.capAlpha(at + 0.002), OP.capAlpha(at + 0.142), OP.capAlpha(at + 0.282)], q.at);   // +2 ms: OP.planos redondea `at` a 3 decimales
+      if (cambia) { nf++; if (a0 > 0.02 || Math.abs(a1 - 0.5) > 0.05 || a2 < 0.98) fa.push(`${q.id} ${a0.toFixed(2)}/${a1.toFixed(2)}/${a2.toFixed(2)}`); } else if (a0 < 0.99) fa.push(`${q.id} (misma zona) ${a0.toFixed(2)}`); }
+    console.log(`subtítulos fundido 0,28 s (alfa en 0 · 0,14 · 0,28 s de cada cambio): ${fa.length ? 'FAIL [v6/fundido] ' + fa.join(', ') : 'OK en ' + nf + ' cambios de zona'}`); if (fa.length) bad.push('fundido');
+    if (bad.length) process.exitCode = 1;
+  }
   // tanda 5: tamaño de subtítulo. fit < 0,82 = chunk tan largo que se encoge. FAIL solo en mundo v5; --fit-review (guiones migrados, cuyo texto no se toca) lo deja como REVIEW.
   const fits = await p.evaluate(() => OP.fits()), minFit = Math.min(...fits.map((f) => f.fit)), bajos = fits.filter((f) => f.fit < 0.82);
   console.log(`fit mínimo de subtítulo: ${minFit}` + (bajos.length ? `  [${bajos.map((f) => `${f.s}s «${f.text}» ${f.fit}`).join(' | ')}]` : ''));
-  if (bajos.length && pl[0].v === 5) { if (a.includes('--fit-review')) console.log('REVIEW (diálogo): chunks largos en guion migrado, texto intacto'); else { console.log('FAIL fit: parte el chunk con | en caps'); process.exitCode = 1; } }
+  if (bajos.length && pl[0].v === 6) { console.log(`FAIL [v6/fit] chunks que encogen el texto (fit < 0,82): ${bajos.map((f) => f.s + 's').join(', ')}: parte el chunk con | en caps`); process.exitCode = 1; }
+  else if (bajos.length && pl[0].v === 5) { if (a.includes('--fit-review')) console.log('REVIEW (diálogo): chunks largos en guion migrado, texto intacto'); else { console.log('FAIL fit: parte el chunk con | en caps'); process.exitCode = 1; } }
   const ts = tsUser || [0, ...pl.slice(1).map((x) => Math.min(x.end - 0.1, Math.max(x.kw + 0.7, (x.at + x.end) / 2))), dur - 0.05];
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hoja-'));
   for (const [k, t] of ts.entries()) {

@@ -96,8 +96,51 @@ Con la puerta nueva, las capturas de 6c: master sistema 1533 MB, PSS 1289 MB (ma
 4. Todo sobre `prueba6`, nunca con un guion real. Voz 3 y `puerta-entrega.py`: de Muse. Tiempos de pared de este contenedor; Muse los re-mide en su VM.
 5. Capturas de memoria: una primera captura liviana y un control de 6b se contaminaron al correr dos capturas a la vez; se descartaron y repitieron una por una (las cifras de arriba son las limpias).
 
+## 6d — héroe · hilo · subtítulos · portada
+
+### Decisiones de Pablo (valen desde 6d)
+- `HORNO_MB` se queda en **96**. El uso real es 54,9 MB por worker y la puerta de memoria nueva (pico real del sistema y suma PSS ≤ 2,85 GB) ya protege.
+- Firma de portada: bombillo-ojo dorado dibujado en código, contorno `#F6C945` y ojo blanco, **abajo en el centro dentro del 3:4**, igual en todos los videos.
+- Título de portada: campo `portada_titulo` del guion, tope 5 palabras y 28 caracteres, sin spoiler, en el tercio superior del 3:4.
+- `fit ≥ 0,82` de subtítulo pasa a **FAIL en v6**.
+
+### Qué se añadió (solo `mundo.v === 6`; v5 intacto)
+- **Héroe** (`OP.actuacion` en `main.js`, puerta en `hoja.mjs`): por frase mide la energía de la POSE del héroe cada 0,05 s (brazos px/100 y lean °/10; función pura de t, sin dibujar: no depende de escala ni resolución) antes de la clave, en la clave y después. Pasa si: actúa en la clave (≥ 0,15), no se mueve más antes que en la clave, y después se calma (acción ≥ 1,5 × seguimiento). Excluye sin-héroe y la primera y la última frase (el bucle empieza y termina en el estado quieto). Falla con `[v6/actuacion]`. Informa el alto real del héroe en pantalla.
+- **Corrección de motor (6a):** `plano.js` ponía `kwPose = at + 0,12` cuando cambiaba el ancla o la escala del héroe, y la acción caía al entrar el plano y no en la palabra clave (L03 dato, L04 monumental y L05 en `prueba6`: energía 0,04 / 0,03 / 0,30 en la clave). Se quitó para v6: la acción cae siempre en la clave. Esto es un cambio de comportamiento de v6 respecto a 6a.
+- **Hilo** (`OP.hiloCambio`, `OP.costura`): en cada frase donde el hilo cambia de estado, el objeto-hilo (sin héroe ni dato, cámara fija, umbral alto) cambia ≥ 0,10 entre antes de la clave y 0,55 s después y ≤ 0,10 antes de la clave (`[v6/hilo-cambio]`, `[v6/hilo-clave]`); y el último estado es el del primer fotograma y el hilo vuelve a su sitio en pantalla (≤ 40 px, `[v6/hilo-costura]`). El ancla de 6c no cambió.
+- **Subtítulos** (`hoja.mjs`, `plano.js`): `fit ≥ 0,82` FAIL en v6 (`[v6/fit]`); una capa por beat (ningún chunk se solapa, `[v6/capas]`); verbatim contra el `text` del guion por frase (`[v6/verbatim]`); fundido 0,28 s medido con `captionAlphaAt` (alfa ≈ 0 / 0,5 / 1 en 0 / 0,14 / 0,28 s de cada cambio de zona, `[v6/fundido]`); alternancia arriba/abajo con **una sola repetición permitida** (`[v6/alterna]`) y primera y última frase en la misma zona (`[v6/costura-cap]`).
+- **Portada** (`core/portada-v6.js`, `portada.mjs`): título (1–2 renglones, blanco con contorno tinta, fuente 900 Inter, hasta 140 px, mín 100 px) y firma (150×150, centro (540, 1560)). FAIL si: falta `portada_titulo`, supera 5 palabras o 28 caracteres, repite una palabra de contenido (≥ 4 letras) de la frase del payoff o de la última frase si no hay payoff, el título sale del tercio superior del 3:4, la firma sale del 3:4 con margen 40, título o firma tapan héroe, hilo o dato, o el plano de `portada_t` es monumental o sin-héroe. `hoja.mjs` acepta `--q=romper=…` desde 6c.
+
+### Por qué una sola repetición de zona de subtítulo
+Sullivan v5 alterna arriba/abajo y repite la zona una vez (L14→L15 `top`) para que la última frase quede en la misma zona, y por lo tanto en la misma cámara, que la primera (L16 y L01 `bottom`). Con alternancia estricta y un número par de frases el primer y el último plano tienen cámaras distintas (en `prueba6`: el hilo saltaba 230 px en la costura). Se adoptó esa regla en v6.
+
+### Evidencia
+| Prueba | Resultado |
+|---|---|
+| Regresión v5 (`preparar --voz-guia` + `hoja --fit-review`), antes y después de 6d | idénticos: `c2ff8f2e`, `2321733a`, `0c711827`, `42a73fc3`; los 7 `*-script.json` v5 sin diferencias en git |
+| `prueba6`, `hoja.mjs` (salida 0; 2,5 s todo el gate) | actuación (antes · clave · después): L02 0,036·0,375·0,017, L03 dato 0,026·0,609·0,026, L04 monumental 0,025·0,612·0,021 (héroe 165 px de alto), L05 0,029·0,374·0,014, L08 0,030·0,376·0,024, L09 0,026·0,609·0,026; hilo en 6 cambios: cambio 1,43–1,50 y antes de la clave ≤ 0,072; costura del hilo 0,2 px; 21 chunks sin solape; verbatim OK en 10 frases; fundido OK en 8 cambios de zona; fit mín 0,923; veto OK |
+| Negativos (guion roto `prueba6x`, descartado) | `reposo` en L07 y L08: L08 actúa 0,026 → FAIL `[v6/actuacion]`; último hilo distinto del primero → FAIL `[v6/hilo-costura]` (98 px); falta «del cuadro» en una frase → FAIL `[v6/verbatim]`; chunk largo → FAIL `[v6/fit]`. Con `?romper=`: `alterna`, `costuracap` y los 7 anteriores de 6a–6c disparan su error |
+| Qué NO falla (medido) | cambiar de verbo casi no cambia la energía mínima: con `señala`, `firme` o `reposo` tras otro verbo el valor depende del verbo (0,38 señala, 0,61 manos-arriba, 0,03 `reposo` repetido). La puerta detecta una frase quieta, no distingue un buen gesto de uno mediocre |
+| Portada `prueba6` (t = 3,9 s, plano `top`) | PASS: título «Un objeto enorme» 140 px en 2 renglones; firma en (465, 1485) 150×150; contraste del héroe 8,50; mirados el 3:4 y la miniatura de 120×160: el título se lee; la firma se ve como bombilla dorada pero el ojo apenas se distingue a 17 px |
+| Bench `OP.bench` (1080 / 720) | master run 34,7 / 19,1 ms, liviano run 32,3 / 18,5 ms con el mismo código: el ruido entre corridas (2,4 ms) cubre la diferencia con 6c (32,3 / 16,8). 6d no añade nada al render |
+| Captura master `prueba6` (2 workers, en fila) | pared 55,5 s (2,02 s/s); pico del sistema 1563 MB; suma PSS 1301 MB; puerta **OK** (margen 1287 MB); RSS 2616 MB solo informativo |
+| Captura liviana | pared 29,8 s (1,08 s/s); sistema 1239 MB; PSS 992 MB; puerta OK |
+| Extrapolado a 52 s (de un módulo de prueba, no de un video) | master ≈ 105 s (≤ 150); liviano ≈ 56 s (≤ 110) |
+
+### Punto de equilibrio (hornear solo lo que paga)
+6d no añade ninguna técnica al render: actuación, hilo y subtítulos son puertas que corren una vez en `hoja.mjs` (todo el gate 2,5 s); la portada es un fotograma fuera del render (1,0 s). No hay nada que hornear ni cifra de ms/fotograma que añadir. Una sola luz cara por escenario: sin cambios.
+
+### Desviaciones y límites
+1. **No se probó con un guion real** ni con un mp4 renderizado: todo sobre `prueba6`, que 6d modificó para poder medir (verbos de acción, segundo estado de hilo `pt2`, `portada_titulo`, `portada_t` 3,9, y L10 con zona `bottom` por la repetición). Los números de 6c y de 6d no son comparables fila a fila.
+2. **Inside Out no se probó en v6** (`prueba6` es Stick). El código de dibujo del héroe y su identidad (cabeza tinta, ojos blancos; piel rayos X) no se tocó; no se corrió `check-identidad` sobre un render v6.
+3. Umbrales de actuación (0,15; 1,5×) e hilo (0,10) elegidos mirando `prueba6` (acción 0,37–0,61; quieta 0,026). Sin calibrar con guiones reales. La actuación se mide por la pose, no por los píxeles, y no valida que el gesto diga lo que dice la frase.
+4. Fundido y alternancia se miden con `captionAlphaAt` y `chooseCaptionZone`, las funciones que usa el dibujo, no sobre píxeles renderizados. Verbatim compara el subtítulo con el texto del guion; contra la voz real lo hace Muse.
+5. El héroe monumental mide 165 px de alto (8,6 % del cuadro); su contraste no se midió (solo el de la portada).
+6. La firma en la miniatura (17 px) se lee como bombilla; el ojo no se distingue. Si Pablo quiere que se vea, hay que agrandarla.
+7. Voz 3 y `puerta-entrega.py`: de Muse. Tiempos de pared de este contenedor.
+
 ## Siguientes tandas
-~~6b luz/materia/dato físico~~ (hecha, ver arriba) → ~~6c mundo-color/cortes/monumental en medición~~ (hecha, ver arriba) → 6d héroe/hilo/subtítulos/portada → 6e muestras A/B Sullivan y Mañana + tabla de rentabilidad.
+~~6b luz/materia/dato físico~~ (hecha, ver arriba) → ~~6c mundo-color/cortes/monumental en medición~~ (hecha, ver arriba) → ~~6d héroe/hilo/subtítulos/portada~~ (hecha, ver arriba) → 6e muestras A/B Sullivan y Mañana + tabla de rentabilidad.
 
 ## 6b — luz (T3) · materia (T4) · dato físico (T5)
 

@@ -25,7 +25,7 @@ export function planificar(PL, G, E, dataBoxDe) {
   if (!M.suelo || !M.heroe) err('mundo', 'mundo.v 6 exige mundo.suelo y mundo.heroe');
   if (!esc || !Object.keys(esc).length) err('escenario', 'mundo.escenarios vacío');
   const hH0 = M.heroe.h ?? 692 * M.heroe.s;
-  let nGrande = 0, ultimoCorte = -9;
+  let nGrande = 0, ultimoCorte = -9, repeticiones = 0;
   PL.forEach((p, i) => {
     const id = p.id, prev = i ? PL[i - 1] : null, l = G.lines[i];
     p.tipo = p.tipo || 'general'; if (!TIPOS.includes(p.tipo)) err('tipo', `${id}: tipo «${p.tipo}» no existe (${TIPOS.join(' | ')})`);
@@ -41,6 +41,7 @@ export function planificar(PL, G, E, dataBoxDe) {
       if (i === 0 || i === n - 1) err('l01', `${id}: ${p.tipo} no puede ir en la primera ni en la última frase`);
       if (portadaT != null && portadaT >= p.at && portadaT < p.end) err('portada', `${id}: ${p.tipo} contiene portada_t (${portadaT} s): la portada necesita héroe`);
     }
+    if (prev && p.cap === prev.cap && ++repeticiones > 1) err('alterna', `${id}: segunda repetición de zona «${p.cap}» (${prev.id} y ${id}): el subtítulo alterna arriba/abajo en cada frase, con UNA sola repetición permitida (la que alinea el último plano con el primero, como Sullivan v5 L14→L15)`);   // 6d: fundido de 0,28 s alternando zona
     // ---- cortes: obligatorios si cambia el escenario, prohibidos si no, separados y nunca antes de arrancar ----
     const cambio = !!prev && prev.escenario !== p.escenario;
     if (cambio && !p.corte) err('sincorte', `${id}: cambia de escenario (${prev.escenario} → ${p.escenario}) sin declarar corte ('ancla' | 'color')`);
@@ -68,7 +69,7 @@ export function planificar(PL, G, E, dataBoxDe) {
     }
     p.push = i === 0 || i === n - 1 ? 0 : (l.payoff || l.premio === 3) ? 0.035 : l.premio === 2 ? 0.02 : 0.012;
     p.h6 = p.tipo === 'sin-heroe' ? { ...prev.h6, vis: 0 } : { x: hx, y: hy, sc, vis: 1 };   // sin-heroe nunca es el primero (l01 ya lo impidió)
-    if (prev && (prev.h6.x !== p.h6.x || prev.h6.y !== p.h6.y || prev.h6.sc !== p.h6.sc) && p.tipo !== 'sin-heroe') p.kwPose = p.at + 0.12;   // cambia el ancla: la pose cambia al entrar el plano
+    // 6d: ya no hay kwPose en v6 (6a cambiaba la pose al entrar el plano cuando cambiaba el ancla del héroe): la acción cae SIEMPRE en la palabra clave
     if (p.tipo === 'sin-heroe') p.hero = null;
     else {
       const cw = p.cajaH?.w ?? 0.38, ch = p.cajaH?.h ?? 1.2;   // 1,2·h cubre los brazos levantados; el tumbado declara cajaH
@@ -94,6 +95,7 @@ export function planificar(PL, G, E, dataBoxDe) {
   });
   // ---- costura del bucle: el último plano debe ser el mismo mundo que el primero y el primero no puede llevar corte ----
   const a = PL[0], b = PL[n - 1];
+  if (a.cap !== PL[n - 1].cap) err('costura-cap', `${PL[n - 1].id}: la última frase usa el subtítulo «${PL[n - 1].cap}» y la primera «${a.cap}»: distinta zona = distinta cámara, el hilo y el mundo saltan en la costura del bucle`);
   if (a.corte) err('costura', `${a.id}: el primer plano no puede llevar corte`);
   if (a.escenario !== b.escenario || a.tipo !== b.tipo) err('costura', `${b.id}: el último plano (${b.escenario}/${b.tipo}) debe ser el mismo escenario y tipo que ${a.id} (${a.escenario}/${a.tipo})`);
   return { planos: n, grandes: nGrande, cortes: PL.filter((p) => p.corte).map((p) => `${p.id}:${p.corte}`) };

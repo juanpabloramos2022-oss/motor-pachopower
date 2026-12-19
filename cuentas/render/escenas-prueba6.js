@@ -1,6 +1,6 @@
 // escenas-prueba6.js — MÓDULO DE PRUEBA del motor v6 (6a + 6b). No es un video: ejercita tipos de plano, escenarios con capas horneadas, cortes y los errores nombrados;
 // 6b añade el MUESTRARIO: luz (haces, foco, resplandor/atardecer), materiales (piedra, vidrio, agua, metal, semitono) y verbos del dato físico (pesa, sella, cae, pasos).
-//   ?romper=monumental4|l01|costura|seguidos|sincorte|antidestello|mundocolor  fuerza cada error [v6/…] para comprobar que lanza (lo lee este módulo, no el motor).
+//   ?romper=monumental4|l01|costura|seguidos|sincorte|antidestello|mundocolor|alterna|costuracap  fuerza cada error [v6/…] para comprobar que lanza (lo lee este módulo, no el motor).
 import { ctx, TAU, clamp } from './core/lib.js';
 import { crearHilo } from './core/hilo.js';
 import { glow } from './core/fx.js';
@@ -37,7 +37,8 @@ const E3 = { vista: 'cenital', tono: { dom: '#7FA35A', acento: '#F6C945', clave:
   vivo: (S) => { for (let i = 0; i < 5; i++) { ctx.fillStyle = 'rgba(40,30,20,0.55)'; ctx.beginPath(); ctx.arc(560 + i * 70, 800 + ((i * 53) % 90), 30, 0, TAU); ctx.fill(); } } };
 
 // ---------- hilo ----------
-const hilo = crearHilo({ bend: 0.2, deriva: { amp: 5, per: 3.8 }, v5: { suelo: SUELO }, estados: { pt: { p: [700, 950], r: 40, dibujo: (x, y, r, S, o) => { if (o.alfa <= 0) return; ctx.save(); ctx.globalAlpha *= o.alfa; glow(x, y, r * 3, '#F6C945', 0.5); ctx.fillStyle = '#F6C945'; ctx.strokeStyle = '#1C1C22'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); } } } });
+const dibHilo = (x, y, r, S, o) => { if (o.alfa <= 0) return; ctx.save(); ctx.globalAlpha *= o.alfa; glow(x, y, r * 3, '#F6C945', 0.5); ctx.fillStyle = '#F6C945'; ctx.strokeStyle = '#1C1C22'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); };
+const hilo = crearHilo({ bend: 0.2, deriva: { amp: 5, per: 3.8 }, v5: { suelo: SUELO }, estados: { pt: { p: [700, 950], r: 40, dibujo: dibHilo }, pt2: { p: [740, 860], r: 58, dibujo: dibHilo } } });   // 6d: segundo estado para medir el cambio en la clave
 
 // ---------- planos ----------
 const DW = { x: 560, y: 700, w: 290, h: 600 }, caja1 = (S) => caja(DW, '#FFF6DE', ease(seg(S.t, S.at, S.at + 0.4)));
@@ -63,12 +64,14 @@ const P = {
   L07: { cap: 'bottom', escenario: 'E3', tipo: 'sin-heroe', datoW: CEN, datoD: D.tablero },
   L08: { cap: 'top', escenario: 'E1', tipo: 'general', corte: 'ancla', datoW: DW, datoD: D.lingote },
   L09: { cap: 'bottom', escenario: 'E1', tipo: 'general', datoW: DW, datoD: (S) => cae(S, DW, { n: 10, forma: 'moneda' }) },
-  L10: { cap: 'top', escenario: 'E1', tipo: 'general', datoW: DW, datoD: caja1 },
+  L10: { cap: 'bottom', escenario: 'E1', tipo: 'general', datoW: DW, datoD: caja1 },
 };
 // variantes rotas (cada una debe lanzar SU error)
 if (ROMPER === 'monumental4') Object.assign(P.L03, { tipo: 'monumental', datoW: MON });
 if (ROMPER === 'l01') Object.assign(P.L01, { tipo: 'monumental', datoW: MON });
 if (ROMPER === 'mundocolor') E1.tono.dom = '#C8402F';   // el dom declarado no se parece al color real del escenario → [v6/mundo-color] (lo lanza hoja.mjs, no el arranque)
+if (ROMPER === 'alterna') Object.assign(P.L04, { cap: 'bottom' });        // segunda repetición de zona → [v6/alterna]
+if (ROMPER === 'costuracap') Object.assign(P.L10, { cap: 'top' });       // última ≠ primera zona → [v6/costura-cap]
 if (ROMPER === 'costura') Object.assign(P.L10, { escenario: 'E2', corte: 'ancla' });
 if (ROMPER === 'seguidos') Object.assign(P.L05, { escenario: 'E1', corte: 'ancla' });
 if (ROMPER === 'sincorte') delete P.L08.corte;
