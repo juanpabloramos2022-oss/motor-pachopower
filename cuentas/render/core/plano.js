@@ -67,7 +67,7 @@ export function planificar(PL, G, E, dataBoxDe) {
       p.cam = [dw.x + dw.w / 2 - 60 / z, dw.y + dw.h / 2 - (Y_DATO[p.cap] - 960) / z, z];   // el centro del dato cae en pantalla x=600, y=Y_DATO
       hx = p.heroe?.x ?? p.cam[0] - 340 / z;                                                  // héroe en pantalla x=200
     }
-    p.push = i === 0 || i === n - 1 ? 0 : (l.payoff || l.premio === 3) ? 0.035 : l.premio === 2 ? 0.02 : 0.012;
+    p.push = p.push ?? (i === 0 || i === n - 1 ? 0 : (l.payoff || l.premio === 3) ? 0.035 : l.premio === 2 ? 0.02 : 0.012);   // 6e: un plano puede declarar su `push` (un dato monumental/sin-héroe con empuje de payoff 0,035 mide 924 px y toca el subtítulo superior)
     p.h6 = p.tipo === 'sin-heroe' ? { ...prev.h6, vis: 0 } : { x: hx, y: hy, sc, vis: 1 };   // sin-heroe nunca es el primero (l01 ya lo impidió)
     // 6d: ya no hay kwPose en v6 (6a cambiaba la pose al entrar el plano cuando cambiaba el ancla del héroe): la acción cae SIEMPRE en la palabra clave
     if (p.tipo === 'sin-heroe') p.hero = null;

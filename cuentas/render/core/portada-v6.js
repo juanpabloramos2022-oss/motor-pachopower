@@ -2,7 +2,7 @@
 // Todo en coordenadas del lienzo 1080×1920. El recorte 3:4 que enseña la cuadrícula es y 240–1680; el título vive en su tercio superior (240–720) y la firma abajo en el centro.
 export const TITULO_MAX = { palabras: 5, chars: 28 };
 export const CROP = { y0: 240, y1: 1680 };
-export const FIRMA = { cx: 540, cy: 1560, r: 75 };          // misma en todos los videos; caja 150×150 → y 1485–1635 (margen ≥ 45 al borde del 3:4)
+export const FIRMA = { cx: 540, cy: 1528, r: 110 };         // misma en todos los videos; caja 220×220 → y 1418–1638 (margen 42 al borde del 3:4). 6e: de r 75 a 110 para que el ojo se distinga a 120×160 (el ojo mide ≈ 11 px)
 export const ZONA_TITULO = { y0: 270, y1: 720, maxW: 860 }; // tercio superior del 3:4
 export const TAM_MIN = 100;                                 // alto de fuente mínimo: a 120×160 de miniatura (÷ 9) deja ≥ 8 px de letra
 const INK = '#1C1C22', ORO = '#F6C945';

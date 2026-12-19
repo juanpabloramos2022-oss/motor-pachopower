@@ -242,9 +242,9 @@ function drawMundo6(t) {
     // tanda 6d: mediciones de héroe, hilo y subtítulos para las puertas de hoja.mjs (no corren en el render)
     OP.capAlpha = (t) => captionAlphaAt(t, SCN);
     const pix = () => ctx.getImageData(0, 0, cv.width, cv.height).data;
-    const capa = (t, apaga, umbral = 24) => { apaga(true); draw(t); const B = pix(); apaga(false); draw(t); const A = pix(), w = cv.width, h = cv.height, mw = w >> 1, m = new Uint8Array(mw * (h >> 1)); let n = 0, y0 = h, y1 = 0;   // máscara (1 de cada 2 px) de lo que dibuja la capa apagada: |con − sin| > 24
-      for (let y = 0; y + 1 < h; y += 2) for (let x = 0; x + 1 < w; x += 2) { const i = (y * w + x) * 4; if (Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2]) > umbral) { m[(y >> 1) * mw + (x >> 1)] = 1; n++; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
-      return { m, n, alto: n ? (y1 - y0) / RS : 0 }; };
+    const capa = (t, apaga, umbral = 24) => { apaga(true); draw(t); const B = pix(); apaga(false); draw(t); const A = pix(), w = cv.width, h = cv.height, mw = w >> 1, m = new Uint8Array(mw * (h >> 1)); let n = 0, y0 = h, y1 = 0, sx = 0, sy = 0;   // máscara (1 de cada 2 px) de lo que dibuja la capa apagada: |con − sin| > 24
+      for (let y = 0; y + 1 < h; y += 2) for (let x = 0; x + 1 < w; x += 2) { const i = (y * w + x) * 4; if (Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2]) > umbral) { m[(y >> 1) * mw + (x >> 1)] = 1; n++; sx += x; sy += y; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+      return { m, n, alto: n ? (y1 - y0) / RS : 0, cx: n ? sx / n / RS : 0, cy: n ? sy / n / RS : 0 }; };
     const xor = (a, b) => { let x = 0; for (let i = 0; i < a.m.length; i++) if (a.m[i] !== b.m[i]) x++; return x / Math.max(1, a.n, b.n); };
     const media = (v) => (v.length ? v.reduce((x, y) => x + y, 0) / v.length : null);
     OP.actuacion = () => {   // por frase: energía de la POSE del héroe (función pura de t: no depende de la escala ni de la resolución) cada 0,05 s: antes de la clave (anticipa), en la clave (actúa), después (sigue)
@@ -257,10 +257,12 @@ function drawMundo6(t) {
         const m = capa(Math.min(lim, p.kw + 0.2), (v) => { SIN_HEROE = v; });   // alto real del héroe en pantalla (px de 1080×1920): legibilidad en monumental
         out.push({ id: p.id, tipo: p.tipo, visible: true, ant: ant.length ? +media(ant).toFixed(3) : null, act: +Math.max(...act).toFixed(3), seg: seg.length ? +media(seg).toFixed(3) : null, alto_px: Math.round(m.alto) }); }
       SIN_HEROE = sh; return out; };
-    OP.hiloCambio = () => {   // frases donde el hilo cambia de estado: fracción de su silueta que cambia (cámara fija) entre justo antes de la clave y 0,55 s después (cambio) y entre el inicio de la frase y justo antes de la clave (antes: debe ser ≈ 0)
-      const out = [], sd = SIN_DATO, sh = SIN_HEROE, cf = CAM_FIJA; SIN_DATO = true; SIN_HEROE = true; CAM_FIJA = true; const h = (t) => capa(t, (v) => { SIN_HILO = v; }, 90);   // umbral alto: el objeto-hilo sólido, no su resplandor (que depende del fondo)
-      PL.forEach((p, i) => { if (!i || p.hilo === PL[i - 1].hilo) return; const k0 = Math.max(p.at + 0.02, p.kw - 0.4, p.corte === 'ancla' ? p.at + 0.42 : 0), k1 = p.kw - 0.12, a = h(k1), b = h(Math.min(p.end - 0.06, p.kw + 0.55));
-        out.push({ id: p.id, de: PL[i - 1].hilo, a: p.hilo, cambio: +xor(a, b).toFixed(3), antes: k1 - k0 >= 0.1 ? +xor(h(k0), a).toFixed(3) : null, px: [a.n, b.n] }); });
+    OP.hiloCambio = () => {   // frases donde el hilo cambia de estado. El objeto-hilo se aísla (sin héroe ni dato, cámara fija, umbral alto) y se compara por descriptores (píxeles y centroide) para no confundir su deriva suave (±5 px) con un cambio:
+      // cambio = la silueta cambia de tamaño ≥ 15 % o su centro se mueve ≥ 20 px o la forma cambia (xor ≥ 0,5) entre justo antes de la clave y 0,55 s después; antes = entre el inicio de la frase y justo antes de la clave: tamaño ≤ 10 % y centro ≤ 10 px
+      const out = [], sd = SIN_DATO, sh = SIN_HEROE, cf = CAM_FIJA; SIN_DATO = true; SIN_HEROE = true; CAM_FIJA = true; const h = (t) => capa(t, (v) => { SIN_HILO = v; }, 90);
+      const dif = (a, b) => ({ tam: Math.abs(a.n - b.n) / Math.max(1, a.n, b.n), mov: Math.hypot(a.cx - b.cx, a.cy - b.cy), xor: xor(a, b) });
+      PL.forEach((p, i) => { if (!i || p.hilo === PL[i - 1].hilo) return; const k0 = Math.max(p.at + 0.02, p.kw - 0.4, p.corte === 'ancla' ? p.at + 0.42 : 0), k1 = p.kw - 0.12, c0 = k1 - k0 >= 0.1 ? (h(k0 - 0.1), h(k0)) : null, a = h(k1), b = h(Math.min(p.end - 0.06, p.kw + 0.55)), d = dif(a, b), pre = c0 && dif(c0, a);   // en orden cronológico: el dibujo guarda estado (estela, aterrizaje): el primer fotograma tras un salto de tiempo sale contaminado, por eso se calienta con uno previo
+        out.push({ id: p.id, de: PL[i - 1].hilo, a: p.hilo, ok: d.tam >= 0.15 || d.mov >= 20 || d.xor >= 0.5, cambio: [+d.tam.toFixed(2), +d.mov.toFixed(0), +d.xor.toFixed(2)], antes: pre && [+pre.tam.toFixed(2), +pre.mov.toFixed(1)], antes_ok: !pre || (pre.tam <= 0.1 && pre.mov <= 10) }); });
       SIN_DATO = sd; SIN_HEROE = sh; CAM_FIJA = cf; return out; };
     OP.costura = () => { const a = OP.hiloBox(0), b = OP.hiloBox(T.dur - 0.02); return { primero: PL[0].hilo, ultimo: PL[PL.length - 1].hilo, dist: a && b ? +Math.hypot(a.x - b.x, a.y - b.y).toFixed(1) : null }; };   // el hilo vuelve a su estado y sitio del primer fotograma
     OP.ready = true;
