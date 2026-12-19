@@ -62,7 +62,7 @@ const primerPlano = (S) => {   // arroyo (agua: crestas que derivan), rocas (pie
 };
 const nubes = (S, a, b) => { const d = Math.sin(TAU * S.t / S.cic(12)); nubeForma(180 + 30 * d, 330, 110, a); nubeForma(820 - 30 * d, 230, 130, b); nubeForma(1250 + 20 * d, 400, 100, a); };
 const capas = (cielo, bruma, col, pinos, pasto) => [
-  { d: 0, caja: [-1500, -2000, 4000, 3500], escala: 0.25, dibujar: () => grad(-2000, SUELO, cielo[0], cielo[1]) },
+  { d: 0, caja: [-1500, -2000, 4000, 3800], escala: 0.25, dibujar: () => { grad(-2000, SUELO, cielo[0], cielo[1]); ctx.fillStyle = cielo[1]; ctx.fillRect(-1500, SUELO, 4000, 300); } },   // el paralaje sube esta capa: 300 px extra para no dejar hueco bajo ella
   { d: 0.3, caja: [-1500, 900, 4000, 650], escala: 0.5, horno: true, bruma, dibujar: colinas(col) },
   { d: 0.6, caja: [-1500, 900, 4000, 650], escala: 0.5, bruma, dibujar: pinosLejos(pinos[0], pinos[1]) },
   { d: 1, caja: [-1500, SUELO - 90, 4000, 1000], escala: 1, dibujar: hierba(pasto[0], pasto[1]) },

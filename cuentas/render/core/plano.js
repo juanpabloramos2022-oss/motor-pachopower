@@ -83,7 +83,7 @@ export function planificar(PL, G, E, dataBoxDe) {
     p.dataBox = d;
     if (overlapArea(d, captionBox(p.cap, 2)) > 0) err('subtitulo-dato', `${id}: el dato ${JSON.stringify(d)} toca el subtítulo (${p.cap})`);
     if (p.hero && overlapArea(d, p.hero) > 0.15 * area(d)) err('dato-heroe', `${id}: el dato ${JSON.stringify(d)} se mete más de un 15 % (${Math.round(100 * overlapArea(d, p.hero) / area(d))} %) en el héroe ${JSON.stringify(p.hero)}`);
-    for (const u of UI_ZONES) if (overlapArea(d, u) > 0 || (p.hero && overlapArea(p.hero, u) > 0)) err('ui', `${id}: héroe o dato tocan la zona de UI ${u.id}`);
+    for (const u of UI_ZONES) if (overlapArea(d, u) > 0 || (p.hero && overlapArea(p.hero, u) > 0)) err('ui', `${id}: héroe ${JSON.stringify(p.hero)} o dato ${JSON.stringify(d)} tocan la zona de UI ${u.id}`);
     if (p.tipo === 'general' && !M.compat5 && area(d) < 0.08 * FRAME) err('dato8', `${id}: el dato ocupa ${(100 * area(d) / FRAME).toFixed(1)} % del cuadro (plano general: mín 8 %); declara datoW o agranda el hilo`);   // compat5: solo el módulo de prueba «v5 con v:6» relaja esta regla
     if (p.datoW) {
       const z = p.cam[2], bw = { x: (p.datoW.x - p.cam[0]) * z + 540, y: (p.datoW.y - p.cam[1]) * z + 960, w: p.datoW.w * z, h: p.datoW.h * z };

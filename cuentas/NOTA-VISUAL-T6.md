@@ -139,8 +139,49 @@ Sullivan v5 alterna arriba/abajo y repite la zona una vez (L14→L15 `top`) para
 6. La firma en la miniatura (17 px) se lee como bombilla; el ojo no se distingue. Si Pablo quiere que se vea, hay que agrandarla.
 7. Voz 3 y `puerta-entrega.py`: de Muse. Tiempos de pared de este contenedor.
 
+## 6e — muestras antes/después (Sullivan · Más alto por la mañana)
+
+### Qué se hizo
+- Migradas a v6 con el mismo guion y las mismas cuentas: `render/escenas-sullivan6.js` + `guiones/nuevo/sullivan-siete-rayos-v6.json` (Stick, 2 escenarios tormenta/claro) y `render/escenas-manana6.js` + `guiones/nuevo/alto-por-la-manana-v6.json` (Inside Out, 3 escenarios mañana/tarde/noche). v5 sin tocar.
+- Usado: capas con paralaje, una luz `resplandor` por escenario, piedra/agua/vidrio, `pasos` (Sullivan L09) y `pesa` (Inside Out L08), cortes (Sullivan: L12 color, L16 ancla; Inside Out: L04 color, L13 ancla, L15 color), monumental (Sullivan L06 pino; Inside Out L06 fragmento de columna con discos de agua), sin-héroe (Sullivan L12; Inside Out L12), portada con título y firma.
+- Firma de portada agrandada: círculo r 110 (caja 220×220, y 1418–1638), ojo visible en miniatura.
+- `plano.js`: un plano puede declarar su propio `push` (un monumental/sin-héroe con push de payoff 0,035 medía 924 px y tocaba el subtítulo). El error `[v6/ui]` ahora imprime las cajas.
+- `main.js` (medida del hilo): ahora compara descriptores (píxeles y centroide) en vez de máscara contra máscara, y calienta el dibujo con un fotograma previo porque el primer fotograma tras un salto de tiempo sale contaminado (daba falsos «el hilo cambia antes de la clave»). Para cortes de color se salta el velo (0,08 s).
+- Bug real encontrado en ambos mundos v6 (no en v5): la capa de fondo (d 0) subía con el paralaje y dejaba un hueco sin pintar sobre el piso; se veía el fotograma anterior (restos de subtítulos y del dato). Arreglado dando 300 px extra a esa capa.
+
+### Cambios de guion (solo `hace`, el texto no cambia)
+- Sullivan v6: L05 `mira-arriba`→`manos-arriba`, L14 `firme`→`señala` (la actuación exige acción ≥ 0,15 en la clave).
+- Más alto v6: L14 `firme`→`señala`. `portada_t` 2,4→5,0 (a 2,4 el plano es de zona inferior y el título tapaba al héroe) y `portada_titulo` «Más alto por la mañana» (22 caracteres, 5 palabras).
+
+### Evidencia (este contenedor)
+- Regresión v5, md5 de `build/<id>/hoja.jpg` (preparar --voz-guia + hoja --fit-review), idénticos: alto-por-la-manana c2ff8f2e · gardner-sin-dormir-v5 2321733a · punto-ciego-v5 0c711827 · sullivan-siete-rayos 42a73fc3.
+- `hoja.mjs` v6 sin FAIL en los dos: veto OK, verbatim 16/16, fundido OK en 14 cambios de zona, mundo-color (Sullivan A 0,096 / B 0,077; Inside Out mañana 0,067 / tarde 0,048 / noche 0,073), cortes (luminancia ≤ 0,25; ancla salta ≤ 0,6 px), actuación, hilo, costura del hilo ≤ 0,2 px. `portada.mjs`: PASS los dos.
+- Hojas lado a lado: `muestras/6e-sullivan-v5-vs-v6.jpg` y `muestras/6e-alto-por-la-manana-v5-vs-v6.jpg`.
+- Banco (4 vCPU, sin GPU, 2 workers, en fila). Puerta: sistema y PSS ≤ 2850 MB: OK en las cuatro.
+
+| video | captura | pared | pico sistema | suma PSS | v5 master (pared) |
+|---|---|---|---|---|---|
+| Sullivan v6 (49,0 s) | master | 83,6 s | 1445 MB | 1191 MB | 83,7 s |
+| Sullivan v6 | liviano | 51,2 s | 1190 MB | 968 MB | — |
+| Más alto v6 (51,2 s) | master | 96 s | 1417 MB | 1127 MB | 86,3 s |
+| Más alto v6 | liviano | 54,7 s | 1164 MB | 939 MB | — |
+- ms/fotograma a 1080: Sullivan 28,2 · Más alto 34,7 (horno 5–7 MB, 2 capas horneadas). Presupuesto +60 %: Sullivan 0 %, Más alto +11 % en master.
+
+### Defectos que se ven en Inside Out v6 (sin esconder)
+- Contraste del héroe en portada: 3,06 (mínimo 3). Pasa por poco; el traje azul marino contra el cuarto azul es el límite del diseño. Hubo que aclarar el muro de «mañana».
+- El hilo de Inside Out casi no cambiaba en la clave (discos 24/8/34 px; el estado «goteo» sólo añadía gotitas): en v6 los discos son 42/8/58, el goteo suma un charco y gotas mayores. Es un cambio de v6 al hilo (v5 queda como estaba).
+- Plano monumental L06: el fragmento de columna tapa parte del brazo del héroe (el héroe se reduce y queda pegado a la columna). Legible pero no limpio.
+- Plano sin-héroe L12: la columna flota sobre fondo oscuro sin piso visible; sin alfombra ni referencia, se ve más vacío que v5.
+- La actuación de Inside Out en L01 y L16 es mínima por regla de bucle (quieta).
+
+### No probado
+- Render del mp4 con voz 3 real (la pone Muse) y la puerta `puerta-entrega.py`: no están en este entorno; no se declara PASS de entrega. Los mp4 del banco son con voz guía.
+- Memoria en la VM de Muse (7,8 GiB); aquí sólo este contenedor.
+- Verbatim contra voz 3: sólo contra la voz guía.
+- Video completo mirado fotograma a fotograma: sólo las hojas (mitad de cada frase + costura).
+
 ## Siguientes tandas
-~~6b luz/materia/dato físico~~ (hecha, ver arriba) → ~~6c mundo-color/cortes/monumental en medición~~ (hecha, ver arriba) → ~~6d héroe/hilo/subtítulos/portada~~ (hecha, ver arriba) → 6e muestras A/B Sullivan y Mañana + tabla de rentabilidad.
+~~6b~~ · ~~6c~~ · ~~6d~~ · ~~6e~~ (hechas, ver arriba).
 
 ## 6b — luz (T3) · materia (T4) · dato físico (T5)
 
