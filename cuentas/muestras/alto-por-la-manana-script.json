@@ -1,0 +1,489 @@
+{
+ "id": "alto-por-la-manana",
+ "title": "Más alto por la mañana",
+ "escenas": "manana",
+ "piel": "insideOut",
+ "protagonista": "cuerpo-órgano: tu columna (humano rayos X, Inside Out)",
+ "caption_style": "karaoke",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "VOZ-3 frase por frase (en la muestra: voz guía mbrola, NO es VOZ-3)",
+ "ficha": {
+  "creencia": "Mides lo mismo todo el día.",
+  "fuerza": "Por la mañana mides casi dos centímetros más que por la noche: la gravedad exprime el agua de los discos y acostado la recuperan.",
+  "pieza": "El peso del día exprime agua de los discos de la columna.",
+  "citable": "Cada noche, tus discos se vuelven a llenar."
+ },
+ "sources": [
+  "Tyrrell AR, Reilly T, Troup JDG 1985, Spine 10(2):161-164 «Circadian variation in stature and the effects of spinal loading» (8 adultos jóvenes; variación media 19,3 mm = 1,1 % de la estatura; 54 % de la pérdida diaria ocurre en la primera hora tras levantarse). Cifras leídas vía listados/resúmenes (scilit), NO en el texto completo. La atribución a «Reilly 1984, Chronobiol Int» no se pudo confirmar y no se usa.",
+  "Jazwinska & Adam 1985, Experientia: el ritmo de 24 h de la estatura no es endógeno; depende de los periodos acostado (resumen en link.springer.com/article/10.1007/BF01964792).",
+  "Treffel L et al. 2016, Front Physiol 7:605 «Intervertebral disc swelling demonstrated by 3D and water content MRI after a 3-day dry immersion simulating microgravity» (12 varones; altura del raquis +1,5 ± 0,4 cm; volumen discal +8 ± 9 % y +11 ± 9 %): frontiersin.org/articles/10.3389/fphys.2016.00605 · PMC5136574. n pequeño: estimación de un solo estudio.",
+  "Mecanismo (discos pierden líquido bajo carga y se rehidratan acostado; el resto de estructuras aporta poco): revisiones PMC5601243 / PMC5601258.",
+  "No verificado y por eso NO dicho: «astronautas crecen ~3 %», pérdida por Reilly 1984, cifras por sexo o edad."
+ ],
+ "cuentas": {
+  "preguntas": {
+   "porque": "¿Por qué mides más al despertar?",
+   "adonde": "¿Adónde se va esa altura?",
+   "huesos": "¿Se encogen los huesos?"
+  },
+  "spoiler": [
+   "centímetro y medio",
+   "recuperan"
+  ],
+  "hilo": {
+   "que": "una gota de agua que se vuelve la columna: discos llenos, aplastados, con goteo, flotando y rellenos; vuelve a la gota del fotograma 0",
+   "carga": "gota → llena → aplastada → goteo → aplastada → flota → recup → gota"
+  },
+  "huella": {
+   "gancho": "cifra-extrema-humana",
+   "promesa": "mira-por-que-y-adonde",
+   "bucles": "pregunta-al-espectador",
+   "hilo": "gota-que-se-vuelve-columna",
+   "mundo": "dormitorio-columna-rayosx",
+   "payoff": "dato-contraintuitivo",
+   "arco": "explicacion-con-giro"
+  }
+ },
+ "portada_t": 2.4,
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Por la mañana mides casi dos centímetros más.",
+   "abre": [
+    "adonde"
+   ],
+   "hilo": "gota",
+   "hace": "firme",
+   "tod": 0,
+   "caps": "Por la mañana | mides *casi dos | centímetros más.",
+   "hero": {
+    "x": 72,
+    "y": 356,
+    "w": 515,
+    "h": 826
+   },
+   "dataBox": {
+    "x": 659,
+    "y": 669,
+    "w": 118,
+    "h": 119
+   },
+   "capZone": "bottom",
+   "start": 0.25,
+   "end": 3.15,
+   "kw": 1.477
+  },
+  {
+   "id": "L02",
+   "text": "Veamos por qué pasa, y adónde se va esa altura.",
+   "promesa": true,
+   "abre": [
+    "porque"
+   ],
+   "hilo": "gota",
+   "hace": "señala",
+   "caps": "Veamos por *qué pasa, | y adónde se va | esa altura.",
+   "tod": 0,
+   "hero": {
+    "x": 67,
+    "y": 582,
+    "w": 522,
+    "h": 836
+   },
+   "dataBox": {
+    "x": 661,
+    "y": 899,
+    "w": 122,
+    "h": 122
+   },
+   "capZone": "top",
+   "start": 3.33,
+   "end": 6.505,
+   "kw": 3.774
+  },
+  {
+   "id": "L03",
+   "text": "Un estudio midió a ocho adultos jóvenes durante el día.",
+   "premio": 2,
+   "hilo": "llena",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Un estudio midió | a *ocho adultos | jóvenes durante | el día.",
+   "tod": 0,
+   "hero": {
+    "x": 63,
+    "y": 344,
+    "w": 526,
+    "h": 842
+   },
+   "dataBox": {
+    "x": 559,
+    "y": 559,
+    "w": 331,
+    "h": 332
+   },
+   "capZone": "bottom",
+   "start": 6.685,
+   "end": 10.118,
+   "kw": 7.772
+  },
+  {
+   "id": "L04",
+   "text": "Perdían casi dos centímetros entre la mañana y la noche.",
+   "premio": 2,
+   "hilo": "aplastada",
+   "hace": "encoge",
+   "caps": "Perdían *casi dos | centímetros entre | la mañana | y la noche.",
+   "tod": 1,
+   "hero": {
+    "x": 63,
+    "y": 579,
+    "w": 526,
+    "h": 842
+   },
+   "dataBox": {
+    "x": 557,
+    "y": 794,
+    "w": 332,
+    "h": 330
+   },
+   "capZone": "top",
+   "start": 10.298,
+   "end": 13.517,
+   "kw": 10.546
+  },
+  {
+   "id": "L05",
+   "text": "¿Será que se encogen los huesos?",
+   "abre": [
+    "huesos"
+   ],
+   "hilo": "aplastada",
+   "hace": "mira-arriba",
+   "caps": "¿Será que | se encogen | los *huesos?",
+   "tod": 1,
+   "hero": {
+    "x": 67,
+    "y": 349,
+    "w": 522,
+    "h": 836
+   },
+   "dataBox": {
+    "x": 562,
+    "y": 568,
+    "w": 324,
+    "h": 324
+   },
+   "capZone": "bottom",
+   "start": 13.697,
+   "end": 16.066,
+   "kw": 15.432
+  },
+  {
+   "id": "L06",
+   "text": "Casi todo se pierde en los discos entre las vértebras.",
+   "premio": 2,
+   "paga": {
+    "huesos": "total",
+    "adonde": "parcial"
+   },
+   "hilo": "aplastada",
+   "hace": "señala",
+   "caps": "Casi todo se pierde | en los *discos | entre las vértebras.",
+   "tod": 1,
+   "hero": {
+    "x": 63,
+    "y": 579,
+    "w": 526,
+    "h": 842
+   },
+   "dataBox": {
+    "x": 557,
+    "y": 794,
+    "w": 328,
+    "h": 331
+   },
+   "capZone": "top",
+   "start": 16.246,
+   "end": 19.359,
+   "kw": 17.761
+  },
+  {
+   "id": "L07",
+   "text": "Son almohadillas llenas de agua.",
+   "premio": 1,
+   "hilo": "aplastada",
+   "hace": "reposo",
+   "caps": "Son almohadillas | llenas de *agua.",
+   "tod": 1,
+   "hero": {
+    "x": 67,
+    "y": 349,
+    "w": 522,
+    "h": 836
+   },
+   "dataBox": {
+    "x": 558,
+    "y": 562,
+    "w": 324,
+    "h": 324
+   },
+   "capZone": "bottom",
+   "start": 19.539,
+   "end": 22.013,
+   "kw": 21.402
+  },
+  {
+   "id": "L08",
+   "text": "De pie, el peso exprime parte de ese líquido.",
+   "premio": 2,
+   "paga": {
+    "adonde": "parcial"
+   },
+   "hilo": "goteo",
+   "hace": "tambalea",
+   "caps": "De pie, el *peso | exprime parte | de ese líquido.",
+   "tod": 1,
+   "hero": {
+    "x": 63,
+    "y": 579,
+    "w": 526,
+    "h": 842
+   },
+   "dataBox": {
+    "x": 559,
+    "y": 794,
+    "w": 330,
+    "h": 332
+   },
+   "capZone": "top",
+   "start": 22.193,
+   "end": 25.368,
+   "kw": 22.78
+  },
+  {
+   "id": "L09",
+   "text": "Más de la mitad se pierde en la primera hora.",
+   "premio": 2,
+   "hilo": "goteo",
+   "hace": "cabecea",
+   "caps": "Más de la mitad | se pierde en | la *primera hora.",
+   "tod": 1,
+   "hero": {
+    "x": 63,
+    "y": 344,
+    "w": 526,
+    "h": 842
+   },
+   "dataBox": {
+    "x": 563,
+    "y": 564,
+    "w": 328,
+    "h": 328
+   },
+   "capZone": "bottom",
+   "start": 25.548,
+   "end": 28.448,
+   "kw": 27.335
+  },
+  {
+   "id": "L10",
+   "text": "Pasa porque la gravedad empuja tu columna todo el día.",
+   "premio": 2,
+   "paga": {
+    "porque": "parcial"
+   },
+   "hilo": "goteo",
+   "hace": "firme",
+   "emocion": "determined",
+   "caps": "Pasa porque la | *gravedad empuja | tu columna | todo el día.",
+   "tod": 1,
+   "hero": {
+    "x": 63,
+    "y": 579,
+    "w": 526,
+    "h": 842
+   },
+   "dataBox": {
+    "x": 558,
+    "y": 794,
+    "w": 332,
+    "h": 332
+   },
+   "capZone": "top",
+   "start": 28.628,
+   "end": 31.955,
+   "kw": 29.397
+  },
+  {
+   "id": "L11",
+   "text": "Y si no hubiera gravedad, ¿qué pasaría?",
+   "premio": 1,
+   "reabre": [
+    "porque"
+   ],
+   "hilo": "aplastada",
+   "hace": "bosteza",
+   "gap_ms": 350,
+   "caps": "Y si no hubiera | *gravedad, | ¿qué pasaría?",
+   "tod": 1,
+   "hero": {
+    "x": 67,
+    "y": 349,
+    "w": 522,
+    "h": 836
+   },
+   "dataBox": {
+    "x": 558,
+    "y": 562,
+    "w": 324,
+    "h": 329
+   },
+   "capZone": "bottom",
+   "start": 32.135,
+   "end": 34.884,
+   "kw": 33.223
+  },
+  {
+   "id": "L12",
+   "text": "En tres días de ingravidez simulada, la columna creció centímetro y medio.",
+   "premio": 3,
+   "payoff": true,
+   "paga": {
+    "porque": "total"
+   },
+   "hilo": "flota",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "gap_ms": 180,
+   "caps": "En tres días de | ingravidez simulada, | la columna creció | *centímetro y medio.",
+   "tod": 1,
+   "hero": {
+    "x": 56,
+    "y": 573,
+    "w": 533,
+    "h": 854
+   },
+   "dataBox": {
+    "x": 557,
+    "y": 794,
+    "w": 334,
+    "h": 334
+   },
+   "capZone": "top",
+   "start": 35.234,
+   "end": 39.26,
+   "kw": 38.006
+  },
+  {
+   "id": "L13",
+   "text": "Acostado, los discos recuperan el agua.",
+   "premio": 2,
+   "paga": {
+    "adonde": "total"
+   },
+   "hilo": "recup",
+   "hace": "reposo",
+   "caps": "Acostado, los | discos *recuperan | el agua.",
+   "tod": 2,
+   "hero": {
+    "x": 63,
+    "y": 579,
+    "w": 526,
+    "h": 842
+   },
+   "dataBox": {
+    "x": 556,
+    "y": 794,
+    "w": 330,
+    "h": 329
+   },
+   "capZone": "top",
+   "start": 39.44,
+   "end": 42.402,
+   "kw": 40.85
+  },
+  {
+   "id": "L14",
+   "text": "Por eso la altura vuelve mientras duermes.",
+   "premio": 2,
+   "hilo": "recup",
+   "hace": "firme",
+   "caps": "Por eso la | altura *vuelve | mientras duermes.",
+   "tod": 2,
+   "hero": {
+    "x": 63,
+    "y": 344,
+    "w": 526,
+    "h": 842
+   },
+   "dataBox": {
+    "x": 561,
+    "y": 559,
+    "w": 330,
+    "h": 330
+   },
+   "capZone": "bottom",
+   "start": 42.582,
+   "end": 45.269,
+   "kw": 43.895
+  },
+  {
+   "id": "L15",
+   "text": "Cada noche, tus discos se vuelven a llenar.",
+   "cierre": true,
+   "hilo": "recup",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Cada noche, | tus discos | se vuelven a *llenar.",
+   "tod": 0,
+   "hero": {
+    "x": 67,
+    "y": 582,
+    "w": 522,
+    "h": 836
+   },
+   "dataBox": {
+    "x": 564,
+    "y": 799,
+    "w": 324,
+    "h": 324
+   },
+   "capZone": "top",
+   "start": 45.449,
+   "end": 48.305,
+   "kw": 47.72
+  },
+  {
+   "id": "L16",
+   "text": "Ahora ya sabes que...",
+   "hilo": "gota",
+   "hace": "firme",
+   "tod": 0,
+   "caps": "Ahora ya *sabes que...",
+   "hero": {
+    "x": 72,
+    "y": 356,
+    "w": 515,
+    "h": 826
+   },
+   "dataBox": {
+    "x": 658,
+    "y": 671,
+    "w": 119,
+    "h": 120
+   },
+   "capZone": "bottom",
+   "start": 48.485,
+   "end": 50.534,
+   "kw": 49.518
+  }
+ ],
+ "dur": 51.234,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ]
+}

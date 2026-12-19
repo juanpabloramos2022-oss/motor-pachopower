@@ -1,0 +1,344 @@
+{
+ "id": "sullivan-siete-rayos",
+ "titulo": "Siete rayos",
+ "dur": 49,
+ "estado": "REVIEW",
+ "fuente_tiempos": [
+  "modelo"
+ ],
+ "huella": {
+  "gancho": "cifra-extrema-humana",
+  "promesa": "mira-si-fue-y-como",
+  "bucles": "pregunta-al-espectador",
+  "hilo": "chispa-que-cuenta",
+  "mundo": "tormenta-virginia-stick",
+  "payoff": "dato-contraintuitivo",
+  "arco": "cronologia-con-giro"
+ },
+ "eventos": [
+  {
+   "t": 0.25,
+   "tipo": "abre",
+   "q": "suerte",
+   "id": "L01"
+  },
+  {
+   "t": 0.25,
+   "tipo": "hilo",
+   "estado": "chispa",
+   "id": "L01"
+  },
+  {
+   "t": 3.01,
+   "tipo": "promesa",
+   "id": "L02"
+  },
+  {
+   "t": 3.01,
+   "tipo": "abre",
+   "q": "sobrevive",
+   "id": "L02"
+  },
+  {
+   "t": 9.48,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L03"
+  },
+  {
+   "t": 6.47,
+   "tipo": "hilo",
+   "estado": "marcas1",
+   "id": "L03"
+  },
+  {
+   "t": 13.26,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L04"
+  },
+  {
+   "t": 13.44,
+   "tipo": "abre",
+   "q": "sitio",
+   "id": "L05"
+  },
+  {
+   "t": 13.44,
+   "tipo": "hilo",
+   "estado": "marcas3",
+   "id": "L05"
+  },
+  {
+   "t": 18.99,
+   "tipo": "paga-parcial",
+   "q": "sitio",
+   "id": "L06"
+  },
+  {
+   "t": 18.99,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L06"
+  },
+  {
+   "t": 21.86,
+   "tipo": "paga-total",
+   "q": "sitio",
+   "id": "L07"
+  },
+  {
+   "t": 21.86,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L07"
+  },
+  {
+   "t": 19.17,
+   "tipo": "hilo",
+   "estado": "marcas5",
+   "id": "L07"
+  },
+  {
+   "t": 25.37,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L08"
+  },
+  {
+   "t": 22.04,
+   "tipo": "hilo",
+   "estado": "marcas7",
+   "id": "L08"
+  },
+  {
+   "t": 28.02,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L09"
+  },
+  {
+   "t": 31.48,
+   "tipo": "paga-parcial",
+   "q": "suerte",
+   "id": "L10"
+  },
+  {
+   "t": 31.48,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L10"
+  },
+  {
+   "t": 28.2,
+   "tipo": "hilo",
+   "estado": "nube",
+   "id": "L10"
+  },
+  {
+   "t": 31.66,
+   "tipo": "reabre",
+   "q": "sobrevive",
+   "id": "L11"
+  },
+  {
+   "t": 34.31,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L11"
+  },
+  {
+   "t": 37.66,
+   "tipo": "paga-total",
+   "q": "sobrevive",
+   "id": "L12"
+  },
+  {
+   "t": 37.66,
+   "tipo": "paga-total",
+   "q": "suerte",
+   "id": "L12"
+  },
+  {
+   "t": 37.66,
+   "tipo": "premio",
+   "nivel": 3,
+   "id": "L12"
+  },
+  {
+   "t": 34.66,
+   "tipo": "payoff",
+   "id": "L12"
+  },
+  {
+   "t": 34.66,
+   "tipo": "hilo",
+   "estado": "nueve",
+   "id": "L12"
+  },
+  {
+   "t": 40,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L13"
+  },
+  {
+   "t": 43.25,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L14"
+  },
+  {
+   "t": 43.43,
+   "tipo": "hilo",
+   "estado": "chispa",
+   "id": "L15"
+  }
+ ],
+ "ritmo": [
+  {
+   "id": "L01",
+   "dur": 2.58,
+   "sil_s": 4.65,
+   "hueco_ms": 0,
+   "clave": "mismo",
+   "clave_desfase": 1.57,
+   "clave_visible": 1.07
+  },
+  {
+   "id": "L02",
+   "dur": 3.28,
+   "sil_s": 5.18,
+   "hueco_ms": 180,
+   "clave": "suerte,",
+   "clave_desfase": 0.6,
+   "clave_visible": 2.74
+  },
+  {
+   "id": "L03",
+   "dur": 3.01,
+   "sil_s": 5.32,
+   "hueco_ms": 180,
+   "clave": "Sullivan",
+   "clave_desfase": 0.1,
+   "clave_visible": 2.97
+  },
+  {
+   "id": "L04",
+   "dur": 3.6,
+   "sil_s": 5.55,
+   "hueco_ms": 180,
+   "clave": "mil",
+   "clave_desfase": 1.8,
+   "clave_visible": 1.86
+  },
+  {
+   "id": "L05",
+   "dur": 2.37,
+   "sil_s": 4.22,
+   "hueco_ms": 180,
+   "clave": "buscaban?",
+   "clave_desfase": 1.51,
+   "clave_visible": 0.92
+  },
+  {
+   "id": "L06",
+   "dur": 3.01,
+   "sil_s": 5.32,
+   "hueco_ms": 180,
+   "clave": "varias",
+   "clave_desfase": 1.01,
+   "clave_visible": 2.06
+  },
+  {
+   "id": "L07",
+   "dur": 2.69,
+   "sil_s": 4.84,
+   "hueco_ms": 180,
+   "clave": "nunca",
+   "clave_desfase": 0.72,
+   "clave_visible": 2.03
+  },
+  {
+   "id": "L08",
+   "dur": 3.33,
+   "sil_s": 5.71,
+   "hueco_ms": 180,
+   "clave": "mil",
+   "clave_desfase": 1.37,
+   "clave_visible": 2.01
+  },
+  {
+   "id": "L09",
+   "dur": 2.47,
+   "sil_s": 4.45,
+   "hueco_ms": 180,
+   "clave": "treinta",
+   "clave_desfase": 0.91,
+   "clave_visible": 1.62
+  },
+  {
+   "id": "L10",
+   "dur": 3.28,
+   "sil_s": 5.18,
+   "hueco_ms": 180,
+   "clave": "rayos.",
+   "clave_desfase": 2.74,
+   "clave_visible": 0.6
+  },
+  {
+   "id": "L11",
+   "dur": 2.64,
+   "sil_s": 4.16,
+   "hueco_ms": 180,
+   "clave": "mata",
+   "clave_desfase": 1.59,
+   "clave_visible": 1.29
+  },
+  {
+   "id": "L12",
+   "dur": 3.01,
+   "sil_s": 5.32,
+   "hueco_ms": 350,
+   "clave": "nueve",
+   "clave_desfase": 0.65,
+   "clave_visible": 2.42
+  },
+  {
+   "id": "L13",
+   "dur": 2.16,
+   "sil_s": 3.71,
+   "hueco_ms": 180,
+   "clave": "vivos.",
+   "clave_desfase": 1.46,
+   "clave_visible": 0.75
+  },
+  {
+   "id": "L14",
+   "dur": 3.07,
+   "sil_s": 4.89,
+   "hueco_ms": 180,
+   "clave": "siete.",
+   "clave_desfase": 2.51,
+   "clave_visible": 0.62
+  },
+  {
+   "id": "L15",
+   "dur": 2.64,
+   "sil_s": 4.16,
+   "hueco_ms": 180,
+   "clave": "contarlo.",
+   "clave_desfase": 1.86,
+   "clave_visible": 0.85
+  },
+  {
+   "id": "L16",
+   "dur": 2.05,
+   "sil_s": 3.42,
+   "hueco_ms": 180,
+   "clave": "sabes",
+   "clave_desfase": 1.03,
+   "clave_visible": 1.72
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "id": "punto-ciego-v5",
+ "title": "Tu punto ciego",
+ "escenas": "puntociego5",
+ "piel": "insideOut",
+ "protagonista": "cuerpo-órgano: tu ojo (humano rayos X fijo)",
+ "caption_style": "pop",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "VOZ-3 frase por frase (en la muestra: voz guía mbrola, NO es VOZ-3)",
+ "ficha": {
+  "creencia": "Ves todo lo que tienes delante.",
+  "fuerza": "Cada ojo tiene un hueco sin células sensibles a la luz (disco óptico); el cerebro lo rellena.",
+  "pieza": "Lo que «ves» en ese hueco es una suposición del cerebro.",
+  "citable": "Tu vista tiene un hueco, y tu cerebro lo pinta."
+ },
+ "sources": [
+  "Disco óptico sin fotorreceptores = punto ciego; unos 12–16° hacia la sien, tamaño ~5–7° según la persona (varios textos de neurociencia; el valor exacto varía, por eso el guion dice «unos quince»)",
+  "Mariotte, años 1660 (primera descripción documentada del punto ciego)",
+  "Komatsu 2006, Nat Rev Neurosci 7:220-231 (neuronas de V1 que representan el punto ciego responden durante el relleno perceptivo)",
+  "Pendiente: cita primaria con tamaño angular exacto (la red no dejó abrir Purves/NCBI); por eso el guion NO da el tamaño"
+ ],
+ "cuentas": {
+  "preguntas": {
+   "donde": "¿Dónde está el pedazo que falta?",
+   "quien": "¿Quién lo tapa?",
+   "agujero": "¿Por qué no ves un agujero?"
+  },
+  "spoiler": [
+   "rellena",
+   "alrededor"
+  ],
+  "hilo": {
+   "que": "un punto de luz",
+   "carga": "viaja como luz al ojo, cae en el disco y desaparece, el otro ojo lo duplica y el cerebro lo rellena; vuelve al punto del fotograma 0"
+  },
+  "huella": {
+   "gancho": "falta-algo-en-ti",
+   "promesa": "te-lo-demuestro-y-quien",
+   "bucles": "prueba-en-vivo",
+   "hilo": "punto-que-desaparece",
+   "mundo": "ojo-esquema-insideout",
+   "payoff": "revelacion-de-causa-propia",
+   "arco": "demostracion-y-mecanismo"
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Ahora mismo falta un pedazo de tu vista.",
+   "abre": [
+    "donde"
+   ],
+   "hilo": "punto",
+   "hace": "firme",
+   "caps": "Ahora mismo falta | un *pedazo de tu vista."
+  },
+  {
+   "id": "L02",
+   "text": "Te lo demuestro, y te digo quién lo tapa.",
+   "promesa": true,
+   "abre": [
+    "quien"
+   ],
+   "hilo": "punto",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Te lo demuestro, | y te digo *quién lo tapa."
+  },
+  {
+   "id": "L03",
+   "text": "Cúbrete el ojo derecho, mira fijamente la cruz, y acércate.",
+   "premio": 1,
+   "hilo": "luz",
+   "hace": "señala",
+   "caps": "Cúbrete el ojo derecho, | mira fijamente la *cruz, y acércate."
+  },
+  {
+   "id": "L04",
+   "text": "Y de pronto, el punto desaparece.",
+   "premio": 2,
+   "paga": {
+    "donde": "parcial"
+   },
+   "hilo": "disco",
+   "hace": "encoge",
+   "emocion": "worried",
+   "caps": "Y de pronto, | el punto *desaparece."
+  },
+  {
+   "id": "L05",
+   "text": "Pero entonces, ¿por qué no percibes un agujero en tu visión?",
+   "abre": [
+    "agujero"
+   ],
+   "hilo": "disco",
+   "hace": "mira-arriba",
+   "caps": "Pero entonces, | ¿por qué no percibes un *agujero en tu visión?"
+  },
+  {
+   "id": "L06",
+   "text": "Ahí sale el nervio óptico del ojo.",
+   "premio": 2,
+   "hilo": "nervio",
+   "hace": "señala",
+   "caps": "Ahí sale el | *nervio óptico del ojo."
+  },
+  {
+   "id": "L07",
+   "text": "Y ahí no hay ninguna célula sensible a la luz.",
+   "premio": 2,
+   "paga": {
+    "donde": "total"
+   },
+   "hilo": "nervio",
+   "hace": "encoge",
+   "caps": "Y ahí no hay | ninguna *célula sensible a la luz."
+  },
+  {
+   "id": "L08",
+   "text": "Está a unos quince grados del centro, hacia la sien.",
+   "premio": 1,
+   "hilo": "disco",
+   "hace": "señala",
+   "caps": "Está a unos *quince | grados del centro, hacia la sien."
+  },
+  {
+   "id": "L09",
+   "text": "Lo describió un francés hace siglos.",
+   "premio": 1,
+   "hilo": "disco",
+   "hace": "reposo",
+   "caps": "Lo describió un *francés | hace siglos."
+  },
+  {
+   "id": "L10",
+   "text": "Con los dos ojos abiertos, uno tapa el hueco del otro.",
+   "premio": 2,
+   "paga": {
+    "agujero": "parcial"
+   },
+   "hilo": "par",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Con los dos ojos abiertos, | uno *tapa el hueco del otro."
+  },
+  {
+   "id": "L11",
+   "text": "Con un ojo cerrado, sigue ahí.",
+   "premio": 1,
+   "reabre": [
+    "agujero"
+   ],
+   "hilo": "disco",
+   "hace": "mira-arriba",
+   "gap_ms": 350,
+   "caps": "Con un ojo | *cerrado, sigue ahí."
+  },
+  {
+   "id": "L12",
+   "text": "Tu cerebro lo rellena con lo que hay alrededor.",
+   "premio": 3,
+   "payoff": true,
+   "paga": {
+    "agujero": "total",
+    "quien": "total"
+   },
+   "hilo": "relleno",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Tu cerebro lo | *rellena con lo que hay alrededor."
+  },
+  {
+   "id": "L13",
+   "text": "Tu corteza visual responde justo ahí.",
+   "premio": 2,
+   "hilo": "relleno",
+   "hace": "bosteza",
+   "caps": "Tu *corteza visual | responde justo ahí."
+  },
+  {
+   "id": "L14",
+   "text": "Lo que ves ahí no es real: es una suposición.",
+   "premio": 2,
+   "hilo": "relleno",
+   "hace": "reposo",
+   "caps": "Lo que ves ahí no | es real: es una *suposición."
+  },
+  {
+   "id": "L15",
+   "text": "Un hueco en tu vista, y nunca lo notaste hasta hoy.",
+   "cierre": true,
+   "gap_ms": 420,
+   "hilo": "punto",
+   "hace": "firme",
+   "caps": "Un hueco en tu vista, | y nunca lo *notaste hasta hoy."
+  },
+  {
+   "id": "L16",
+   "text": "Ahora ya sabes que...",
+   "hilo": "punto",
+   "hace": "firme",
+   "caps": "Ahora ya *sabes que..."
+  }
+ ]
+}

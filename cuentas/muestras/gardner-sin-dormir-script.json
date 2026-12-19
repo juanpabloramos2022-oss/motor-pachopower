@@ -1,0 +1,473 @@
+{
+ "id": "gardner-sin-dormir",
+ "title": "Once días sin dormir",
+ "escenas": "gardner",
+ "piel": "stick",
+ "protagonista": "persona: Randy Gardner (Stick person() cabeza tinta)",
+ "caption_style": "karaoke",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "VOZ-3 frase por frase (en la muestra: voz guía mbrola, NO es VOZ-3)",
+ "ficha": {
+  "creencia": "Quien no duerme mucho tiempo enloquece y luego duerme días.",
+  "fuerza": "Gardner aguantó 264 h con la mente entera, y su sueño de recuperación fue corto.",
+  "pieza": "El cerebro no cobra toda la deuda de sueño.",
+  "citable": "Once días sin dormir, una noche para arreglarlo."
+ },
+ "sources": [
+  "Gulevich, Dement, Johnson 1966, Arch Gen Psychiatry 15:29-35 «Psychiatric and EEG observations on a case of prolonged (264 hours) wakefulness» (17 años, 264 h; funciones del yo conservadas; sueño de recuperación con etapa 4 no mayor que tras 100 h)",
+  "NPR 2024-01-28 «Lessons from sleeplessness: the 60th anniversary of Randy Gardner's world record» (264,4 h; terminó 8-ene-1964; náuseas y olvido hacia el día 3; Dement lo acompañó con baloncesto y pinball; durmió ~14 h)",
+  "Porkka-Heiskanen et al. 1997, Science 276:1265 (la adenosina del prosencéfalo basal sube con la vigilia prolongada y cae al dormir; en gatos)",
+  "No verificado y por eso NO dicho: alucinaciones, microsueños de Gardner, victoria en pinball."
+ ],
+ "cuentas": {
+  "preguntas": {
+   "aguanto": "¿Cómo aguantó once días?",
+   "que": "¿Qué le hizo a su cabeza?",
+   "cobro": "¿Cuánto sueño cobró después?",
+   "mente": "¿Se rompería su mente?"
+  },
+  "spoiler": [
+   "catorce",
+   "cobró todo"
+  ],
+  "hilo": {
+   "que": "un grano de arena de presión de sueño",
+   "carga": "se vuelve reloj (264 h), se apila pesado (náuseas, olvido), llena el vaso (adenosina), se derrama al dormir y deja una pila corta (14 h); vuelve al grano del fotograma 0"
+  },
+  "huella": {
+   "gancho": "cifra-extrema-humana",
+   "promesa": "mira-que-y-cuanto",
+   "bucles": "pregunta-al-espectador",
+   "hilo": "grano-que-se-llena",
+   "mundo": "cuarto-feria-1964-stick",
+   "payoff": "dato-contraintuitivo",
+   "arco": "cronologia-con-giro"
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Un adolescente no durmió en once días.",
+   "abre": [
+    "aguanto"
+   ],
+   "hilo": "grano",
+   "hace": "firme",
+   "caps": "Un adolescente no | durmió en *once días.",
+   "hero": {
+    "x": 60,
+    "y": 250,
+    "w": 960,
+    "h": 940
+   },
+   "dataBox": {
+    "x": 797,
+    "y": 489,
+    "w": 77,
+    "h": 78
+   },
+   "capZone": "bottom",
+   "start": 0.25,
+   "end": 2.937,
+   "kw": 2.16
+  },
+  {
+   "id": "L02",
+   "text": "Veamos qué le hizo al cerebro, y cuánto cobró el sueño.",
+   "promesa": true,
+   "abre": [
+    "que",
+    "cobro"
+   ],
+   "hilo": "grano",
+   "hace": "señala",
+   "caps": "Veamos qué le hizo al *cerebro, | y cuánto cobró el sueño.",
+   "hero": {
+    "x": 60,
+    "y": 590,
+    "w": 960,
+    "h": 760
+   },
+   "dataBox": {
+    "x": 786,
+    "y": 649,
+    "w": 87,
+    "h": 85
+   },
+   "capZone": "top",
+   "start": 3.117,
+   "end": 6.399,
+   "kw": 4.235
+  },
+  {
+   "id": "L03",
+   "text": "Su récord fueron doscientas sesenta y cuatro horas.",
+   "premio": 2,
+   "hilo": "reloj",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Su récord fueron | *doscientas sesenta y cuatro horas.",
+   "hero": {
+    "x": 60,
+    "y": 250,
+    "w": 960,
+    "h": 940
+   },
+   "dataBox": {
+    "x": 610,
+    "y": 313,
+    "w": 392,
+    "h": 393
+   },
+   "capZone": "bottom",
+   "start": 6.579,
+   "end": 9.479,
+   "kw": 7.374
+  },
+  {
+   "id": "L04",
+   "text": "Era una feria de ciencias en San Diego.",
+   "premio": 1,
+   "hilo": "reloj",
+   "hace": "reposo",
+   "caps": "Era una *feria de | ciencias en San Diego.",
+   "hero": {
+    "x": 60,
+    "y": 590,
+    "w": 960,
+    "h": 760
+   },
+   "dataBox": {
+    "x": 560,
+    "y": 522,
+    "w": 378,
+    "h": 375
+   },
+   "capZone": "top",
+   "start": 9.659,
+   "end": 12.347,
+   "kw": 10.375
+  },
+  {
+   "id": "L05",
+   "text": "¿Se rompería su mente por completo?",
+   "abre": [
+    "mente"
+   ],
+   "hilo": "pesado",
+   "hace": "mira-arriba",
+   "caps": "¿Se rompería su *mente por completo?",
+   "hero": {
+    "x": 60,
+    "y": 250,
+    "w": 960,
+    "h": 940
+   },
+   "dataBox": {
+    "x": 491,
+    "y": 329,
+    "w": 523,
+    "h": 522
+   },
+   "capZone": "bottom",
+   "start": 12.527,
+   "end": 15.001,
+   "kw": 13.526
+  },
+  {
+   "id": "L06",
+   "text": "Al tercer día llegaron las náuseas, y el olvido.",
+   "premio": 2,
+   "paga": {
+    "que": "parcial"
+   },
+   "hilo": "pesado",
+   "hace": "encoge",
+   "caps": "Al tercer día llegaron | las náuseas, y el *olvido.",
+   "hero": {
+    "x": 60,
+    "y": 590,
+    "w": 960,
+    "h": 760
+   },
+   "dataBox": {
+    "x": 581,
+    "y": 529,
+    "w": 499,
+    "h": 499
+   },
+   "capZone": "top",
+   "start": 15.181,
+   "end": 18.143,
+   "kw": 17.413
+  },
+  {
+   "id": "L07",
+   "text": "Llegó un científico de Stanford.",
+   "premio": 1,
+   "hilo": "pesado",
+   "hace": "señala",
+   "caps": "Llegó un científico de | *Stanford.",
+   "hero": {
+    "x": 60,
+    "y": 250,
+    "w": 960,
+    "h": 940
+   },
+   "dataBox": {
+    "x": 438,
+    "y": 348,
+    "w": 509,
+    "h": 509
+   },
+   "capZone": "bottom",
+   "start": 18.323,
+   "end": 20.691,
+   "kw": 20.057
+  },
+  {
+   "id": "L08",
+   "text": "Jugaban baloncesto con él, para mantenerlo despierto a toda hora.",
+   "premio": 1,
+   "paga": {
+    "aguanto": "parcial"
+   },
+   "hilo": "pesado",
+   "hace": "tambalea",
+   "caps": "Jugaban *baloncesto con | él, para mantenerlo despierto a toda hora.",
+   "hero": {
+    "x": 60,
+    "y": 590,
+    "w": 960,
+    "h": 760
+   },
+   "dataBox": {
+    "x": 489,
+    "y": 530,
+    "w": 503,
+    "h": 505
+   },
+   "capZone": "top",
+   "start": 20.871,
+   "end": 24.791,
+   "kw": 21.277
+  },
+  {
+   "id": "L09",
+   "text": "Cada hora despierto, el cerebro acumula adenosina, la señal de sueño.",
+   "premio": 2,
+   "hilo": "lleno",
+   "hace": "bosteza",
+   "caps": "Cada hora despierto, el | cerebro acumula *adenosina, | la señal de sueño.",
+   "hero": {
+    "x": 60,
+    "y": 250,
+    "w": 960,
+    "h": 940
+   },
+   "dataBox": {
+    "x": 484,
+    "y": 289,
+    "w": 582,
+    "h": 582
+   },
+   "capZone": "bottom",
+   "start": 24.971,
+   "end": 29.378,
+   "kw": 27.361
+  },
+  {
+   "id": "L10",
+   "text": "Los médicos anotaron algo raro: su mente seguía entera.",
+   "premio": 2,
+   "paga": {
+    "mente": "total",
+    "que": "parcial"
+   },
+   "hilo": "lleno",
+   "hace": "cabecea",
+   "caps": "Los médicos anotaron algo | raro: su mente seguía *entera.",
+   "hero": {
+    "x": 60,
+    "y": 590,
+    "w": 960,
+    "h": 760
+   },
+   "dataBox": {
+    "x": 470,
+    "y": 475,
+    "w": 571,
+    "h": 572
+   },
+   "capZone": "top",
+   "start": 29.558,
+   "end": 33.159,
+   "kw": 32.469
+  },
+  {
+   "id": "L11",
+   "text": "Aguantó con compañía, y con una meta clara.",
+   "premio": 2,
+   "paga": {
+    "aguanto": "total"
+   },
+   "hilo": "tope",
+   "hace": "firme",
+   "emocion": "determined",
+   "caps": "Aguantó con compañía, | y con una *meta clara.",
+   "hero": {
+    "x": 60,
+    "y": 250,
+    "w": 960,
+    "h": 940
+   },
+   "dataBox": {
+    "x": 477,
+    "y": 292,
+    "w": 591,
+    "h": 588
+   },
+   "capZone": "bottom",
+   "start": 33.339,
+   "end": 36.301,
+   "kw": 35.387
+  },
+  {
+   "id": "L12",
+   "text": "Cualquiera pensaría que dormiría días enteros.",
+   "premio": 1,
+   "reabre": [
+    "cobro"
+   ],
+   "hilo": "derrame",
+   "hace": "dormir",
+   "gap_ms": 350,
+   "caps": "Cualquiera pensaría que dormiría | *días enteros.",
+   "hero": {
+    "x": 60,
+    "y": 590,
+    "w": 960,
+    "h": 760
+   },
+   "dataBox": {
+    "x": 494,
+    "y": 550,
+    "w": 491,
+    "h": 493
+   },
+   "capZone": "top",
+   "start": 36.481,
+   "end": 39.275,
+   "kw": 38.325
+  },
+  {
+   "id": "L13",
+   "text": "Solo durmió catorce horas: el cerebro no cobró todo.",
+   "premio": 3,
+   "payoff": true,
+   "paga": {
+    "cobro": "total",
+    "que": "total"
+   },
+   "hilo": "pila",
+   "hace": "dormir",
+   "gap_ms": 180,
+   "caps": "Solo durmió *catorce horas: | el cerebro no cobró todo.",
+   "hero": {
+    "x": 60,
+    "y": 250,
+    "w": 960,
+    "h": 940
+   },
+   "dataBox": {
+    "x": 626,
+    "y": 759,
+    "w": 243,
+    "h": 236
+   },
+   "capZone": "bottom",
+   "start": 39.625,
+   "end": 43.012,
+   "kw": 40.252
+  },
+  {
+   "id": "L14",
+   "text": "El sueño perdido no se devuelve hora por hora.",
+   "premio": 2,
+   "hilo": "pila",
+   "hace": "reposo",
+   "caps": "El sueño perdido no | se *devuelve hora por hora.",
+   "hero": {
+    "x": 60,
+    "y": 590,
+    "w": 960,
+    "h": 760
+   },
+   "dataBox": {
+    "x": 707,
+    "y": 934,
+    "w": 230,
+    "h": 228
+   },
+   "capZone": "top",
+   "start": 43.192,
+   "end": 46.199,
+   "kw": 44.566
+  },
+  {
+   "id": "L15",
+   "text": "Once días despiertos, y bastó una noche.",
+   "cierre": true,
+   "hilo": "grano",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Once días despiertos, | y bastó una *noche.",
+   "hero": {
+    "x": 60,
+    "y": 590,
+    "w": 960,
+    "h": 760
+   },
+   "dataBox": {
+    "x": 812,
+    "y": 656,
+    "w": 78,
+    "h": 78
+   },
+   "capZone": "top",
+   "start": 46.379,
+   "end": 49.128,
+   "kw": 48.559
+  },
+  {
+   "id": "L16",
+   "text": "Ahora ya sabes que...",
+   "hilo": "grano",
+   "hace": "firme",
+   "caps": "Ahora ya *sabes que...",
+   "hero": {
+    "x": 60,
+    "y": 250,
+    "w": 960,
+    "h": 940
+   },
+   "dataBox": {
+    "x": 797,
+    "y": 490,
+    "w": 81,
+    "h": 82
+   },
+   "capZone": "bottom",
+   "start": 49.308,
+   "end": 51.357,
+   "kw": 50.342
+  }
+ ],
+ "dur": 52.057,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ]
+}

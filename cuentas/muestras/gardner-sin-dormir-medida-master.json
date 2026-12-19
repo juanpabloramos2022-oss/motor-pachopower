@@ -1,0 +1,28 @@
+{
+ "id": "gardner-sin-dormir",
+ "mp4": "gardner-master.mp4",
+ "fotogramas": 3123,
+ "fps": 60,
+ "dur": 52.05,
+ "umbrales": {
+  "pausaS": 0.25,
+  "pausaEps": 0.02,
+  "saltoK": 3,
+  "saltoMin": 3,
+  "costuraMax": 3,
+  "cambioMin": 0.0015,
+  "pixDif": 24
+ },
+ "d_percentiles": {
+  "p05": 0.029,
+  "p50": 0.097,
+  "p95": 3.222,
+  "max": 7.17
+ },
+ "micropausas": [],
+ "mp4_costura_con_subtitulo": 5.84,
+ "fallos": [],
+ "alertas": [],
+ "mp4_picos_aislados": 14,
+ "veredicto": "OK"
+}

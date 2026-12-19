@@ -1,0 +1,201 @@
+{
+ "id": "pulpo-corazones-cuentas",
+ "title": "Este pulpo tiene tres corazones",
+ "escenas": "pulpo",
+ "piel": "insideOut",
+ "protagonista": "animal: pulpo (receta animales.js, piel insideOut)",
+ "caption_style": "pop",
+ "lead": 0.25,
+ "outro": 0.4,
+ "voice": "VOZ-3 frase por frase (en la muestra: voz guía mbrola, NO es VOZ-3)",
+ "ficha": {
+  "creencia": "Más corazones = más aguante.",
+  "fuerza": "Al nadar a chorro, el manto aprieta y la sangre no vuelve al corazón grande.",
+  "pieza": "El corazón sistémico se detiene al nadar: por eso el pulpo prefiere caminar.",
+  "citable": "Su corazón más fuerte no aguanta su huida más rápida."
+ },
+ "sources": [
+  "New Scientist, How many hearts does an octopus have?: https://www.newscientist.com/question/many-hearts-octopus/",
+  "Wells et al. 1987, J Exp Biol 131:175-189 (paro del corazón sistémico al nadar a chorro, Octopus vulgaris)",
+  "Mismos datos y fuentes que video-02 de hoy (18-dic): solo cambia la arquitectura del guion"
+ ],
+ "cuentas": {
+  "preguntas": {
+   "cual": "¿Cuál de los tres se apaga, y cuándo?",
+   "azul": "¿Por qué su sangre es azul?",
+   "tres": "¿Para qué tres bombas?"
+  },
+  "spoiler": [
+   "chorro",
+   "nadar",
+   "caminar",
+   "nada"
+  ],
+  "hilo": {
+   "que": "una gota de su sangre",
+   "carga": "cambia de color (cobre), pierde presión en las branquias, la dispara el corazón grande y se congela cuando el pulpo nada; al final vuelve a la gota del primer fotograma"
+  },
+  "huella": {
+   "gancho": "conteo-raro",
+   "promesa": "reto-cual-y-cuando",
+   "bucles": "pistas-que-descartan",
+   "hilo": "gota-que-viaja",
+   "mundo": "fondo-marino-insideout",
+   "payoff": "revelacion-de-causa",
+   "arco": "mecanismo"
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Este pulpo tiene tres corazones.",
+   "abre": [
+    "tres"
+   ],
+   "hilo": "gota",
+   "caps": "Este pulpo tiene | *tres corazones."
+  },
+  {
+   "id": "L02",
+   "text": "Y uno se apaga justo cuando más lo necesita.",
+   "promesa": true,
+   "abre": [
+    "cual"
+   ],
+   "hilo": "gota",
+   "caps": "Y uno se *apaga | justo cuando | más lo necesita."
+  },
+  {
+   "id": "L03",
+   "text": "Antes, mira su sangre: no es roja, es azul.",
+   "premio": 2,
+   "abre": [
+    "azul"
+   ],
+   "hilo": "azul",
+   "caps": "Antes, mira su sangre: | no es roja, | es *azul."
+  },
+  {
+   "id": "L04",
+   "text": "Lleva cobre, no hierro como la tuya.",
+   "premio": 2,
+   "paga": {
+    "azul": "total"
+   },
+   "hilo": "cobre",
+   "caps": "Lleva *cobre, | no hierro | como la tuya."
+  },
+  {
+   "id": "L05",
+   "text": "¿Y para qué tres bombas, si tú vives con una?",
+   "reabre": [
+    "tres"
+   ],
+   "hilo": "tres",
+   "gap_ms": 300,
+   "caps": "¿Y para qué | *tres bombas, | si tú vives con una?"
+  },
+  {
+   "id": "L06",
+   "text": "Dos pequeños la empujan a las branquias, y ahí pierde presión.",
+   "premio": 2,
+   "paga": {
+    "tres": "parcial"
+   },
+   "hilo": "floja",
+   "caps": "Dos *pequeños la empujan | a las branquias, | y ahí *pierde presión."
+  },
+  {
+   "id": "L07",
+   "text": "El tercero, el grande, la vuelve a presurizar.",
+   "premio": 2,
+   "paga": {
+    "tres": "total"
+   },
+   "hilo": "disparada",
+   "caps": "El tercero, el *grande, | la vuelve | a presurizar."
+  },
+  {
+   "id": "L08",
+   "text": "Es el más musculoso de los tres.",
+   "premio": 1,
+   "hilo": "disparada",
+   "caps": "Es el más *musculoso | de los tres."
+  },
+  {
+   "id": "L09",
+   "text": "Así llega con fuerza a brazos y cerebro.",
+   "premio": 1,
+   "hilo": "cuerpo",
+   "caps": "Así llega con fuerza | a brazos | y *cerebro."
+  },
+  {
+   "id": "L10",
+   "text": "Y ese grande es justo el que se apaga.",
+   "premio": 2,
+   "paga": {
+    "cual": "parcial"
+   },
+   "hilo": "grande",
+   "gap_ms": 300,
+   "caps": "Y ese *grande | es justo | el que se apaga."
+  },
+  {
+   "id": "L11",
+   "text": "No pasa mientras descansa, sino cuando tiene prisa.",
+   "premio": 1,
+   "paga": {
+    "cual": "parcial"
+   },
+   "hilo": "grande",
+   "gap_ms": 320,
+   "caps": "No pasa mientras descansa, | sino cuando | tiene *prisa."
+  },
+  {
+   "id": "L12",
+   "text": "Al nadar a chorro, su corazón grande se detiene.",
+   "premio": 3,
+   "payoff": true,
+   "paga": {
+    "cual": "total"
+   },
+   "hilo": "quieta",
+   "caps": "Al nadar a *chorro, | su corazón grande | se *detiene."
+  },
+  {
+   "id": "L13",
+   "text": "El manto aprieta tanto que la sangre no puede volver.",
+   "premio": 2,
+   "hilo": "atrapada",
+   "caps": "El manto *aprieta tanto | que la sangre | no puede volver."
+  },
+  {
+   "id": "L14",
+   "text": "Sin llenarse, deja de latir.",
+   "premio": 1,
+   "hilo": "atrapada",
+   "caps": "Sin llenarse, | deja de *latir."
+  },
+  {
+   "id": "L15",
+   "text": "Por eso prefiere caminar por el fondo con sus brazos.",
+   "premio": 2,
+   "hilo": "caminando",
+   "caps": "Por eso prefiere | *caminar por el fondo | con sus brazos."
+  },
+  {
+   "id": "L16",
+   "text": "Su corazón más fuerte no aguanta su huida más rápida.",
+   "cierre": true,
+   "hilo": "gota",
+   "gap_ms": 420,
+   "caps": "Su corazón más fuerte | no aguanta | su huida más *rápida."
+  },
+  {
+   "id": "L17",
+   "text": "Ahora ya sabes que...",
+   "hilo": "gota",
+   "caps": "Ahora ya sabes que..."
+  }
+ ]
+}
