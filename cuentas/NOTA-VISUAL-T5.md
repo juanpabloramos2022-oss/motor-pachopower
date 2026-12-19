@@ -41,3 +41,15 @@ Caja del héroe 0,38/1,2 (no 0,45/1,12); suelo superior 1400 (no 1360); `paralaj
 
 ## No probado
 Puerta real `puerta-entrega.py` (corre Muse); VOZ-3 real (voz guía espeak-ng/mbrola solo para tiempos); master con 1 worker y en la VM de 7,8 GiB; identidad queda en ALERTA heurístico.
+
+## Muestras nuevas (tanda 5b) — liviano 720×1280@60, sin master
+| | Sullivan (Stick) | Más alto por la mañana (Inside Out) |
+|---|---|---|
+| `cuentas check` | REVIEW (sin FAIL; avisos de ritmo) | REVIEW |
+| fit de subtítulo mín (sin `--fit-review`) | 0,972 | 0,971 |
+| `puerta-esquema` / `portada` | PASS / PASS (contraste 10,3) | PASS / PASS (5,36) |
+| `medir` (MP4 + motor) | OK: 0 micropausas, 0 saltos, costura 0,20, contraste 8,95, cuadrícula 57,5 %, cambio real 0,0216 | OK: 0 micropausas, 0 saltos, costura 0,76, contraste 4,92 (≥3), cuadrícula 57,4 %, cambio real 0,0263 |
+| liviano (pared / memoria sistema) | 72 s / 2,55 GB | 69 s / 2,57 GB |
+Fuentes y lo que NO se afirma: `muestras/<id>-fuentes.md`. Sullivan: «según Guinness», sin NPS; mito y 90 % citados a NWS/CDC. Inside Out: la cifra sale de Tyrrell, Reilly & Troup **1985** (Spine; leído vía resúmenes), no de «Reilly 1984»; ingravidez = inmersión seca de 3 días (Treffel 2016), no astronautas.
+Hallazgos al medir: (1) el tween del estado del hilo colgaba del kw del plano y se reiniciaba al cruzar de plano (salto Δ3,3) → ahora cuelga del kw donde el estado entró (`kwDe`); (2) el brillo del estado «gota» no seguía el alfa del cruce (salto) → alfa aplicado; (3) costura del bucle: L16 debe tener el mismo `cap` y props que L01 (Sullivan tenía sol en L16 → Δ20,8).
+No probado: puerta real de Muse, VOZ-3, master de estas dos, memoria por proceso. La línea «Trabajaba al aire libre, justo donde caen los rayos» es inferencia, no dato: REVIEW de Pablo.

@@ -1,0 +1,350 @@
+{
+ "id": "alto-por-la-manana",
+ "titulo": "Más alto por la mañana",
+ "dur": 51.23,
+ "estado": "REVIEW",
+ "fuente_tiempos": [
+  "modelo"
+ ],
+ "huella": {
+  "gancho": "cifra-extrema-humana",
+  "promesa": "mira-por-que-y-adonde",
+  "bucles": "pregunta-al-espectador",
+  "hilo": "gota-que-se-vuelve-columna",
+  "mundo": "dormitorio-columna-rayosx",
+  "payoff": "dato-contraintuitivo",
+  "arco": "explicacion-con-giro"
+ },
+ "eventos": [
+  {
+   "t": 0.25,
+   "tipo": "abre",
+   "q": "adonde",
+   "id": "L01"
+  },
+  {
+   "t": 0.25,
+   "tipo": "hilo",
+   "estado": "gota",
+   "id": "L01"
+  },
+  {
+   "t": 3.33,
+   "tipo": "promesa",
+   "id": "L02"
+  },
+  {
+   "t": 3.33,
+   "tipo": "abre",
+   "q": "porque",
+   "id": "L02"
+  },
+  {
+   "t": 10.12,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L03"
+  },
+  {
+   "t": 6.69,
+   "tipo": "hilo",
+   "estado": "llena",
+   "id": "L03"
+  },
+  {
+   "t": 13.52,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L04"
+  },
+  {
+   "t": 10.3,
+   "tipo": "hilo",
+   "estado": "aplastada",
+   "id": "L04"
+  },
+  {
+   "t": 13.7,
+   "tipo": "abre",
+   "q": "huesos",
+   "id": "L05"
+  },
+  {
+   "t": 19.36,
+   "tipo": "paga-total",
+   "q": "huesos",
+   "id": "L06"
+  },
+  {
+   "t": 19.36,
+   "tipo": "paga-parcial",
+   "q": "adonde",
+   "id": "L06"
+  },
+  {
+   "t": 19.36,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L06"
+  },
+  {
+   "t": 22.01,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L07"
+  },
+  {
+   "t": 25.37,
+   "tipo": "paga-parcial",
+   "q": "adonde",
+   "id": "L08"
+  },
+  {
+   "t": 25.37,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L08"
+  },
+  {
+   "t": 22.19,
+   "tipo": "hilo",
+   "estado": "goteo",
+   "id": "L08"
+  },
+  {
+   "t": 28.45,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L09"
+  },
+  {
+   "t": 31.95,
+   "tipo": "paga-parcial",
+   "q": "porque",
+   "id": "L10"
+  },
+  {
+   "t": 31.95,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L10"
+  },
+  {
+   "t": 32.13,
+   "tipo": "reabre",
+   "q": "porque",
+   "id": "L11"
+  },
+  {
+   "t": 34.88,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L11"
+  },
+  {
+   "t": 32.13,
+   "tipo": "hilo",
+   "estado": "aplastada",
+   "id": "L11"
+  },
+  {
+   "t": 39.26,
+   "tipo": "paga-total",
+   "q": "porque",
+   "id": "L12"
+  },
+  {
+   "t": 39.26,
+   "tipo": "premio",
+   "nivel": 3,
+   "id": "L12"
+  },
+  {
+   "t": 35.23,
+   "tipo": "payoff",
+   "id": "L12"
+  },
+  {
+   "t": 35.23,
+   "tipo": "hilo",
+   "estado": "flota",
+   "id": "L12"
+  },
+  {
+   "t": 42.4,
+   "tipo": "paga-total",
+   "q": "adonde",
+   "id": "L13"
+  },
+  {
+   "t": 42.4,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L13"
+  },
+  {
+   "t": 39.44,
+   "tipo": "hilo",
+   "estado": "recup",
+   "id": "L13"
+  },
+  {
+   "t": 45.27,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L14"
+  },
+  {
+   "t": 48.48,
+   "tipo": "hilo",
+   "estado": "gota",
+   "id": "L16"
+  }
+ ],
+ "ritmo": [
+  {
+   "id": "L01",
+   "dur": 2.9,
+   "sil_s": 5.17,
+   "hueco_ms": 0,
+   "clave": "casi",
+   "clave_desfase": 1.23,
+   "clave_visible": 1.73
+  },
+  {
+   "id": "L02",
+   "dur": 3.17,
+   "sil_s": 5.04,
+   "hueco_ms": 180,
+   "clave": "qué",
+   "clave_desfase": 0.44,
+   "clave_visible": 2.79
+  },
+  {
+   "id": "L03",
+   "dur": 3.43,
+   "sil_s": 5.83,
+   "hueco_ms": 180,
+   "clave": "ocho",
+   "clave_desfase": 1.09,
+   "clave_visible": 2.41
+  },
+  {
+   "id": "L04",
+   "dur": 3.22,
+   "sil_s": 5.59,
+   "hueco_ms": 180,
+   "clave": "casi",
+   "clave_desfase": 0.25,
+   "clave_visible": 3.03
+  },
+  {
+   "id": "L05",
+   "dur": 2.37,
+   "sil_s": 4.22,
+   "hueco_ms": 180,
+   "clave": "huesos?",
+   "clave_desfase": 1.73,
+   "clave_visible": 0.69
+  },
+  {
+   "id": "L06",
+   "dur": 3.11,
+   "sil_s": 5.46,
+   "hueco_ms": 180,
+   "clave": "discos",
+   "clave_desfase": 1.52,
+   "clave_visible": 1.66
+  },
+  {
+   "id": "L07",
+   "dur": 2.47,
+   "sil_s": 4.45,
+   "hueco_ms": 180,
+   "clave": "agua.",
+   "clave_desfase": 1.86,
+   "clave_visible": 0.67
+  },
+  {
+   "id": "L08",
+   "dur": 3.17,
+   "sil_s": 5.04,
+   "hueco_ms": 180,
+   "clave": "peso",
+   "clave_desfase": 0.59,
+   "clave_visible": 2.65
+  },
+  {
+   "id": "L09",
+   "dur": 2.9,
+   "sil_s": 5.17,
+   "hueco_ms": 180,
+   "clave": "primera",
+   "clave_desfase": 1.79,
+   "clave_visible": 1.17
+  },
+  {
+   "id": "L10",
+   "dur": 3.33,
+   "sil_s": 5.71,
+   "hueco_ms": 180,
+   "clave": "gravedad",
+   "clave_desfase": 0.77,
+   "clave_visible": 2.62
+  },
+  {
+   "id": "L11",
+   "dur": 2.75,
+   "sil_s": 4.37,
+   "hueco_ms": 180,
+   "clave": "gravedad,",
+   "clave_desfase": 1.09,
+   "clave_visible": 1.89
+  },
+  {
+   "id": "L12",
+   "dur": 4.03,
+   "sil_s": 5.96,
+   "hueco_ms": 350,
+   "clave": "centímetro",
+   "clave_desfase": 2.77,
+   "clave_visible": 1.31
+  },
+  {
+   "id": "L13",
+   "dur": 2.96,
+   "sil_s": 4.73,
+   "hueco_ms": 180,
+   "clave": "recuperan",
+   "clave_desfase": 1.41,
+   "clave_visible": 1.61
+  },
+  {
+   "id": "L14",
+   "dur": 2.69,
+   "sil_s": 4.84,
+   "hueco_ms": 180,
+   "clave": "vuelve",
+   "clave_desfase": 1.31,
+   "clave_visible": 1.43
+  },
+  {
+   "id": "L15",
+   "dur": 2.86,
+   "sil_s": 4.55,
+   "hueco_ms": 180,
+   "clave": "llenar.",
+   "clave_desfase": 2.27,
+   "clave_visible": 0.64
+  },
+  {
+   "id": "L16",
+   "dur": 2.05,
+   "sil_s": 3.42,
+   "hueco_ms": 180,
+   "clave": "sabes",
+   "clave_desfase": 1.03,
+   "clave_visible": 1.72
+  }
+ ]
+}
