@@ -71,13 +71,13 @@
   "ultima_linea": "150/1652 fotogramas\r300/1652 fotogramas\r450/1652 fotogramas\r600/1652 fotogramas\r750/1652 fotogramas\r900/1652 fotogramas\r1050/1652 fotogramas\r1200/1652 fotogramas\r1350/1652 fotogramas\r1500/1652 fotogramas\r1650/1652 fotogramas\r/home/user/motor-pachopower/cuentas/render/build/prueba6/banco-liviano.mp4 (1652 fotogramas, 2 workers, transporte jpeg, con data/mix.wav, 32.9 s)"
  },
  "horno": {
-  "formula": "(2850 − pico − 150) / workers, con pico = max(pico_sistema, suma de RSS); gana la métrica más estricta",
+  "formula": "puerta: pico_sistema ≤ 2850 y suma PSS ≤ 2850 (MB); RSS solo informativo; HORNO_MB fijo (horno.js)",
   "pico_sistema_mb": 1229,
-  "pico_rss_total_mb": 2362,
+  "suma_pss_mb": 983,
+  "margen_mb": 1621,
+  "pico_rss_total_mb_informativo": 2362,
   "workers": 2,
-  "HORNO_MB_por_sistema": 735,
-  "HORNO_MB_por_rss": 169,
-  "HORNO_MB": 169,
-  "veredicto": "OK"
+  "veredicto": "OK",
+  "nota": "recalculado con la puerta nueva a partir de la misma captura (no es una corrida nueva)"
  }
 }

@@ -3,7 +3,7 @@
 //   node cuentas/render/banco-v6.mjs <id> [--off=luz,materia,...] [--n=240] [--solo-bench] [--captura liviano|master] [--workers=1|2] [--sin-muestreo] [--salida banco.json]
 // 1) bench: ms medios de draw() (con rasterización forzada) en 3 instantes, a 1080×1920 y a 720×1280 (OP.bench de main.js, Chromium de Playwright).
 // 2) captura (opcional): lanza pipeline/capture-v2.mjs EN FILA (uno a la vez) y muestrea cada 250 ms /proc: RSS y PSS por proceso (chrome, ffmpeg, node) y memoria del sistema.
-// Salida: cuentas/muestras/banco-<id>[-<modo>].json. HORNO_MB = (2850 − pico del sistema − 150) / n_workers; si < 60 → PARADA (se reporta a Pablo, no se rediseña).
+// Salida: cuentas/muestras/banco-<id>[-<modo>].json. Puerta de memoria (desde 6c): pico real del sistema ≤ 2850 MB y suma PSS ≤ 2850 MB; si alguna se pasa → PARADA (se reporta a Pablo). La suma de RSS es solo informativa. HORNO_MB fijo en horno.js.
 // Las cifras son de ESTE contenedor (4 vCPU, sin GPU). La VM de Muse (7,8 GiB) las re-mide.
 import { createRequire } from 'node:module'; import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
 import { serve, RENDER } from './serve.mjs';
@@ -64,8 +64,8 @@ async function captura() {
   if (!flag('--solo-bench') && modo) {
     R.captura = await captura(); console.log('captura', JSON.stringify(R.captura));
     const wk = R.captura.workers || 1, c = R.captura;
-    if (c.muestreo) { const libreSis = 2850 - c.pico_sistema_mb - 150, libreRss = 2850 - c.pico_rss_total_mb - 150, libre = Math.min(libreSis, libreRss);   // la cifra «2,85 GB» de la tanda 5 se reproduce como suma de RSS; el pico real (MemTotal−MemAvailable) es menor. Manda la estricta.
-      R.horno = { formula: '(2850 − pico − 150) / workers, con pico = max(pico_sistema, suma de RSS); gana la métrica más estricta', pico_sistema_mb: c.pico_sistema_mb, pico_rss_total_mb: c.pico_rss_total_mb, workers: wk, HORNO_MB_por_sistema: Math.floor(libreSis / wk), HORNO_MB_por_rss: Math.floor(libreRss / wk), HORNO_MB: Math.floor(libre / wk), veredicto: libre / wk < 60 ? 'PARADA: margen por worker < 60 MB (reportar a Pablo, decisión P4)' : 'OK' }; }
+    if (c.muestreo) { const pss = Object.values(c.pico_pss_suma_por_grupo_mb).reduce((x, y) => x + y, 0), pico = Math.max(c.pico_sistema_mb, pss), ok = c.pico_sistema_mb <= 2850 && pss <= 2850;   // puerta (decisión de Pablo, 6c): pico real del sistema ≤ 2,85 GB y suma PSS ≤ 2,85 GB; si alguna se pasa → PARADA. La suma de RSS cuenta páginas compartidas varias veces: solo informativa. PSS = suma de los picos por grupo (cota alta del pico conjunto).
+      R.horno = { formula: 'puerta: pico_sistema ≤ 2850 y suma PSS ≤ 2850 (MB); RSS solo informativo; HORNO_MB fijo (horno.js)', pico_sistema_mb: c.pico_sistema_mb, suma_pss_mb: pss, margen_mb: 2850 - pico, pico_rss_total_mb_informativo: c.pico_rss_total_mb, workers: wk, veredicto: ok ? 'OK' : 'PARADA: pico del sistema o suma PSS > 2850 MB (reportar a Pablo)' }; }
     else R.horno = { nota: 'corrida --sin-muestreo: solo mide tiempo; la puerta de memoria necesita la corrida con muestreo' };
     console.log('horno', JSON.stringify(R.horno));
   }
