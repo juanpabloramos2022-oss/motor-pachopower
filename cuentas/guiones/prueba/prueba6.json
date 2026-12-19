@@ -1,0 +1,87 @@
+{
+ "id": "prueba6",
+ "title": "Prueba motor v6",
+ "escenas": "prueba6",
+ "piel": "stick",
+ "protagonista": "persona: Stick de prueba (no es un video)",
+ "caption_style": "karaoke",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "voz guía mbrola, prueba técnica",
+ "portada_t": 1.0,
+ "sources": [
+  "prueba técnica del motor, sin datos"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Esto es una prueba del motor.",
+   "caps": "Esto es una *prueba | del motor.",
+   "hilo": "pt",
+   "hace": "firme"
+  },
+  {
+   "id": "L02",
+   "text": "Mira el objeto grande de la derecha.",
+   "caps": "Mira el *objeto | grande de | la derecha.",
+   "hilo": "pt",
+   "hace": "señala"
+  },
+  {
+   "id": "L03",
+   "text": "Aquí el objeto ocupa gran parte del cuadro.",
+   "caps": "Aquí el *objeto | ocupa gran parte | del cuadro.",
+   "hilo": "pt",
+   "hace": "firme"
+  },
+  {
+   "id": "L04",
+   "text": "Ahora aparece algo monumental.",
+   "caps": "Ahora aparece | algo *monumental.",
+   "hilo": "pt",
+   "hace": "señala"
+  },
+  {
+   "id": "L05",
+   "text": "El héroe vuelve a escala normal.",
+   "caps": "El *héroe vuelve | a escala normal.",
+   "hilo": "pt",
+   "hace": "firme"
+  },
+  {
+   "id": "L06",
+   "text": "Vista desde arriba no hay héroe.",
+   "caps": "Vista desde *arriba | no hay héroe.",
+   "hilo": "pt",
+   "hace": "firme"
+  },
+  {
+   "id": "L07",
+   "text": "Seguimos desde arriba un momento más.",
+   "caps": "Seguimos desde *arriba | un momento más.",
+   "hilo": "pt",
+   "hace": "firme"
+  },
+  {
+   "id": "L08",
+   "text": "Regresamos al primer mundo.",
+   "caps": "Regresamos | al primer *mundo.",
+   "hilo": "pt",
+   "hace": "señala"
+  },
+  {
+   "id": "L09",
+   "text": "Todo cierra igual que empezó.",
+   "caps": "Todo *cierra | igual que empezó.",
+   "hilo": "pt",
+   "hace": "firme"
+  },
+  {
+   "id": "L10",
+   "text": "Ahora ya sabes que...",
+   "caps": "Ahora ya *sabes que...",
+   "hilo": "pt",
+   "hace": "firme"
+  }
+ ]
+}

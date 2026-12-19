@@ -1,0 +1,65 @@
+{
+ "id": "sullivan-siete-rayos",
+ "fecha": "2026-12-19T15:27:52.462Z",
+ "entorno": "contenedor (4 vCPU, sin GPU): Muse re-mide en la VM",
+ "off": null,
+ "n": 120,
+ "bench": {
+  "ms_fot_1080": {
+   "medio": 34.27,
+   "por_instante": [
+    33.11,
+    33.66,
+    36.06
+   ]
+  },
+  "ms_fot_720": {
+   "medio": 19.39,
+   "por_instante": [
+    19.82,
+    18.39,
+    19.96
+   ]
+  }
+ },
+ "captura": {
+  "modo": "liviano",
+  "workers": 2,
+  "pared_s": 63.4,
+  "video_s": 48.998,
+  "base_sistema_mb": 521,
+  "pico_sistema_mb": 1158,
+  "pico_rss_total_mb": 2249,
+  "delta_sobre_base_mb": 637,
+  "pico_rss_suma_por_grupo_mb": {
+   "chrome": 1958,
+   "ffmpeg": 205,
+   "node": 124
+  },
+  "pico_pss_suma_por_grupo_mb": {
+   "chrome": 616,
+   "ffmpeg": 197,
+   "node": 103
+  },
+  "pico_proceso_individual_mb": {
+   "chrome": 225,
+   "ffmpeg": 205,
+   "node": 124
+  },
+  "procesos_chrome_max": 22,
+  "muestreo": true,
+  "muestras": 252,
+  "mp4": "cuentas/render/build/sullivan-siete-rayos/banco-liviano.mp4",
+  "ultima_linea": "150/2940 fotogramas\r300/2940 fotogramas\r450/2940 fotogramas\r600/2940 fotogramas\r750/2940 fotogramas\r900/2940 fotogramas\r1050/2940 fotogramas\r1200/2940 fotogramas\r1350/2940 fotogramas\r1500/2940 fotogramas\r1650/2940 fotogramas\r1800/2940 fotogramas\r1950/2940 fotogramas\r2100/2940 fotogramas\r2250/2940 fotogramas\r2400/2940 fotogramas\r2550/2940 fotogramas\r2700/2940 fotogramas\r2850/2940 fotogramas\r/home/user/motor-pachopower/cuentas/render/build/sullivan-siete-rayos/banco-liviano.mp4 (2940 fotogramas, 2 workers, transporte jpeg, con data/mix.wav, 62.4 s)"
+ },
+ "horno": {
+  "formula": "(2850 − pico − 150) / workers, con pico = max(pico_sistema, suma de RSS); gana la métrica más estricta",
+  "pico_sistema_mb": 1158,
+  "pico_rss_total_mb": 2249,
+  "workers": 2,
+  "HORNO_MB_por_sistema": 771,
+  "HORNO_MB_por_rss": 225,
+  "HORNO_MB": 225,
+  "veredicto": "OK"
+ }
+}

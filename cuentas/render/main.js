@@ -5,11 +5,15 @@
 import { W, H, setCtx, ctx, clamp, lerp, eob } from './core/lib.js';
 import { T, loadTiming, lineWords } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList, captionFits } from './core/captions.js';
-import { grain, channelTint, vignette, glow, contactShadow, atmosphere } from './core/fx.js';
+import { grain, channelTint, vignette, glow, contactShadow, atmosphere, vinetaRapida, atmosphereRapida, channelTintRapido } from './core/fx.js';
+import { paralajeHorno } from './paralaje.js';
+import { planificar } from './core/plano.js';
+import { hornoActivo, horno } from './core/horno.js';
 import { poseDe, mirar, dibujar as dibujarHeroe } from './core/heroe.js';
 import { captionYAt, captionAlphaAt, assertCaptionSafe, captionBox, overlapArea, UI_ZONES } from './core/caption-zone.js';
 
-const Q = new URLSearchParams(location.search), ID = Q.get('g'), RS = +(Q.get('rs') || 1), NOCAP = Q.get('nocap') === '1', NOFX = Q.get('nofx') === '1';
+const Q = new URLSearchParams(location.search), OFF = new Set((Q.get('off') || '').split(',').filter(Boolean)), ID = Q.get('g'),   // ?off=ahorros,horno,… apaga técnicas v6 (solo mundo.v 6; sirve para medir su rentabilidad)
+   RS = +(Q.get('rs') || 1), NOCAP = Q.get('nocap') === '1', NOFX = Q.get('nofx') === '1';
 const cv = document.getElementById('cv');
 if (RS !== 1) { cv.width = Math.round(1080 * RS); cv.height = Math.round(1920 * RS); }
 setCtx(cv.getContext('2d'));
@@ -17,7 +21,7 @@ const OP = (window.OP = { ready: false });
 export const eio = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
 
-let G, E, PL = [], SCN = [], BL = [], V5 = false, SIN_HEROE = false, CAM_FIJA = false;   // V5 = mundo.v === 5 (tanda 5); los dos últimos son ganchos de medida (medir.mjs)
+let G, E, PL = [], SCN = [], BL = [], V5 = false, V6 = false, SIN_HEROE = false, SIN_DATO = false, CAM_FIJA = false, HB = null, HH0 = 540;   // V5 = mundo.v === 5 (tanda 5); los dos últimos son ganchos de medida (medir.mjs)
 function estadoEn(t) {
   let i = PL.length - 1; while (i > 0 && PL[i].at > t) i--;
   const p = PL[i], prev = PL[Math.max(0, i - 1)];
@@ -25,7 +29,7 @@ function estadoEn(t) {
   return { t, i, p, prev, lt: t - p.at, d: p.end - p.at, u, estado: p.hilo, antes: prev.hilo, kw: p.kw, at: p.at, end: p.end };
 }
 function draw(t) {
-  if (E.mundo) return drawMundo(t);
+  if (E.mundo) return V6 ? drawMundo6(t) : drawMundo(t);
   t = clamp(t, 0, T.dur - 1e-4);
   ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.letterSpacing = '0px'; ctx.filter = 'none';
   const S = estadoEn(t);
@@ -98,6 +102,53 @@ function drawMundo(t) {
   if (!NOCAP) { ctx.globalAlpha = captionAlphaAt(t, SCN); drawCaption(t, captionYAt(t, SCN), { style: G.caption_style, v5: V5 }); ctx.globalAlpha = 1; }
 }
 
+// ---------- tanda 6: camino «mundo v6». Mismo orden que v5, con escenarios (capas horneadas + vivo), planos por tipo, entrada por plano y pasadas de pantalla horneadas. v5 no pasa por aquí. ----------
+// entrada de un plano (u: 0→1 en 0,35 s). Transforma el ctx y devuelve el alfa. 'sube' = v5 exacto.
+function aplicaEntra(modo, u, pl) {
+  const c = pl.datoW ? [pl.datoW.x + pl.datoW.w / 2, pl.datoW.y + pl.datoW.h / 2] : [540, 960], en = (k) => { ctx.translate(c[0], c[1]); ctx.scale(k, k); ctx.translate(-c[0], -c[1]); };
+  if (modo === 'funde') return eio(u);
+  if (modo === 'cae') { ctx.translate(0, -260 * (1 - eob(u))); return eio(clamp(u * 1.6)); }
+  if (modo === 'crece') { en(0.6 + 0.4 * eob(u)); return eio(clamp(u * 1.6)); }
+  if (modo === 'sella') { en(1.4 - 0.4 * u * u * u); return clamp(u * 3); }
+  ctx.translate(0, 40 * (1 - eob(u))); return eio(u);
+}
+function drawMundo6(t) {
+  t = clamp(t, 0, T.dur - 1e-4);
+  ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.letterSpacing = '0px'; ctx.filter = 'none';
+  const S = estadoEn(t), M = E.mundo, rapido = !OFF.has('ahorros');
+  // cámara: igual que v5, salvo que un plano con corte no se mezcla con el anterior (es otro mundo): arranca en su propia cámara en `at`
+  let j = PL.length - 1; while (j > 0 && PL[j].at - (PL[j].corte ? 0 : 0.25) > t) j--;
+  const cp = PL[j], cq = PL[Math.max(0, j - 1)], k = j === 0 || cp.corte ? 1 : eio(clamp((t - (cp.at - 0.25)) / 0.85));
+  const camPl = (pl) => [pl.cam[0], pl.cam[1], pl.cam[2] * (1 + pl.push * eio(clamp((t - pl.at) / (pl.end - pl.at))))];
+  const c0 = lerpV(camPl(cq), camPl(cp), k), ph = 2 * Math.PI * t, cic = (per) => T.dur / Math.max(1, Math.round(T.dur / per)),
+    cam = CAM_FIJA ? PL[S.i].cam.slice() : [c0[0] + 8 * Math.sin(ph / cic(9.1)), c0[1] + 6 * Math.sin(ph / cic(8.3)), c0[2] * (1 + 0.012 * Math.sin(ph / cic(7.2)))];
+  S.cam = cam; S.suelo = M.suelo; S.cic = cic;
+  // héroe: ancla, escala y visibilidad por plano (plano.js), mezcladas con k
+  const h0 = cq.h6, h1 = cp.h6, hx = lerp(h0.x, h1.x, k), hy = lerp(h0.y, h1.y, k), sc = lerp(h0.sc, h1.sc, k), vis = lerp(h0.vis, h1.vis, k), hH = HH0 * sc, hb = { y: M.suelo, ...M.heroe, ...(cp.heroe || {}) };
+  let pose = null;
+  if (vis > 0.01) { const q = E.hilo.pos ? E.hilo.pos(S) : { x: hx, y: hy - 300 }; pose = poseDe(S.p, t, mirar([hx, hy - hH * 0.9], q), true); }
+  const esc = M.escenarios[S.p.escenario];
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam[2], cam[2]); ctx.translate(-cam[0], -cam[1]);
+  (esc.capas || []).forEach((c, i) => paralajeHorno(S, c, `${ID}|${S.p.escenario}|${i}`, RS)); if (esc.vivo) esc.vivo(S); motas(t);
+  if (pose) { const L = M.luzHeroe ?? (M.heroe.piel === 'insideOut' ? { col: '#7FE3F5', a: 0.12 } : { col: '#FFF3D6', a: 0.35 }); ctx.globalAlpha = vis; glow(hx, hy - hH * 0.45, hH * 0.75, L.col, L.a); ctx.globalAlpha = 1; }
+  // props, fijos y dato grande: el plano nuevo ENTRA (sube | cae | crece | sella | funde); el anterior SALE bajando 24 px (salvo en un corte: es otro mundo)
+  const u = S.i > 0 ? clamp(S.lt / 0.35) : 1, same = S.i > 0 && S.prev.fijo && S.prev.fijo === S.p.fijo, modo = S.p.entra || 'sube', entra = (fn) => { ctx.save(); ctx.globalAlpha = aplicaEntra(modo, u, S.p); fn(S); ctx.restore(); };
+  if (u < 1 && !S.p.corte) { const Sp = { ...S, p: S.prev, i: S.i - 1, lt: t - S.prev.at, d: S.prev.end - S.prev.at, kw: S.prev.kw, at: S.prev.at, end: S.prev.end, estado: S.prev.hilo, antes: PL[Math.max(0, S.i - 2)].hilo, u: 1 };
+    ctx.save(); ctx.globalAlpha = 1 - eio(u); ctx.translate(0, 24 * eio(u)); if (!same && S.prev.fijos) S.prev.fijos(Sp); S.prev.props && S.prev.props(Sp); if (S.prev.datoD && !SIN_DATO) S.prev.datoD(Sp); ctx.restore(); }
+  if (S.p.fijos) { if (same) { ctx.save(); S.p.fijos(S); ctx.restore(); } else entra(S.p.fijos); }
+  if (S.p.props) entra(S.p.props);
+  if (S.p.datoD && !SIN_DATO) entra(S.p.datoD);
+  if (M.grade) { ctx.save(); ctx.setTransform(RS, 0, 0, RS, 0, 0); (rapido ? atmosphereRapida : atmosphere)(M.grade.top, M.grade.bottom, M.grade.blend || 'multiply'); ctx.restore(); }
+  if (pose) contactShadow(hx + (pose.dx || 0) * hH * (hb.dir || 1), hy + 2, hH * 0.36, 0.34 * vis);
+  if (pose && !SIN_HEROE) { ctx.globalAlpha = vis; dibujarHeroe(pose, { ...hb, ...(M.heroe.h ? { h: M.heroe.h * sc } : { s: M.heroe.s * sc }), x: hx, y: hy, t, blink: blinkAt(t) }); ctx.globalAlpha = 1; }
+  E.hilo(S);
+  if (E.hilo.pos) { const q = E.hilo.pos(S); HB = { x: (q.x - cam[0]) * cam[2] + 540, y: (q.y - cam[1]) * cam[2] + 960, r: q.r * cam[2] }; }   // caja del hilo en pantalla (medir.mjs: anclas de corte)
+  ctx.restore();
+  ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1;
+  if (!NOFX) { if (E.fx.tint) (rapido ? channelTintRapido : channelTint)(); if (E.fx.vignette) (rapido ? vinetaRapida : vignette)(E.fx.vignette); if (E.fx.grain) grain(E.fx.grain, 7); }
+  if (!NOCAP) { ctx.globalAlpha = captionAlphaAt(t, SCN); drawCaption(t, captionYAt(t, SCN), { style: G.caption_style, v5: true }); ctx.globalAlpha = 1; }
+}
+
 (async () => {
   try {
     await document.fonts.load('900 100px Inter');
@@ -113,7 +164,7 @@ function drawMundo(t) {
     });
     PL.forEach((p, i) => { p.prev = i ? PL[i - 1] : null; });
     // ---- tanda 5 (solo mundo.v === 5): encuadre automático por zona de subtítulo, héroe a un tercio, empuje por historia, caja REAL del héroe ----
-    V5 = !!(E.mundo && E.mundo.v === 5);
+    V5 = !!(E.mundo && E.mundo.v === 5); V6 = !!(E.mundo && E.mundo.v === 6); if (OFF.has('horno')) hornoActivo(false);
     if (V5) {
       const M = E.mundo; if (!M.suelo || !M.heroe) throw new Error('mundo.v 5 exige mundo.suelo y mundo.heroe');
       const hW = M.heroe.h ?? 692 * M.heroe.s;
@@ -148,14 +199,24 @@ function drawMundo(t) {
       if (overlapArea(d, p.hero) > 0.15 * d.w * d.h) throw new Error(`${p.id}: el dato se mete en el héroe (>15 %)`);
       for (const u of UI_ZONES) if (overlapArea(d, u) > 0 || overlapArea(p.hero, u) > 0) throw new Error(`${p.id}: héroe o dato tocan la zona de UI ${u.id}`);
     }
-    SCN = PL.map((p) => ({ id: p.id, at: p.at, capZone: p.cap, hero: p.hero }));
+    if (V6) {   // tanda 6: tipos de plano, cámara por tipo y todas las reglas del contrato (errores [v6/…]); los planos sin héroe protegen su dato
+      HH0 = E.mundo.heroe.h ?? 692 * E.mundo.heroe.s; planificar(PL, G, E, dataBoxDe);
+      BL = PL.flatMap((p) => [p.kw + 0.05, ...(p.end - p.at > 3.2 ? [(p.at + p.end) / 2] : [])]);
+    }
+    SCN = PL.map((p) => ({ id: p.id, at: p.at, capZone: p.cap, hero: p.hero, ...(V6 ? { dataBox: p.dataBox } : {}) }));
     OP.duration = () => T.dur; OP.draw = draw;
     OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
     OP.veto = () => assertCaptionSafe(SCN);
-    OP.planos = () => PL.map((p) => ({ id: p.id, at: +p.at.toFixed(3), end: +p.end.toFixed(3), kw: +p.kw.toFixed(3), hilo: p.hilo, hace: p.hace || null, cambio: p.cambio || null, cap: p.cap, hero: p.hero, dataBox: dataBoxDe(p), v: V5 ? 5 : 0 }));
+    OP.planos = () => PL.map((p) => ({ id: p.id, at: +p.at.toFixed(3), end: +p.end.toFixed(3), kw: +p.kw.toFixed(3), hilo: p.hilo, hace: p.hace || null, cambio: p.cambio || null, cap: p.cap, hero: p.hero, dataBox: dataBoxDe(p), v: V6 ? 6 : V5 ? 5 : 0, ...(V6 ? { tipo: p.tipo, escenario: p.escenario, vista: p.vista, corte: p.corte || null, tono: p.tonoEf, entra: p.entra || null } : {}) }));
     OP.heroBox = (t) => PL[estadoEn(t).i].hero;                 // caja de pantalla del protagonista en el plano vigente (medir.mjs)
     OP.sinHeroe = (b) => { SIN_HEROE = !!b; };                  // ganchos de medida: por defecto false (camino viejo intacto)
     OP.camFija = (b) => { CAM_FIJA = !!b; };
+    OP.sinDato = (b) => { SIN_DATO = !!b; };                    // tanda 6: oculta el dato grande (datoD) para medir su contraste
+    OP.hiloBox = (t) => { draw(t); return HB; };                // tanda 6: caja del hilo en pantalla {x, y, r}
+    OP.horno = () => horno();                                   // tanda 6: estadísticas de la caché de capas horneadas
+    // tanda 6 (T0): ms medios de draw() en n fotogramas seguidos desde t0 (60 fps). getImageData(1×1) fuerza la rasterización: sin eso el canvas software difiere el trabajo y el tiempo sale falso. 10 fotogramas de calentamiento no cuentan (cachés/horneados).
+    OP.bench = (n = 600, t0 = 0) => { const dt = 1 / 60, lim = T.dur - 1e-3; for (let k = 0; k < 10; k++) { draw(Math.min(lim, t0 + k * dt)); ctx.getImageData(0, 0, 1, 1); }
+      const a = performance.now(); for (let k = 0; k < n; k++) { draw(Math.min(lim, t0 + (10 + k) * dt)); ctx.getImageData(0, 0, 1, 1); } return (performance.now() - a) / n; };
     OP.fits = () => captionFits();                              // tamaño relativo de cada chunk de subtítulo (1 = sin encoger)
     OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
     OP.ready = true;

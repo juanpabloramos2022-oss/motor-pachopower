@@ -317,3 +317,26 @@ export function grain(alpha = 0.055, seed = 0) {
 export function channelTint(warm = 0.05, cool = 0.045) {
   atmosphere(['#FFB35C', warm], ['#2E6BFF', cool], 'overlay');
 }
+
+// ---------- 8 · pasadas de pantalla completa HORNEADAS (tanda 6 · T13) ----------
+// Medido (Chromium sin GPU, 1080×1920): vignette() 3,98 ms → vinetaRapida() 0,67; atmosphere(multiply) 3,71 → 2,19; channelTint(overlay) 4,31 → 2,72.
+// Mismo gradiente y MISMO modo de mezcla que las versiones vivas: solo cambia que el gradiente se pinta una vez en un lienzo y luego se copia.
+// (Se probó un sprite para glow(): no ahorra nada, 5,39 vs 5,28 ms con r=600: el costo es el relleno con 'screen', no el gradiente. Descartado.)
+const _fxr = new Map();
+function _rapida(key, dibujar) {
+  const M = ctx.getTransform(), cw = ctx.canvas.width, ch = ctx.canvas.height, k = `${key}|${cw}x${ch}|${M.a},${M.b},${M.c},${M.d},${M.e},${M.f}`;
+  let c = _fxr.get(k); if (!c) { c = document.createElement('canvas'); c.width = cw; c.height = ch; const g2 = c.getContext('2d'); g2.setTransform(M); dibujar(g2); _fxr.set(k, c); }
+  return c;
+}
+export function vinetaRapida(strength = 0.35, color = '#0B1220') {
+  if (strength <= 0) return;
+  const c = _rapida(`vin|${strength}|${color}`, (g2) => { const g = g2.createRadialGradient(W / 2, H * 0.46, H * 0.28, W / 2, H * 0.52, H * 0.72);   // = vignette()
+    g.addColorStop(0, hexA(color, 0)); g.addColorStop(1, hexA(color, strength * 0.62)); g2.fillStyle = g; g2.fillRect(-320, -320, W + 640, H + 640); });
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, 0, 0); ctx.restore();
+}
+export function atmosphereRapida(top, bottom, blend = 'multiply') {
+  const c = _rapida(`atm|${top}|${bottom}`, (g2) => { const g = g2.createLinearGradient(0, -200, 0, H + 200);   // = atmosphere()
+    g.addColorStop(0, hexA(top[0], top[1])); g.addColorStop(1, hexA(bottom[0], bottom[1])); g2.fillStyle = g; g2.fillRect(-320, -320, W + 640, H + 640); });
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = blend; ctx.drawImage(c, 0, 0); ctx.restore();
+}
+export const channelTintRapido = (warm = 0.05, cool = 0.045) => atmosphereRapida(['#FFB35C', warm], ['#2E6BFF', cool], 'overlay');

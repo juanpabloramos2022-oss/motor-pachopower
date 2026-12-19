@@ -1,0 +1,65 @@
+{
+ "id": "gardner-sin-dormir-v5",
+ "fecha": "2026-12-19T15:29:17.510Z",
+ "entorno": "contenedor (4 vCPU, sin GPU): Muse re-mide en la VM",
+ "off": null,
+ "n": 120,
+ "bench": {
+  "ms_fot_1080": {
+   "medio": 30.52,
+   "por_instante": [
+    31.28,
+    26.6,
+    33.68
+   ]
+  },
+  "ms_fot_720": {
+   "medio": 18.45,
+   "por_instante": [
+    18.01,
+    17.98,
+    19.37
+   ]
+  }
+ },
+ "captura": {
+  "modo": "master",
+  "workers": 2,
+  "pared_s": 112.1,
+  "video_s": 52.057,
+  "base_sistema_mb": 508,
+  "pico_sistema_mb": 1397,
+  "pico_rss_total_mb": 2483,
+  "delta_sobre_base_mb": 889,
+  "pico_rss_suma_por_grupo_mb": {
+   "chrome": 2011,
+   "ffmpeg": 357,
+   "node": 140
+  },
+  "pico_pss_suma_por_grupo_mb": {
+   "chrome": 644,
+   "ffmpeg": 348,
+   "node": 119
+  },
+  "pico_proceso_individual_mb": {
+   "chrome": 277,
+   "ffmpeg": 357,
+   "node": 140
+  },
+  "procesos_chrome_max": 22,
+  "muestreo": true,
+  "muestras": 446,
+  "mp4": "cuentas/render/build/gardner-sin-dormir-v5/banco-master.mp4",
+  "ultima_linea": "150/3123 fotogramas\r300/3123 fotogramas\r450/3123 fotogramas\r600/3123 fotogramas\r750/3123 fotogramas\r900/3123 fotogramas\r1050/3123 fotogramas\r1200/3123 fotogramas\r1350/3123 fotogramas\r1500/3123 fotogramas\r1650/3123 fotogramas\r1800/3123 fotogramas\r1950/3123 fotogramas\r2100/3123 fotogramas\r2250/3123 fotogramas\r2400/3123 fotogramas\r2550/3123 fotogramas\r2700/3123 fotogramas\r2850/3123 fotogramas\r3000/3123 fotogramas\r/home/user/motor-pachopower/cuentas/render/build/gardner-sin-dormir-v5/banco-master.mp4 (3123 fotogramas, 2 workers, transporte jpeg, con data/mix.wav, 111.1 s)"
+ },
+ "horno": {
+  "formula": "(2850 − pico − 150) / workers, con pico = max(pico_sistema, suma de RSS); gana la métrica más estricta",
+  "pico_sistema_mb": 1397,
+  "pico_rss_total_mb": 2483,
+  "workers": 2,
+  "HORNO_MB_por_sistema": 651,
+  "HORNO_MB_por_rss": 108,
+  "HORNO_MB": 108,
+  "veredicto": "OK"
+ }
+}
