@@ -7,7 +7,37 @@ Plan: `PLAN-V7.md`. Una tanda por sesión. Sin PR ni merge a main.
 |---|---|
 | 7a Contrato «se ve» y reparto (sin render) | **hecha** |
 | 7b motor v7 2D | **hecha** (ver abajo) |
-| 7c biblioteca · 7d Sullivan v7 · 7e puertas · 7f 3D · 7g sonido · 7h historias · 7i producción | pendientes; siguiente: **7c** |
+| 7c biblioteca de piezas y generador | **hecha** (ver abajo) |
+| 7d Sullivan v7 · 7e puertas · 7f 3D · 7g sonido · 7h historias · 7i producción | pendientes; siguiente: **7d** |
+
+## Qué quedó en 7c
+- `core/v7/piezas.js` (7c.1): 13 piezas con contrato (`contador`+odómetro, `marquesina`, `calendario`, `lineaTiempo`, `termometro`, `barra`, `nDeCada`, `sello`, `cartel`, `libro`, `burbuja`, `onomatopeya`, `rayo`) y `etiqueta()` (valida 7a). Objetos con `materia`.
+- `core/v7/catalogo7.js` (7c.2): `pieza7(idCatálogo, …)`, `fondo7`, `lugarConFondo`. `core/v7/composicion.js`: `marco(encuadre)` (pantalla → mundo).
+- `render/nacer7.mjs` (7c.3) → `render/escenas-sullivan7.js` (generado, 20 beats, 6 lugares). `render/escenas-piezas7.js` + `guiones/prueba/piezas7.json` + `muestras/piezas7-hoja.jpg` (7c.4, 48 fotogramas: 3 por beat).
+- Cambios a 7b (solo v7): `fin` en la pieza = relevo en el mismo hueco (`plano7.js` guarda `tf`, `motor7.js` la saca en 0,15 s); `reparto.js` y las piezas propagan `fin`. `hoja.mjs --momentos` (3 fotogramas por beat).
+
+### Evidencia 7c
+- Hoja de piezas (`hoja.mjs piezas7 --momentos`): 16 beats, 6 lugares, sin FAIL ni `[v7/…]`; cajas reales entre 22 y 33 % del recorte (números ≥ 12 %). Vista: las de objeto (sello, cartel, libro, calendario, termómetro, nDeCada, huevo del catálogo) llevan sombra y borde; **contador, marquesina, línea de tiempo, barras, burbuja, onomatopeya y rayo no** (capa media/frente: son rótulos, el motor no les pone luz). El criterio «todas tienen sombra y borde» no se cumple para esas.
+- Sullivan v7: `preparar --voz-guia` + `nacer7.mjs` + `hoja.mjs sullivan-siete-rayos-v7 --fit-review`: arranca sin `[v7/…]` y sin FAIL; 20 beats, mediana 2,69 s, corte 7/19, objeto 5; **38/38 `ve` con pieza** (`ve-sin-pieza` no salta; es el mismo conteo de `ve` del guion). Saltos de color 0,087 y 0,059 (tope 0,25). `cuentas.mjs check` del v7: 11/11 «en papel», REVIEW como antes.
+- Regresión: md5 de `hoja.jpg` igual antes (worktree del commit base) y después en prueba6, sullivan-siete-rayos-v6, alto-por-la-manana-v6, gardner-sin-dormir-v5, punto-ciego-v5 **y prueba7** (6/6).
+- Guarda de `nacer7`: sobre `prueba7.json` (módulo escrito a mano) se niega a pisar.
+- Entorno: `espeak-ng`, `mbrola` y `mbrola-es2` no estaban; los instalé con apt para poder correr `--voz-guia` (herramienta del contenedor, no del proyecto).
+
+## Discrepancias 7c
+1. El contrato de pieza usa `dibuja(S)` (el que ya lee el motor 7b); `dibujar` es alias. `etiqueta` no es una pieza: es el descriptor que el beat ya dibuja el motor.
+2. `nacer7` escribe `escenas-<G.escenas>.js` (`escenas-sullivan7.js`), no `escenas-<id>7.js`, para coincidir con lo que carga `main.js`.
+3. **Un beat por `ve` no cabe:** las frases duran 2–3,6 s y el mínimo es 0,85 s. `nacer7` agrupa los `ve` de una frase en el mismo beat y las piezas entran en relevo (`fin`); parte la frase solo si hay 2 piezas con texto o 2 etiquetas y caben ≥ 0,85 s a cada lado. El relevo es un añadido a 7b (no estaba en el plan).
+4. Las piezas de `objeto` sin pista en `nota` salen como `cartel` con la palabra del `en` (SUERTE, SÉPTIMO, MISMO SITIO…), no como trébol/árbol/marca. Pistas que lee de `nota`: odómetro, ×N, a→b, libro, «sello X», cartel, rayo. Los dibujos propios (trébol, árbol, nube) son de 7d.
+5. Costura: el último beat repite los ids del primero; sus ítems se reparten sobre las palabras de la última frase en la misma proporción. El primer fotograma muestra el contador en 0 (cuenta 0→7); revisar en 7d.
+6. La toma 3D L09–L10 nace en 2D con `// toma3d pendiente` (el reparto la marca así).
+7. `mundo-color` de fogata en Sullivan v7: 0,189 (REVIEW; tope 0,15). No se tocó el lugar.
+
+## No probado (7c)
+- Nada se renderizó a MP4; todo es hoja de fotogramas y medidas con voz guía. `nacer7` y los beats se rehacen con la voz 3 real (los cortes salen de los tiempos por palabra; `[v7/sin-words]` sigue en REVIEW).
+- `catalogo7.js`: solo `pieza7('objeto.huevo')` se dibujó (hoja de piezas). `fondo7` y `lugarConFondo` no se ejercitaron; `grupo()` y actor `insideOut` tampoco.
+- `termometro`, `barra`, `burbuja`, `calendario` y `lineaTiempo` se vieron en la hoja de piezas pero no entran en el Sullivan generado; `nacer7` no sabe elegirlas por `nota` (solo `comparacion` → `barra`, `fecha` sin año → `calendario`).
+- Mediana 2,69 s con tope 3,0: poco margen si la voz 3 alarga frases. Costo de render de las piezas nuevas no medido (`banco-v6.mjs` solo con prueba7).
+- Voz 3 real y `puerta-entrega.py`: de Muse.
 
 ## Qué quedó en 7b
 - `core/caption-zone.js` (zona `top7`), `core/captions.js` (`opts.size`; con tamaño por defecto el trazo es idéntico), `preparar.mjs` (`words_reales` en timing.json, aditivo), `main.js` (hook `E.mundo.v===7`), `hoja.mjs` (bloque v7: beats, cajas reales, saltos, mundo-color).

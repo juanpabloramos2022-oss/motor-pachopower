@@ -1,0 +1,21 @@
+{
+ "id": "piezas7",
+ "title": "Hoja de piezas v7",
+ "escenas": "piezas7",
+ "piel": "stick",
+ "protagonista": "ninguno: hoja técnica de la biblioteca de piezas (no es un video)",
+ "caption_style": "karaoke",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "voz guía mbrola, prueba técnica",
+ "portada_t": 0.5,
+ "sources": ["prueba técnica del motor, sin datos"],
+ "lines": [
+  {"id": "L01", "text": "Primero aparece el contador, luego la marquesina y después el calendario sobre la mesa de trabajo.", "caps": "Primero aparece | el *contador, | luego la marquesina | y después el calendario | sobre la mesa de trabajo."},
+  {"id": "L02", "text": "Sigue la línea del tiempo, también el termómetro y al final las barras de la comparación.", "caps": "Sigue la *línea del tiempo, | también el termómetro | y al final | las barras de la comparación."},
+  {"id": "L03", "text": "Después llegan nueve de cada diez figuras, el sello de récord y el cartel del parque.", "caps": "Después llegan | *nueve de cada diez figuras, | el sello de récord | y el cartel del parque."},
+  {"id": "L04", "text": "Se abre el libro, habla la burbuja y estalla la onomatopeya sobre el campo.", "caps": "Se abre el *libro, | habla la burbuja | y estalla la onomatopeya | sobre el campo."},
+  {"id": "L05", "text": "Cae el rayo sobre el árbol y, con materia de piedra, el cartel pesa distinto.", "caps": "Cae el *rayo sobre el árbol | y, con materia de piedra, | el cartel pesa distinto."},
+  {"id": "L06", "text": "Y desde el catálogo viejo viene el huevo, que cierra la muestra con el contador.", "caps": "Y desde el *catálogo viejo | viene el huevo, | que cierra la muestra | con el contador."}
+ ]
+}

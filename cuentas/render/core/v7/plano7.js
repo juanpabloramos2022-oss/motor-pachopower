@@ -3,7 +3,7 @@
 //   E.mundo = {v: 7, grade?}; E.lugares = { id: lugar(...) }; E.planos[Lxx] = { beats: [beat, …] } (1 a 3 por frase)
 //   beat = { en?: palabra de la frase donde EMPIEZA (obligatoria desde el 2.º beat), lugar, encuadre, trans (cómo ENTRA; ausente en el 1.º del video),
 //            foco?: [x, y] mundo (por defecto el centro de la pieza principal), z?, cam?: [x, y, z], push?, piezas: [pieza], etiqueta?: {texto, en?}, destellos?, cumple?: [{que, en}] }
-//   pieza = { id, capa: 'media'|'sujeto'|'frente', tipo, caja:{x,y,w,h} (mundo), base?, principal?, texto?, en?, cumple?, dibuja(S) }
+//   pieza = { id, capa: 'media'|'sujeto'|'frente', tipo, caja:{x,y,w,h} (mundo), base?, principal?, texto?, en?, fin?, cumple?, dibuja(S) }   (fin = palabra donde la pieza sale: relevo)
 // Pantalla = (mundo − cam)·z + (540, 960). Retícula: subtítulo captionBox('top7'), etiqueta y 520–640, escena y 680–1530 y x 40–900.
 import { lineWords } from '../timing.js';
 import { luminancia } from './luz7.js';
@@ -55,13 +55,14 @@ export function planificar7(G, E, T, { palabrasReales = false } = {}) {
       piezas.forEach((p) => { p.linea = i; });
       const tiempoDe = (en) => { if (!en) return at; const w = buscarPalabra(en, ws); if (!w) err('en', `${id}: la palabra «${en}» no está en «${l.text}»`); return Math.max(at, w.s - LEAD); };
       const tp = Object.fromEntries(piezas.map((p) => [p.id, tiempoDe(p.en)]));
+      const tf = Object.fromEntries(piezas.filter((p) => p.fin).map((p) => [p.id, tiempoDe(p.fin)]));   // `fin: palabra`: la pieza sale cuando entra otra (relevo en el mismo hueco; la generan nacer7)
       const et = b.etiqueta ? { ...b.etiqueta, t: tiempoDe(b.etiqueta.en) } : null;
       const des = (b.destellos || []).map((d) => ({ ...d, t: tiempoDe(d.en) + LEAD }));   // el destello cae EN la palabra
       const prin = piezas.find((p) => p.principal) || piezas[0], foco = b.foco ?? (prin ? [prin.caja.x + prin.caja.w / 2, prin.caja.y + prin.caja.h / 2] : [540, 1100]);
       const z0 = b.z ?? ZOOM[b.encuadre], push = b.push ?? (B.length === 0 || (i === n - 1 && k === pl.beats.length - 1) ? 0 : 0.03), z1 = z0 * (1 + push);
       const cam0 = b.cam ?? [foco[0], foco[1] - (Y_ESCENA - 960) / z0, z0], cam1 = b.cam ? [b.cam[0], b.cam[1], b.cam[2] * (1 + push)] : [foco[0], foco[1] - (Y_ESCENA - 960) / z1, z1];
       B.push({ id, linea: i, lid: l.id, k, at, end: end0, lineEnd: end0, en: b.en || null, lugar: b.lugar, encuadre: b.encuadre, trans: B.length ? b.trans : null, objeto: b.objeto || null,
-        cam0, cam1, push, piezas, tp, etiqueta: et, destellos: des, cumple: b.cumple || [], nota: b.nota || null });
+        cam0, cam1, push, piezas, tp, tf, etiqueta: et, destellos: des, cumple: b.cumple || [], nota: b.nota || null });
     });
   });
   B.forEach((b, j) => { b.end = j < B.length - 1 ? B[j + 1].at : T.dur; b.dur = b.end - b.at; });

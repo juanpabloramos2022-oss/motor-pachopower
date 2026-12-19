@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // hoja.mjs — ojo propio antes de renderizar: veto de subtítulos (caption-zone) + hoja de fotogramas + puerta.json.
 //   node cuentas/render/hoja.mjs <id> [salida.jpg] [--t 0.5,3.2]   por defecto: mitad de cada frase + costura del bucle
+//   --momentos (solo v7): 3 fotogramas por beat (entrada, mitad, final) — así sale cuentas/muestras/piezas7-hoja.jpg
 import { createRequire } from 'node:module'; import { spawnSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { serve, RENDER } from './serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -56,7 +57,7 @@ try {
   console.log(`fit mínimo de subtítulo: ${minFit}` + (bajos.length ? `  [${bajos.map((f) => `${f.s}s «${f.text}» ${f.fit}`).join(' | ')}]` : ''));
   if (bajos.length && pl[0].v >= 6) { console.log(`FAIL [v6/fit] chunks que encogen el texto (fit < 0,82): ${bajos.map((f) => f.s + 's').join(', ')}: parte el chunk con | en caps`); process.exitCode = 1; }
   else if (bajos.length && pl[0].v === 5) { if (a.includes('--fit-review')) console.log('REVIEW (diálogo): chunks largos en guion migrado, texto intacto'); else { console.log('FAIL fit: parte el chunk con | en caps'); process.exitCode = 1; } }
-  const ts = tsUser || (beats7 ? [0, ...beats7.slice(1).map((b) => Math.min(b.end - 0.1, Math.max(b.at + 0.9, (b.at + b.end) / 2))), dur - 0.05] : [0, ...pl.slice(1).map((x) => Math.min(x.end - 0.1, Math.max(x.kw + 0.7, (x.at + x.end) / 2))), dur - 0.05]);
+  const ts = tsUser || (beats7 && a.includes('--momentos') ? beats7.flatMap((b) => [b.at + 0.2, Math.min(b.end - 0.1, b.at + Math.max(0.9, b.dur * 0.5)), b.end - 0.1]) : beats7 ? [0, ...beats7.slice(1).map((b) => Math.min(b.end - 0.1, Math.max(b.at + 0.9, (b.at + b.end) / 2))), dur - 0.05] : [0, ...pl.slice(1).map((x) => Math.min(x.end - 0.1, Math.max(x.kw + 0.7, (x.at + x.end) / 2))), dur - 0.05]);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hoja-'));
   for (const [k, t] of ts.entries()) {
     const d = await p.evaluate(([t]) => { OP.draw(t); const cv = document.getElementById('cv'), c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = 'rgba(0,0,0,0.7)'; c.fillRect(0, 0, 150, 44); c.fillStyle = '#fff'; c.font = '700 30px sans-serif'; c.fillText(t.toFixed(2), 10, 32); return cv.toDataURL('image/jpeg', 0.85); }, [t]);

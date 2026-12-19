@@ -29,7 +29,7 @@ export function actor(id, o = {}) {
     return S;
   };
   pieza = {
-    id, tipo: 'actor', capa: 'sujeto', principal: !!o.principal, cumple: o.cumple, en: o.en, texto: undefined, caja, base, x, h, piel, linea: null, dir,
+    id, tipo: 'actor', capa: 'sujeto', principal: !!o.principal, cumple: o.cumple, en: o.en, fin: o.fin, texto: undefined, caja, base, x, h, piel, linea: null, dir,
     dibuja(Sx) {
       const t = Sx.t, s = h / 692;
       if (o.actua) {

@@ -51,9 +51,9 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
   // ---------- una escena (un beat) ----------
   const hidden = (p) => OCULTAS.has(p.id) || (SOLO && SOLO !== p.id);
   function entrada(p, b, S, fn) {   // la pieza entra en su palabra: alfa y rebote suave de 0,35 s alrededor de su base
-    if (hidden(p)) return; const t0 = b.tp[p.id]; if (S.t < t0) return;
+    if (hidden(p)) return; const t0 = b.tp[p.id]; if (S.t < t0) return; const tf = b.tf?.[p.id], sal = tf == null ? 1 : 1 - clamp((S.t - tf) / 0.15); if (sal <= 0) return;   // relevo: sale en 0,15 s cuando entra la siguiente
     const u = t0 <= 1e-6 ? 1 : clamp((S.t - t0) / 0.35), cx = p.caja.x + p.caja.w / 2, by = p.base ?? SUELO, k = 0.82 + 0.18 * eob(u);   // lo que ya está en el fotograma 0 (gancho) nace completo: sin pop-in
-    ctx.save(); ctx.globalAlpha *= eio(u); ctx.translate(cx, by); ctx.scale(k, k); ctx.translate(-cx, -by); fn({ ...S, tPieza: t0, u }); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= eio(u) * sal; ctx.translate(cx, by); ctx.scale(k, k); ctx.translate(-cx, -by); fn({ ...S, tPieza: t0, u }); ctx.restore();
   }
   function escena(t, b, atm = true) {
     const lug = L[b.lugar], ph = TAU * t, u = eio(clamp((t - b.at) / Math.max(1e-3, b.end - b.at)));
