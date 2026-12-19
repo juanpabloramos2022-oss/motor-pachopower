@@ -7,6 +7,7 @@
 //   node cuentas/cuentas.mjs marcas guion.json > marcas.json        eventos con segundo (para cruzar con la curva de retención)
 //   node cuentas/cuentas.mjs svg a.json [b.json ...] > escalera.svg  escalera visual (comparación hoy vs nuevo)
 //   node cuentas/cuentas.mjs tiempos guion.json                      tiempos por frase (estimados o reales)
+//   node cuentas/cuentas.mjs reparto guion.json                      reparto 2D/3D por frase y presupuesto de render (v7)
 //
 // Tiempos: si la frase trae `t: [ini, fin]` se usan; con --voz dir/ se leen las duraciones reales de dir/L01.wav…
 // (VOZ-3 frase por frase); si no, se estiman con el modelo ajustado a 55 frases reales de VOZ-3 (error típico ±0,36 s).
@@ -40,6 +41,8 @@ export const CFG = {
   metronomo: 0.08,        // 3 frases seguidas con duración dentro de ±8 % = REVIEW
   variacionMin: 0.15,     // coeficiente de variación mínimo de las duraciones
   capsCps: 22,            // caracteres por segundo máximos de un bloque de subtítulo
+  // 7 · reparto 2D/3D (v7): costo medido en s de render por s de video, presupuesto por video en min, largo de toma en s
+  tres: { sLiviano: 51, sMaster: 115, minVideo: 25, toma: [6, 10], separacion: 15, minPuntos: 4 },
 };
 try { Object.assign(CFG, JSON.parse(fs.readFileSync(path.join(AQUI, 'cuentas.config.json'), 'utf8'))); } catch {}
 
@@ -162,7 +165,8 @@ export function cuentas(G, opts = {}) {
   if (C.hilo) {
     const st = L.map((l) => l.hilo || null), cambios = []; for (let i = 1; i < n; i++) if (st[i] && st[i] !== st[i - 1]) cambios.push(i);
     const distintos = new Set(st.filter(Boolean)).size;
-    F(st.every(Boolean), 'el hilo está en todas las frases');
+    if (G.contrato === 've') { const n = st.filter(Boolean).length; F(n >= 4 && st[0] && st[last], `el hilo está en ${n} frases (mín 4, primera y última incluidas)`); }
+    else F(st.every(Boolean), 'el hilo está en todas las frases');
     F(distintos >= 4, `el hilo pasa por ${distintos} estados (mín 4)`);
     F(st[0] === st[last], `el hilo vuelve al estado del principio (${st[0]} → ${st[last]})`);
     const vacios = cambios.filter((i) => !(L[i].premio || (L[i].abre || []).length || (L[i].reabre || []).length || Object.keys(L[i].paga || {}).length || esCierre(i)));
@@ -172,6 +176,9 @@ export function cuentas(G, opts = {}) {
   // 6 · diálogo: verbatim, clave que dispara el cambio, ritmo y pausas (antes de gastar voz o render)
   const D = dialogo(G, T, opts);
   fail.push(...D.fail); review.push(...D.review); ok.push(...D.ok);
+  // 7 · se ve (v7): todo lo mencionado tiene imagen declarada
+  const V = G.contrato === 've' ? seVe(G) : null;
+  if (V) { fail.push(...V.fail); review.push(...V.review); ok.push(...V.ok); }
 
   // 5 · anti-plantilla
   const mul = []; L.forEach((l) => { for (const m of CFG.muletillas) if (norm(l.text).includes(norm(m))) mul.push(`${l.id} «${m}»`); });
@@ -187,7 +194,7 @@ export function cuentas(G, opts = {}) {
     if (H.length) R(H[H.length - 1].huella?.bucles !== hu.bucles, `misma forma de abrir bucles que el video anterior (${hu.bucles})`);
   }
   const estado = fail.length ? 'FAIL' : review.length ? 'REVIEW' : 'PASS';
-  return { estado, fail, review, ok, T, dur, P, iPay, prom, ritmo: D.ritmo };
+  return { estado, fail, review, ok, T, dur, P, iPay, prom, ritmo: D.ritmo, completitud: V?.completitud || null };
 }
 
 /** frase clave: `clave` explícita o la primera palabra con * en caps */
@@ -247,6 +254,110 @@ export function dialogo(G, T, opts = {}) {
   });
   if (rapidos.length) review.push(`subtítulo rápido (> ${CFG.capsCps} c/s): ${rapidos.join('; ')}`);
   return { fail, review, ok, ritmo, words: W };
+}
+
+// ---------- 7a · lo mencionado se ve (v7) ----------
+const NUM = new Set('cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos mil millon millones'.split(' '));
+const UNIDADES = new Set('anos metros kilometros km kilos kilogramos gramos segundos minutos horas dias semanas meses grados veces litros'.split(' '));
+const NO_NOMBRE = new Set(['segun', 'ahora', 'aun', 'asi', 'entonces', 'tambien', 'hoy', 'luego', 'despues', 'cuando', 'mientras']);
+/** cifras, numerales, años, «N de cada M», unidades y nombres propios de una frase: lo que el espectador oye y debe ver. */
+export function mencionables(text) {
+  const tk = text.split(/\s+/).filter(Boolean).map((raw) => { const p = raw.replace(/^[¿¡"«(]+|[.,;:!?"»)…]+$/g, ''); return { raw, p, n: norm(p) }; });
+  const out = [], inicio = (i) => i === 0 || /[.!?…]$/.test(tk[i - 1].raw);
+  const txt = (a, b) => tk.slice(a, b + 1).map((t) => t.p).join(' ');
+  const numEnd = (i) => { let j = i; for (;;) { if (tk[j + 1] && NUM.has(tk[j + 1].n)) j++; else if (tk[j + 1]?.n === 'y' && tk[j + 2] && NUM.has(tk[j + 2].n)) j += 2; else return j; } };
+  for (let i = 0; i < tk.length; i++) {
+    const t = tk[i]; let j = i, tipo = null;
+    if (/^\d+$/.test(t.p)) { tipo = /^(1[0-9]|20)\d\d$/.test(t.p) ? 'año' : 'cifra'; }
+    else if (NUM.has(t.n)) { j = numEnd(i); tipo = 'numeral'; }
+    if (tipo) {
+      const s = norm(txt(i, j));
+      if (tk[j + 1]?.n === 'de' && tk[j + 2]?.n === 'cada' && tk[j + 3] && (NUM.has(tk[j + 3].n) || /^\d+$/.test(tk[j + 3].p))) { j = tk[j + 3].p && /^\d+$/.test(tk[j + 3].p) ? j + 3 : numEnd(j + 3); tipo = 'proporcion'; }
+      else if (tk[j + 1] && UNIDADES.has(tk[j + 1].n)) { j++; tipo = 'unidad'; }
+      else if (tipo === 'numeral' && /^(mil (setecientos|ochocientos|novecientos)|dos mil)/.test(s)) tipo = 'año';
+      out.push({ tipo, texto: txt(i, j) }); i = j; continue;
+    }
+    if (/^\p{Lu}/u.test(t.p)) {
+      let k = i; while (tk[k + 1] && /^\p{Lu}/u.test(tk[k + 1].p) && !NUM.has(tk[k + 1].n)) k++;
+      let a = i; if (inicio(i) && (VACIAS.has(t.n) || NO_NOMBRE.has(t.n) || k === i)) a = i + 1;
+      if (a <= k) { out.push({ tipo: 'nombre', texto: txt(a, k) }); } i = k;
+    }
+  }
+  return out;
+}
+
+const QUE_VE = ['sujeto', 'objeto', 'accion', 'lugar', 'numero', 'fecha', 'comparacion', 'etiqueta'];
+const enTexto = (hay, aguja) => (' ' + norm(hay) + ' ').includes(' ' + norm(aguja) + ' ');
+export function seVe(G) {
+  const fail = [], review = [], ok = []; let N = 0, M = 0;
+  G.lines.forEach((l) => {
+    const ve = l.ve || [], omite = (l.ve_omite || []).map((o) => (typeof o === 'string' ? o : o.texto));
+    if (!ve.length) fail.push(`[ve/frase-sin-imagen] ${l.id}: la frase no declara qué se ve (ve)`);
+    for (const e of ve) {
+      if (!QUE_VE.includes(e.que)) fail.push(`[ve/que] ${l.id}: «${e.que}» no es un tipo de ve (${QUE_VE.join(', ')})`);
+      if (!e.en || !enTexto(l.text, e.en)) fail.push(`[ve/en] ${l.id}: «${e.en ?? ''}» no está en el texto de la frase`);
+      if (e.que === 'etiqueta') {
+        const t = (e.texto || '').trim(), bloques = (l.caps || '').split('|').map((b) => norm(capsPlano(b)));
+        if (!t || t.split(/\s+/).length > 4 || t.length > 22 || bloques.includes(norm(t))) fail.push(`[ve/etiqueta] ${l.id}: «${t}» (≤ 4 palabras, ≤ 22 caracteres y distinta de un bloque de subtítulo)`);
+      }
+    }
+    if (ve.length && ve.every((e) => e.que === 'etiqueta')) review.push(`[ve/abstracta] ${l.id}: solo etiqueta, ninguna imagen que mostrar`);
+    for (const m of mencionables(l.text)) {
+      M++;
+      if (ve.some((e) => e.en && (enTexto(e.en, m.texto) || enTexto(m.texto, e.en))) || omite.some((o) => enTexto(o, m.texto) || enTexto(m.texto, o))) N++;
+      else fail.push(`[ve/sin-imagen] ${l.id}: «${m.texto}» (${m.tipo}) se dice y no tiene imagen ni ve_omite`);
+    }
+  });
+  const completitud = { N, M, pct: M ? Math.round(100 * N / M) : 100 };
+  ok.push(`completitud en papel ${N}/${M} (${completitud.pct} %)`);
+  return { fail, review, ok, completitud };
+}
+
+// ---------- 7a · reparto de tomas 2D / 3D ----------
+/** puntos por frase según lo declarado en `ve`; devuelve {p, por:[razones]} */
+export function puntos3d(l) {
+  const ve = l.ve || [], por = []; let p = 0;
+  const add = (v, r) => { p += v; por.push(`${v > 0 ? '+' : ''}${v} ${r}`); };
+  if (ve.some((e) => e.que === 'lugar')) add(2, 'lugar al que llega la cámara');
+  if (ve.some((e) => e.que === 'comparacion' && e.tamanos)) add(2, 'escala: la perspectiva es el dato');
+  if (ve.some((e) => ['bajar', 'subir', 'cruzar', 'rodear', 'caer'].includes(e.camara))) add(2, 'recorrido de cámara');
+  if (ve.some((e) => e.que === 'numero' && e.volumen)) add(2, 'dato monumental (volumen)');
+  if ((l.premio || 0) >= 2 || l.payoff) add(1, 'premio ≥ 2 o payoff');
+  if (ve.some((e) => ['sujeto', 'accion'].includes(e.que) && ['primero', 'medio'].includes(e.plano))) add(-3, 'sujeto actuando en primer plano o medio');
+  const pregunta = (l.abre || []).length || (l.reabre || []).length || l.text.trim().startsWith('¿');
+  const contador = ve.some((e) => e.que === 'numero') && !ve.some((e) => e.que === 'numero' && e.volumen);
+  if (pregunta || contador || (ve.length && ve.every((e) => e.que === 'etiqueta')) || ve.some((e) => e.lista)) add(-3, pregunta ? 'beat de pregunta' : contador ? 'contador sin volumen' : 'lista o etiqueta sola');
+  return { p, por };
+}
+
+export function reparto(G, opts = {}) {
+  const K = CFG.tres, { lineas: T } = tiempos(G, opts), L = G.lines, last = L.length - 1, fail = [], review = [];
+  const maxS = K.minVideo * 60 / (K.sLiviano + K.sMaster), minDe = (s) => s * (K.sLiviano + K.sMaster) / 60;
+  const fila = L.map((l, i) => {
+    const q = puntos3d(l), t = l.toma3d || {}; if (t.forzar || t.vetar) review.push(`[3d/${t.forzar ? 'forzada' : 'vetada'}] ${l.id}: ${t.razon || 'sin razón'}`);
+    const cand = !t.vetar && (t.forzar || (q.p >= K.minPuntos && i > 0 && i < last));
+    return { i, id: l.id, p: q.p, por: q.por, cand, forzar: !!t.forzar, s: T[i].e - T[i].s };
+  });
+  // grupos de frases seguidas candidatas = una toma posible
+  const grupos = []; fila.forEach((f) => { if (!f.cand) return; const g = grupos[grupos.length - 1]; if (g && g.hasta === f.i - 1) { g.hasta = f.i; } else grupos.push({ desde: f.i, hasta: f.i }); });
+  // la toma se cuenta desde el corte de entrada: la pausa previa a la primera frase es donde corre la transición (objeto/empuje/color)
+  grupos.forEach((g) => { g.s = T[g.hasta].e - T[g.desde].s + (g.desde > 0 ? (L[g.desde - 1].gap_ms ?? 180) / 1000 : 0); g.pts = fila.slice(g.desde, g.hasta + 1).reduce((a, f) => a + f.p, 0); g.forzada = fila.slice(g.desde, g.hasta + 1).some((f) => f.forzar); });
+  const motor = fila.map(() => ({ m: '2D', razon: 'sin señal de 3D' })), tomas = [];
+  const tag = (g) => `${L[g.desde].id}–${L[g.hasta].id}`;
+  for (const g of grupos) {
+    if (g.desde === 0 || g.hasta === last) fail.push(`[3d/borde] ${tag(g)}: la portada y la costura del bucle se quedan en 2D`);
+    if (g.s < K.toma[0] || g.s > K.toma[1]) { if (g.forzada) fail.push(`[3d/duracion] ${tag(g)}: ${g.s.toFixed(1)} s fuera de ${K.toma.join('–')} s`); else for (let i = g.desde; i <= g.hasta; i++) motor[i].razon = `candidata ${tag(g)} de ${g.s.toFixed(1)} s: fuera de ${K.toma.join('–')} s`; g.fuera = true; }
+  }
+  // elegir por puntos hasta agotar el presupuesto; 2 tomas solo si caben y las separan ≥ 15 s
+  let usado = 0;
+  for (const g of grupos.filter((x) => !x.fuera && x.desde > 0 && x.hasta < last).sort((a, b) => (b.forzada - a.forzada) || b.pts - a.pts)) {
+    const sep = tomas.every((t) => g.desde > t.hasta ? T[g.desde].s - T[t.hasta].e >= K.separacion : T[t.desde].s - T[g.hasta].e >= K.separacion);
+    if (usado + g.s > maxS + 1e-9) { if (g.forzada) fail.push(`[3d/presupuesto] ${tag(g)}: ${(usado + g.s).toFixed(1)} s de 3D superan el tope de ${maxS.toFixed(1)} s (${K.minVideo} min)`); else for (let i = g.desde; i <= g.hasta; i++) motor[i].razon = 'sin presupuesto'; continue; }
+    if (tomas.length >= 2 || (tomas.length === 1 && !sep)) { for (let i = g.desde; i <= g.hasta; i++) motor[i].razon = tomas.length >= 2 ? 'ya hay 2 tomas' : 'a menos de 15 s de otra toma'; continue; }
+    tomas.push(g); usado += g.s; for (let i = g.desde; i <= g.hasta; i++) motor[i] = { m: '3D', razon: 'toma ' + tag(g) };
+  }
+  tomas.sort((a, b) => a.desde - b.desde);
+  return { fila, motor, tomas, usado, maxS, minutos: minDe(usado), minDe, fail, review };
 }
 
 // ---------- tira de texto (un carácter = 1 s) ----------
@@ -322,12 +433,22 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log(`\n== ${G.id || path.basename(f)} · ${G.title} · ${R.dur.toFixed(1)} s · tiempos ${[...new Set(R.T.map((x) => x.fuente))].join('+')} → ${R.estado}`);
       console.log(tira(G, R));
       for (const m of R.fail) console.log('  ✗ ' + m); for (const m of R.review) console.log('  ~ ' + m);
+      if (R.completitud) console.log(`  · completitud en papel ${R.completitud.N}/${R.completitud.M} (${R.completitud.pct} %)`);
       if (a.includes('--ok')) for (const m of R.ok) console.log('  ✓ ' + m);
       peor = Math.max(peor, R.estado === 'FAIL' ? 2 : R.estado === 'REVIEW' ? 1 : 0);
     }
     process.exit(peor === 2 ? 1 : 0);
   } else if (cmd === 'marcas') { const G = leer(files[0]); console.log(JSON.stringify(marcas(G, cuentas(G, { voz, words })), null, 1)); }
+  else if (cmd === 'reparto') {
+    const G = leer(files[0]), R = reparto(G, { voz });
+    console.log(`\n== reparto 2D/3D · ${G.id} · presupuesto ${CFG.tres.minVideo} min = ${R.maxS.toFixed(1)} s de 3D (liviano ${CFG.tres.sLiviano} + master ${CFG.tres.sMaster} s por s)`);
+    R.fila.forEach((f, i) => console.log(`  ${f.id}  ${R.motor[i].m}  ${String(f.p).padStart(2)} pts  ${f.s.toFixed(1)} s  ${R.motor[i].m === '3D' ? '★ ' : ''}${R.motor[i].razon}${f.por.length ? '  [' + f.por.join('; ') + ']' : ''}`));
+    R.tomas.forEach((t) => console.log(`  toma ${G.lines[t.desde].id}–${G.lines[t.hasta].id}: ${t.s.toFixed(1)} s · ≈ ${R.minDe(t.s).toFixed(1)} min de render (liviano ${(t.s * CFG.tres.sLiviano / 60).toFixed(1)} + master ${(t.s * CFG.tres.sMaster / 60).toFixed(1)})`));
+    console.log(`  total 3D ${R.usado.toFixed(1)} s ≈ ${R.minutos.toFixed(1)} min de ${CFG.tres.minVideo}`);
+    for (const m of R.fail) console.log('  ✗ ' + m); for (const m of R.review) console.log('  ~ ' + m);
+    process.exit(R.fail.length ? 1 : 0);
+  }
   else if (cmd === 'svg') { console.log(svg(files.map((f) => { const [ff, et] = f.split('='); const G = leer(ff); return { G, R: cuentas(G, { voz }), etiqueta: et || G.id }; }))); }
   else if (cmd === 'tiempos') { const G = leer(files[0]), { lineas, dur } = tiempos(G, { voz }); lineas.forEach((x, i) => console.log(G.lines[i].id, x.s.toFixed(2), x.e.toFixed(2), x.fuente, G.lines[i].text)); console.log('dur', dur.toFixed(2)); }
-  else console.log('uso: check | marcas | svg | tiempos  (ver cabecera)');
+  else console.log('uso: check | reparto | marcas | svg | tiempos  (ver cabecera)');
 }
