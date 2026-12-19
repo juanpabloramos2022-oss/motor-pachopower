@@ -1,0 +1,350 @@
+{
+ "id": "punto-ciego",
+ "titulo": "Tu punto ciego",
+ "dur": 51.19,
+ "estado": "REVIEW",
+ "fuente_tiempos": [
+  "modelo"
+ ],
+ "huella": {
+  "gancho": "falta-algo-en-ti",
+  "promesa": "te-lo-demuestro-y-quien",
+  "bucles": "prueba-en-vivo",
+  "hilo": "punto-que-desaparece",
+  "mundo": "ojo-esquema-insideout",
+  "payoff": "revelacion-de-causa-propia",
+  "arco": "demostracion-y-mecanismo"
+ },
+ "eventos": [
+  {
+   "t": 0.25,
+   "tipo": "abre",
+   "q": "donde",
+   "id": "L01"
+  },
+  {
+   "t": 0.25,
+   "tipo": "hilo",
+   "estado": "punto",
+   "id": "L01"
+  },
+  {
+   "t": 3.33,
+   "tipo": "promesa",
+   "id": "L02"
+  },
+  {
+   "t": 3.33,
+   "tipo": "abre",
+   "q": "quien",
+   "id": "L02"
+  },
+  {
+   "t": 10.13,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L03"
+  },
+  {
+   "t": 6.26,
+   "tipo": "hilo",
+   "estado": "luz",
+   "id": "L03"
+  },
+  {
+   "t": 12.96,
+   "tipo": "paga-parcial",
+   "q": "donde",
+   "id": "L04"
+  },
+  {
+   "t": 12.96,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L04"
+  },
+  {
+   "t": 10.31,
+   "tipo": "hilo",
+   "estado": "disco",
+   "id": "L04"
+  },
+  {
+   "t": 13.14,
+   "tipo": "abre",
+   "q": "agujero",
+   "id": "L05"
+  },
+  {
+   "t": 19.6,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L06"
+  },
+  {
+   "t": 16.92,
+   "tipo": "hilo",
+   "estado": "nervio",
+   "id": "L06"
+  },
+  {
+   "t": 22.79,
+   "tipo": "paga-total",
+   "q": "donde",
+   "id": "L07"
+  },
+  {
+   "t": 22.79,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L07"
+  },
+  {
+   "t": 26.15,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L08"
+  },
+  {
+   "t": 22.97,
+   "tipo": "hilo",
+   "estado": "disco",
+   "id": "L08"
+  },
+  {
+   "t": 28.8,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L09"
+  },
+  {
+   "t": 32.37,
+   "tipo": "paga-parcial",
+   "q": "agujero",
+   "id": "L10"
+  },
+  {
+   "t": 32.37,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L10"
+  },
+  {
+   "t": 28.98,
+   "tipo": "hilo",
+   "estado": "par",
+   "id": "L10"
+  },
+  {
+   "t": 32.55,
+   "tipo": "reabre",
+   "q": "agujero",
+   "id": "L11"
+  },
+  {
+   "t": 35.19,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L11"
+  },
+  {
+   "t": 32.55,
+   "tipo": "hilo",
+   "estado": "disco",
+   "id": "L11"
+  },
+  {
+   "t": 38.55,
+   "tipo": "paga-total",
+   "q": "agujero",
+   "id": "L12"
+  },
+  {
+   "t": 38.55,
+   "tipo": "paga-total",
+   "q": "quien",
+   "id": "L12"
+  },
+  {
+   "t": 38.55,
+   "tipo": "premio",
+   "nivel": 3,
+   "id": "L12"
+  },
+  {
+   "t": 35.54,
+   "tipo": "payoff",
+   "id": "L12"
+  },
+  {
+   "t": 35.54,
+   "tipo": "hilo",
+   "estado": "relleno",
+   "id": "L12"
+  },
+  {
+   "t": 41.42,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L13"
+  },
+  {
+   "t": 44.66,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L14"
+  },
+  {
+   "t": 44.84,
+   "tipo": "hilo",
+   "estado": "punto",
+   "id": "L15"
+  }
+ ],
+ "ritmo": [
+  {
+   "id": "L01",
+   "dur": 2.9,
+   "sil_s": 5.17,
+   "hueco_ms": 0,
+   "clave": "pedazo",
+   "clave_desfase": 1.41,
+   "clave_visible": 1.55
+  },
+  {
+   "id": "L02",
+   "dur": 2.75,
+   "sil_s": 4.37,
+   "hueco_ms": 180,
+   "clave": "quién",
+   "clave_desfase": 1.79,
+   "clave_visible": 1.02
+  },
+  {
+   "id": "L03",
+   "dur": 3.88,
+   "sil_s": 5.42,
+   "hueco_ms": 180,
+   "clave": "cruz,",
+   "clave_desfase": 2.62,
+   "clave_visible": 1.31
+  },
+  {
+   "id": "L04",
+   "dur": 2.64,
+   "sil_s": 4.16,
+   "hueco_ms": 180,
+   "clave": "desaparece.",
+   "clave_desfase": 1.45,
+   "clave_visible": 1.25
+  },
+  {
+   "id": "L05",
+   "dur": 3.6,
+   "sil_s": 5.55,
+   "hueco_ms": 180,
+   "clave": "agujero",
+   "clave_desfase": 2.06,
+   "clave_visible": 1.6
+  },
+  {
+   "id": "L06",
+   "dur": 2.69,
+   "sil_s": 4.84,
+   "hueco_ms": 180,
+   "clave": "nervio",
+   "clave_desfase": 0.92,
+   "clave_visible": 1.83
+  },
+  {
+   "id": "L07",
+   "dur": 3.01,
+   "sil_s": 5.32,
+   "hueco_ms": 180,
+   "clave": "célula",
+   "clave_desfase": 1.29,
+   "clave_visible": 1.78
+  },
+  {
+   "id": "L08",
+   "dur": 3.17,
+   "sil_s": 5.04,
+   "hueco_ms": 180,
+   "clave": "quince",
+   "clave_desfase": 0.85,
+   "clave_visible": 2.39
+  },
+  {
+   "id": "L09",
+   "dur": 2.47,
+   "sil_s": 4.45,
+   "hueco_ms": 180,
+   "clave": "francés",
+   "clave_desfase": 1,
+   "clave_visible": 1.54
+  },
+  {
+   "id": "L10",
+   "dur": 3.39,
+   "sil_s": 5.31,
+   "hueco_ms": 180,
+   "clave": "tapa",
+   "clave_desfase": 1.79,
+   "clave_visible": 1.65
+  },
+  {
+   "id": "L11",
+   "dur": 2.64,
+   "sil_s": 4.16,
+   "hueco_ms": 180,
+   "clave": "cerrado,",
+   "clave_desfase": 0.8,
+   "clave_visible": 2.08
+  },
+  {
+   "id": "L12",
+   "dur": 3.01,
+   "sil_s": 5.32,
+   "hueco_ms": 350,
+   "clave": "rellena",
+   "clave_desfase": 0.83,
+   "clave_visible": 2.24
+  },
+  {
+   "id": "L13",
+   "dur": 2.69,
+   "sil_s": 4.84,
+   "hueco_ms": 180,
+   "clave": "corteza",
+   "clave_desfase": 0.12,
+   "clave_visible": 2.63
+  },
+  {
+   "id": "L14",
+   "dur": 3.07,
+   "sil_s": 4.89,
+   "hueco_ms": 180,
+   "clave": "suposición.",
+   "clave_desfase": 2.13,
+   "clave_visible": 1
+  },
+  {
+   "id": "L15",
+   "dur": 3.17,
+   "sil_s": 5.04,
+   "hueco_ms": 180,
+   "clave": "notaste",
+   "clave_desfase": 1.95,
+   "clave_visible": 1.53
+  },
+  {
+   "id": "L16",
+   "dur": 2.05,
+   "sil_s": 3.42,
+   "hueco_ms": 420,
+   "clave": "sabes",
+   "clave_desfase": 1.03,
+   "clave_visible": 1.72
+  }
+ ]
+}

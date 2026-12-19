@@ -31,11 +31,20 @@ export const CFG = {
   prohibidas: ['¿sabías que', 'sabías que', '¿te has preguntado', 'el secreto oculto de'],
   historialN: 6,          // anti-plantilla: contra los últimos N guiones
   huellaIguales: 4,       // de 7 rasgos de la huella, tantos iguales a un mismo guion reciente = REVIEW
+  // 6 · diálogo (tanda 4): escritura y temporización para VOZ-3 frase por frase
+  promesaIdx: 1,          // la promesa vive en las 2 primeras frases (índice 0 o 1)
+  claveLectura: 0.6,      // s: el cambio visual que dispara la clave debe verse al menos esto antes de la frase siguiente
+  huecoVozMax: 600,       // ms: hueco entre frases; más es aire muerto (micropausa audible)
+  pausaPayoff: [250, 500],// ms: la «toma» antes del payoff
+  silabasSeg: [4.0, 7.8], // ritmo de la frase hablada
+  metronomo: 0.08,        // 3 frases seguidas con duración dentro de ±8 % = REVIEW
+  variacionMin: 0.15,     // coeficiente de variación mínimo de las duraciones
+  capsCps: 22,            // caracteres por segundo máximos de un bloque de subtítulo
 };
 try { Object.assign(CFG, JSON.parse(fs.readFileSync(path.join(AQUI, 'cuentas.config.json'), 'utf8'))); } catch {}
 
 // ---------- tiempos ----------
-const silabas = (s) => s.toLowerCase().replace(/[^a-záéíóúüñ ]/g, ' ').split(/\s+/).filter(Boolean).reduce((n, w) => n + (w.match(/[aeiouáéíóúü]+/g) || []).length, 0);
+export const silabas = (s) => s.toLowerCase().replace(/[^a-záéíóúüñ ]/g, ' ').split(/\s+/).filter(Boolean).reduce((n, w) => n + (w.match(/[aeiouáéíóúü]+/g) || []).length, 0);
 /** duración de una frase en VOZ-3: ajuste lineal a 55 frases reales (perseverance, pulpo, amígdala 18-dic). */
 export const durVoz3 = (tts) => 1.3036 + 0.10645 * silabas(tts) + 0.168 * ((tts.match(/[,:;]/g) || []).length);
 function durWav(f) {
@@ -53,6 +62,19 @@ export function tiempos(G, { voz = null } = {}) {
     out.push({ s: t, e: t + d, fuente }); t += d;
   });
   return { lineas: out, dur: t + (G.outro ?? 0.4) };
+}
+
+/** tiempos por palabra: reales (words = [{w,line,s,e}] de build_audio.py) o repartidos por sílabas + pausa tras , ; : */
+export function palabras(G, lineas, words = null) {
+  if (words) return words.map((w) => ({ w: w.w ?? w.word ?? w.text, line: w.line, s: +w.s, e: +w.e }));
+  const out = [];
+  G.lines.forEach((L, i) => {
+    const toks = L.text.split(/\s+/).filter(Boolean);
+    const wts = toks.map((x) => Math.max(1, silabas(x)) + (/[,;:]$/.test(x) ? 0.6 : 0)), tot = wts.reduce((p, q) => p + q, 0);
+    const s0 = lineas[i].s + 0.04, d = lineas[i].e - lineas[i].s - 0.1; let wt = s0;
+    toks.forEach((w, k) => { const ws = d * (wts[k] - (/[,;:]$/.test(w) ? 0.6 : 0)) / tot, wd = d * wts[k] / tot; out.push({ w, line: i, s: +wt.toFixed(3), e: +(wt + ws).toFixed(3) }); wt += wd; });
+  });
+  return out;
 }
 
 // ---------- utilidades de texto ----------
@@ -147,6 +169,10 @@ export function cuentas(G, opts = {}) {
     F(!vacios.length, vacios.length ? `el hilo cambia sin cargar información en ${vacios.map((i) => L[i].id).join(', ')}` : 'cada cambio del hilo carga información');
   } else F(!!C.sin_hilo, C.sin_hilo ? `sin hilo, a propósito: ${C.sin_hilo}` : 'ni hilo ni razón para no tenerlo (cuentas.sin_hilo)');
 
+  // 6 · diálogo: verbatim, clave que dispara el cambio, ritmo y pausas (antes de gastar voz o render)
+  const D = dialogo(G, T, opts);
+  fail.push(...D.fail); review.push(...D.review); ok.push(...D.ok);
+
   // 5 · anti-plantilla
   const mul = []; L.forEach((l) => { for (const m of CFG.muletillas) if (norm(l.text).includes(norm(m))) mul.push(`${l.id} «${m}»`); });
   R(mul.length <= 1, `muletillas: ${mul.join(', ')}`);
@@ -161,7 +187,66 @@ export function cuentas(G, opts = {}) {
     if (H.length) R(H[H.length - 1].huella?.bucles !== hu.bucles, `misma forma de abrir bucles que el video anterior (${hu.bucles})`);
   }
   const estado = fail.length ? 'FAIL' : review.length ? 'REVIEW' : 'PASS';
-  return { estado, fail, review, ok, T, dur, P, iPay, prom };
+  return { estado, fail, review, ok, T, dur, P, iPay, prom, ritmo: D.ritmo };
+}
+
+/** frase clave: `clave` explícita o la primera palabra con * en caps */
+export const claveDe = (l) => l.clave || ((l.caps || '').split(/\s+/).find((w) => w.startsWith('*')) || '').replace(/^\*/, '') || null;
+const capsPlano = (c) => c.replace(/\*/g, '').replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim();
+
+export function dialogo(G, T, opts = {}) {
+  const L = G.lines, n = L.length, last = n - 1, fail = [], review = [], ok = [];
+  const W = palabras(G, T, opts.words || null), ritmo = [];
+  const nrm = (x) => norm(x).replace(/ /g, '');
+  // verbatim caps ↔ texto (lo que se lee = lo que se oye)
+  const malCaps = L.filter((l) => l.caps && capsPlano(l.caps) !== l.text.replace(/\s+/g, ' ').trim()).map((l) => l.id);
+  if (malCaps.length) fail.push(`subtítulo no verbatim: ${malCaps.join(', ')}`); else ok.push('subtítulos verbatim contra el texto de la voz');
+  // promesa en las 2 primeras frases
+  const prom = L.findIndex((l) => l.promesa);
+  if (prom > CFG.promesaIdx) fail.push(`promesa en la frase ${prom + 1}: debe estar en las ${CFG.promesaIdx + 1} primeras`);
+  // clave por frase y su tiempo de lectura
+  const sinClave = [], tarde = [], sinCambio = [];
+  L.forEach((l, i) => {
+    const ws = W.filter((w) => w.line === i), dur = T[i].e - T[i].s, sil = silabas(l.tts || l.text), gap = i ? (L[i - 1].gap_ms ?? 180) : 0;
+    const c = claveDe(l), cw = c ? ws.find((w) => nrm(w.w) === nrm(c)) : null;
+    const kw = (cw ? cw.s : T[i].s) - 0.12, sig = i < last ? T[i + 1].s - 0.12 : T[i].e + (G.outro ?? 0.4);
+    ritmo.push({ id: l.id, dur: +dur.toFixed(2), sil_s: +(sil / dur).toFixed(2), hueco_ms: gap, clave: c, clave_desfase: +(kw - T[i].s).toFixed(2), clave_visible: +(sig - kw).toFixed(2) });
+    if (i === last) return;
+    if (!cw) sinClave.push(l.id + (c ? ` («${c}» no está en el texto)` : ''));
+    else if (sig - kw < CFG.claveLectura) tarde.push(`${l.id} «${c}» ${(sig - kw).toFixed(2)} s`);
+    if (i > 0 && !(l.hace || l.cambio || (l.hilo && l.hilo !== L[i - 1].hilo))) sinCambio.push(l.id);
+  });
+  if (sinClave.length) fail.push(`sin palabra clave que dispare el cambio: ${sinClave.join(', ')}`); else ok.push('cada frase tiene palabra clave en su texto');
+  if (tarde.length) fail.push(`el cambio de la clave no alcanza a leerse (mín ${CFG.claveLectura} s): ${tarde.join('; ')}`); else ok.push(`cada cambio se ve ≥ ${CFG.claveLectura} s antes de la frase siguiente`);
+  if (sinCambio.length) fail.push(`frase sin cambio visible declarado (hilo, hace o cambio): ${sinCambio.join(', ')}`); else ok.push('una frase = un cambio visible declarado');
+  // pausas
+  const largos = L.slice(1).map((l, k) => ({ id: l.id, g: L[k].gap_ms ?? 180 })).filter((x) => x.g > CFG.huecoVozMax);
+  if (largos.length) fail.push(`aire muerto entre frases (> ${CFG.huecoVozMax} ms): ${largos.map((x) => `${x.id} ${x.g} ms`).join(', ')}`); else ok.push(`ningún hueco de voz pasa de ${CFG.huecoVozMax} ms`);
+  const iPay = L.findIndex((l) => l.payoff);
+  if (iPay > 0) { const g = L[iPay - 1].gap_ms ?? 180; if (g < CFG.pausaPayoff[0] || g > CFG.pausaPayoff[1]) review.push(`pausa antes del payoff ${g} ms (toma ${CFG.pausaPayoff.join('–')} ms)`); else ok.push(`toma antes del payoff: ${g} ms`); }
+  // ritmo
+  const [s0, s1] = CFG.silabasSeg;
+  ritmo.slice(0, last).forEach((r) => { if (r.sil_s < s0 || r.sil_s > s1) review.push(`${r.id}: ${r.sil_s} sílabas/s (ritmo ${s0}–${s1})`); });
+  const ds = ritmo.slice(0, last).map((r) => r.dur), m = ds.reduce((p, q) => p + q, 0) / ds.length, cv = Math.sqrt(ds.reduce((p, q) => p + (q - m) ** 2, 0) / ds.length) / m;
+  const metro = []; for (let i = 2; i < ds.length; i++) { const a = Math.min(ds[i - 2], ds[i - 1], ds[i]), b = Math.max(ds[i - 2], ds[i - 1], ds[i]); if (b / a - 1 <= 2 * CFG.metronomo) metro.push(ritmo[i - 1].id); }
+  if (metro.length) review.push(`metrónomo (3 frases casi iguales) alrededor de: ${metro.join(', ')}`);
+  if (cv < CFG.variacionMin) review.push(`ritmo plano: variación de duraciones ${cv.toFixed(2)} (mín ${CFG.variacionMin})`); else ok.push(`variación de duraciones ${cv.toFixed(2)}`);
+  // VOZ-3: los números van deletreados en tts
+  const dig = L.filter((l) => /\d/.test(l.text) && (!l.tts || /\d/.test(l.tts))).map((l) => l.id);
+  if (dig.length) review.push(`números sin deletrear en tts (VOZ-3 los lee a su modo): ${dig.join(', ')}`);
+  // subtítulo legible: caracteres por segundo de cada bloque
+  const rapidos = [];
+  L.forEach((l, i) => {
+    if (!l.caps) return; const ws = W.filter((w) => w.line === i); let k = 0;
+    for (const blk of l.caps.split('|')) {
+      const nw = blk.trim().split(/\s+/).filter(Boolean).length; if (!nw) continue;
+      const a = ws[k], b = ws[Math.min(ws.length - 1, k + nw - 1)], txt = capsPlano(blk); k += nw;
+      if (!a || !b) continue; const d = Math.max(0.3, b.e - a.s + 0.28);
+      if (txt.length / d > CFG.capsCps) rapidos.push(`${l.id} «${txt}» ${(txt.length / d).toFixed(0)} c/s`);
+    }
+  });
+  if (rapidos.length) review.push(`subtítulo rápido (> ${CFG.capsCps} c/s): ${rapidos.join('; ')}`);
+  return { fail, review, ok, ritmo, words: W };
 }
 
 // ---------- tira de texto (un carácter = 1 s) ----------
@@ -194,7 +279,7 @@ export function marcas(G, R) {
     if (i === R.iPay) ev.push({ t, tipo: 'payoff', id: l.id });
     if (l.hilo && (i === 0 || l.hilo !== G.lines[i - 1].hilo)) ev.push({ t, tipo: 'hilo', estado: l.hilo, id: l.id });
   });
-  return { id: G.id, titulo: G.title, dur: +R.dur.toFixed(2), estado: R.estado, fuente_tiempos: [...new Set(R.T.map((x) => x.fuente))], huella: G.cuentas?.huella || null, eventos: ev };
+  return { id: G.id, titulo: G.title, dur: +R.dur.toFixed(2), estado: R.estado, fuente_tiempos: [...new Set(R.T.map((x) => x.fuente))], huella: G.cuentas?.huella || null, eventos: ev, ritmo: R.ritmo };
 }
 
 // ---------- escalera SVG (comparación) ----------
@@ -228,12 +313,12 @@ export function svg(lista) {
 // ---------- CLI ----------
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), opt = (k) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : null; };
-  const voz = opt("--voz"), historial = opt("--historial"), [cmd, ...files] = a.filter((x) => !x.startsWith("--"));
+  const voz = opt("--voz"), historial = opt("--historial"), wf = opt("--words"), words = wf ? JSON.parse(fs.readFileSync(wf, 'utf8')) : null, [cmd, ...files] = a.filter((x) => !x.startsWith("--"));
   const leer = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
   if (cmd === 'check') {
     let peor = 0;
     for (const f of files) {
-      const G = leer(f), R = cuentas(G, { voz, historial });
+      const G = leer(f), R = cuentas(G, { voz, historial, words });
       console.log(`\n== ${G.id || path.basename(f)} · ${G.title} · ${R.dur.toFixed(1)} s · tiempos ${[...new Set(R.T.map((x) => x.fuente))].join('+')} → ${R.estado}`);
       console.log(tira(G, R));
       for (const m of R.fail) console.log('  ✗ ' + m); for (const m of R.review) console.log('  ~ ' + m);
@@ -241,7 +326,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       peor = Math.max(peor, R.estado === 'FAIL' ? 2 : R.estado === 'REVIEW' ? 1 : 0);
     }
     process.exit(peor === 2 ? 1 : 0);
-  } else if (cmd === 'marcas') { const G = leer(files[0]); console.log(JSON.stringify(marcas(G, cuentas(G, { voz })), null, 1)); }
+  } else if (cmd === 'marcas') { const G = leer(files[0]); console.log(JSON.stringify(marcas(G, cuentas(G, { voz, words })), null, 1)); }
   else if (cmd === 'svg') { console.log(svg(files.map((f) => { const [ff, et] = f.split('='); const G = leer(ff); return { G, R: cuentas(G, { voz }), etiqueta: et || G.id }; }))); }
   else if (cmd === 'tiempos') { const G = leer(files[0]), { lineas, dur } = tiempos(G, { voz }); lineas.forEach((x, i) => console.log(G.lines[i].id, x.s.toFixed(2), x.e.toFixed(2), x.fuente, G.lines[i].text)); console.log('dur', dur.toFixed(2)); }
   else console.log('uso: check | marcas | svg | tiempos  (ver cabecera)');

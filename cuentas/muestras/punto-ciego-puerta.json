@@ -1,0 +1,229 @@
+{
+ "title": "Tu punto ciego",
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Ahora mismo falta un pedazo de tu vista.",
+   "caps": "Ahora mismo falta | un *pedazo de tu vista.",
+   "hero": {
+    "x": 40,
+    "y": 240,
+    "w": 1000,
+    "h": 950
+   },
+   "capZone": "bottom",
+   "start": 0.25,
+   "end": 3.15
+  },
+  {
+   "id": "L02",
+   "text": "Te lo demuestro, y te digo quién lo tapa.",
+   "caps": "Te lo demuestro, | y te digo *quién lo tapa.",
+   "hero": {
+    "x": 40,
+    "y": 590,
+    "w": 1000,
+    "h": 760
+   },
+   "capZone": "top",
+   "start": 3.33,
+   "end": 6.079
+  },
+  {
+   "id": "L03",
+   "text": "Cúbrete el ojo derecho, mira fijamente la cruz, y acércate.",
+   "caps": "Cúbrete el ojo derecho, | mira fijamente la *cruz, y acércate.",
+   "hero": {
+    "x": 40,
+    "y": 240,
+    "w": 1000,
+    "h": 950
+   },
+   "capZone": "bottom",
+   "start": 6.259,
+   "end": 10.134
+  },
+  {
+   "id": "L04",
+   "text": "Y de pronto, el punto desaparece.",
+   "caps": "Y de pronto, | el punto *desaparece.",
+   "hero": {
+    "x": 40,
+    "y": 590,
+    "w": 1000,
+    "h": 760
+   },
+   "capZone": "top",
+   "start": 10.314,
+   "end": 12.957
+  },
+  {
+   "id": "L05",
+   "text": "Pero entonces, ¿por qué no percibes un agujero en tu visión?",
+   "caps": "Pero entonces, | ¿por qué no percibes un *agujero en tu visión?",
+   "hero": {
+    "x": 40,
+    "y": 240,
+    "w": 1000,
+    "h": 950
+   },
+   "capZone": "bottom",
+   "start": 13.137,
+   "end": 16.738
+  },
+  {
+   "id": "L06",
+   "text": "Ahí sale el nervio óptico del ojo.",
+   "caps": "Ahí sale el | *nervio óptico del ojo.",
+   "hero": {
+    "x": 40,
+    "y": 590,
+    "w": 1000,
+    "h": 760
+   },
+   "capZone": "top",
+   "start": 16.918,
+   "end": 19.605
+  },
+  {
+   "id": "L07",
+   "text": "Y ahí no hay ninguna célula sensible a la luz.",
+   "caps": "Y ahí no hay | ninguna *célula sensible a la luz.",
+   "hero": {
+    "x": 40,
+    "y": 240,
+    "w": 1000,
+    "h": 950
+   },
+   "capZone": "bottom",
+   "start": 19.785,
+   "end": 22.792
+  },
+  {
+   "id": "L08",
+   "text": "Está a unos quince grados del centro, hacia la sien.",
+   "caps": "Está a unos *quince | grados del centro, hacia la sien.",
+   "hero": {
+    "x": 40,
+    "y": 590,
+    "w": 1000,
+    "h": 760
+   },
+   "capZone": "top",
+   "start": 22.972,
+   "end": 26.147
+  },
+  {
+   "id": "L09",
+   "text": "Lo describió un francés hace siglos.",
+   "caps": "Lo describió un *francés | hace siglos.",
+   "hero": {
+    "x": 40,
+    "y": 240,
+    "w": 1000,
+    "h": 950
+   },
+   "capZone": "bottom",
+   "start": 26.327,
+   "end": 28.801
+  },
+  {
+   "id": "L10",
+   "text": "Con los dos ojos abiertos, uno tapa el hueco del otro.",
+   "caps": "Con los dos ojos abiertos, | uno *tapa el hueco del otro.",
+   "hero": {
+    "x": 40,
+    "y": 590,
+    "w": 1000,
+    "h": 760
+   },
+   "capZone": "top",
+   "start": 28.981,
+   "end": 32.369
+  },
+  {
+   "id": "L11",
+   "text": "Con un ojo cerrado, sigue ahí.",
+   "caps": "Con un ojo | *cerrado, sigue ahí.",
+   "hero": {
+    "x": 40,
+    "y": 240,
+    "w": 1000,
+    "h": 950
+   },
+   "capZone": "bottom",
+   "start": 32.549,
+   "end": 35.191
+  },
+  {
+   "id": "L12",
+   "text": "Tu cerebro lo rellena con lo que hay alrededor.",
+   "caps": "Tu cerebro lo | *rellena con lo que hay alrededor.",
+   "hero": {
+    "x": 40,
+    "y": 590,
+    "w": 1000,
+    "h": 760
+   },
+   "capZone": "top",
+   "start": 35.541,
+   "end": 38.548
+  },
+  {
+   "id": "L13",
+   "text": "Tu corteza visual responde justo ahí.",
+   "caps": "Tu *corteza visual | responde justo ahí.",
+   "hero": {
+    "x": 40,
+    "y": 240,
+    "w": 1000,
+    "h": 950
+   },
+   "capZone": "bottom",
+   "start": 38.728,
+   "end": 41.416
+  },
+  {
+   "id": "L14",
+   "text": "Lo que ves ahí no es real: es una suposición.",
+   "caps": "Lo que ves ahí no | es real: es una *suposición.",
+   "hero": {
+    "x": 40,
+    "y": 590,
+    "w": 1000,
+    "h": 760
+   },
+   "capZone": "top",
+   "start": 41.596,
+   "end": 44.664
+  },
+  {
+   "id": "L15",
+   "text": "Un hueco en tu vista, y nunca lo notaste hasta hoy.",
+   "caps": "Un hueco en tu vista, | y nunca lo *notaste hasta hoy.",
+   "hero": {
+    "x": 40,
+    "y": 590,
+    "w": 1000,
+    "h": 760
+   },
+   "capZone": "top",
+   "start": 44.844,
+   "end": 48.019
+  },
+  {
+   "id": "L16",
+   "text": "Ahora ya sabes que...",
+   "caps": "Ahora ya *sabes que...",
+   "hero": {
+    "x": 40,
+    "y": 240,
+    "w": 1000,
+    "h": 950
+   },
+   "capZone": "bottom",
+   "start": 48.439,
+   "end": 50.488
+  }
+ ]
+}

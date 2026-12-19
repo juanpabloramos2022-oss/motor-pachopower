@@ -1,0 +1,362 @@
+{
+ "id": "gardner-sin-dormir",
+ "titulo": "Once días sin dormir",
+ "dur": 52.06,
+ "estado": "PASS",
+ "fuente_tiempos": [
+  "modelo"
+ ],
+ "huella": {
+  "gancho": "cifra-extrema-humana",
+  "promesa": "mira-que-y-cuanto",
+  "bucles": "pregunta-al-espectador",
+  "hilo": "grano-que-se-llena",
+  "mundo": "cuarto-feria-1964-stick",
+  "payoff": "dato-contraintuitivo",
+  "arco": "cronologia-con-giro"
+ },
+ "eventos": [
+  {
+   "t": 0.25,
+   "tipo": "abre",
+   "q": "aguanto",
+   "id": "L01"
+  },
+  {
+   "t": 0.25,
+   "tipo": "hilo",
+   "estado": "grano",
+   "id": "L01"
+  },
+  {
+   "t": 3.12,
+   "tipo": "promesa",
+   "id": "L02"
+  },
+  {
+   "t": 3.12,
+   "tipo": "abre",
+   "q": "que",
+   "id": "L02"
+  },
+  {
+   "t": 3.12,
+   "tipo": "abre",
+   "q": "cobro",
+   "id": "L02"
+  },
+  {
+   "t": 9.48,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L03"
+  },
+  {
+   "t": 6.58,
+   "tipo": "hilo",
+   "estado": "reloj",
+   "id": "L03"
+  },
+  {
+   "t": 12.35,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L04"
+  },
+  {
+   "t": 12.53,
+   "tipo": "abre",
+   "q": "mente",
+   "id": "L05"
+  },
+  {
+   "t": 12.53,
+   "tipo": "hilo",
+   "estado": "pesado",
+   "id": "L05"
+  },
+  {
+   "t": 18.14,
+   "tipo": "paga-parcial",
+   "q": "que",
+   "id": "L06"
+  },
+  {
+   "t": 18.14,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L06"
+  },
+  {
+   "t": 20.69,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L07"
+  },
+  {
+   "t": 24.79,
+   "tipo": "paga-parcial",
+   "q": "aguanto",
+   "id": "L08"
+  },
+  {
+   "t": 24.79,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L08"
+  },
+  {
+   "t": 29.38,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L09"
+  },
+  {
+   "t": 24.97,
+   "tipo": "hilo",
+   "estado": "lleno",
+   "id": "L09"
+  },
+  {
+   "t": 33.16,
+   "tipo": "paga-total",
+   "q": "mente",
+   "id": "L10"
+  },
+  {
+   "t": 33.16,
+   "tipo": "paga-parcial",
+   "q": "que",
+   "id": "L10"
+  },
+  {
+   "t": 33.16,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L10"
+  },
+  {
+   "t": 36.3,
+   "tipo": "paga-total",
+   "q": "aguanto",
+   "id": "L11"
+  },
+  {
+   "t": 36.3,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L11"
+  },
+  {
+   "t": 33.34,
+   "tipo": "hilo",
+   "estado": "tope",
+   "id": "L11"
+  },
+  {
+   "t": 36.48,
+   "tipo": "reabre",
+   "q": "cobro",
+   "id": "L12"
+  },
+  {
+   "t": 39.27,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L12"
+  },
+  {
+   "t": 36.48,
+   "tipo": "hilo",
+   "estado": "derrame",
+   "id": "L12"
+  },
+  {
+   "t": 43.01,
+   "tipo": "paga-total",
+   "q": "cobro",
+   "id": "L13"
+  },
+  {
+   "t": 43.01,
+   "tipo": "paga-total",
+   "q": "que",
+   "id": "L13"
+  },
+  {
+   "t": 43.01,
+   "tipo": "premio",
+   "nivel": 3,
+   "id": "L13"
+  },
+  {
+   "t": 39.62,
+   "tipo": "payoff",
+   "id": "L13"
+  },
+  {
+   "t": 39.62,
+   "tipo": "hilo",
+   "estado": "pila",
+   "id": "L13"
+  },
+  {
+   "t": 46.2,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L14"
+  },
+  {
+   "t": 46.38,
+   "tipo": "hilo",
+   "estado": "grano",
+   "id": "L15"
+  }
+ ],
+ "ritmo": [
+  {
+   "id": "L01",
+   "dur": 2.69,
+   "sil_s": 4.84,
+   "hueco_ms": 0,
+   "clave": "once",
+   "clave_desfase": 1.91,
+   "clave_visible": 0.84
+  },
+  {
+   "id": "L02",
+   "dur": 3.28,
+   "sil_s": 5.18,
+   "hueco_ms": 180,
+   "clave": "cerebro,",
+   "clave_desfase": 1.12,
+   "clave_visible": 2.22
+  },
+  {
+   "id": "L03",
+   "dur": 2.9,
+   "sil_s": 5.17,
+   "hueco_ms": 180,
+   "clave": "doscientas",
+   "clave_desfase": 0.8,
+   "clave_visible": 2.17
+  },
+  {
+   "id": "L04",
+   "dur": 2.69,
+   "sil_s": 4.84,
+   "hueco_ms": 180,
+   "clave": "feria",
+   "clave_desfase": 0.72,
+   "clave_visible": 2.03
+  },
+  {
+   "id": "L05",
+   "dur": 2.47,
+   "sil_s": 4.45,
+   "hueco_ms": 180,
+   "clave": "mente",
+   "clave_desfase": 1,
+   "clave_visible": 1.54
+  },
+  {
+   "id": "L06",
+   "dur": 2.96,
+   "sil_s": 4.73,
+   "hueco_ms": 180,
+   "clave": "olvido.",
+   "clave_desfase": 2.23,
+   "clave_visible": 0.79
+  },
+  {
+   "id": "L07",
+   "dur": 2.37,
+   "sil_s": 4.22,
+   "hueco_ms": 180,
+   "clave": "Stanford.",
+   "clave_desfase": 1.73,
+   "clave_visible": 0.69
+  },
+  {
+   "id": "L08",
+   "dur": 3.92,
+   "sil_s": 5.87,
+   "hueco_ms": 180,
+   "clave": "baloncesto",
+   "clave_desfase": 0.41,
+   "clave_visible": 3.57
+  },
+  {
+   "id": "L09",
+   "dur": 4.41,
+   "sil_s": 5.9,
+   "hueco_ms": 180,
+   "clave": "adenosina,",
+   "clave_desfase": 2.39,
+   "clave_visible": 2.08
+  },
+  {
+   "id": "L10",
+   "dur": 3.6,
+   "sil_s": 5.55,
+   "hueco_ms": 180,
+   "clave": "entera.",
+   "clave_desfase": 2.91,
+   "clave_visible": 0.75
+  },
+  {
+   "id": "L11",
+   "dur": 2.96,
+   "sil_s": 4.73,
+   "hueco_ms": 180,
+   "clave": "meta",
+   "clave_desfase": 2.05,
+   "clave_visible": 0.97
+  },
+  {
+   "id": "L12",
+   "dur": 2.79,
+   "sil_s": 5.01,
+   "hueco_ms": 180,
+   "clave": "días",
+   "clave_desfase": 1.84,
+   "clave_visible": 1.18
+  },
+  {
+   "id": "L13",
+   "dur": 3.39,
+   "sil_s": 5.31,
+   "hueco_ms": 350,
+   "clave": "catorce",
+   "clave_desfase": 0.63,
+   "clave_visible": 2.82
+  },
+  {
+   "id": "L14",
+   "dur": 3.01,
+   "sil_s": 5.32,
+   "hueco_ms": 180,
+   "clave": "devuelve",
+   "clave_desfase": 1.37,
+   "clave_visible": 1.69
+  },
+  {
+   "id": "L15",
+   "dur": 2.75,
+   "sil_s": 4.37,
+   "hueco_ms": 180,
+   "clave": "noche.",
+   "clave_desfase": 2.18,
+   "clave_visible": 0.63
+  },
+  {
+   "id": "L16",
+   "dur": 2.05,
+   "sil_s": 3.42,
+   "hueco_ms": 180,
+   "clave": "sabes",
+   "clave_desfase": 1.03,
+   "clave_visible": 1.71
+  }
+ ]
+}

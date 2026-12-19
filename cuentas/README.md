@@ -28,3 +28,5 @@ Para 3 masters al día en fila: unos 4,5 min (o unos 7 min con 1 worker si falta
 `cuentas.mjs` (checker, tira, marcas, escalera SVG) · `cuentas.config.json` opcional (umbrales; la zona de fuga la mueve el analista) · `experimento.mjs` · `plan-experimento.csv` (semilla 7, desde 2026-12-22, propuesta) · `historial.json` · `guiones/hoy` (los de 18-dic anotados) · `guiones/nuevo` · `render/` (main.js, escenas, preparar, hoja, serve; `core/` = copia sin cambios del motor del paquete v6, más `timing.js` nuevo) · `muestras/` (2 videos 720p60, hojas, marcas, escalera, tabla).
 
 Muestras: la voz es una **voz guía (espeak-ng + mbrola es2), NO es VOZ-3**. Está estirada a la duración que predice el modelo de VOZ-3. Los masters no se suben por peso: se regeneran en ~85 s.
+
+Tanda 4 (motor reutilizable `core/hilo.js` + `core/heroe.js`, sección «diálogo» del checker, `render/medir.mjs`, muestras Gardner y punto ciego): ver `NOTA-MOTOR-DIALOGO.md`.

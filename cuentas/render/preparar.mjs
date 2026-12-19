@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // preparar.mjs — de guion.json a build/<id>/: voz frase por frase, tiempos, mezcla. Corre en paralelo con otros (no renderiza).
-//   node cuentas/render/preparar.mjs guion.json --voz dir/      producción: dir/L01.wav… son VOZ-3 frase por frase (no se tocan)
+//   node cuentas/render/preparar.mjs guion.json --voz dir/ [--words words.json]   producción: dir/L01.wav… son VOZ-3 frase por frase (no se tocan)
 //   node cuentas/render/preparar.mjs guion.json --voz-guia      muestra: voz guía espeak-ng/mbrola estirada a la duración que
 //                                                               el modelo VOZ-3 predice (para que los tiempos sean los de VOZ-3)
 // Salida: build/<id>/{guion.json, timing.json, voz/Lxx.wav, data/mix.wav}. Luego: render.mjs (capture-v2 en fila) y hoja.mjs.
 import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
-import { tiempos, durVoz3, cuentas } from '../cuentas.mjs';
+import { tiempos, durVoz3, cuentas, palabras } from '../cuentas.mjs';
 
 const RENDER = path.dirname(fileURLToPath(import.meta.url)), SR = 48000;
-const a = process.argv.slice(2), gi = a.find((x) => x.endsWith('.json')), vozDir = a.includes('--voz') ? a[a.indexOf('--voz') + 1] : null, guia = a.includes('--voz-guia');
+const a = process.argv.slice(2), gi = a.find((x) => x.endsWith('.json')), vozDir = a.includes('--voz') ? a[a.indexOf('--voz') + 1] : null, guia = a.includes('--voz-guia'), wordsF = a.includes('--words') ? a[a.indexOf('--words') + 1] : null;
 if (!gi || (!vozDir && !guia)) { console.log('uso: preparar.mjs guion.json (--voz dir/ | --voz-guia)'); process.exit(1); }
 const G = JSON.parse(fs.readFileSync(gi, 'utf8')), OUT = path.join(RENDER, 'build', G.id), VOZ = path.join(OUT, 'voz');
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true }); fs.mkdirSync(VOZ, { recursive: true });
@@ -29,12 +29,8 @@ for (const L of G.lines) {
 }
 // 2 · tiempos (los de la voz que quedó en build/voz: real en producción, modelo VOZ-3 en la muestra)
 const { lineas, dur } = tiempos(G, { voz: VOZ });
-const words = [];
-G.lines.forEach((L, i) => {
-  const toks = L.text.split(/\s+/).filter(Boolean), wts = toks.map((x) => Math.max(2, x.replace(/[¿?¡!,.:;…]/g, '').length)), tot = wts.reduce((p, q) => p + q, 0);
-  const s0 = lineas[i].s + 0.04, d = lineas[i].e - lineas[i].s - 0.1; let wt = s0;
-  toks.forEach((w, k) => { const wd = d * wts[k] / tot; words.push({ w, line: i, s: +wt.toFixed(3), e: +(wt + wd).toFixed(3) }); wt += wd; });
-});
+// palabras: reales con --words (words.json de build_audio.py), si no repartidas por sílabas + pausa en comas
+const words = palabras(G, lineas, wordsF ? JSON.parse(fs.readFileSync(wordsF, 'utf8')) : null);
 fs.writeFileSync(path.join(OUT, 'timing.json'), JSON.stringify({ dur: +dur.toFixed(3), fuente: vozDir ? 'VOZ-3' : 'guia-estirada-a-modelo-VOZ-3', lines: lineas.map((x, i) => ({ i, text: G.lines[i].text, start: +x.s.toFixed(3), end: +x.e.toFixed(3) })), words }, null, 1));
 fs.writeFileSync(path.join(OUT, 'guion.json'), JSON.stringify(G, null, 1));
 

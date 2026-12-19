@@ -1,0 +1,28 @@
+{
+ "id": "punto-ciego",
+ "mp4": "puntociego-master.mp4",
+ "fotogramas": 3071,
+ "fps": 60,
+ "dur": 51.18,
+ "umbrales": {
+  "pausaS": 0.25,
+  "pausaEps": 0.02,
+  "saltoK": 3,
+  "saltoMin": 3,
+  "costuraMax": 3,
+  "cambioMin": 0.0015,
+  "pixDif": 24
+ },
+ "d_percentiles": {
+  "p05": 0.032,
+  "p50": 0.09,
+  "p95": 3.501,
+  "max": 7.19
+ },
+ "micropausas": [],
+ "mp4_costura_con_subtitulo": 6.3,
+ "fallos": [],
+ "alertas": [],
+ "mp4_picos_aislados": 9,
+ "veredicto": "OK"
+}
