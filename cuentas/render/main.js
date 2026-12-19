@@ -9,10 +9,12 @@ import { grain, channelTint, vignette, glow, contactShadow, atmosphere, vinetaRa
 import { paralajeHorno } from './paralaje.js';
 import { planificar } from './core/plano.js';
 import { hornoActivo, horno } from './core/horno.js';
+import { luz, luzActiva } from './core/luz.js';
+import { materiaActiva } from './core/materia.js';
 import { poseDe, mirar, dibujar as dibujarHeroe } from './core/heroe.js';
 import { captionYAt, captionAlphaAt, assertCaptionSafe, captionBox, overlapArea, UI_ZONES } from './core/caption-zone.js';
 
-const Q = new URLSearchParams(location.search), OFF = new Set((Q.get('off') || '').split(',').filter(Boolean)), ID = Q.get('g'),   // ?off=ahorros,horno,… apaga técnicas v6 (solo mundo.v 6; sirve para medir su rentabilidad)
+const Q = new URLSearchParams(location.search), OFF = new Set((Q.get('off') || '').split(',').filter(Boolean)), ID = Q.get('g'),   // ?off=ahorros,horno,luz,materia,… apaga técnicas v6 (solo mundo.v 6; sirve para medir su rentabilidad)
    RS = +(Q.get('rs') || 1), NOCAP = Q.get('nocap') === '1', NOFX = Q.get('nofx') === '1';
 const cv = document.getElementById('cv');
 if (RS !== 1) { cv.width = Math.round(1080 * RS); cv.height = Math.round(1920 * RS); }
@@ -129,7 +131,7 @@ function drawMundo6(t) {
   if (vis > 0.01) { const q = E.hilo.pos ? E.hilo.pos(S) : { x: hx, y: hy - 300 }; pose = poseDe(S.p, t, mirar([hx, hy - hH * 0.9], q), true); }
   const esc = M.escenarios[S.p.escenario];
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam[2], cam[2]); ctx.translate(-cam[0], -cam[1]);
-  (esc.capas || []).forEach((c, i) => paralajeHorno(S, c, `${ID}|${S.p.escenario}|${i}`, RS)); if (esc.vivo) esc.vivo(S); motas(t);
+  (esc.capas || []).forEach((c, i) => paralajeHorno(S, c, `${ID}|${S.p.escenario}|${i}`, RS)); if (esc.vivo) esc.vivo(S); motas(t); luz(S, esc.luz, `${ID}|${S.p.escenario}|luz`);   // 6b: luz volumétrica del escenario (haces, foco, resplandor), tras el fondo y antes de props y héroe
   if (pose) { const L = M.luzHeroe ?? (M.heroe.piel === 'insideOut' ? { col: '#7FE3F5', a: 0.12 } : { col: '#FFF3D6', a: 0.35 }); ctx.globalAlpha = vis; glow(hx, hy - hH * 0.45, hH * 0.75, L.col, L.a); ctx.globalAlpha = 1; }
   // props, fijos y dato grande: el plano nuevo ENTRA (sube | cae | crece | sella | funde); el anterior SALE bajando 24 px (salvo en un corte: es otro mundo)
   const u = S.i > 0 ? clamp(S.lt / 0.35) : 1, same = S.i > 0 && S.prev.fijo && S.prev.fijo === S.p.fijo, modo = S.p.entra || 'sube', entra = (fn) => { ctx.save(); ctx.globalAlpha = aplicaEntra(modo, u, S.p); fn(S); ctx.restore(); };
@@ -164,7 +166,7 @@ function drawMundo6(t) {
     });
     PL.forEach((p, i) => { p.prev = i ? PL[i - 1] : null; });
     // ---- tanda 5 (solo mundo.v === 5): encuadre automático por zona de subtítulo, héroe a un tercio, empuje por historia, caja REAL del héroe ----
-    V5 = !!(E.mundo && E.mundo.v === 5); V6 = !!(E.mundo && E.mundo.v === 6); if (OFF.has('horno')) hornoActivo(false);
+    V5 = !!(E.mundo && E.mundo.v === 5); V6 = !!(E.mundo && E.mundo.v === 6); if (OFF.has('horno')) hornoActivo(false); if (OFF.has('luz')) luzActiva(false); if (OFF.has('materia')) materiaActiva(false);
     if (V5) {
       const M = E.mundo; if (!M.suelo || !M.heroe) throw new Error('mundo.v 5 exige mundo.suelo y mundo.heroe');
       const hW = M.heroe.h ?? 692 * M.heroe.s;

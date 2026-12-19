@@ -50,4 +50,52 @@ Rama sombra `claude/tender-meitner-npgga3` (base 3852099, v5). v6 se activa por 
 Puerta final `puerta-entrega.py`, voz 3 y tiempos de pared en la VM (el contenedor es distinto: ver T0). Nada se declara PASS final desde aquí.
 
 ## Siguientes tandas
-6b luz/materia/dato físico → 6c mundo-color/cortes/monumental en medición → 6d héroe/hilo/subtítulos/portada → 6e muestras A/B Sullivan y Mañana + tabla de rentabilidad.
+~~6b luz/materia/dato físico~~ (hecha, ver arriba) → 6c mundo-color/cortes/monumental en medición → 6d héroe/hilo/subtítulos/portada → 6e muestras A/B Sullivan y Mañana + tabla de rentabilidad.
+
+## 6b — luz (T3) · materia (T4) · dato físico (T5)
+
+### Qué hay
+- `render/core/luz.js`: `luz(S, fuentes, clave)` con `haces` (rayos de sol/ventana/agua), `foco` (cono + charco + oscurecer lo de fuera, opcional) y `resplandor` (sol/atardecer, banda de horizonte opcional). Se declara por escenario: `escenario.luz = [ … ]`; main.js la llama en `drawMundo6` tras capas y vivo, antes de props y héroe. Tipo desconocido → `[v6/luz]`.
+- `render/core/materia.js`: `piedra`, `vidrio`, `agua`, `metal`, `semitono` (reciben `trazo()` y caja; contorno tinta). `horno: 'clave'` opcional en piedra y semitono. `?off=materia` los dibuja planos.
+- `render/core/dato-fisico.js`: verbos `pesa` (balanza), `sella` (sello que golpea), `cae` (billetes/monedas que se apilan) y `pasos` (peldaños que se llenan). Anclados a `S.kw`, terminan quietos; **sin texto** (peldaño j = j+1 puntos, glifo del sello dibujado): el único texto del cuadro sigue siendo el subtítulo.
+- `render/core/horno.js`: `horneada(clave, caja, dibujar, {k, blur})` para piezas sueltas (se hornea a la escala de pantalla del momento, redondeada a 0,25). `?off=luz`, `?off=materia`, `?off=horno` apagan cada técnica para medirla.
+- `render/micro-6b.mjs`: micro-benchmark vivo contra horneado (cámara con subpíxel y escala 1,012, como la real) → `muestras/micro-6b.json`.
+- `render/escenas-prueba6.js`: **muestrario** (luz en los 3 escenarios; vidrio+agua, metal, piedra monumental con foco, semitono, agua cenital; verbos pesa/cae/sella/pasos/cae-monedas).
+
+### Tabla de rentabilidad (ms/fotograma, contenedor 4 vCPU sin GPU, 1080 · 720; vivo / horneado)
+| Técnica | 1080 | 720 | Decisión |
+|---|---|---|---|
+| haces ×5 | 10,7 / **7,5** | 5,8 / 3,4 | **hornear** (−3,2 ms): se hornean quietos a media resolución en su caja justa; queda la respiración de alfa ±6 % (≥ 7 s, ciclo exacto) |
+| foco · foco+oscuro | 2,6 · 5,9 | 1,3 · 2,8 | vivo; `oscuro` cuesta +3,3 ms: solo donde haga falta teatro (monumental) |
+| resplandor (r 900) · +banda | 7,2 · 8,3 | 3,2 · 3,7 | vivo; coste ∝ r² (r 560 ≈ 2,8 ms). Hornear no gana (el piso es el remuestreo) |
+| piedra 500×1050 | 3,3 / **1,8** | 1,7 / 0,9 | opción `horno` (−1,5 ms) |
+| semitono 520×900 | 4,2 / **1,6** | 3,2 / 0,7 | opción `horno` (−2,6 ms); un semitono de pantalla completa sin hornear costaría ~12 ms |
+| piedra 150×150 · metal 290×280 | 0,4 · 0,5 | 0,3 · 0,2 | vivo (≤ 0,5 ms) |
+| vidrio · agua | 0,6 · 1,5 | 0,3 · 0,9 | vivo (animados: no se pueden hornear) |
+| moneda (×16) | 2,0 → **1,3** | — | sprite horneado (`horneada`) |
+| pesa · sella · cae billetes · pasos | 1,4 · 0,6 · 0,7 · 0,5 | 1,0 · 0,4 · 0,5 · 0,3 | vivo |
+
+**Descartado por medida:** (1) modo de mezcla `screen`/`lighter`/`source-over`: ±3 %, no importa. (2) rellenar solo lo visible en el resplandor: 7,18 → 7,08 ms, nada. (3) deriva de rotación del haz horneado: +2,5 ms y no se nota (la cámara ya mueve la luz). (4) horneado a media resolución: no baja el costo (el piso es el píxel de destino), solo la memoria.
+
+### Evidencia
+| Prueba | Resultado |
+|---|---|
+| Regresión v5: md5 de `hoja.jpg` de los 4 videos, tras todos los cambios | idénticos a la línea base: `c2ff8f2e…`, `2321733a…`, `0c711827…`, `42a73fc3…`; `git status` sin cambios en los `*-script.json` v5 |
+| Errores `[v6/…]` de 6a con `prueba6?romper=` (6 casos) | los 6 siguen lanzando su error |
+| `prueba6` con muestrario | arranca, veto de subtítulos OK, fit mín 0,923; hoja de 11 fotogramas + hoja de 15 de los verbos en movimiento miradas: balanza se inclina, sello baja-golpea-marca, billetes caen y se apilan, pasos se llenan en orden |
+| `OP.bench` de la escena (1080 / 720) | todo 32,6 / 16,9 ms · sin luz 22,0 / 13,4 · sin materia 32,1 / 18,6 (ruido ±1,5: la materia no se distingue) · sin luz ni materia 25,2 / 14,2 · sin horno 35,9 / 21,3. **La luz cuesta ≈ +10,6 ms en esta escena deliberadamente cargada** (E1: haces+r560; E2: r900+foco oscuro; E3: haces); lo horneado ahorra 3,3 ms |
+| Horneado contra vivo (`?off=horno`, 5 instantes) | haces 46,9–50,3 dB; lingote/sello+haces 46,8–48,2 dB; **piedra 37,6 dB y semitono 40,1 dB (< 45 de 6a)**: son bordes de contraste alto remuestreados con subpíxel (el paso de escala 0,25/0,1/0,05 no cambia la cifra). Mirados lado a lado, vivo y horneado son indistinguibles a simple vista (semitono, roca, haces) |
+| Memoria, captura master real de `prueba6` (2 workers, en fila) | pico del sistema 1553 MB; suma de RSS 2571 MB (techo 2850; Gardner master 6a: 2483); horno 54,9 MB/worker de 96. Puerta del horno por RSS: `HORNO_MB` 64 (≥ 60 → OK, no PARADA). Si el horno se llenara a 96 MB/worker: ≈ 2653 MB, dentro |
+| Tiempo (solo `prueba6`, 27,5 s) | master 54,7 s de pared (1,99 s/s); liviano 33,6 s (1,22 s/s). Sullivan liviano base: 1,30 s/s. Extrapolado a 52 s: master ≈ 104 s (≤ 150), liviano ≈ 63 s (≤ 110) **— extrapolación de un módulo de prueba, no de un video** |
+
+### Reglas de autoría que salen de aquí
+1. Por escenario, **una sola luz cara**: haces (7,5) o resplandor grande; foco con `oscuro` solo en monumental. Dos caras juntas ≈ +15 ms.
+2. Resplandor: r ≤ 600 salvo atardecer protagonista (r 900 ≈ 7 ms).
+3. Todo material estático grande (> 300×300) lleva `horno: 'clave-única'`; semitono de capa de fondo: capa con `horno: true`.
+4. Verbos del dato físico: no en L01 ni en la última frase (el bucle cierra con el estado quieto del primer plano). `sella` y `pesa` caben en un `datoW` de plano `dato` (≥ 380×600); `cae` lanza las piezas desde ~160 px sobre la caja (fuera del `datoW`; no está verificado contra el subtítulo superior: revisar al usarlo en `cap:'top'`).
+
+### Pendiente / no probado
+- Nada se probó con un guion real: son 3 módulos + muestrario sobre `prueba6`. Aplicarlos a Sullivan y Mañana es 6e (muestras A/B).
+- Voz 3 y puerta final `puerta-entrega.py`: de Muse (no están aquí). Los tiempos usan voz guía.
+- Tiempos de pared: de este contenedor; Muse los re-mide en su VM.
+- Sin paridad de píxel horneado/vivo ≥ 45 dB en piedra y semitono (ver evidencia): decisión de Pablo si se acepta o se deja vivo.

@@ -23,3 +23,11 @@ export function hornear(clave, { caja, escala = 1, blur = 0 }, dibujar) {
   const e = { canvas: cv, caja: [x, y, w, h], escala, bytes }; C.set(clave, e); total += bytes; return e;
 }
 export const horno = () => ({ mb: +(total / 2 ** 20).toFixed(1), n: C.size, aciertos, fallos, evicciones, techoMB: HORNO_MB, activo });
+
+/** Para piezas sueltas (props, sprites): hornea `dibujar` UNA vez a la escala de pantalla actual (la del ctx, redondeada hacia arriba a pasos de 0,25; `k` = fracción, p.ej. 0,5 para cosas suaves) y la estampa con drawImage.
+ *  Lo mide micro-6b: gana en materiales estáticos grandes (piedra, semitono) y sprites repetidos (moneda); no en degradados baratos. Con ?off=horno dibuja en vivo. `caja` en coordenadas del ctx actual. */
+export function horneada(clave, caja, dibujar, { k = 1, blur = 0 } = {}) {
+  if (!activo) return dibujar();
+  const T = ctx.getTransform(), esc = Math.ceil(Math.hypot(T.a, T.b) * 4) / 4, e = hornear(`${clave}|${esc}|${k}`, { caja, escala: esc * k, blur }, dibujar);
+  ctx.drawImage(e.canvas, e.caja[0], e.caja[1], e.caja[2], e.caja[3]);
+}

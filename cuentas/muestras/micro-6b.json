@@ -1,0 +1,163 @@
+{
+ "720": {
+  "luz.haces(5) en vivo (sin clave)": {
+   "vivo": 5.8
+  },
+  "luz.haces(5) horneados (luz con clave)": {
+   "vivo": 3.4
+  },
+  "luz.foco": {
+   "vivo": 1.33
+  },
+  "luz.foco+oscuro": {
+   "vivo": 2.81
+  },
+  "luz.resplandor": {
+   "vivo": 3.24
+  },
+  "luz.resplandor+banda": {
+   "vivo": 3.71
+  },
+  "materia.piedra 500×1050": {
+   "vivo": 1.72,
+   "horneado": 0.86
+  },
+  "materia.piedra 150×150": {
+   "vivo": 0.26,
+   "horneado": 0.05
+  },
+  "materia.metal 290×280": {
+   "vivo": 0.21,
+   "horneado": 0.18
+  },
+  "materia.semitono 520×900": {
+   "vivo": 3.17,
+   "horneado": 0.72
+  },
+  "materia.piedra 500×1050 horno:opción": {
+   "vivo": 0.83
+  },
+  "materia.semitono 520×900 horno:opción": {
+   "vivo": 0.76
+  },
+  "materia.vidrio 290×600": {
+   "vivo": 0.31
+  },
+  "materia.agua 520×900": {
+   "vivo": 0.9
+  },
+  "dato.pesa (moviéndose)": {
+   "vivo": 0.96
+  },
+  "dato.pesa (reposo)": {
+   "vivo": 1
+  },
+  "dato.sella (golpe)": {
+   "vivo": 0.36
+  },
+  "dato.sella (reposo)": {
+   "vivo": 0.21
+  },
+  "dato.cae billetes n=16": {
+   "vivo": 0.5
+  },
+  "dato.cae monedas n=16 (reposo)": {
+   "vivo": 0.72
+  },
+  "dato.pasos n=4": {
+   "vivo": 0.3
+  },
+  "_base_ms": 0.22,
+  "_horno": {
+   "mb": 7.5,
+   "n": 8,
+   "aciertos": 2048,
+   "fallos": 8,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  }
+ },
+ "1080": {
+  "luz.haces(5) en vivo (sin clave)": {
+   "vivo": 10.7
+  },
+  "luz.haces(5) horneados (luz con clave)": {
+   "vivo": 7.53
+  },
+  "luz.foco": {
+   "vivo": 2.61
+  },
+  "luz.foco+oscuro": {
+   "vivo": 5.94
+  },
+  "luz.resplandor": {
+   "vivo": 7.21
+  },
+  "luz.resplandor+banda": {
+   "vivo": 8.3
+  },
+  "materia.piedra 500×1050": {
+   "vivo": 3.27,
+   "horneado": 1.79
+  },
+  "materia.piedra 150×150": {
+   "vivo": 0.42,
+   "horneado": 0.17
+  },
+  "materia.metal 290×280": {
+   "vivo": 0.46,
+   "horneado": 0.38
+  },
+  "materia.semitono 520×900": {
+   "vivo": 4.24,
+   "horneado": 1.61
+  },
+  "materia.piedra 500×1050 horno:opción": {
+   "vivo": 1.88
+  },
+  "materia.semitono 520×900 horno:opción": {
+   "vivo": 1.69
+  },
+  "materia.vidrio 290×600": {
+   "vivo": 0.59
+  },
+  "materia.agua 520×900": {
+   "vivo": 1.54
+  },
+  "dato.pesa (moviéndose)": {
+   "vivo": 1.39
+  },
+  "dato.pesa (reposo)": {
+   "vivo": 1.37
+  },
+  "dato.sella (golpe)": {
+   "vivo": 0.63
+  },
+  "dato.sella (reposo)": {
+   "vivo": 0.39
+  },
+  "dato.cae billetes n=16": {
+   "vivo": 0.72
+  },
+  "dato.cae monedas n=16 (reposo)": {
+   "vivo": 1.3
+  },
+  "dato.pasos n=4": {
+   "vivo": 0.54
+  },
+  "_base_ms": 0.42,
+  "_horno": {
+   "mb": 19.7,
+   "n": 8,
+   "aciertos": 2048,
+   "fallos": 8,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  }
+ },
+ "fecha": "2026-12-19T16:20:11.023Z",
+ "entorno": "contenedor 4 vCPU sin GPU",
+ "n": 100
+}
