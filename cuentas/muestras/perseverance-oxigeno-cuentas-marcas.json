@@ -1,0 +1,282 @@
+{
+ "id": "perseverance-oxigeno-cuentas",
+ "titulo": "Un robot fabricó oxígeno en Marte",
+ "dur": 60.91,
+ "estado": "PASS",
+ "fuente_tiempos": [
+  "modelo"
+ ],
+ "huella": {
+  "gancho": "hazaña-imposible",
+  "promesa": "dos-preguntas-directas",
+  "bucles": "contador-que-sube",
+  "hilo": "sustancia-que-crece",
+  "mundo": "marte-noche-stick",
+  "payoff": "cambio-de-escala",
+  "arco": "escala"
+ },
+ "eventos": [
+  {
+   "t": 0.25,
+   "tipo": "abre",
+   "q": "como",
+   "id": "L01"
+  },
+  {
+   "t": 0.25,
+   "tipo": "hilo",
+   "estado": "burbuja",
+   "id": "L01"
+  },
+  {
+   "t": 3.12,
+   "tipo": "promesa",
+   "id": "L02"
+  },
+  {
+   "t": 3.12,
+   "tipo": "abre",
+   "q": "cuanto",
+   "id": "L02"
+  },
+  {
+   "t": 3.12,
+   "tipo": "abre",
+   "q": "para",
+   "id": "L02"
+  },
+  {
+   "t": 9.37,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L03"
+  },
+  {
+   "t": 6.15,
+   "tipo": "hilo",
+   "estado": "caja",
+   "id": "L03"
+  },
+  {
+   "t": 13.05,
+   "tipo": "paga-parcial",
+   "q": "como",
+   "id": "L04"
+  },
+  {
+   "t": 13.05,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L04"
+  },
+  {
+   "t": 9.55,
+   "tipo": "hilo",
+   "estado": "co2",
+   "id": "L04"
+  },
+  {
+   "t": 13.23,
+   "tipo": "abre",
+   "q": "calor",
+   "id": "L05"
+  },
+  {
+   "t": 16.61,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L05"
+  },
+  {
+   "t": 13.23,
+   "tipo": "hilo",
+   "estado": "caliente",
+   "id": "L05"
+  },
+  {
+   "t": 20.35,
+   "tipo": "paga-total",
+   "q": "calor",
+   "id": "L06"
+  },
+  {
+   "t": 20.35,
+   "tipo": "paga-total",
+   "q": "como",
+   "id": "L06"
+  },
+  {
+   "t": 20.35,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L06"
+  },
+  {
+   "t": 16.91,
+   "tipo": "hilo",
+   "estado": "partida",
+   "id": "L06"
+  },
+  {
+   "t": 23.11,
+   "tipo": "paga-parcial",
+   "q": "cuanto",
+   "id": "L07"
+  },
+  {
+   "t": 23.11,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L07"
+  },
+  {
+   "t": 20.53,
+   "tipo": "hilo",
+   "estado": "gota",
+   "id": "L07"
+  },
+  {
+   "t": 25.87,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L08"
+  },
+  {
+   "t": 23.29,
+   "tipo": "hilo",
+   "estado": "gota-doble",
+   "id": "L08"
+  },
+  {
+   "t": 29.65,
+   "tipo": "paga-parcial",
+   "q": "cuanto",
+   "id": "L09"
+  },
+  {
+   "t": 29.65,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L09"
+  },
+  {
+   "t": 26.05,
+   "tipo": "hilo",
+   "estado": "contador",
+   "id": "L09"
+  },
+  {
+   "t": 32.73,
+   "tipo": "paga-total",
+   "q": "cuanto",
+   "id": "L10"
+  },
+  {
+   "t": 32.73,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L10"
+  },
+  {
+   "t": 29.83,
+   "tipo": "hilo",
+   "estado": "perro",
+   "id": "L10"
+  },
+  {
+   "t": 32.91,
+   "tipo": "abre",
+   "q": "poco",
+   "id": "L11"
+  },
+  {
+   "t": 39.39,
+   "tipo": "paga-parcial",
+   "q": "poco",
+   "id": "L12"
+  },
+  {
+   "t": 39.39,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L12"
+  },
+  {
+   "t": 36.28,
+   "tipo": "hilo",
+   "estado": "semilla",
+   "id": "L12"
+  },
+  {
+   "t": 42.58,
+   "tipo": "paga-parcial",
+   "q": "para",
+   "id": "L13"
+  },
+  {
+   "t": 42.58,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L13"
+  },
+  {
+   "t": 39.57,
+   "tipo": "hilo",
+   "estado": "gigante",
+   "id": "L13"
+  },
+  {
+   "t": 45.77,
+   "tipo": "premio",
+   "nivel": 1,
+   "id": "L14"
+  },
+  {
+   "t": 50.86,
+   "tipo": "paga-total",
+   "q": "para",
+   "id": "L15"
+  },
+  {
+   "t": 50.86,
+   "tipo": "paga-total",
+   "q": "poco",
+   "id": "L15"
+  },
+  {
+   "t": 50.86,
+   "tipo": "premio",
+   "nivel": 3,
+   "id": "L15"
+  },
+  {
+   "t": 46.09,
+   "tipo": "payoff",
+   "id": "L15"
+  },
+  {
+   "t": 46.09,
+   "tipo": "hilo",
+   "estado": "tanque",
+   "id": "L15"
+  },
+  {
+   "t": 54.74,
+   "tipo": "premio",
+   "nivel": 2,
+   "id": "L16"
+  },
+  {
+   "t": 51.04,
+   "tipo": "hilo",
+   "estado": "respiro",
+   "id": "L16"
+  },
+  {
+   "t": 54.92,
+   "tipo": "hilo",
+   "estado": "burbuja",
+   "id": "L17"
+  }
+ ]
+}

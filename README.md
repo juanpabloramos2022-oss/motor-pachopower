@@ -2,6 +2,14 @@
 
 Mejoras del motor de «Ahora ya lo sabes» (Canvas 2D puro, determinista, sin GPU, $0). Nada de este repo publica ni sube nada.
 
+## Tanda 3 · retención por cuentas (2026-12-19), leer `cuentas/NOTA-DECISIONES.md`
+
+Las 8 piezas del reel convertidas en un libro de cuentas del guion (promesa pagada, siempre una pregunta viva, premios sin huecos y uno antes de la zona de fuga, hilo visual con estados, bucle final→principio). Incluye checker, anti-plantilla, experimento preregistrado y dos muestras completas 720p60 (Stick Perseverance, Inside Out pulpo) comparadas con las de hoy. Sombra: nada a producción sin OK de Pablo.
+
+```bash
+node cuentas/cuentas.mjs check cuentas/guiones/nuevo/*.json cuentas/guiones/hoy/*.json --historial cuentas/historial.json
+```
+
 ## Tanda 2 · motion (2026-12-18), leer primero `PLAN-MOTION-PACHOPOWER.md`
 
 | carpeta | qué hay |
