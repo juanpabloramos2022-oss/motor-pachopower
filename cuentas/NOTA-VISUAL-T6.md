@@ -49,8 +49,54 @@ Rama sombra `claude/tender-meitner-npgga3` (base 3852099, v5). v6 se activa por 
 ## Pendiente de Muse
 Puerta final `puerta-entrega.py`, voz 3 y tiempos de pared en la VM (el contenedor es distinto: ver T0). Nada se declara PASS final desde aquí.
 
+## 6c — mundo-color · cortes · monumental/sin-héroe en medición
+
+### Decisiones de Pablo (valen desde 6c)
+- Piedra y semitono horneados se **aceptan** aunque den 37–40 dB contra el vivo (lado a lado son indistinguibles): cierra el pendiente de 6b.
+- **Una sola luz cara por escenario** como regla de autoría.
+- Reglas de corte, tal como están en `core/plano.js` y **sin cambiarlas**: separación ≥ 2 frases entre cualquier par de cortes (ancla o color), nunca en frases seguidas ni en la costura del bucle. Hasta 3 planos monumental/sin-héroe, nunca en L01, última frase ni portada. Guarda de luminancia del corte de color ≤ 0,25.
+- Presupuesto: +60 % (master ≤ 150 s, liviano ≤ 110 s), memoria ≤ 2,85 GB. Hornear solo lo que paga; cada técnica mide su punto de equilibrio antes.
+
+### Qué se añadió (solo `mundo.v === 6`; v5 no pasa por aquí)
+- **Corte `ancla`** (`main.js`): el **hilo** no se mueve en pantalla al cruzar el corte y el mundo nuevo se asienta a su sitio en 0,4 s (`ANCLA_T`). El desplazamiento (`p.anclaOff`) se mide al arrancar con dos dibujos por corte ancla (`hiloBox` en `at−0,001` y `at+0,001`). Antes de esto los cortes ancla de `prueba6` movían el hilo 227 px (L06) y 350 px (L08): el corte no anclaba nada.
+- **Corte `color`** (`main.js`): velo del `tono.dom` del mundo nuevo, rampa de 0,08 s a cada lado del corte, opacidad máx. 0,85 (`VELO_T`, `VELO_A`). Es un `fillRect` con alfa: no se hornea.
+- **Mundo-color** (`OP.mundoColor`): mide el color dominante real de cada escenario (sin héroe ni dato, a media frase del primer plano que lo usa) contra su `tono.dom`: distancia RGB normalizada de la media ≤ 0,15 **y** ≥ 30 % de los píxeles a ≤ 0,20 del `dom`. No añade ninguna pasada al render: es una puerta.
+- **Puertas** en `hoja.mjs` (solo v6): `mundo-color`, y `OP.cortes` (ancla: el hilo salta ≤ 40 px; color: luminancia del pico contra la media de los lados ≤ 0,25). Fallan con `[v6/mundo-color]`, `[v6/ancla]`, `[v6/antidestello]` y salida distinta de 0. `hoja.mjs` acepta `--q=romper=…` para pasar parámetros a la página.
+- Interruptores de medida: `?off=velo`, `?off=ancla`. `prueba6?romper=mundocolor` fuerza `[v6/mundo-color]`.
+- `render/medir-6c.mjs` → `muestras/medida-6c.json` (costo por corte y por plano a 1080 y 720, contra la versión apagada en las mismas ventanas).
+
+### Costos medidos (este contenedor; ruido ±1,5 ms a 720 y ±3 ms a 1080, así que lo que no pasa de ahí es «no se distingue»)
+| Técnica | 1080 | 720 | Decisión |
+|---|---|---|---|
+| Velo de corte color (L04) | +3,0 ms/fot en una ventana de ~9 fotogramas por corte | −0,5 (ruido) | vivo: es un `fillRect`, hornear no puede ganarle. ≈ 0,03 s de render por corte |
+| Asiento del corte ancla (L06, L08) | +0,3 y −2,9 (ruido) | −0,1 y +0,3 | vivo: es un `translate`. Más 2 dibujos por corte ancla al arrancar (~70 ms, una vez) |
+| Mundo-color | 0 en el render; la puerta cuesta 148 ms por corrida | 76 ms | no es de render, no se hornea |
+| Planos monumental / sin-héroe | 30,8–33,4 ms (L04, L06, L07) contra 34,3–40,8 en `general` | 16,4–17,1 contra 18,2–19,0 | **no cuestan más**: no dibujan héroe. Sin técnica que hornear. La columna «dato cuesta» salió de −2,6 a +6,3 ms a 1080 (ruido): no se saca conclusión del dato por plano |
+
+### Evidencia
+| Prueba | Resultado |
+|---|---|
+| Regresión v5 (`preparar --voz-guia` + `hoja --fit-review`, md5 de `build/<id>/hoja.jpg`), al traer 6b y tras los cambios de 6c | idénticos: `c2ff8f2e`, `2321733a`, `0c711827`, `42a73fc3`. Veto de subtítulos OK en los 4 |
+| Errores `[v6/…]` con `prueba6` (hoja con `--q=romper=`) | `monumental4`, `l01`, `costura`, `seguidos`, `sincorte`, `antidestello` siguen lanzando su error; `mundocolor` lanza `[v6/mundo-color]` (media 0,359 del dom, 0 % cerca) |
+| `prueba6` sin romper | mundo-color E1 0,115 / 59 %, E2 0,063 / 78 %, E3 0,057 / 93 % (todo OK); L04 color: luminancia 0,625 / 0,498 / 0,534, dif 0,081; L06 y L08 ancla: el hilo salta 0,2 y 0,3 px. Veto OK, fit mín 0,923 |
+| Fotogramas mirados (hoja de 10 en L04 y L06) | velo de color visible entre 8,58 y 8,68 s; en L06 el punto del hilo queda en el mismo sitio de 14,15 a 14,20 s y luego se asienta; sin franjas negras al desplazar el mundo |
+| Captura master `prueba6`, 2 workers en fila (27,5 s de video) | pared 58,1 / 61,5 s (2,1–2,2 s/s); pico del sistema 1533–1565 MB; suma de RSS 2619 / 2648 MB (techo 2850) |
+| Captura liviana `prueba6` | pared 33,9 s (1,23 s/s); sistema 1229 MB; suma de RSS 2362 MB; puerta del horno OK (169) |
+| Control: el mismo código de 6b (`ceee6e3`), misma máquina y mismo día | master pared 55,5 s, sistema 1558 MB, RSS 2616 MB, margen del horno 42. 6c queda en +3…+32 MB de RSS y +3…+6 s de pared: dentro del ruido |
+| Extrapolado a un video de 52 s (de un módulo de prueba, no de un video) | master ≈ 52 × 2,2 = 115 s (≤ 150); liviano ≈ 52 × 1,23 = 64 s (≤ 110) |
+
+### ⚠ Para decidir (Pablo)
+La puerta de memoria del horno (`HORNO_MB = (2850 − pico − 150) / workers`, con pico por suma de RSS) da **PARADA** en el master de hoy: margen por worker 26–42 MB (< 60). Pasa igual con el código de 6b en esta máquina hoy (la medida de 6b dio 64 con 2571 MB; hoy el mismo código da 2616 MB: el contenedor está ~45 MB más pesado). No lo causa 6c y por regla no se rediseñó nada. La suma de RSS cuenta páginas compartidas varias veces (PSS del master: ~1290 MB; sistema real: ~1550 MB), así que la memoria real sigue muy por debajo de 2,85 GB; lo que está en duda es si esa métrica de RSS debe seguir mandando. `HORNO_MB` sigue en 64 (el horno real usa 54,9 MB por worker). Un master con más escenarios horneados que `prueba6` podría acercarse al techo por RSS.
+
+### Desviaciones y límites
+1. **Ancla = hilo.** Mi lectura decía «el héroe o el dato queda fijo»; lo que se ancla y se mide es la caja del hilo (el objeto que cruza el corte). Durante los 0,4 s de asiento el héroe y el dato se desplazan con el mundo (hasta 350 px al inicio). **No se comprobó** que durante esos 0,4 s el dato no toque el subtítulo: el veto de subtítulos mide cajas estáticas.
+2. Umbrales de mundo-color (0,15 / 30 %): elegidos mirando los 3 escenarios de `prueba6` (0,057–0,115 / 59–93 %). Sin calibrar en videos reales.
+3. Tolerancia del ancla (40 px) y velo (0,08 s, 0,85): mía, mirando 2 cortes ancla y 1 color; no comparada con otras opciones.
+4. Todo sobre `prueba6`, nunca con un guion real. Voz 3 y `puerta-entrega.py`: de Muse. Tiempos de pared de este contenedor; Muse los re-mide en su VM.
+5. Capturas de memoria: una primera captura liviana y un control de 6b se contaminaron al correr dos capturas a la vez; se descartaron y repitieron una por una (las cifras de arriba son las limpias).
+
 ## Siguientes tandas
-~~6b luz/materia/dato físico~~ (hecha, ver arriba) → 6c mundo-color/cortes/monumental en medición → 6d héroe/hilo/subtítulos/portada → 6e muestras A/B Sullivan y Mañana + tabla de rentabilidad.
+~~6b luz/materia/dato físico~~ (hecha, ver arriba) → ~~6c mundo-color/cortes/monumental en medición~~ (hecha, ver arriba) → 6d héroe/hilo/subtítulos/portada → 6e muestras A/B Sullivan y Mañana + tabla de rentabilidad.
 
 ## 6b — luz (T3) · materia (T4) · dato físico (T5)
 

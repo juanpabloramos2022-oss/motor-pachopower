@@ -1,0 +1,437 @@
+{
+ "id": "prueba6",
+ "reps": 30,
+ "res": {
+  "720": {
+   "todo": {
+    "cortes": {
+     "L04:color": 18.12,
+     "L06:ancla": 18.43,
+     "L08:ancla": 19.06
+    },
+    "planos": {
+     "L01 general E1": 18.16,
+     "L02 general E1": 19.01,
+     "L03 dato E1": 18.74,
+     "L04 monumental E2": 17.14,
+     "L05 general E2": 18.83,
+     "L06 sin-heroe E3": 16.82,
+     "L07 sin-heroe E3": 16.35,
+     "L08 general E1": 18.6,
+     "L09 general E1": 18.51,
+     "L10 general E1": 18.28
+    },
+    "sinDato": {
+     "L01 general E1": 18.13,
+     "L02 general E1": 18.01,
+     "L03 dato E1": 18.15,
+     "L04 monumental E2": 16.54,
+     "L05 general E2": 18.57,
+     "L06 sin-heroe E3": 15.35,
+     "L07 sin-heroe E3": 15.41,
+     "L08 general E1": 18.73,
+     "L09 general E1": 18.32,
+     "L10 general E1": 18.49
+    },
+    "mundoColor": 18.62,
+    "mc": [
+     {
+      "escenario": "E1",
+      "dom": "#9FB3C8",
+      "media": [
+       150,
+       174,
+       150
+      ],
+      "dist": 0.115,
+      "share": 0.591,
+      "ok": true
+     },
+     {
+      "escenario": "E2",
+      "dom": "#6F7E99",
+      "media": [
+       127,
+       141,
+       136
+      ],
+      "dist": 0.063,
+      "share": 0.776,
+      "ok": true
+     },
+     {
+      "escenario": "E3",
+      "dom": "#7FA35A",
+      "media": [
+       111,
+       145,
+       85
+      ],
+      "dist": 0.057,
+      "share": 0.925,
+      "ok": true
+     }
+    ],
+    "puertaMundoColorMs": 76.2
+   },
+   "velo": {
+    "cortes": {
+     "L04:color": 18.61,
+     "L06:ancla": 18.67,
+     "L08:ancla": 20.35
+    },
+    "planos": {
+     "L01 general E1": 21.31,
+     "L02 general E1": 21.73,
+     "L03 dato E1": 22.22,
+     "L04 monumental E2": 19.58,
+     "L05 general E2": 21.41,
+     "L06 sin-heroe E3": 19.35,
+     "L07 sin-heroe E3": 18.38,
+     "L08 general E1": 21.76,
+     "L09 general E1": 22.55,
+     "L10 general E1": 21.99
+    },
+    "sinDato": {
+     "L01 general E1": 21.31,
+     "L02 general E1": 20.37,
+     "L03 dato E1": 18.02,
+     "L04 monumental E2": 16.63,
+     "L05 general E2": 18.48,
+     "L06 sin-heroe E3": 15.09,
+     "L07 sin-heroe E3": 15.01,
+     "L08 general E1": 18.52,
+     "L09 general E1": 18.58,
+     "L10 general E1": 18.74
+    },
+    "mundoColor": 19.14,
+    "mc": [
+     {
+      "escenario": "E1",
+      "dom": "#9FB3C8",
+      "media": [
+       150,
+       174,
+       150
+      ],
+      "dist": 0.115,
+      "share": 0.591,
+      "ok": true
+     },
+     {
+      "escenario": "E2",
+      "dom": "#6F7E99",
+      "media": [
+       127,
+       141,
+       136
+      ],
+      "dist": 0.063,
+      "share": 0.776,
+      "ok": true
+     },
+     {
+      "escenario": "E3",
+      "dom": "#7FA35A",
+      "media": [
+       111,
+       145,
+       85
+      ],
+      "dist": 0.057,
+      "share": 0.925,
+      "ok": true
+     }
+    ],
+    "puertaMundoColorMs": 85.6
+   },
+   "ancla": {
+    "cortes": {
+     "L04:color": 18.62,
+     "L06:ancla": 18.53,
+     "L08:ancla": 18.75
+    },
+    "planos": {
+     "L01 general E1": 17.92,
+     "L02 general E1": 18.35,
+     "L03 dato E1": 18.59,
+     "L04 monumental E2": 16.81,
+     "L05 general E2": 18.44,
+     "L06 sin-heroe E3": 16.6,
+     "L07 sin-heroe E3": 16.07,
+     "L08 general E1": 18.11,
+     "L09 general E1": 18.14,
+     "L10 general E1": 17.5
+    },
+    "sinDato": {
+     "L01 general E1": 17.36,
+     "L02 general E1": 17.18,
+     "L03 dato E1": 16.86,
+     "L04 monumental E2": 16.01,
+     "L05 general E2": 18.11,
+     "L06 sin-heroe E3": 14.43,
+     "L07 sin-heroe E3": 14.5,
+     "L08 general E1": 17.59,
+     "L09 general E1": 17.44,
+     "L10 general E1": 17.49
+    },
+    "mundoColor": 17.6,
+    "mc": [
+     {
+      "escenario": "E1",
+      "dom": "#9FB3C8",
+      "media": [
+       150,
+       174,
+       150
+      ],
+      "dist": 0.115,
+      "share": 0.591,
+      "ok": true
+     },
+     {
+      "escenario": "E2",
+      "dom": "#6F7E99",
+      "media": [
+       127,
+       141,
+       136
+      ],
+      "dist": 0.063,
+      "share": 0.776,
+      "ok": true
+     },
+     {
+      "escenario": "E3",
+      "dom": "#7FA35A",
+      "media": [
+       111,
+       145,
+       85
+      ],
+      "dist": 0.057,
+      "share": 0.925,
+      "ok": true
+     }
+    ],
+    "puertaMundoColorMs": 75.9
+   }
+  },
+  "1080": {
+   "todo": {
+    "cortes": {
+     "L04:color": 34.57,
+     "L06:ancla": 33.34,
+     "L08:ancla": 34.08
+    },
+    "planos": {
+     "L01 general E1": 34.94,
+     "L02 general E1": 34.34,
+     "L03 dato E1": 36.08,
+     "L04 monumental E2": 32.86,
+     "L05 general E2": 36.31,
+     "L06 sin-heroe E3": 30.83,
+     "L07 sin-heroe E3": 33.35,
+     "L08 general E1": 37.12,
+     "L09 general E1": 40.76,
+     "L10 general E1": 35.89
+    },
+    "sinDato": {
+     "L01 general E1": 37.5,
+     "L02 general E1": 35.85,
+     "L03 dato E1": 36.02,
+     "L04 monumental E2": 28.35,
+     "L05 general E2": 33.26,
+     "L06 sin-heroe E3": 26.15,
+     "L07 sin-heroe E3": 27.07,
+     "L08 general E1": 32.92,
+     "L09 general E1": 35.48,
+     "L10 general E1": 32.87
+    },
+    "mundoColor": 32.89,
+    "mc": [
+     {
+      "escenario": "E1",
+      "dom": "#9FB3C8",
+      "media": [
+       150,
+       174,
+       150
+      ],
+      "dist": 0.115,
+      "share": 0.593,
+      "ok": true
+     },
+     {
+      "escenario": "E2",
+      "dom": "#6F7E99",
+      "media": [
+       127,
+       140,
+       136
+      ],
+      "dist": 0.063,
+      "share": 0.775,
+      "ok": true
+     },
+     {
+      "escenario": "E3",
+      "dom": "#7FA35A",
+      "media": [
+       111,
+       145,
+       85
+      ],
+      "dist": 0.057,
+      "share": 0.924,
+      "ok": true
+     }
+    ],
+    "puertaMundoColorMs": 147.9
+   },
+   "velo": {
+    "cortes": {
+     "L04:color": 31.53,
+     "L06:ancla": 31.31,
+     "L08:ancla": 33.54
+    },
+    "planos": {
+     "L01 general E1": 34.85,
+     "L02 general E1": 33.86,
+     "L03 dato E1": 35.29,
+     "L04 monumental E2": 29.73,
+     "L05 general E2": 33.55,
+     "L06 sin-heroe E3": 28.46,
+     "L07 sin-heroe E3": 30.48,
+     "L08 general E1": 33.55,
+     "L09 general E1": 36.24,
+     "L10 general E1": 32.83
+    },
+    "sinDato": {
+     "L01 general E1": 35.09,
+     "L02 general E1": 32.97,
+     "L03 dato E1": 33.76,
+     "L04 monumental E2": 28.09,
+     "L05 general E2": 33.02,
+     "L06 sin-heroe E3": 25.64,
+     "L07 sin-heroe E3": 27.58,
+     "L08 general E1": 32.54,
+     "L09 general E1": 35.26,
+     "L10 general E1": 32.69
+    },
+    "mundoColor": 33.09,
+    "mc": [
+     {
+      "escenario": "E1",
+      "dom": "#9FB3C8",
+      "media": [
+       150,
+       174,
+       150
+      ],
+      "dist": 0.115,
+      "share": 0.593,
+      "ok": true
+     },
+     {
+      "escenario": "E2",
+      "dom": "#6F7E99",
+      "media": [
+       127,
+       140,
+       136
+      ],
+      "dist": 0.063,
+      "share": 0.775,
+      "ok": true
+     },
+     {
+      "escenario": "E3",
+      "dom": "#7FA35A",
+      "media": [
+       111,
+       145,
+       85
+      ],
+      "dist": 0.057,
+      "share": 0.924,
+      "ok": true
+     }
+    ],
+    "puertaMundoColorMs": 151.1
+   },
+   "ancla": {
+    "cortes": {
+     "L04:color": 33.5,
+     "L06:ancla": 33.07,
+     "L08:ancla": 36.95
+    },
+    "planos": {
+     "L01 general E1": 37.43,
+     "L02 general E1": 33.51,
+     "L03 dato E1": 35.46,
+     "L04 monumental E2": 30.23,
+     "L05 general E2": 33.24,
+     "L06 sin-heroe E3": 29.68,
+     "L07 sin-heroe E3": 30.59,
+     "L08 general E1": 33.87,
+     "L09 general E1": 36.3,
+     "L10 general E1": 33.99
+    },
+    "sinDato": {
+     "L01 general E1": 35.49,
+     "L02 general E1": 33.57,
+     "L03 dato E1": 34.81,
+     "L04 monumental E2": 28.58,
+     "L05 general E2": 33.21,
+     "L06 sin-heroe E3": 26.04,
+     "L07 sin-heroe E3": 27.82,
+     "L08 general E1": 33.16,
+     "L09 general E1": 35.76,
+     "L10 general E1": 32.76
+    },
+    "mundoColor": 33.34,
+    "mc": [
+     {
+      "escenario": "E1",
+      "dom": "#9FB3C8",
+      "media": [
+       150,
+       174,
+       150
+      ],
+      "dist": 0.115,
+      "share": 0.593,
+      "ok": true
+     },
+     {
+      "escenario": "E2",
+      "dom": "#6F7E99",
+      "media": [
+       127,
+       140,
+       136
+      ],
+      "dist": 0.063,
+      "share": 0.775,
+      "ok": true
+     },
+     {
+      "escenario": "E3",
+      "dom": "#7FA35A",
+      "media": [
+       111,
+       145,
+       85
+      ],
+      "dist": 0.057,
+      "share": 0.924,
+      "ok": true
+     }
+    ],
+    "puertaMundoColorMs": 147.3
+   }
+  }
+ },
+ "nota": "ms de este contenedor; ruido ±1,5 ms; velo/ancla se miden contra ?off=velo / ?off=ancla en las mismas ventanas"
+}

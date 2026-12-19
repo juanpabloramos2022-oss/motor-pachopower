@@ -9,11 +9,17 @@ const ti = a.indexOf('--t'), tsUser = ti >= 0 ? a[ti + 1].split(',').map(Number)
 const srv = await serve(0), b = await chromium.launch({ args: ['--disable-gpu'] }), p = await b.newPage({ viewport: { width: 540, height: 960 } });
 const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 try {
-  await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?g=${id}&rs=0.6667`);
+  await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?g=${id}&rs=0.6667${a.some((x) => x.startsWith('--q=')) ? '&' + a.find((x) => x.startsWith('--q=')).slice(4) : ''}`);
   await p.waitForFunction(() => window.OP && (OP.ready || OP.bootError), null, { timeout: 60000 });
   const boot = await p.evaluate(() => OP.bootError); if (boot) throw new Error(boot);
   const pl = await p.evaluate(() => OP.planos()), veto = await p.evaluate(() => OP.veto()), dur = await p.evaluate(() => OP.duration());
   console.log('veto subtítulos:', veto.ok ? 'OK' : 'FAIL ' + JSON.stringify(veto.fails));
+  if (pl[0].v === 6) {   // tanda 6c: mundo-color (color dominante real contra tono.dom) y cortes medidos (ancla: el hilo no salta; color: luminancia del pico)
+    const mc = await p.evaluate(() => OP.mundoColor()), co = await p.evaluate(() => OP.cortes());
+    for (const m of mc) console.log(`mundo-color ${m.escenario}: dom ${m.dom} media [${m.media}] dist ${m.dist} (≤ 0,15) cerca ${(100 * m.share).toFixed(0)} % (≥ 30)` + (m.ok ? '' : `  FAIL [v6/mundo-color] ${m.escenario}: el color real no es el declarado`));
+    for (const c of co) console.log(`corte ${c.id} ${c.corte}: ` + (c.corte === 'ancla' ? `hilo salta ${c.dist} px (≤ 40)` : `luminancia ${c.lum} dif ${c.dif} (≤ 0,25)`) + (c.ok ? '' : `  FAIL [v6/${c.corte === 'ancla' ? 'ancla' : 'antidestello'}] ${c.id}`));
+    if (mc.some((m) => !m.ok) || co.some((c) => !c.ok)) process.exitCode = 1;
+  }
   // tanda 5: tamaño de subtítulo. fit < 0,82 = chunk tan largo que se encoge. FAIL solo en mundo v5; --fit-review (guiones migrados, cuyo texto no se toca) lo deja como REVIEW.
   const fits = await p.evaluate(() => OP.fits()), minFit = Math.min(...fits.map((f) => f.fit)), bajos = fits.filter((f) => f.fit < 0.82);
   console.log(`fit mínimo de subtítulo: ${minFit}` + (bajos.length ? `  [${bajos.map((f) => `${f.s}s «${f.text}» ${f.fit}`).join(' | ')}]` : ''));

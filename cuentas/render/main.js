@@ -23,6 +23,7 @@ const OP = (window.OP = { ready: false });
 export const eio = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
 
+const ANCLA_T = 0.4, VELO_T = 0.08, VELO_A = 0.85;   // 6c: asiento del mundo tras un corte ancla (s) · rampa del velo de un corte color (s por lado) y su opacidad máxima
 let G, E, PL = [], SCN = [], BL = [], V5 = false, V6 = false, SIN_HEROE = false, SIN_DATO = false, CAM_FIJA = false, HB = null, HH0 = 540;   // V5 = mundo.v === 5 (tanda 5); los dos últimos son ganchos de medida (medir.mjs)
 function estadoEn(t) {
   let i = PL.length - 1; while (i > 0 && PL[i].at > t) i--;
@@ -129,8 +130,8 @@ function drawMundo6(t) {
   const h0 = cq.h6, h1 = cp.h6, hx = lerp(h0.x, h1.x, k), hy = lerp(h0.y, h1.y, k), sc = lerp(h0.sc, h1.sc, k), vis = lerp(h0.vis, h1.vis, k), hH = HH0 * sc, hb = { y: M.suelo, ...M.heroe, ...(cp.heroe || {}) };
   let pose = null;
   if (vis > 0.01) { const q = E.hilo.pos ? E.hilo.pos(S) : { x: hx, y: hy - 300 }; pose = poseDe(S.p, t, mirar([hx, hy - hH * 0.9], q), true); }
-  const esc = M.escenarios[S.p.escenario];
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam[2], cam[2]); ctx.translate(-cam[0], -cam[1]);
+  const esc = M.escenarios[S.p.escenario], ao = OFF.has('ancla') ? null : S.p.anclaOff, ak = ao && S.lt < ANCLA_T ? 1 - eio(S.lt / ANCLA_T) : 0;   // 6c: corte ancla = el hilo no se mueve en pantalla; el mundo nuevo se asienta a su sitio en ANCLA_T
+  ctx.save(); if (ak) ctx.translate(ao.dx * ak, ao.dy * ak); ctx.translate(W / 2, H / 2); ctx.scale(cam[2], cam[2]); ctx.translate(-cam[0], -cam[1]);
   (esc.capas || []).forEach((c, i) => paralajeHorno(S, c, `${ID}|${S.p.escenario}|${i}`, RS)); if (esc.vivo) esc.vivo(S); motas(t); luz(S, esc.luz, `${ID}|${S.p.escenario}|luz`);   // 6b: luz volumétrica del escenario (haces, foco, resplandor), tras el fondo y antes de props y héroe
   if (pose) { const L = M.luzHeroe ?? (M.heroe.piel === 'insideOut' ? { col: '#7FE3F5', a: 0.12 } : { col: '#FFF3D6', a: 0.35 }); ctx.globalAlpha = vis; glow(hx, hy - hH * 0.45, hH * 0.75, L.col, L.a); ctx.globalAlpha = 1; }
   // props, fijos y dato grande: el plano nuevo ENTRA (sube | cae | crece | sella | funde); el anterior SALE bajando 24 px (salvo en un corte: es otro mundo)
@@ -144,9 +145,11 @@ function drawMundo6(t) {
   if (pose) contactShadow(hx + (pose.dx || 0) * hH * (hb.dir || 1), hy + 2, hH * 0.36, 0.34 * vis);
   if (pose && !SIN_HEROE) { ctx.globalAlpha = vis; dibujarHeroe(pose, { ...hb, ...(M.heroe.h ? { h: M.heroe.h * sc } : { s: M.heroe.s * sc }), x: hx, y: hy, t, blink: blinkAt(t) }); ctx.globalAlpha = 1; }
   E.hilo(S);
-  if (E.hilo.pos) { const q = E.hilo.pos(S); HB = { x: (q.x - cam[0]) * cam[2] + 540, y: (q.y - cam[1]) * cam[2] + 960, r: q.r * cam[2] }; }   // caja del hilo en pantalla (medir.mjs: anclas de corte)
+  if (E.hilo.pos) { const q = E.hilo.pos(S); HB = { x: (q.x - cam[0]) * cam[2] + 540 + (ak ? ao.dx * ak : 0), y: (q.y - cam[1]) * cam[2] + 960 + (ak ? ao.dy * ak : 0), r: q.r * cam[2] }; }   // caja del hilo en pantalla (medir.mjs: anclas de corte)
   ctx.restore();
   ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = 1;
+  { const nx = PL[S.i + 1], v = OFF.has('velo') ? null : S.p.corte === 'color' && S.lt < VELO_T ? { a: 1 - S.lt / VELO_T, c: S.p.tonoEf.dom } : nx && nx.corte === 'color' && nx.at - t < VELO_T ? { a: 1 - (nx.at - t) / VELO_T, c: nx.tonoEf.dom } : null;   // 6c: corte color = velo del dom del mundo nuevo, rampa a ambos lados del corte (no se hornea: un fillRect)
+    if (v) { ctx.globalAlpha = VELO_A * v.a; ctx.fillStyle = v.c; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; } }
   if (!NOFX) { if (E.fx.tint) (rapido ? channelTintRapido : channelTint)(); if (E.fx.vignette) (rapido ? vinetaRapida : vignette)(E.fx.vignette); if (E.fx.grain) grain(E.fx.grain, 7); }
   if (!NOCAP) { ctx.globalAlpha = captionAlphaAt(t, SCN); drawCaption(t, captionYAt(t, SCN), { style: G.caption_style, v5: true }); ctx.globalAlpha = 1; }
 }
@@ -221,6 +224,21 @@ function drawMundo6(t) {
       const a = performance.now(); for (let k = 0; k < n; k++) { draw(Math.min(lim, t0 + (10 + k) * dt)); ctx.getImageData(0, 0, 1, 1); } return (performance.now() - a) / n; };
     OP.fits = () => captionFits();                              // tamaño relativo de cada chunk de subtítulo (1 = sin encoger)
     OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
+    if (V6) for (const p of PL) if (p.corte === 'ancla') { const a = OP.hiloBox(p.at - 0.001), b = OP.hiloBox(p.at + 0.001); p.anclaOff = a && b ? { dx: a.x - b.x, dy: a.y - b.y } : { dx: 0, dy: 0 }; }   // 6c: cuánto hay que desplazar el mundo nuevo para que el hilo no salte (medido con dos dibujos por corte ancla)
+    // tanda 6c: mediciones de corte y de mundo-color. Se llaman desde hoja.mjs (puerta [v6/…]) y medir-6c.mjs; no corren en el render.
+    const lumFrame = () => { const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let s = 0, n = 0; for (let i = 0; i < d.length; i += 16) { s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; n++; } return s / n / 255; };
+    OP.cortes = () => PL.filter((p) => p.corte).map((p) => {   // ancla: el hilo antes y después del corte (≤ ANCLA_PX px); color: luminancia del pico contra la media de los lados (≤ 0,25)
+      if (p.corte === 'ancla') { const a = OP.hiloBox(p.at - 0.02), b = OP.hiloBox(p.at + 0.02), d = a && b ? Math.hypot(a.x - b.x, a.y - b.y) : null; return { id: p.id, corte: 'ancla', antes: a, despues: b, dist: d && +d.toFixed(1), ok: d != null && d <= 40 }; }
+      draw(p.at - VELO_T - 0.02); const l0 = lumFrame(); draw(p.at); const l1 = lumFrame(); draw(p.at + VELO_T + 0.02); const l2 = lumFrame(), dif = Math.abs(l1 - (l0 + l2) / 2);
+      return { id: p.id, corte: 'color', lum: [l0, l1, l2].map((x) => +x.toFixed(3)), dif: +dif.toFixed(3), ok: dif <= 0.25 }; });
+    OP.mundoColor = () => {   // color dominante REAL de cada escenario (sin héroe ni dato, a media frase del primer plano que lo usa) contra su tono.dom: media (dist ≤ MC_DIST) y parte de píxeles cerca del dom (≥ MC_SHARE)
+      const MC_DIST = 0.15, MC_SHARE = 0.3, out = [], vistos = new Set(), sh = SIN_HEROE, sd = SIN_DATO; SIN_HEROE = true; SIN_DATO = true;
+      for (const p of PL) { if (vistos.has(p.escenario)) continue; vistos.add(p.escenario);
+        draw(Math.min(p.end - 0.05, p.at + Math.max(0.5, (p.kw - p.at) + 0.4))); const d = ctx.getImageData(0, 0, cv.width, cv.height).data, h = p.tonoEf.dom, c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        let R = 0, G = 0, B = 0, n = 0, near = 0; for (let i = 0; i < d.length; i += 16) { R += d[i]; G += d[i + 1]; B += d[i + 2]; n++; if (Math.hypot(d[i] - c[0], d[i + 1] - c[1], d[i + 2] - c[2]) / 441.67 <= 0.2) near++; }
+        const dist = Math.hypot(R / n - c[0], G / n - c[1], B / n - c[2]) / 441.67, share = near / n;
+        out.push({ escenario: p.escenario, dom: h, media: [R / n, G / n, B / n].map(Math.round), dist: +dist.toFixed(3), share: +share.toFixed(3), ok: dist <= MC_DIST && share >= MC_SHARE }); }
+      SIN_HEROE = sh; SIN_DATO = sd; return out; };
     OP.ready = true;
   } catch (e) { OP.bootError = String(e && e.stack || e); console.error(e); }
 })();

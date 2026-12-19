@@ -1,0 +1,83 @@
+{
+ "id": "prueba6",
+ "fecha": "2026-12-19T16:58:03.415Z",
+ "entorno": "contenedor (4 vCPU, sin GPU): Muse re-mide en la VM",
+ "off": null,
+ "n": 240,
+ "bench": {
+  "ms_fot_1080": {
+   "medio": 33.8,
+   "por_instante": [
+    35.06,
+    31.79,
+    34.56
+   ]
+  },
+  "horno_ms_fot_1080": {
+   "mb": 54.9,
+   "n": 10,
+   "aciertos": 1512,
+   "fallos": 10,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  },
+  "ms_fot_720": {
+   "medio": 18.9,
+   "por_instante": [
+    18.99,
+    19.02,
+    18.68
+   ]
+  },
+  "horno_ms_fot_720": {
+   "mb": 17.6,
+   "n": 8,
+   "aciertos": 1514,
+   "fallos": 8,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  }
+ },
+ "captura": {
+  "modo": "master",
+  "workers": 2,
+  "pared_s": 61.5,
+  "video_s": 27.528,
+  "base_sistema_mb": 456,
+  "pico_sistema_mb": 1533,
+  "pico_rss_total_mb": 2648,
+  "delta_sobre_base_mb": 1077,
+  "pico_rss_suma_por_grupo_mb": {
+   "chrome": 2187,
+   "ffmpeg": 360,
+   "node": 132
+  },
+  "pico_pss_suma_por_grupo_mb": {
+   "chrome": 827,
+   "ffmpeg": 351,
+   "node": 111
+  },
+  "pico_proceso_individual_mb": {
+   "chrome": 279,
+   "ffmpeg": 360,
+   "node": 132
+  },
+  "procesos_chrome_max": 22,
+  "muestreo": true,
+  "muestras": 244,
+  "mp4": "cuentas/render/build/prueba6/banco-master.mp4",
+  "ultima_linea": "150/1652 fotogramas\r300/1652 fotogramas\r450/1652 fotogramas\r600/1652 fotogramas\r750/1652 fotogramas\r900/1652 fotogramas\r1050/1652 fotogramas\r1200/1652 fotogramas\r1350/1652 fotogramas\r1500/1652 fotogramas\r1650/1652 fotogramas\r/home/user/motor-pachopower/cuentas/render/build/prueba6/banco-master.mp4 (1652 fotogramas, 2 workers, transporte jpeg, con data/mix.wav, 60.5 s)"
+ },
+ "horno": {
+  "formula": "(2850 − pico − 150) / workers, con pico = max(pico_sistema, suma de RSS); gana la métrica más estricta",
+  "pico_sistema_mb": 1533,
+  "pico_rss_total_mb": 2648,
+  "workers": 2,
+  "HORNO_MB_por_sistema": 583,
+  "HORNO_MB_por_rss": 26,
+  "HORNO_MB": 26,
+  "veredicto": "PARADA: margen por worker < 60 MB (reportar a Pablo, decisión P4)"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "id": "prueba6",
+ "fecha": "2026-12-19T16:56:41.495Z",
+ "entorno": "contenedor (4 vCPU, sin GPU): Muse re-mide en la VM",
+ "off": null,
+ "n": 240,
+ "bench": {
+  "ms_fot_1080": {
+   "medio": 35.19,
+   "por_instante": [
+    37.94,
+    33.61,
+    34.04
+   ]
+  },
+  "horno_ms_fot_1080": {
+   "mb": 54.9,
+   "n": 10,
+   "aciertos": 1512,
+   "fallos": 10,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  },
+  "ms_fot_720": {
+   "medio": 19.32,
+   "por_instante": [
+    20.06,
+    19.24,
+    18.64
+   ]
+  },
+  "horno_ms_fot_720": {
+   "mb": 17.6,
+   "n": 8,
+   "aciertos": 1514,
+   "fallos": 8,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  }
+ },
+ "captura": {
+  "modo": "liviano",
+  "workers": 2,
+  "pared_s": 33.9,
+  "video_s": 27.528,
+  "base_sistema_mb": 486,
+  "pico_sistema_mb": 1229,
+  "pico_rss_total_mb": 2362,
+  "delta_sobre_base_mb": 743,
+  "pico_rss_suma_por_grupo_mb": {
+   "chrome": 2048,
+   "ffmpeg": 211,
+   "node": 106
+  },
+  "pico_pss_suma_por_grupo_mb": {
+   "chrome": 696,
+   "ffmpeg": 202,
+   "node": 85
+  },
+  "pico_proceso_individual_mb": {
+   "chrome": 232,
+   "ffmpeg": 211,
+   "node": 106
+  },
+  "procesos_chrome_max": 22,
+  "muestreo": true,
+  "muestras": 135,
+  "mp4": "cuentas/render/build/prueba6/banco-liviano.mp4",
+  "ultima_linea": "150/1652 fotogramas\r300/1652 fotogramas\r450/1652 fotogramas\r600/1652 fotogramas\r750/1652 fotogramas\r900/1652 fotogramas\r1050/1652 fotogramas\r1200/1652 fotogramas\r1350/1652 fotogramas\r1500/1652 fotogramas\r1650/1652 fotogramas\r/home/user/motor-pachopower/cuentas/render/build/prueba6/banco-liviano.mp4 (1652 fotogramas, 2 workers, transporte jpeg, con data/mix.wav, 32.9 s)"
+ },
+ "horno": {
+  "formula": "(2850 − pico − 150) / workers, con pico = max(pico_sistema, suma de RSS); gana la métrica más estricta",
+  "pico_sistema_mb": 1229,
+  "pico_rss_total_mb": 2362,
+  "workers": 2,
+  "HORNO_MB_por_sistema": 735,
+  "HORNO_MB_por_rss": 169,
+  "HORNO_MB": 169,
+  "veredicto": "OK"
+ }
+}

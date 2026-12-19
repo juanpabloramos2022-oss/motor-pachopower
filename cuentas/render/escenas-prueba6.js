@@ -1,6 +1,6 @@
 // escenas-prueba6.js — MÓDULO DE PRUEBA del motor v6 (6a + 6b). No es un video: ejercita tipos de plano, escenarios con capas horneadas, cortes y los errores nombrados;
 // 6b añade el MUESTRARIO: luz (haces, foco, resplandor/atardecer), materiales (piedra, vidrio, agua, metal, semitono) y verbos del dato físico (pesa, sella, cae, pasos).
-//   ?romper=monumental4|l01|costura|seguidos|sincorte|antidestello  fuerza cada error [v6/…] para comprobar que lanza (lo lee este módulo, no el motor).
+//   ?romper=monumental4|l01|costura|seguidos|sincorte|antidestello|mundocolor  fuerza cada error [v6/…] para comprobar que lanza (lo lee este módulo, no el motor).
 import { ctx, TAU, clamp } from './core/lib.js';
 import { crearHilo } from './core/hilo.js';
 import { glow } from './core/fx.js';
@@ -68,6 +68,7 @@ const P = {
 // variantes rotas (cada una debe lanzar SU error)
 if (ROMPER === 'monumental4') Object.assign(P.L03, { tipo: 'monumental', datoW: MON });
 if (ROMPER === 'l01') Object.assign(P.L01, { tipo: 'monumental', datoW: MON });
+if (ROMPER === 'mundocolor') E1.tono.dom = '#C8402F';   // el dom declarado no se parece al color real del escenario → [v6/mundo-color] (lo lanza hoja.mjs, no el arranque)
 if (ROMPER === 'costura') Object.assign(P.L10, { escenario: 'E2', corte: 'ancla' });
 if (ROMPER === 'seguidos') Object.assign(P.L05, { escenario: 'E1', corte: 'ancla' });
 if (ROMPER === 'sincorte') delete P.L08.corte;
