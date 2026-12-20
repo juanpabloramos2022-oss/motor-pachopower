@@ -1,0 +1,988 @@
+{
+ "ve": [
+  {
+   "linea": "L01",
+   "que": "numero",
+   "en": "Siete",
+   "t": 0.29,
+   "beat": "L01.1",
+   "pieza": "lluvia",
+   "tipoPieza": "objeto",
+   "porBeat": false,
+   "ventana": [
+    0.03,
+    0.79
+   ],
+   "cambio": 0.479,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L01",
+   "que": "accion",
+   "en": "golpearon",
+   "t": 1.12,
+   "beat": "L01.1",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    0.82,
+    1.59
+   ],
+   "cambio": 0.078,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.08,
+   "ok": false,
+   "motivo": "cambia 7.8 % de su caja (mínimo 8 %)"
+  },
+  {
+   "linea": "L01",
+   "que": "sujeto",
+   "en": "hombre",
+   "t": 2.36,
+   "beat": "L01.2",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    2.06,
+    2.86
+   ],
+   "cambio": 0.11,
+   "antes": 0.003,
+   "antesVacuo": false,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L01",
+   "que": "etiqueta",
+   "en": "Siete",
+   "t": 0.29,
+   "beat": "L01.1",
+   "pieza": "etiqueta",
+   "tipoPieza": "etiqueta",
+   "porBeat": false,
+   "ventana": [
+    0.03,
+    0.79
+   ],
+   "cambio": 0.842,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L02",
+   "que": "objeto",
+   "en": "suerte",
+   "t": 3.73,
+   "beat": "L02.1",
+   "pieza": "trebol",
+   "tipoPieza": "objeto",
+   "porBeat": false,
+   "ventana": [
+    3.44,
+    4.23
+   ],
+   "cambio": 0.481,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L02",
+   "que": "etiqueta",
+   "en": "suerte",
+   "t": 3.73,
+   "beat": "L02.1",
+   "pieza": "etiqueta",
+   "tipoPieza": "etiqueta",
+   "porBeat": false,
+   "ventana": [
+    3.44,
+    4.23
+   ],
+   "cambio": 0.826,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L02",
+   "que": "sujeto",
+   "en": "sobrevive",
+   "t": 4.86,
+   "beat": "L02.2",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": false,
+   "ventana": [
+    4.77,
+    5.36
+   ],
+   "cambio": 0.243,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L02",
+   "que": "etiqueta",
+   "en": "sobrevive",
+   "t": 4.86,
+   "beat": "L02.2",
+   "pieza": "etiqueta",
+   "tipoPieza": "etiqueta",
+   "porBeat": false,
+   "ventana": [
+    4.77,
+    5.36
+   ],
+   "cambio": 0.713,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L03",
+   "que": "sujeto",
+   "en": "Roy Sullivan",
+   "t": 6.51,
+   "beat": "L03.1",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    6.83,
+    7.18
+   ],
+   "cambio": 0.017,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.08,
+   "ok": false,
+   "motivo": "cambia 1.7 % de su caja (mínimo 8 %)"
+  },
+  {
+   "linea": "L03",
+   "que": "objeto",
+   "en": "guardián",
+   "t": 7.6,
+   "beat": "L03.2",
+   "pieza": "cartel",
+   "tipoPieza": "objeto",
+   "porBeat": false,
+   "ventana": [
+    7.51,
+    8.1
+   ],
+   "cambio": 0.485,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L03",
+   "que": "lugar",
+   "en": "Virginia",
+   "t": 8.87,
+   "beat": "L03.3",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    8.9,
+    9.37
+   ],
+   "cambio": 0.107,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L03",
+   "que": "etiqueta",
+   "en": "Virginia",
+   "t": 8.87,
+   "beat": "L03.3",
+   "pieza": "etiqueta",
+   "tipoPieza": "etiqueta",
+   "porBeat": false,
+   "ventana": [
+    8.9,
+    9.37
+   ],
+   "cambio": 0.826,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L04",
+   "que": "objeto",
+   "en": "Guinness",
+   "t": 10.02,
+   "beat": "L04.1",
+   "pieza": "sello",
+   "tipoPieza": "objeto",
+   "porBeat": false,
+   "ventana": [
+    9.72,
+    10.52
+   ],
+   "cambio": 0.649,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L04",
+   "que": "fecha",
+   "en": "mil novecientos cuarenta y dos",
+   "t": 11.58,
+   "beat": "L04.2",
+   "pieza": "marquesina",
+   "tipoPieza": "fecha",
+   "porBeat": true,
+   "ventana": [
+    11.28,
+    12.08
+   ],
+   "cambio": 0.69,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L04",
+   "que": "accion",
+   "en": "cayó",
+   "t": 11.09,
+   "beat": "L04.2",
+   "pieza": "rayo",
+   "tipoPieza": "objeto",
+   "porBeat": false,
+   "ventana": [
+    11,
+    11.59
+   ],
+   "cambio": 0.467,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L05",
+   "que": "accion",
+   "en": "buscaban",
+   "t": 15.07,
+   "beat": "L05.1",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    14.77,
+    15.57
+   ],
+   "cambio": 0.145,
+   "antes": 0.148,
+   "antesVacuo": false,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L05",
+   "que": "etiqueta",
+   "en": "buscaban",
+   "t": 15.07,
+   "beat": "L05.1",
+   "pieza": "etiqueta",
+   "tipoPieza": "etiqueta",
+   "porBeat": false,
+   "ventana": [
+    14.77,
+    15.57
+   ],
+   "cambio": 0.658,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L06",
+   "que": "objeto",
+   "en": "mismo sitio",
+   "t": 18.21,
+   "beat": "L06.1",
+   "pieza": "rayo",
+   "tipoPieza": "objeto",
+   "porBeat": false,
+   "ventana": [
+    17.91,
+    18.71
+   ],
+   "cambio": 0.302,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L06",
+   "que": "numero",
+   "en": "varias veces",
+   "t": 17.12,
+   "beat": "L06.1",
+   "pieza": "contador",
+   "tipoPieza": "numero",
+   "porBeat": false,
+   "ventana": [
+    16.82,
+    17.62
+   ],
+   "cambio": 0.539,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L07",
+   "que": "etiqueta",
+   "en": "nunca",
+   "t": 20.01,
+   "beat": "L07.1",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    19.71,
+    20.51
+   ],
+   "cambio": 0.087,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L07",
+   "que": "objeto",
+   "en": "mito",
+   "t": 21.4,
+   "beat": "L07.2",
+   "pieza": "sello",
+   "tipoPieza": "objeto",
+   "porBeat": false,
+   "ventana": [
+    21.1,
+    21.89
+   ],
+   "cambio": 0.618,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L08",
+   "que": "objeto",
+   "en": "séptimo",
+   "t": 22.24,
+   "beat": "L08.1",
+   "pieza": "marcas",
+   "tipoPieza": "objeto",
+   "porBeat": true,
+   "ventana": [
+    21.95,
+    22.74
+   ],
+   "cambio": 0.486,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L08",
+   "que": "fecha",
+   "en": "mil novecientos setenta y siete",
+   "t": 23.53,
+   "beat": "L08.2",
+   "pieza": "marquesina",
+   "tipoPieza": "fecha",
+   "porBeat": true,
+   "ventana": [
+    23.44,
+    24.03
+   ],
+   "cambio": 0.782,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L08",
+   "que": "accion",
+   "en": "llegó",
+   "t": 23.05,
+   "beat": "L08.1",
+   "pieza": "rayo",
+   "tipoPieza": "objeto",
+   "porBeat": false,
+   "ventana": [
+    22.75,
+    23.38
+   ],
+   "cambio": 0.402,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L09",
+   "que": "numero",
+   "en": "Siete golpes",
+   "t": 25.59,
+   "beat": "L09.1",
+   "pieza": "hitos",
+   "tipoPieza": "objeto",
+   "porBeat": true,
+   "ventana": [
+    25.46,
+    26.09
+   ],
+   "cambio": 0.232,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L09",
+   "que": "numero",
+   "en": "treinta y cinco años",
+   "t": 26.58,
+   "beat": "L09.2",
+   "pieza": "contador",
+   "tipoPieza": "numero",
+   "porBeat": true,
+   "ventana": [
+    26.49,
+    27.08
+   ],
+   "cambio": 0.823,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L10",
+   "que": "lugar",
+   "en": "aire libre",
+   "t": 29.15,
+   "beat": "L10.1",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    28.85,
+    29.65
+   ],
+   "cambio": 0.118,
+   "antes": 0.001,
+   "antesVacuo": false,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L10",
+   "que": "etiqueta",
+   "en": "aire libre",
+   "t": 29.15,
+   "beat": "L10.1",
+   "pieza": "etiqueta",
+   "tipoPieza": "etiqueta",
+   "porBeat": false,
+   "ventana": [
+    28.85,
+    29.65
+   ],
+   "cambio": 0.836,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L11",
+   "que": "sujeto",
+   "en": "rayo",
+   "t": 32.71,
+   "beat": "L11.1",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    32.41,
+    33.21
+   ],
+   "cambio": 0.11,
+   "antes": 0.005,
+   "antesVacuo": false,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L11",
+   "que": "etiqueta",
+   "en": "mata siempre",
+   "t": 33.37,
+   "beat": "L11.1",
+   "pieza": "etiqueta",
+   "tipoPieza": "etiqueta",
+   "porBeat": false,
+   "ventana": [
+    33.07,
+    33.87
+   ],
+   "cambio": 0.645,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L12",
+   "que": "numero",
+   "en": "nueve de cada diez",
+   "t": 35.42,
+   "beat": "L12.1",
+   "pieza": "nDeCada",
+   "tipoPieza": "numero",
+   "porBeat": true,
+   "ventana": [
+    35.12,
+    35.92
+   ],
+   "cambio": 0.145,
+   "antes": 0.13,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": false,
+   "motivo": "cambia 14.5 % de su caja (mínimo 15 %); ya cambia 13.0 % antes de su palabra (máximo 3 %)"
+  },
+  {
+   "linea": "L12",
+   "que": "etiqueta",
+   "en": "nueve",
+   "t": 35.42,
+   "beat": "L12.1",
+   "pieza": "etiqueta",
+   "tipoPieza": "etiqueta",
+   "porBeat": false,
+   "ventana": [
+    35.12,
+    35.92
+   ],
+   "cambio": 0.799,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L13",
+   "que": "sujeto",
+   "en": "siguen vivos",
+   "t": 38.91,
+   "beat": "L13.1",
+   "pieza": "nueve",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    38.61,
+    39.41
+   ],
+   "cambio": 0.117,
+   "antes": 0.071,
+   "antesVacuo": false,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L14",
+   "que": "sujeto",
+   "en": "sobrevivir",
+   "t": 41.17,
+   "beat": "L14.1",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    40.87,
+    41.67
+   ],
+   "cambio": 0.073,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.08,
+   "ok": false,
+   "motivo": "cambia 7.3 % de su caja (mínimo 8 %)"
+  },
+  {
+   "linea": "L14",
+   "que": "numero",
+   "en": "siete",
+   "t": 42.81,
+   "beat": "L14.2",
+   "pieza": "marcas",
+   "tipoPieza": "objeto",
+   "porBeat": false,
+   "ventana": [
+    42.51,
+    43.28
+   ],
+   "cambio": 0.485,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.15,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L15",
+   "que": "numero",
+   "en": "Siete rayos",
+   "t": 43.47,
+   "beat": "L15.1",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    43.34,
+    43.97
+   ],
+   "cambio": 0.231,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L15",
+   "que": "sujeto",
+   "en": "vivió",
+   "t": 44.6,
+   "beat": "L15.2",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": false,
+   "ventana": [
+    44.51,
+    45.1
+   ],
+   "cambio": 0.17,
+   "antes": 0,
+   "antesVacuo": true,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "linea": "L16",
+   "que": "sujeto",
+   "en": "sabes",
+   "t": 47.4,
+   "beat": "L16.1",
+   "pieza": "protagonista",
+   "tipoPieza": "actor",
+   "porBeat": true,
+   "ventana": [
+    47.1,
+    47.9
+   ],
+   "cambio": 0.093,
+   "antes": 0,
+   "antesVacuo": false,
+   "umbral": 0.08,
+   "ok": true,
+   "motivo": ""
+  }
+ ],
+ "actuacion": [
+  {
+   "beat": "L01.1",
+   "actor": "protagonista",
+   "palabra": "golpearon",
+   "t": 1.12,
+   "ventana": [
+    0.82,
+    1.59
+   ],
+   "cambio": 0.078,
+   "ok": false,
+   "motivo": "la silueta cambia 7.8 % de su caja (mínimo 8 %)"
+  },
+  {
+   "beat": "L01.2",
+   "actor": "protagonista",
+   "palabra": "hombre",
+   "t": 2.36,
+   "ventana": [
+    2.06,
+    2.86
+   ],
+   "cambio": 0.11,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "beat": "L02.1",
+   "actor": "protagonista",
+   "palabra": "suerte",
+   "t": 3.73,
+   "ventana": [
+    3.44,
+    4.23
+   ],
+   "cambio": 0.058,
+   "ok": false,
+   "motivo": "la silueta cambia 5.8 % de su caja (mínimo 8 %)"
+  },
+  {
+   "beat": "L02.2",
+   "actor": "protagonista",
+   "palabra": "sobrevive",
+   "t": 4.86,
+   "ventana": [
+    4.77,
+    5.36
+   ],
+   "cambio": 0.243,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "beat": "L03.1",
+   "actor": "protagonista",
+   "palabra": "roy",
+   "t": 6.51,
+   "ventana": [
+    6.83,
+    7.18
+   ],
+   "cambio": 0.017,
+   "ok": false,
+   "motivo": "la silueta cambia 1.7 % de su caja (mínimo 8 %)"
+  },
+  {
+   "beat": "L03.2",
+   "actor": "protagonista",
+   "palabra": "guardian",
+   "t": 7.6,
+   "ventana": [
+    7.91,
+    8.26
+   ],
+   "cambio": 0.023,
+   "ok": false,
+   "motivo": "la silueta cambia 2.3 % de su caja (mínimo 8 %)"
+  },
+  {
+   "beat": "L03.3",
+   "actor": "protagonista",
+   "palabra": "virginia",
+   "t": 8.87,
+   "ventana": [
+    8.9,
+    9.37
+   ],
+   "cambio": 0.107,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "beat": "L07.1",
+   "actor": "protagonista",
+   "palabra": "nunca",
+   "t": 20.01,
+   "ventana": [
+    19.71,
+    20.51
+   ],
+   "cambio": 0.087,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "beat": "L08.1",
+   "actor": "protagonista",
+   "palabra": "llego",
+   "t": 23.05,
+   "ventana": [
+    22.75,
+    23.38
+   ],
+   "cambio": 0.081,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "beat": "L10.1",
+   "actor": "protagonista",
+   "palabra": "aire",
+   "t": 29.15,
+   "ventana": [
+    28.85,
+    29.65
+   ],
+   "cambio": 0.118,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "beat": "L10.2",
+   "actor": "protagonista",
+   "palabra": "caen",
+   "t": 30.7,
+   "ventana": [
+    30.4,
+    31.2
+   ],
+   "cambio": 0.075,
+   "ok": false,
+   "motivo": "la silueta cambia 7.5 % de su caja (mínimo 8 %)"
+  },
+  {
+   "beat": "L11.1",
+   "actor": "protagonista",
+   "palabra": "rayo",
+   "t": 32.71,
+   "ventana": [
+    32.41,
+    33.21
+   ],
+   "cambio": 0.11,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "beat": "L14.1",
+   "actor": "protagonista",
+   "palabra": "sobrevivir",
+   "t": 41.17,
+   "ventana": [
+    40.87,
+    41.67
+   ],
+   "cambio": 0.073,
+   "ok": false,
+   "motivo": "la silueta cambia 7.3 % de su caja (mínimo 8 %)"
+  },
+  {
+   "beat": "L14.2",
+   "actor": "protagonista",
+   "palabra": "recibir",
+   "t": 42.23,
+   "ventana": [
+    42.55,
+    42.9
+   ],
+   "cambio": 0.009,
+   "ok": false,
+   "motivo": "la silueta cambia 0.9 % de su caja (mínimo 8 %)"
+  },
+  {
+   "beat": "L15.1",
+   "actor": "protagonista",
+   "palabra": "siete",
+   "t": 43.47,
+   "ventana": [
+    43.34,
+    43.97
+   ],
+   "cambio": 0.231,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "beat": "L15.2",
+   "actor": "protagonista",
+   "palabra": "vivio",
+   "t": 44.6,
+   "ventana": [
+    44.51,
+    45.1
+   ],
+   "cambio": 0.17,
+   "ok": true,
+   "motivo": ""
+  },
+  {
+   "beat": "L16.1",
+   "actor": "protagonista",
+   "palabra": "sabes",
+   "t": 47.4,
+   "ventana": [
+    47.1,
+    47.9
+   ],
+   "cambio": 0.093,
+   "ok": true,
+   "motivo": ""
+  }
+ ],
+ "costura": 0.53
+}

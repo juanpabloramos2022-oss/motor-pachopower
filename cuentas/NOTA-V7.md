@@ -9,7 +9,48 @@ Plan: `PLAN-V7.md`. Una tanda por sesión. Sin PR ni merge a main.
 | 7b motor v7 2D | **hecha** (ver abajo) |
 | 7c biblioteca de piezas y generador | **hecha** (ver abajo) |
 | 7d Sullivan v7 contra v6 (todo 2D) | **hecha** (ver abajo; falta la puerta final de Muse) |
-| 7e puertas · 7f 3D · 7g sonido · 7h historias · 7i producción | pendientes; siguiente: **7e** |
+| 7e puertas que miden lo que se ve | **hecha** (ver abajo; v7 aún con 4 `ve` y 7 gestos en FAIL, ver «Hallazgos 7e») |
+| 7f 3D · 7g sonido · 7h historias · 7i producción | pendientes; siguiente: **7f** |
+
+## Qué quedó en 7e
+- `hoja.mjs` (v7): un fotograma por beat (en su instante medido) y tabla frase / `ve` / pieza / cambio / antes / estado (7e.1); `OP.veCambio()` (7e.2), `OP.actuacionPix()` (7e.3), `OP.costuraPix()` (7e.5) en `motor7.js`; `render/densidad.mjs` (7e.4). Evidencia guardada: `muestras/7e-sullivan-v7-hoja.jpg`, `7e-sullivan-v7-tabla.json`, `7e-densidad-sullivan-v6.json`, `7e-densidad-sullivan-v7.json`.
+- Medición: con `soloPieza`, capa de la pieza = fotograma con ella − fotograma sin piezas; se compara entre −0,3 y +0,5 s de su palabra con **la cámara congelada** (sin eso, el vaivén de cámara movía las siluetas delgadas y un Roy sin actuar daba 9 % de «cambio»). Sin grano, tinte ni subtítulo.
+
+### Evidencia 7e
+- **7e.4 calibración (MP4 liviano 720×1280, voz guía, 49 s; ffmpeg 2 fps, escena > 0,12):** v6 → cambio de plano cada **3,27 s, FAIL** (15 cambios, hueco máx. 6 s); v7 → cada **1,88 s, OK** (26 cambios, hueco máx. 3,5 s). Calibración cumplida: v6 falla, v7 pasa.
+- **7e.5 costura por píxeles:** Δ0,53 (tope 3,0). Probada rota (Roy movido en L16): Δ4,44 → `FAIL [v7/costura-pix]`.
+- **7e.2 `ve`:** 34 de 38 con cambio medido. Probado: un Roy sin actuación en L16 da 0,0 % → FAIL.
+- **7e.3 gestos `@w`:** 10 de 17 pasan (≥ 8 %).
+- Regresión: md5 de `hoja.jpg` igual que en 7d en prueba6 `94233e37`, sullivan v6 `284dad72`, alto-por-la-mañana v6 `51d6a74c`, gardner v5 `2321733a`, punto-ciego v5 `0c711827` (5/5). prueba7 cambia (`a412c6f4` → `68a19171`) solo porque la hoja v7 ahora elige un fotograma por beat; con el `hoja.mjs` viejo y el motor nuevo da `a412c6f4`.
+
+### Hallazgos 7e (v7 no pasa todo; no los arreglé: es contenido de 7d)
+- `ve` en FAIL: L01 «golpearon» 7,8 % (<8); L03 «Roy Sullivan» 1,7 %; L14 «sobrevivir» 7,3 %; L12 «nueve de cada diez»: la pieza `nDeCada` tiembla antes del golpe (13 % antes de la palabra, tope 3 %) y cambia 14,5 % (<15).
+- Gestos en FAIL (silueta < 8 %): L01.1 golpearon 7,8; L02.1 suerte 5,8; L03.1 roy 1,7; L03.2 guardián 2,3; L10.2 caen 7,5; L14.1 sobrevivir 7,3; L14.2 recibir 0,9. Varios caen dentro de la transición de entrada del beat, donde la figura ya viene actuando y la medida (tras la transición) no ve el cambio.
+- **«Quietos ≤ 3 %» no discrimina:** con eps 0,35 ambos dan 0 %; con eps 2 v6 1 % y v7 9,3 %. Dejé eps 0,35 y solo «cambio cada» calibra. Decide Pablo si hay otra definición de «quieto».
+
+## Ajustes aprobados a 7d (dueño, 20-dic)
+- Regla: el protagonista puede tocar o recibir objetos cuando la historia lo pide; lo prohibido es tapar su cara o el dato clave.
+- Sombrero **sobre la cabeza** de Roy (L03.1 y L03.2) y el rayo se lo tumba: vuela, gira y rebota (`dibujarSombrero`, `sombreroVuela`). Va dibujado por la pieza, no como `accesorio` del Stick (no toqué `accesorios.js`/identidad). Roy lleva sombrero desde L03.1.
+- Rayos **sobre Roy** (L01.1 ×7, L01.2, L03.2, L08.1, L16): caen a ambos lados de la cabeza y llegan al pecho, en capa de frente. Piezas con `sobre: 'protagonista'` se excluyen del solape de 15 % contra él, pero la puerta nueva **`[v7/cara-tapada]`** mide en píxeles (con/sin la pieza, círculo de cara, cambio fuerte > 150) que no cubran > 3 % de la cara. Probada: rayos en la cabeza → FAIL 84,7 %.
+- Trébol **en la mano** (L02.1): el actor expone la mano real (`pieza.mano`); aparece 0,45 s después de la palabra, cuando el brazo ya subió (antes tapaba la cara: lo cazó la puerta).
+- Cambios de apoyo: `person()` y `heroeStick` aceptan `sobre` y `hold` (solo v7 los usa; md5 v5/v6 intactos).
+
+## Discrepancias 7e / ajustes
+1. Marcas movidas al **piso a la derecha de Roy** (x 330–790): los rayos pasan por donde estaba la fila. Roy pasó a x 190 en L01.1, L08.1, L15.1 y L16. L14.2 conserva la fila arriba (las marcas caen).
+2. Trébol y rayos ya no son `principal`: el trébol en mano mide 12–14 % del recorte (<25 %).
+3. Roy en L08.1/L04.2/L08.2: solo L08.1 recibe rayo; en L04.2 y L08.2 el rayo cae sin Roy en cuadro.
+4. Cambios de contenido para que las puertas midan algo real: L06 rayos con `en: 'mismo sitio'`; L14.2 marcas y contador en «siete»; L12 `golpe` 0,9; L15.2 `euforia` con corte y manos arriba; L16 Roy con `curiosidad .5 @w:sabes`; contador L14.2 más angosto.
+5. Atribución de `ve` a pieza «por beat»: actor (sujeto/acción o gesto en esa palabra) → pieza de ese `que` → pieza con esa palabra → rótulo → primera no-actor. Una pieza que el beat anterior no tenía se mide también durante la transición; el actor, solo después.
+6. Regla «antes de la palabra ≤ 3 %» no se exige al actor (se mueve siempre) y queda «sin tramo previo» cuando el beat empieza menos de 0,3 s antes de la palabra (vacua; marcado en la tabla).
+7. Las muestras `7d-sullivan-v6-vs-v7-*.jpg` y los costos de 7d son de antes de los ajustes; no los rehíce (el MP4 liviano v7 de 7e sí es posterior: 49 s, 2 workers, ~88 s de pared con el muestreo).
+
+## No probado (7e)
+- Puerta final de Muse, VOZ-3 real y `words.json`: con voz real cambian tiempos y todas las ventanas.
+- Densidad solo en MP4 liviano con voz guía; no en master ni con otro guion v7. Solo hay un par v6/v7.
+- Fotogramas mirados: la hoja de 27 (uno por beat) y los de cara/trébol/sombrero a mano; el vuelo del sombrero y los rayos no se vieron en movimiento continuo ni en el MP4.
+- Cara tapada: el sombrero puesto no se mide (solo piezas `sobre`); la inclinación (`lean`) de la cabeza no entra en el círculo de cara.
+- Costo de render tras los ajustes: no re-medí memoria; solo el tiempo del MP4 de calibración.
+- `espeak-ng`, `mbrola`, `mbrola-es2` reinstalados con apt (contenedor nuevo, no son del proyecto).
 
 ## Qué quedó en 7d
 - `render/escenas-sullivan7.js`: reescrito **a mano** (ya no es salida de `nacer7`, que se niega a pisarlo). 27 beats, 6 lugares, 16 frases, mismos texto y wav (voz guía estirada al modelo VOZ-3) que v6. Piezas propias en el archivo: `marcas`, `lluvia`, `trebol`, `humo`, `placa`, `sombrero`, `nube`, `arbol`, `hitos`, `rayoQuieto`, `saludan`; el resto sale de `core/v7/piezas.js`.

@@ -55,7 +55,8 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
     const u = t0 <= 1e-6 || p.sinEntrada ? 1 : clamp((S.t - t0) / 0.35), cx = p.caja.x + p.caja.w / 2, by = p.base ?? SUELO, k = 0.82 + 0.18 * eob(u);   // lo que ya está en el fotograma 0 (gancho) nace completo: sin pop-in
     ctx.save(); ctx.globalAlpha *= eio(u) * sal; ctx.translate(cx, by); ctx.scale(k, k); ctx.translate(-cx, -by); fn({ ...S, tPieza: t0, u }); ctx.restore();
   }
-  const camEn = (t, b) => { const ph = TAU * t, u = eio(clamp((t - b.at) / Math.max(1e-3, b.end - b.at)));
+  let CAM_FIJA = null;   // medidas de 7e: la cámara queda quieta en un instante (el vaivén y el empuje moverían las siluetas delgadas aunque la pieza no haga nada)
+  const camEn = (t0, b) => { const t = CAM_FIJA ?? t0, ph = TAU * t, u = eio(clamp((t - b.at) / Math.max(1e-3, b.end - b.at)));
     return [lerp(b.cam0[0], b.cam1[0], u) + 8 * Math.sin(ph / cic(9.1)), lerp(b.cam0[1], b.cam1[1], u) + 6 * Math.sin(ph / cic(8.3)), lerp(b.cam0[2], b.cam1[2], u) * (1 + 0.012 * Math.sin(ph / cic(7.2)))]; };
   function escena(t, b, atm = true) {
     const lug = L[b.lugar], cam = camEn(t, b);
@@ -126,12 +127,13 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
   /** cambio de la pieza `id` en el beat `b` alrededor del instante `tw` (su palabra): entre tw−0,3 y tw+0,5 s (recortado al beat y fuera de la transición de entrada) y lo que ya cambiaba antes de que la pieza entrara (tw−LEAD) */
   function cambioPieza(b, id, tw) {
     const j = BT.indexOf(b), repetida = j > 0 && BT[j - 1].piezas.some((q) => q.id === id), ini = b.at + (repetida ? (TD[b.trans] ?? 0) : 0) + 0.03, ta = Math.max(ini, tw - 0.3), tb = Math.min(b.end - 0.03, Math.max(tw + 0.5, ta + 0.35)); if (tb - ta < 0.2) return { ventana: [+ta.toFixed(2), +tb.toFixed(2)], cambio: 0, antes: 0, caja: null, sinVentana: true };
-    calentar(b, ta); const Na = sinPiezas(ta), Nb = sinPiezas(tb), Ra = capaDe(id, ta, Na), Rb = capaDe(id, tb, Nb), caja = unionC(huellaCaja(id, ta, Na), huellaCaja(id, tb, Nb));
-    if (!caja) return { ventana: [+ta.toFixed(2), +tb.toFixed(2)], cambio: 0, antes: 0, caja: null };
+    calentar(b, ta); CAM_FIJA = (ta + tb) / 2; const Na = sinPiezas(ta), Nb = sinPiezas(tb), Ra = capaDe(id, ta, Na), Rb = capaDe(id, tb, Nb), caja = unionC(huellaCaja(id, ta, Na), huellaCaja(id, tb, Nb));
+    if (!caja) { CAM_FIJA = null; return { ventana: [+ta.toFixed(2), +tb.toFixed(2)], cambio: 0, antes: 0, caja: null }; }
     const tp = tw - LEAD - 0.02; let antes = 0, vacuo = true; if (tp - ta > 0.08) { vacuo = false; const Np = sinPiezas(tp), Rp = capaDe(id, tp, Np); antes = cambioEn(Ra, Rp, caja); }
-    return { ventana: [+ta.toFixed(2), +tb.toFixed(2)], cambio: +cambioEn(Ra, Rb, caja).toFixed(3), antes: +antes.toFixed(3), antesVacuo: vacuo, caja };
+    CAM_FIJA = null; return { ventana: [+ta.toFixed(2), +tb.toFixed(2)], cambio: +cambioEn(Ra, Rb, caja).toFixed(3), antes: +antes.toFixed(3), antesVacuo: vacuo, caja };
   }
-  OP.veCambio = () => {   // cada `ve` del guion → pieza que lo cumple → píxeles que cambian en su caja alrededor de su palabra
+  const sinFx = (fn) => { const f = SIN_FX, c = SIN_CAP; SIN_FX = true; SIN_CAP = true; try { return fn(); } finally { SIN_FX = f; SIN_CAP = c; SOLO = null; } };   // sin grano, tinte ni subtítulo: lo que se mide es la pieza
+  OP.veCambio = () => sinFx(() => {   // cada `ve` del guion → pieza que lo cumple → píxeles que cambian en su caja alrededor de su palabra
     const out = [];
     G.lines.forEach((l, i) => { const ws = lineWords(i), bs = BT.filter((b) => b.linea === i);
       for (const v of l.ve || []) { const w = buscarPalabra(v.en, ws); let hallado = null;
@@ -151,16 +153,16 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
         const m = []; if (r.cambio < umbral) m.push(`cambia ${(100 * r.cambio).toFixed(1)} % de su caja (mínimo ${100 * umbral} %)`); if (!actorV && r.antes > 0.03) m.push(`ya cambia ${(100 * r.antes).toFixed(1)} % antes de su palabra (máximo 3 %)`);
         out.push({ ...base, beat: b.id, pieza: id, tipoPieza: actorV ? 'actor' : tipo, porBeat: !!hallado.porBeat, ventana: r.ventana, cambio: r.cambio, antes: r.antes, antesVacuo: r.antesVacuo, umbral, ok: m.length === 0, motivo: m.join('; ') }); } });
     SOLO = null; draw(0.01); return out;
-  };
+  });
   /** 7e.3: cada gesto `@w:palabra` de un actor cambia su silueta ≥ 8 % de su caja entre tw−0,3 y tw+0,5 s */
-  OP.actuacionPix = () => {
+  OP.actuacionPix = () => sinFx(() => {
     const out = [];
     for (const b of BT) for (const p of b.piezas) { if (p.tipo !== 'actor' || !p.actua) continue;
       const ws = lineWords(b.linea), gs = String(p.actua).split(';').map((x) => x.trim()).filter(Boolean).map((x) => (x.match(/@w:(\S+)/) || [])[1]).filter(Boolean);
       for (const g of gs) { const w = buscarPalabra(g, ws) || ws.find((x) => norm(x.w) === norm(g)); if (!w) { out.push({ beat: b.id, actor: p.id, palabra: g, ok: false, motivo: 'palabra no hallada' }); continue; }
         const r = cambioPieza(b, p.id, w.s); out.push({ beat: b.id, actor: p.id, palabra: g, t: +w.s.toFixed(2), ventana: r.ventana, cambio: r.cambio, ok: r.cambio >= 0.08, motivo: r.cambio >= 0.08 ? '' : `la silueta cambia ${(100 * r.cambio).toFixed(1)} % de su caja (mínimo 8 %)` }); } }
     SOLO = null; draw(0.01); return out;
-  };
+  });
   OP.costuraPix = () => {   // 7e.5: último y primer fotograma del mundo (sin subtítulo ni fx), diferencia media del canal rojo como medir.mjs
     const f = SIN_FX, c = SIN_CAP; SIN_FX = true; SIN_CAP = true; calentar(BT[0], 0); draw(0); const A = pix().slice(); calentar(BT[BT.length - 1], T.dur - 0.02); draw(T.dur - 1 / 60); const B2 = pix(); let s = 0, n = 0; for (let i = 0; i < A.length; i += 4) { s += Math.abs(A[i] - B2[i]); n++; }
     SIN_FX = f; SIN_CAP = c; return +(s / n).toFixed(2);

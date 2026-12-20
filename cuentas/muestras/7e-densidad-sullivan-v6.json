@@ -1,0 +1,22 @@
+{
+ "mp4": "render/build/sullivan-siete-rayos-v6/banco-liviano.mp4",
+ "dur": 49,
+ "umbrales": {
+  "cadaMax": 3,
+  "quietosMax": 0.03,
+  "escena": 0.12,
+  "fps": 2,
+  "eps": 0.35
+ },
+ "cambios": 15,
+ "cada": 3.27,
+ "hueco_max": 6,
+ "medios_segundos": 97,
+ "quietos": 0,
+ "quietos_pct": 0,
+ "quietos_en": [],
+ "veredicto": "FAIL",
+ "fallos": [
+  "cambio de plano cada 3.27 s (máximo 3)"
+ ]
+}
