@@ -76,16 +76,16 @@ G.lines.forEach((l, i) => {
 });
 // ---- lugar, encuadre y transición por beat ----
 const ENC = { primero: 'primer-plano', medio: 'medio', detalle: 'detalle', lejano: 'general', aereo: 'aereo' }, ENC_Q = { numero: 'primer-plano', fecha: 'primer-plano', objeto: 'detalle', accion: 'medio', sujeto: 'medio', lugar: 'aereo', comparacion: 'medio' }, CICLO = ['medio', 'detalle', 'primer-plano', 'aereo', 'monumental', 'general'];
-const LUGS = ['bosque', 'pradera', 'cielo', 'estudio', 'fogata', 'interior'], HINT = [[/fogata/i, 'fogata'], [/aéreo|nube|cielo/i, 'cielo'], [/bosque|árbol|parque/i, 'bosque'], [/campo|pradera|inmensa/i, 'pradera'], [/estudio/i, 'estudio'], [/interior|dentro/i, 'interior']];
+const GL = G.lugares || null, LUGS = GL ? Object.keys(GL) : ['bosque', 'pradera', 'cielo', 'estudio', 'fogata', 'interior'], HINT = [[/fogata/i, 'fogata'], [/aéreo|nube|cielo/i, 'cielo'], [/bosque|árbol|parque/i, 'bosque'], [/campo|pradera|inmensa/i, 'pradera'], [/estudio/i, 'estudio'], [/interior|dentro/i, 'interior']];
 const todos = specs.flatMap((s) => s.beats.map((b, k) => ({ s, b, k })));
-todos.forEach((x, j) => { const it = x.b.items[0], v = it.v; x.enc = (v.volumen ? 'monumental' : ENC[v.plano]) ?? ENC_Q[v.que]; x.lug = HINT.find(([r]) => r.test(v.nota || ''))?.[1] ?? null; if (j === 0 && x.enc === 'general') x.enc = 'medio'; });
+todos.forEach((x, j) => { const it = x.b.items[0], v = it.v; x.enc = (v.volumen ? 'monumental' : ENC[v.plano]) ?? ENC_Q[v.que]; x.dura = !!(GL && G.lines[x.s.i].lugar); x.lug = GL ? (G.lines[x.s.i].lugar ?? null) : HINT.find(([r]) => r.test(v.nota || ''))?.[1] ?? null; if (j === 0 && x.enc === 'general') x.enc = 'medio'; });
 todos.forEach((x, j) => { if (j >= 2 && todos[j - 1].enc === x.enc && todos[j - 2].enc === x.enc) x.enc = CICLO.find((c) => c !== x.enc && c !== todos[j - 1].enc && c !== todos[j + 1]?.enc); });
-todos.forEach((x, j) => { const prev = todos[j - 1]?.lug; x.lug = x.lug && x.lug !== prev ? x.lug : LUGS.find((l, n) => l !== prev && l !== x.lug && n >= j % LUGS.length) ?? LUGS.find((l) => l !== prev); if (x.lug === prev) x.lug = LUGS.find((l) => l !== prev); });
+todos.forEach((x, j) => { const prev = todos[j - 1]?.lug; x.lug = x.lug && (x.lug !== prev || x.dura) ? x.lug : LUGS.find((l, n) => l !== prev && l !== x.lug && n >= j % LUGS.length) ?? LUGS.find((l) => l !== prev); if (x.lug === prev && !x.dura) x.lug = LUGS.find((l) => l !== prev); });
 const PAT = ['barrido', 'corte', 'objeto', 'empuje', 'corte', 'color', 'objeto', 'corte'];
 todos.forEach((x, j) => { x.trans = j ? PAT[(j - 1) % PAT.length] : undefined; if (x.trans === 'color' && (x.lug === 'fogata' || todos[j - 1].lug === 'fogata')) x.trans = 'barrido'; });
 // ---- costura: el último beat es el primero ----
 const ult = todos[todos.length - 1], prim = todos[0], sp = specs[specs.length - 1];
-ult.lug = prim.lug; ult.enc = prim.enc; if (todos[todos.length - 2].lug === ult.lug) todos[todos.length - 2].lug = LUGS.find((l) => l !== ult.lug && l !== todos[todos.length - 3]?.lug);
+ult.lug = prim.lug; ult.enc = prim.enc; if (!GL && todos[todos.length - 2].lug === ult.lug) todos[todos.length - 2].lug = LUGS.find((l) => l !== ult.lug && l !== todos[todos.length - 3]?.lug);
 // ---- código ----
 const hora = (l) => (l === 'pradera' ? "{ hora: 'tarde' }" : '');
 const usadosL = [...new Set(todos.map((x) => x.lug))];
@@ -116,7 +116,7 @@ import { marco } from './core/v7/composicion.js';
 import { actor } from './core/v7/reparto.js';
 import { contador, marquesina, calendario, termometro, barra, nDeCada, sello, cartel, libro, rayo, etiqueta } from './core/v7/piezas.js';
 
-const LUG = { ${usadosL.map((l) => `${l}: lugar(${q(l)}${hora(l) ? ', ' + hora(l) : ''})`).join(', ')} };
+const LUG = { ${usadosL.map((l) => `${q(l)}: lugar(${q(GL ? GL[l][0] : l)}${GL ? (GL[l][1] ? ', ' + JSON.stringify(GL[l][1]) : '') : hora(l) ? ', ' + hora(l) : ''})`).join(', ')} };
 const planos = {};
 const L = (id, ...bs) => { planos[id] = { beats: bs.map(([lugarId, encuadre, trans, en, f]) => { const M = marco(encuadre), r = f(M); return { lugar: lugarId, encuadre, trans, en, foco: M.foco, ...r }; }) }; };
 ${filas.join('\n')}

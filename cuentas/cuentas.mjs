@@ -42,6 +42,8 @@ export const CFG = {
   variacionMin: 0.15,     // coeficiente de variación mínimo de las duraciones
   capsCps: 22,            // caracteres por segundo máximos de un bloque de subtítulo
   // 7 · reparto 2D/3D (v7): costo medido en s de render por s de video, presupuesto por video en min, largo de toma en s
+  // 7h · historia larga (formato: "historia"): duración y un giro (reapertura con premio ≥ 2) cada ≤ giroMax s
+  historia: { durMin: 90, durMax: 110, giroMax: 20 },
   tres: { sLiviano: 1.8, sMaster: 2.8, minVideo: 25, toma: [6, 10], separacion: 15, minPuntos: 4 },
 };
 try { Object.assign(CFG, JSON.parse(fs.readFileSync(path.join(AQUI, 'cuentas.config.json'), 'utf8'))); } catch {}
@@ -96,7 +98,14 @@ export function cuentas(G, opts = {}) {
 
   // 0 · forma
   F(L.every((l) => !CFG.prohibidas.some((p) => norm(l.text).includes(norm(p)))), 'sin «¿Sabías que?» ni aperturas prohibidas');
-  F(dur >= CFG.durMin && dur <= CFG.durMax, `duración ${dur.toFixed(1)} s dentro de ${CFG.durMin}–${CFG.durMax}`);
+  const hist = G.formato === 'historia', [dMin, dMax] = hist ? [CFG.historia.durMin, CFG.historia.durMax] : [CFG.durMin, CFG.durMax];
+  F(dur >= dMin && dur <= dMax, `duración ${dur.toFixed(1)} s dentro de ${dMin}–${dMax}${hist ? ' (historia)' : ''}`);
+  if (hist) {   // 7h · giro: reapertura con premio ≥ 2; del fin del gancho al primero, entre giros y del último al payoff
+    const giros = L.map((l, i) => ({ i, t: T[i].e })).filter((x) => (L[x.i].reabre || []).length && (L[x.i].premio || 0) >= 2 && x.i > 0), mx = CFG.historia.giroMax;
+    const marcas = [{ t: T[0].e, id: 'gancho' }, ...giros.map((x) => ({ t: x.t, id: L[x.i].id })), { t: payS, id: iPay >= 0 ? `payoff ${L[iPay].id}` : 'fin' }];
+    const mal = []; for (let k = 1; k < marcas.length; k++) if (marcas[k].t - marcas[k - 1].t > mx) mal.push(`${marcas[k - 1].id} → ${marcas[k].id}: ${(marcas[k].t - marcas[k - 1].t).toFixed(1)} s`);
+    F(!mal.length, mal.length ? `[historia/giro] sin giro (reapertura con premio ≥ 2) en más de ${mx} s: ${mal.join('; ')}` : `giros cada ≤ ${mx} s (${giros.length}: ${giros.map((x) => L[x.i].id + '@' + x.t.toFixed(1)).join(', ')})`);
+  }
   L.forEach((l, i) => { const w = l.text.split(/\s+/).length; if (i !== last && (w < CFG.palabras[0] || w > CFG.palabras[1])) review.push(`${l.id}: ${w} palabras (regla ${CFG.palabras.join('–')})`); });
 
   // 1 · preguntas: abrir → pagar

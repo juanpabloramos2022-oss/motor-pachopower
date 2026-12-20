@@ -1,0 +1,1014 @@
+{
+ "lugares": {
+  "cabina": [
+   "cabina"
+  ],
+  "cabina-roja": [
+   "cabina",
+   {
+    "luz": "roja"
+   }
+  ],
+  "cabina-apagada": [
+   "cabina",
+   {
+    "luz": "apagada"
+   }
+  ],
+  "espacio": [
+   "espacio"
+  ],
+  "espacio-tierra": [
+   "espacio",
+   {
+    "fondo": "tierra"
+   }
+  ],
+  "espacio-luna": [
+   "espacio",
+   {
+    "fondo": "luna"
+   }
+  ],
+  "modulo": [
+   "modulo"
+  ],
+  "control": [
+   "control"
+  ],
+  "mar": [
+   "mar"
+  ],
+  "luna": [
+   "luna"
+  ],
+  "cielo": [
+   "cielo"
+  ]
+ },
+ "id": "apolo13-aire-v7",
+ "title": "Una nave para dos",
+ "formato": "historia",
+ "escenas": "apolo13",
+ "contrato": "ve",
+ "piel": "stick",
+ "protagonista": "persona: Jack Swigert (Stick person() cabeza tinta)",
+ "caption_style": "karaoke",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "VOZ-3 frase por frase (voz guía solo para tiempos; NO es VOZ-3)",
+ "ficha": {
+  "creencia": "Con un tanque de oxígeno roto en el espacio no hay regreso.",
+  "fuerza": "Una nave pensada para dos hombres y pocos días trajo a tres, con un aparato armado con lo que había a bordo.",
+  "pieza": "Los filtros de aire del módulo lunar no alcanzaban para tres; Houston ideó cómo usar los de la otra nave.",
+  "citable": "Una nave para dos, y volvieron los tres."
+ },
+ "sources": [
+  "NASA SP-2000-4029 «Apollo by the Numbers» (R. W. Orloff), «Apollo 13 Summary», history.nasa.gov/SP-4029/Apollo_13a_Summary.htm: Mattingly expuesto a la rubéola y reemplazado por Swigert; despegue 11-abr-1970; golpe a las 055:54:53 (≈56 h); pérdida de todo el oxígeno de los dos tanques del módulo de servicio; módulo lunar como «bote salvavidas»; diseñado para dos tripulantes y una misión corta; sostuvo a la tripulación el doble de su vida de diseño; motor de descenso del módulo lunar para volver a la trayectoria de retorno libre; 24 min 35 s sin contacto tras la Luna; apagado para ahorrar agua y energía; filtros de hidróxido de litio (LiOH) quitan el dióxido de carbono; agua y filtros «extremadamente marginales» tras el accidente; ingenieros de Houston ingeniaron un método para usar con materiales de a bordo los filtros del módulo de mando en el módulo lunar; módulo de servicio soltado a 138:01 (faltaba un panel entero); módulo lunar soltado a 141:30 (≈70 min antes de entrar); amerizaje en el Pacífico el 17-abr-1970, duración 142:54:41; al amerizar quedaban «muchas horas» de cada consumible.",
+  "NO se dice (no verificado o contradictorio en la fuente): forma de los filtros (cuadrado/redondo), qué materiales exactos, niveles de CO2; el libro da el cambio de Swigert como «el día anterior» (resumen) y «tres días antes» (conclusiones): no se fija el día."
+ ],
+ "cuentas": {
+  "preguntas": {
+   "tres": "¿Cómo cupieron tres en una nave de dos?",
+   "salvaron": "¿Cómo se salvaron?",
+   "aire": "¿Qué pasó con el aire?"
+  },
+  "spoiler": [
+   "armaron",
+   "aparato"
+  ],
+  "hilo": {
+   "que": "una luz del tablero que cambia de color con el peligro; vuelve a verde",
+   "carga": "verde → roja (golpe) → apagada (mudanza) → ámbar (aire) → azul (solución) → verde"
+  },
+  "huella": {
+   "gancho": "nave-para-dos-trajo-tres",
+   "promesa": "mira-que-la-rompio-y-como",
+   "bucles": "pregunta-al-espectador",
+   "hilo": "luz-del-tablero",
+   "mundo": "espacio-cabina-stick",
+   "payoff": "solucion-con-lo-de-a-bordo",
+   "arco": "cronologia-con-reapertura"
+  }
+ },
+ "portada_t": 4,
+ "portada_titulo": "Una nave para dos",
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Una nave para dos trajo a tres.",
+   "abre": [
+    "tres"
+   ],
+   "hilo": "verde",
+   "hace": "firme",
+   "caps": "Una nave | para *dos | trajo a tres.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "nave",
+     "nota": "la cabina con dos asientos"
+    },
+    {
+     "que": "numero",
+     "en": "dos"
+    },
+    {
+     "que": "numero",
+     "en": "tres",
+     "nota": "tres hombres"
+    },
+    {
+     "que": "etiqueta",
+     "en": "tres",
+     "texto": "2 ASIENTOS, 3 HOMBRES"
+    }
+   ],
+   "lugar": "cabina",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 0.25,
+   "end": 2.725,
+   "kw": 0
+  },
+  {
+   "id": "L02",
+   "text": "Veamos qué la rompió, y cómo se salvaron.",
+   "promesa": true,
+   "abre": [
+    "salvaron"
+   ],
+   "hace": "señala",
+   "caps": "Veamos qué la rompió, | y cómo | se *salvaron.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "rompió",
+     "nota": "la nave se agrieta"
+    },
+    {
+     "que": "sujeto",
+     "en": "salvaron",
+     "plano": "medio",
+     "nota": "Swigert mira"
+    },
+    {
+     "que": "etiqueta",
+     "en": "salvaron",
+     "texto": "¿CÓMO SE SALVARON?"
+    }
+   ],
+   "lugar": "espacio-tierra",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 2.905,
+   "end": 5.654,
+   "kw": 2.785
+  },
+  {
+   "id": "L03",
+   "text": "Ken Mattingly se expuso a la rubéola.",
+   "premio": 2,
+   "hace": "encoge",
+   "caps": "Ken Mattingly | se expuso | a la *rubéola.",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "Ken Mattingly",
+     "plano": "medio",
+     "nota": "placa de nombre"
+    },
+    {
+     "que": "objeto",
+     "en": "rubéola",
+     "nota": "cartel RUBÉOLA"
+    }
+   ],
+   "lugar": "control",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 5.834,
+   "end": 8.415,
+   "kw": 5.714
+  },
+  {
+   "id": "L04",
+   "text": "Sin inmunidad, lo bajaron del vuelo.",
+   "premio": 1,
+   "hace": "tambalea",
+   "caps": "Sin inmunidad, | lo *bajaron | del vuelo.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "inmunidad",
+     "nota": "sello SIN INMUNIDAD"
+    },
+    {
+     "que": "accion",
+     "en": "bajaron",
+     "plano": "medio",
+     "nota": "sale del cuadro"
+    }
+   ],
+   "lugar": "control",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 8.595,
+   "end": 11.344,
+   "kw": 8.475
+  },
+  {
+   "id": "L05",
+   "text": "Su reemplazo fue Jack Swigert.",
+   "premio": 2,
+   "reabre": [
+    "tres"
+   ],
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Su reemplazo | fue *Jack Swigert.",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "Jack Swigert",
+     "plano": "primero",
+     "nota": "primer plano con placa de nombre"
+    },
+    {
+     "que": "objeto",
+     "en": "reemplazo",
+     "nota": "cartel SUPLENTE"
+    }
+   ],
+   "lugar": "cabina",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 11.524,
+   "end": 13.679,
+   "kw": 11.404
+  },
+  {
+   "id": "L06",
+   "text": "Despegaron el once de abril.",
+   "premio": 1,
+   "hace": "cabecea",
+   "caps": "Despegaron | el *once | de abril.",
+   "ve": [
+    {
+     "que": "fecha",
+     "en": "once de abril",
+     "nota": "marquesina 11 ABRIL"
+    },
+    {
+     "que": "accion",
+     "en": "Despegaron",
+     "plano": "aereo",
+     "nota": "cohete despega"
+    }
+   ],
+   "lugar": "cielo",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 13.859,
+   "end": 16.227,
+   "kw": 13.739
+  },
+  {
+   "id": "L07",
+   "text": "A las cincuenta y seis horas, se oyó un golpe.",
+   "premio": 2,
+   "reabre": [
+    "salvaron"
+   ],
+   "hilo": "roja",
+   "hace": "tambalea",
+   "emocion": "scared",
+   "caps": "A las *cincuenta y seis horas, | se oyó | un golpe.",
+   "ve": [
+    {
+     "que": "numero",
+     "en": "cincuenta y seis horas",
+     "nota": "odómetro 0→56 HORAS"
+    },
+    {
+     "que": "accion",
+     "en": "golpe",
+     "plano": "detalle",
+     "nota": "onomatopeya BANG"
+    }
+   ],
+   "lugar": "cabina-roja",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 16.407,
+   "end": 19.369,
+   "kw": 16.287
+  },
+  {
+   "id": "L08",
+   "text": "Un tanque de oxígeno había reventado.",
+   "premio": 1,
+   "hace": "encoge",
+   "caps": "Un tanque | de oxígeno | había *reventado.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "tanque",
+     "nota": "tanque estalla"
+    },
+    {
+     "que": "objeto",
+     "en": "oxígeno",
+     "nota": "nube de gas escapa"
+    }
+   ],
+   "lugar": "espacio",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 19.549,
+   "end": 22.343,
+   "kw": 19.429
+  },
+  {
+   "id": "L09",
+   "text": "Perdieron todo el oxígeno.",
+   "premio": 2,
+   "hace": "manos-arriba",
+   "emocion": "scared",
+   "caps": "Perdieron *todo | el oxígeno.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "oxígeno",
+     "nota": "medidor llega a cero"
+    },
+    {
+     "que": "objeto",
+     "en": "oxígeno",
+     "nota": "cápsula dañada sin gas"
+    }
+   ],
+   "lugar": "cabina-roja",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 22.523,
+   "end": 24.891,
+   "kw": 22.403
+  },
+  {
+   "id": "L10",
+   "text": "Sin oxígeno, tampoco había electricidad.",
+   "premio": 1,
+   "hace": "bosteza",
+   "caps": "Sin oxígeno, | tampoco había | *electricidad.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "electricidad",
+     "nota": "se apagan las luces del tablero"
+    },
+    {
+     "que": "accion",
+     "en": "tampoco",
+     "nota": "luces se apagan"
+    }
+   ],
+   "lugar": "cabina-apagada",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 25.071,
+   "end": 28.139,
+   "kw": 24.951
+  },
+  {
+   "id": "L11",
+   "text": "Se mudaron al módulo lunar, su bote salvavidas.",
+   "premio": 2,
+   "reabre": [
+    "tres"
+   ],
+   "hilo": "apagada",
+   "hace": "señala",
+   "caps": "Se mudaron | al módulo lunar, | su *bote salvavidas.",
+   "ve": [
+    {
+     "que": "accion",
+     "en": "mudaron",
+     "plano": "medio",
+     "nota": "cruzan el túnel"
+    },
+    {
+     "que": "objeto",
+     "en": "módulo lunar",
+     "nota": "módulo lunar en el espacio"
+    },
+    {
+     "que": "objeto",
+     "en": "bote salvavidas",
+     "nota": "cartel BOTE SALVAVIDAS"
+    }
+   ],
+   "lugar": "modulo",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 28.319,
+   "end": 31.6,
+   "kw": 28.199
+  },
+  {
+   "id": "L12",
+   "text": "Ese módulo estaba hecho para dos hombres y pocos días.",
+   "premio": 1,
+   "hace": "reposo",
+   "caps": "Ese módulo estaba hecho | para *dos hombres | y pocos días.",
+   "ve": [
+    {
+     "que": "numero",
+     "en": "dos hombres",
+     "nota": "2 figuras"
+    },
+    {
+     "que": "objeto",
+     "en": "pocos días",
+     "nota": "calendario con pocas hojas"
+    }
+   ],
+   "lugar": "modulo",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 31.78,
+   "end": 35,
+   "kw": 31.66
+  },
+  {
+   "id": "L13",
+   "text": "Tenía que durar el doble.",
+   "premio": 2,
+   "hace": "encoge",
+   "caps": "Tenía | que durar | el *doble.",
+   "ve": [
+    {
+     "que": "comparacion",
+     "en": "doble",
+     "nota": "barra x2"
+    },
+    {
+     "que": "etiqueta",
+     "en": "doble",
+     "texto": "DURAR EL DOBLE"
+    }
+   ],
+   "lugar": "modulo",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 35.18,
+   "end": 37.335,
+   "kw": 35.06
+  },
+  {
+   "id": "L14",
+   "text": "Para volver, usaron el motor de aterrizaje.",
+   "premio": 1,
+   "hace": "firme",
+   "caps": "Para volver, | usaron el motor | de *aterrizaje.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "motor de aterrizaje",
+     "nota": "motor enciende llama"
+    },
+    {
+     "que": "accion",
+     "en": "volver",
+     "nota": "flecha hacia la Tierra"
+    }
+   ],
+   "lugar": "espacio-tierra",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 37.515,
+   "end": 40.69,
+   "kw": 37.395
+  },
+  {
+   "id": "L15",
+   "text": "Detrás de la Luna, veinticuatro minutos sin contacto.",
+   "premio": 2,
+   "reabre": [
+    "salvaron"
+   ],
+   "hace": "cabecea",
+   "caps": "Detrás de la *Luna, | veinticuatro minutos | sin contacto.",
+   "ve": [
+    {
+     "que": "lugar",
+     "en": "Luna",
+     "camara": "rodear",
+     "nota": "la nave rodea la Luna"
+    },
+    {
+     "que": "numero",
+     "en": "veinticuatro minutos",
+     "nota": "odómetro 0→24 MIN"
+    },
+    {
+     "que": "etiqueta",
+     "en": "sin contacto",
+     "texto": "SIN SEÑAL"
+    }
+   ],
+   "lugar": "espacio-luna",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 40.87,
+   "end": 44.151,
+   "kw": 40.75
+  },
+  {
+   "id": "L16",
+   "text": "Apagaron casi todo para ahorrar agua y energía.",
+   "premio": 1,
+   "hace": "bosteza",
+   "caps": "Apagaron casi *todo | para ahorrar | agua y energía.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "agua",
+     "nota": "gota de agua"
+    },
+    {
+     "que": "objeto",
+     "en": "energía",
+     "nota": "batería baja"
+    },
+    {
+     "que": "accion",
+     "en": "Apagaron",
+     "nota": "interruptores"
+    }
+   ],
+   "lugar": "cabina-apagada",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 44.331,
+   "end": 47.551,
+   "kw": 44.211
+  },
+  {
+   "id": "L17",
+   "text": "Pero había otro problema: el aire.",
+   "premio": 2,
+   "abre": [
+    "aire"
+   ],
+   "hilo": "ambar",
+   "hace": "señala",
+   "emocion": "scared",
+   "caps": "Pero había | otro problema: | el *aire.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "aire",
+     "nota": "cabina con aire turbio"
+    },
+    {
+     "que": "etiqueta",
+     "en": "aire",
+     "texto": "¿Y EL AIRE?"
+    }
+   ],
+   "lugar": "cabina",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 47.731,
+   "end": 50.48,
+   "kw": 47.611
+  },
+  {
+   "id": "L18",
+   "text": "Cada respiración llena la cabina de dióxido de carbono.",
+   "premio": 1,
+   "hace": "tambalea",
+   "caps": "Cada respiración | llena la cabina | de dióxido de *carbono.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "dióxido de carbono",
+     "nota": "nube gris sube en la cabina"
+    },
+    {
+     "que": "accion",
+     "en": "respiración",
+     "plano": "medio",
+     "nota": "Swigert respira"
+    }
+   ],
+   "lugar": "cabina",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 50.66,
+   "end": 54.093,
+   "kw": 50.54
+  },
+  {
+   "id": "L19",
+   "text": "Unos filtros de hidróxido de litio lo absorben.",
+   "premio": 1,
+   "hace": "firme",
+   "caps": "Unos *filtros | de hidróxido de litio | lo absorben.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "filtros",
+     "nota": "lata filtro absorbe nube"
+    },
+    {
+     "que": "objeto",
+     "en": "hidróxido de litio",
+     "nota": "cartel LiOH"
+    }
+   ],
+   "lugar": "modulo",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 54.273,
+   "end": 57.279,
+   "kw": 54.153
+  },
+  {
+   "id": "L20",
+   "text": "Los del módulo lunar casi no alcanzaban para tres.",
+   "premio": 2,
+   "reabre": [
+    "aire"
+   ],
+   "hace": "encoge",
+   "emocion": "scared",
+   "caps": "Los del módulo lunar | casi no *alcanzaban | para tres.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "módulo lunar",
+     "nota": "filtros del módulo"
+    },
+    {
+     "que": "accion",
+     "en": "alcanzaban",
+     "nota": "el contador de filtros baja"
+    },
+    {
+     "que": "numero",
+     "en": "tres",
+     "nota": "3 figuras"
+    }
+   ],
+   "lugar": "modulo",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 57.459,
+   "end": 60.573,
+   "kw": 57.339
+  },
+  {
+   "id": "L21",
+   "text": "Los de la nave principal no servían tal cual.",
+   "premio": 1,
+   "hace": "señala",
+   "caps": "Los de la nave principal | no *servían | tal cual.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "nave principal",
+     "nota": "filtros de la cápsula"
+    },
+    {
+     "que": "accion",
+     "en": "servían",
+     "nota": "no encajan"
+    }
+   ],
+   "lugar": "cabina",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 60.753,
+   "end": 63.44,
+   "kw": 60.633
+  },
+  {
+   "id": "L22",
+   "text": "En Houston, buscaron un método con lo que había a bordo.",
+   "premio": 1,
+   "paga": {
+    "aire": "parcial"
+   },
+   "hace": "manos-arriba",
+   "gap_ms": 320,
+   "caps": "En *Houston, | buscaron un método | con lo que había a bordo.",
+   "ve": [
+    {
+     "que": "lugar",
+     "en": "Houston",
+     "nota": "sala de control"
+    },
+    {
+     "que": "objeto",
+     "en": "método",
+     "nota": "pizarra con un esquema"
+    },
+    {
+     "que": "objeto",
+     "en": "a bordo",
+     "nota": "cosas de la nave"
+    }
+   ],
+   "lugar": "control",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 63.62,
+   "end": 67.008,
+   "kw": 63.5
+  },
+  {
+   "id": "L23",
+   "text": "Armaron un aparato con lo de a bordo, y alcanzó.",
+   "premio": 3,
+   "payoff": true,
+   "paga": {
+    "salvaron": "total",
+    "tres": "total",
+    "aire": "total"
+   },
+   "hilo": "azul",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Armaron un *aparato | con lo de a bordo, | y alcanzó.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "aparato",
+     "nota": "sello ARMADO CON LO DE A BORDO"
+    },
+    {
+     "que": "accion",
+     "en": "alcanzó",
+     "nota": "filtro encaja"
+    }
+   ],
+   "lugar": "modulo",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 67.328,
+   "end": 70.609,
+   "kw": 67.208
+  },
+  {
+   "id": "L24",
+   "text": "Soltaron la parte dañada y vieron que faltaba un panel entero.",
+   "premio": 2,
+   "hace": "tambalea",
+   "caps": "Soltaron la parte dañada | y vieron que faltaba | un *panel entero.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "parte dañada",
+     "nota": "módulo de servicio se separa"
+    },
+    {
+     "que": "objeto",
+     "en": "panel entero",
+     "nota": "hueco en el costado"
+    }
+   ],
+   "lugar": "espacio-tierra",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 70.789,
+   "end": 74.328,
+   "kw": 70.669
+  },
+  {
+   "id": "L25",
+   "text": "Soltaron el módulo lunar una hora antes de entrar.",
+   "premio": 1,
+   "hace": "reposo",
+   "caps": "Soltaron el *módulo lunar | una hora | antes de entrar.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "módulo lunar",
+     "nota": "el módulo se aleja"
+    },
+    {
+     "que": "numero",
+     "en": "una hora",
+     "nota": "odómetro 60 MIN"
+    }
+   ],
+   "lugar": "espacio-tierra",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 74.508,
+   "end": 77.728,
+   "kw": 74.388
+  },
+  {
+   "id": "L26",
+   "text": "El diecisiete de abril cayeron en el Pacífico.",
+   "premio": 2,
+   "hilo": "verde",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "El *diecisiete de abril | cayeron | en el Pacífico.",
+   "ve": [
+    {
+     "que": "fecha",
+     "en": "diecisiete de abril",
+     "nota": "marquesina 17 ABRIL"
+    },
+    {
+     "que": "lugar",
+     "en": "Pacífico",
+     "nota": "cápsula con paracaídas cae al mar"
+    },
+    {
+     "que": "accion",
+     "en": "cayeron",
+     "plano": "aereo",
+     "nota": "salpicadura"
+    }
+   ],
+   "lugar": "mar",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 77.908,
+   "end": 81.021,
+   "kw": 77.788
+  },
+  {
+   "id": "L27",
+   "text": "Un helicóptero los subió al barco Iwo Jima.",
+   "premio": 1,
+   "hace": "reposo",
+   "caps": "Un helicóptero | los subió | al barco *Iwo Jima.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "helicóptero",
+     "nota": "helicóptero iza a los tres"
+    },
+    {
+     "que": "objeto",
+     "en": "Iwo Jima",
+     "nota": "cartel IWO JIMA"
+    }
+   ],
+   "lugar": "mar",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 81.201,
+   "end": 84.208,
+   "kw": 81.081
+  },
+  {
+   "id": "L28",
+   "text": "Casi seis días de viaje.",
+   "premio": 1,
+   "hace": "cabecea",
+   "caps": "Casi *seis días | de viaje.",
+   "ve": [
+    {
+     "que": "numero",
+     "en": "seis días",
+     "nota": "calendario de 6 hojas"
+    }
+   ],
+   "lugar": "mar",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 84.388,
+   "end": 86.437,
+   "kw": 84.268
+  },
+  {
+   "id": "L29",
+   "text": "Y aún les sobraban horas de agua y aire.",
+   "premio": 2,
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Y aún les *sobraban | horas | de agua y aire.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "horas",
+     "nota": "reloj con horas sobrantes"
+    },
+    {
+     "que": "objeto",
+     "en": "agua",
+     "nota": "tanque de agua con nivel"
+    },
+    {
+     "que": "objeto",
+     "en": "aire",
+     "nota": "nube limpia"
+    }
+   ],
+   "lugar": "cabina",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 86.617,
+   "end": 89.198,
+   "kw": 86.497
+  },
+  {
+   "id": "L30",
+   "text": "Tres hombres, y volvieron los tres.",
+   "cierre": true,
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Tres hombres, | y volvieron | los *tres.",
+   "ve": [
+    {
+     "que": "numero",
+     "en": "Tres",
+     "nota": "3 figuras"
+    },
+    {
+     "que": "sujeto",
+     "en": "volvieron",
+     "plano": "medio",
+     "nota": "los tres saludan"
+    }
+   ],
+   "lugar": "cabina",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 89.378,
+   "end": 91.701,
+   "kw": 89.258
+  },
+  {
+   "id": "L31",
+   "text": "Ahora ya sabes que...",
+   "hilo": "verde",
+   "hace": "firme",
+   "caps": "Ahora ya *sabes que...",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "sabes",
+     "plano": "detalle",
+     "vuelve": "L01",
+     "nota": "vuelve al beat 1 de L01"
+    }
+   ],
+   "lugar": "cabina",
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 91.881,
+   "end": 93.93,
+   "kw": 91.761
+  }
+ ],
+ "reparto3d": {
+  "lineas": [],
+  "maxS": 326.09
+ },
+ "dur": 94.63,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ]
+}

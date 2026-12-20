@@ -12,7 +12,33 @@ Plan: `PLAN-V7.md`. Una tanda por sesión. Sin PR ni merge a main.
 | 7e puertas que miden lo que se ve | **hecha**; los 4 `ve` y los 7 gestos en FAIL se corrigieron después (ver «Cierre de 7e») |
 | 7f tomas 3D (three) | **hecha** (ver «Qué quedó en 7f») |
 | 7g sonido | **hecha** (ver «Qué quedó en 7g»; la puerta pasa, pero con margen mínimo) |
-| 7h historias · 7i producción | pendientes; siguiente: **7h** |
+| 7h historias de 90–110 s | **parcial** (regla y guion listos; escenas solo generadas, puertas de píxeles en FAIL; ver «Qué quedó en 7h») |
+| 7i producción | pendiente |
+
+## Qué quedó en 7h
+- **Regla** (`cuentas.mjs`): con `formato: "historia"`, duración 90–110 s (`CFG.historia`) y error `[historia/giro]` si pasan > 20 s sin un giro (reapertura con premio ≥ 2), contando del fin del gancho al primero, entre giros y del último al payoff. El resto de reglas igual. Prueba: Sullivan v7 marcado como historia da FAIL de duración y de giro (31,8 s); `check` de los 14 guiones existentes idéntico byte a byte al anterior.
+- **Guion** `guiones/nuevo/apolo13-aire-v7.json` («Una nave para dos», Apolo 13, protagonista Jack Swigert): 31 frases, 94,6 s (modelo), `check` **REVIEW sin FAIL** (ritmo plano 0,14 < 0,15, metrónomo y 4 frases lentas; mismo tipo de aviso que Sullivan), completitud en papel 17/17, giros en L07, L11, L15, L20, payoff L23 al 73 %, huella sin choques con el historial.
+- **Fuente primaria leída** (NASA SP-2000-4029 «Apollo by the Numbers», history.nasa.gov, descargado aquí): ahí están el reemplazo por rubéola, el golpe a las 055:54, la pérdida de todo el oxígeno, el módulo lunar «bote salvavidas» para dos y poco tiempo que duró el doble, 24 min 35 s sin contacto, los filtros de LiOH «marginales», el método de Houston con materiales de a bordo, el panel faltante, el 17-abr y que al amerizar sobraban horas de cada consumible. Lista completa en `sources` del guion.
+- **Reparto**: todo 2D (ningún beat llega a 4 puntos; el pasaje de la Luna suma 2). No hay toma 3D, así que las puertas de 7f no aplican.
+- **Lugares nuevos** (`core/v7/lugares.js`): `espacio` (fondo tierra/luna), `cabina` (luz normal/roja/apagada), `modulo`, `control`, `mar`, `luna`. El plan exige ≥ 6 lugares por minuto y la biblioteca solo tenía 6 terrestres. `nacer7` ahora lee `lugares` y `lugar` por frase del guion (sin ellos, igual que antes).
+- Escenas: `render/escenas-apolo13.js` **solo salida de `nacer7`** (40 beats, 10 lugares); hoja en `muestras/7h-apolo13-hoja-nacer7.jpg`. `preparar --voz-guia`: puerta de audio PASS (−10,0 LUFS, −1,7 dBTP, 16,4 LU).
+
+### Lo que NO está bien (no es entregable como video)
+1. `hoja.mjs --fit-review`: arranca sin `[v7/…]`, pero **34 FAIL**: 30 de 70 `ve` sin cambio medido (`ve-cambio`: la pieza ya cambia antes de su palabra o no llega al 15 %) y 4 gestos (`actuacion-pix`: L03.1, L10.1, L11.1, L14.1). `mundo-color` de `cabina` 0,246 (REVIEW).
+2. Mirada la hoja: casi todo es un **cartel de madera con la palabra** (NAVE, TANQUE, MÓDULO LUNAR…). No se dibuja el tanque que revienta, la nave ni el aparato: el contrato «se ve» se cumple en papel, no en imagen. Hay datos mal mostrados por el generador: «una hora» sale como odómetro a 47, «seis días» como 5, «once de abril» como calendario «11».
+3. Sullivan v7 necesitó 7d y 7e a mano (dibujos propios y ajustes de piezas) para pasar; aquí no se hizo. Por eso **no corrí** liviano/master, `densidad.mjs`, `medir.mjs` ni el volumen sobre MP4: no tiene sentido medir un guion gráfico sin dibujar.
+
+### No probado (7h)
+- Cualquier MP4; densidad, `medir`, costo y memoria con este guion; voz real (VOZ-3) y `words.json` (L09.2, L22.2 y L27.2 rondan 0,9–1,0 s, cerca del mínimo 0,8); puerta final de Muse.
+- Margen de duración: 94,6 s contra mínimo 90; con voz real puede cambiar ±.
+- Cómo suena. `mencionables` con textos nuevos: sin falsos positivos vistos (17/17).
+- Hechos con contradicción en la fuente: el libro dice que Swigert entró «el día anterior» y «tres días» antes; el guion no fija el día.
+
+### Siguiente
+Dibujar a mano `escenas-apolo13.js` (tanque, cabina, módulo, filtro y aparato, caída al mar) como 7d/7e y recién entonces correr 7d–7e puertas.
+
+### Entorno
+Para leer NASA pedí y se creó el entorno personal «motor-pachopower» con `www.nasa.gov` y `history.nasa.gov`; instalé `espeak-ng`, `mbrola`, `mbrola-es2` con apt.
 
 ## Qué quedó en 7g
 - **7g.1** `render/sonido7.mjs` (nuevo, sin dependencias): `pop`, `tic`, `ding`, `barrido`, `golpe`, `trueno`, `latido`, `viento` y `cama()` (acorde La menor, 220–523 Hz, pulso de 1,1 Hz), Float32 a 48 kHz, ruido con semilla fija.
