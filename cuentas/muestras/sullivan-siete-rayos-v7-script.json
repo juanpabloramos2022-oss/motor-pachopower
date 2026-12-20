@@ -542,6 +542,13 @@
   }
  ],
  "portada_titulo": "Siete rayos",
+ "reparto3d": {
+  "lineas": [
+   "L09",
+   "L10"
+  ],
+  "maxS": 9.04
+ },
  "dur": 48.998,
  "fps": 60,
  "size": [

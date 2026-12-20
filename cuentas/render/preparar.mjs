@@ -5,7 +5,7 @@
 //                                                               el modelo VOZ-3 predice (para que los tiempos sean los de VOZ-3)
 // Salida: build/<id>/{guion.json, timing.json, voz/Lxx.wav, data/mix.wav}. Luego: render.mjs (capture-v2 en fila) y hoja.mjs.
 import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
-import { tiempos, durVoz3, cuentas, palabras } from '../cuentas.mjs';
+import { tiempos, durVoz3, cuentas, palabras, reparto } from '../cuentas.mjs';
 
 const RENDER = path.dirname(fileURLToPath(import.meta.url)), SR = 48000;
 const a = process.argv.slice(2), gi = a.find((x) => x.endsWith('.json')), vozDir = a.includes('--voz') ? a[a.indexOf('--voz') + 1] : null, guia = a.includes('--voz-guia'), wordsF = a.includes('--words') ? a[a.indexOf('--words') + 1] : null;
@@ -32,7 +32,9 @@ const { lineas, dur } = tiempos(G, { voz: VOZ });
 // palabras: reales con --words (words.json de build_audio.py), si no repartidas por sílabas + pausa en comas
 const words = palabras(G, lineas, wordsF ? JSON.parse(fs.readFileSync(wordsF, 'utf8')) : null);
 fs.writeFileSync(path.join(OUT, 'timing.json'), JSON.stringify({ dur: +dur.toFixed(3), fuente: vozDir ? 'VOZ-3' : 'guia-estirada-a-modelo-VOZ-3', words_reales: !!wordsF, lines: lineas.map((x, i) => ({ i, text: G.lines[i].text, start: +x.s.toFixed(3), end: +x.e.toFixed(3) })), words }, null, 1));
-fs.writeFileSync(path.join(OUT, 'guion.json'), JSON.stringify(G, null, 1));
+// 7f: el reparto 2D/3D que aprobó el papel viaja con el guion (solo los guiones con contrato «ve», o sea v7): plano7 rechaza un beat 3D fuera de estas frases
+const GOUT = G.contrato === 've' ? (() => { const R = reparto(G); return { ...G, reparto3d: { lineas: R.tomas.flatMap((t) => G.lines.slice(t.desde, t.hasta + 1).map((l) => l.id)), maxS: +R.maxS.toFixed(2) } }; })() : G;
+fs.writeFileSync(path.join(OUT, 'guion.json'), JSON.stringify(GOUT, null, 1));
 
 // 3 · mezcla: voz + capa de sonido de las cuentas (pregunta = subida corta, premio = toque, payoff = acorde) + cama baja
 const N = Math.ceil((dur + 0.2) * SR), mix = new Float32Array(N);

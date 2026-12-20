@@ -121,12 +121,12 @@ export function barra(id, o = {}) {
 
 /** «n de cada m»: m figuras Stick en filas de 5; cae el rayo en `golpe` s y se levantan n (las demás quedan tumbadas). numero. */
 export function nDeCada(id, o = {}) {
-  const { n = 9, de = 10, golpe = 0.9 } = o;
+  const { n = 9, de = 10, golpe = 0.9, tiembla = true } = o;   // tiembla:false → antes del golpe quietos y asustados (la puerta 7e.2 exige que la pieza no cambie antes de su palabra)
   return pieza(id, 'numero', 'sujeto', o, 'numero', { dibuja(S) {
     const c = this.caja, l = lt(S), cols = Math.min(5, de), rows = Math.ceil(de / cols), cw = c.w / cols, ch = c.h / rows, hf = Math.min(ch * 0.98, cw * 1.9), post = seg(l, golpe + 0.15, golpe + 0.7);
     for (let i = 0; i < de; i++) { const r = Math.floor(i / cols), k = i % cols, x = c.x + cw * (k + 0.5), y = c.y + ch * (r + 1) - 4, vive = i < n;
       ctx.save(); if (!vive && l > golpe) { const q = eo(post); ctx.translate(x, y); ctx.rotate(-1.35 * q); ctx.translate(-x, -y); }
-      person({ x, y, h: hf, dir: 1, walk: null, mood: l < golpe ? 'scared' : (vive ? 'happy' : 'calm'), lean: l < golpe ? 4 * Math.sin(S.t * 14 + i) : (vive ? -3 * (1 - eob(post)) : 0), arms: vive && l > golpe ? { L: [-150 * eob(post), 0], R: [150 * eob(post), 0] } : undefined }); ctx.restore(); }
+      person({ x, y, h: hf, dir: 1, walk: null, mood: l < golpe ? 'scared' : (vive ? 'happy' : 'calm'), lean: l < golpe ? (tiembla ? 4 * Math.sin(S.t * 14 + i) : 8) : (vive ? (tiembla ? -3 : 8) * (1 - eob(post)) : 0), arms: vive && l > golpe ? { L: [-150 * eob(post), 0], R: [150 * eob(post), 0] } : undefined }); ctx.restore(); }
     const u = (l - golpe) / 0.3; if (u > 0 && u < 1) { ctx.save(); ctx.globalAlpha = 0.9 * (1 - u); ctx.strokeStyle = '#FFF7C2'; ctx.lineWidth = 16; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(c.x + c.w * 0.6, c.y - 380); ctx.lineTo(c.x + c.w * 0.52, c.y - 200); ctx.lineTo(c.x + c.w * 0.62, c.y - 190); ctx.lineTo(c.x + c.w * 0.5, c.y + 30); ctx.stroke(); glow(c.x + c.w * 0.5, c.y + 30, 170, '#FFF3C4', 0.5 * (1 - u)); ctx.restore(); }
   } });
 }

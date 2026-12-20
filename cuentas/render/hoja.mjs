@@ -7,7 +7,7 @@ import { serve, RENDER } from './serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const a = process.argv.slice(2), id = a[0], out = path.resolve(a[1] && !a[1].startsWith('--') ? a[1] : path.join(RENDER, 'build', id, 'hoja.jpg'));
 const ti = a.indexOf('--t'), tsUser = ti >= 0 ? a[ti + 1].split(',').map(Number) : null;
-const srv = await serve(0), b = await chromium.launch({ args: ['--disable-gpu'] }), p = await b.newPage({ viewport: { width: 540, height: 960 } });
+const srv = await serve(0), b = await chromium.launch({ args: [...(process.env.TRES ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--disable-gpu'])] }), p = await b.newPage({ viewport: { width: 540, height: 960 } });
 const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 try {
   await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?g=${id}&rs=0.6667${a.some((x) => x.startsWith('--q=')) ? '&' + a.find((x) => x.startsWith('--q=')).slice(4) : ''}`);

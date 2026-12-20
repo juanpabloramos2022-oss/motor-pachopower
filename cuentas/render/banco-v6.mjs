@@ -17,7 +17,7 @@ const R = { id, fecha: new Date().toISOString(), entorno: 'contenedor (4 vCPU, s
 
 // ---------- 1 · bench de dibujo ----------
 async function bench() {
-  const srv = await serve(0), b = await chromium.launch({ args: ['--disable-gpu'] }), out = {};
+  const srv = await serve(0), b = await chromium.launch({ args: [...(process.env.TRES ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--disable-gpu'])] }), out = {};
   try {
     for (const [nombre, rs] of [['ms_fot_1080', 1], ['ms_fot_720', 0.6667]]) {
       const p = await b.newPage({ viewport: { width: 540, height: 960 } }), errs = []; p.on('pageerror', (e) => errs.push(e.message));

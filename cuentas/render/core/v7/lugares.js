@@ -9,13 +9,13 @@ export const LUGARES = ['bosque', 'pradera', 'cielo', 'estudio', 'fogata', 'inte
 export const HORAS = ['dia', 'tarde', 'noche', 'amanecer'];
 
 // paletas por hora: cielo [arriba, abajo], bruma, luz clave {x, y, col}, grade [arriba, abajo]
-const HORA = {
+export const HORA = {
   dia:      { cielo: ['#9FC4E8', '#DCEBF5'], bruma: '#DCEBF5', clave: { x: 900, y: 260, col: '#FFF3D6' }, grade: [['#DCE6F2', 0.08], ['#F2E6C8', 0.06]] },
   tarde:    { cielo: ['#E9A36B', '#F6D9A8'], bruma: '#F6D9A8', clave: { x: 980, y: 900, col: '#FFB36B' }, grade: [['#F2C9A0', 0.1], ['#E8B58A', 0.08]] },
   noche:    { cielo: ['#141B3A', '#34437A'], bruma: '#34437A', clave: { x: 800, y: 200, col: '#BFD2FF' }, grade: [['#1B2550', 0.12], ['#2B3A6B', 0.1]] },
   amanecer: { cielo: ['#7F9BD6', '#F4C7A1'], bruma: '#F4C7A1', clave: { x: 120, y: 980, col: '#FFC896' }, grade: [['#C9D3F2', 0.08], ['#F4D4B0', 0.08]] },
 };
-const mezcla = (a, b, k) => { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), c = (s) => Math.round(((x >> s) & 255) * (1 - k) + ((y >> s) & 255) * k); return '#' + [16, 8, 0].map((s) => c(s).toString(16).padStart(2, '0')).join(''); };
+export const mezcla = (a, b, k) => { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), c = (s) => Math.round(((x >> s) & 255) * (1 - k) + ((y >> s) & 255) * k); return '#' + [16, 8, 0].map((s) => c(s).toString(16).padStart(2, '0')).join(''); };
 const grad = (y0, y1, a, b, x = -1500, w = 4000) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); ctx.fillStyle = g; ctx.fillRect(x, y0, w, y1 - y0); };
 const colinas = (c, y0 = 1060, amp = 70) => () => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-1500, SUELO + 700); ctx.lineTo(-1500, y0); for (let x = -1500; x <= 2500; x += 100) ctx.lineTo(x, y0 - amp * Math.sin(x * 0.0021) - amp * 0.55 * Math.sin(x * 0.0057 + 1)); ctx.lineTo(2500, SUELO + 700); ctx.fill(); };
 const pino = (x, y, s, c1, c2) => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#5A4A44'; ctx.fillRect(-14, -70, 28, 70); for (let i = 0; i < 3; i++) { ctx.fillStyle = i % 2 ? c2 : c1; ctx.beginPath(); ctx.moveTo(0, -330 + i * 70); ctx.lineTo(-110 + i * 14, -110 - (2 - i) * 50); ctx.lineTo(110 - i * 14, -110 - (2 - i) * 50); ctx.closePath(); ctx.fill(); } ctx.restore(); };

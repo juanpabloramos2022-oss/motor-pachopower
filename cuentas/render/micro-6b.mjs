@@ -5,7 +5,7 @@
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
 import { serve, RENDER } from './serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const N = +((process.argv.find((x) => x.startsWith('--n=')) || '--n=150').slice(4)), srv = await serve(0), b = await chromium.launch({ args: ['--disable-gpu'] }), out = {};
+const N = +((process.argv.find((x) => x.startsWith('--n=')) || '--n=150').slice(4)), srv = await serve(0), b = await chromium.launch({ args: [...(process.env.TRES ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--disable-gpu'])] }), out = {};
 for (const [nombre, rs] of [['1080', 1], ['720', 0.6667]]) {
   const p = await b.newPage({ viewport: { width: 540, height: 960 } }), errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?g=prueba6&rs=${rs}`);

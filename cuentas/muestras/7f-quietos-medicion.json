@@ -1,0 +1,52 @@
+{
+ "nota": "Medición de 'medios segundos quietos' (gris 96x170, banda 25-90 % del alto, 2 fps, MP4 liviano 720x1280, voz guía, 49 s, 97 pares). Sullivan v6 vs v7 tras 7f.",
+ "porcentaje_de_pares_bajo_eps": {
+  "eps0.35": {
+   "v6": 0.0,
+   "v7": 0.0
+  },
+  "eps1": {
+   "v6": 0.0,
+   "v7": 0.0
+  },
+  "eps2": {
+   "v6": 1.0,
+   "v7": 9.3
+  },
+  "eps3": {
+   "v6": 7.2,
+   "v7": 20.6
+  },
+  "eps4": {
+   "v6": 13.4,
+   "v7": 25.8
+  },
+  "eps5": {
+   "v6": 20.6,
+   "v7": 33.0
+  }
+ },
+ "rachas_de_3_o_mas_pares_quietos": {
+  "eps3": {
+   "v6": 1,
+   "v7": 1
+  },
+  "eps4": {
+   "v6": 1,
+   "v7": 2
+  },
+  "eps5": {
+   "v6": 1,
+   "v7": 3
+  },
+  "eps6": {
+   "v6": 2,
+   "v7": 5
+  }
+ },
+ "cambio_de_plano_cada_s": {
+  "v6": 3.27,
+  "v7": 1.88
+ },
+ "conclusion": "ninguna definición hace pasar a v7 y fallar a v6; la medida queda informativa y la puerta de densidad es 'cambio de plano cada ≤ 3,0 s'"
+}

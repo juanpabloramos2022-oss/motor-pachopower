@@ -36,7 +36,7 @@ R.mp4_picos_aislados = saltos.length;   // incluye el cambio de subtítulo (medi
 if (!flag('--sin-motor')) {
   const G5 = JSON.parse(fs.readFileSync(path.join(RENDER, 'build', id, 'guion.json'), 'utf8'));
   const { chromium } = createRequire(import.meta.url)('playwright'), { serve } = await import('./serve.mjs');
-  const srv = await serve(0), b = await chromium.launch({ args: ['--disable-gpu'] }), p = await b.newPage({ viewport: { width: 270, height: 480 } });
+  const srv = await serve(0), b = await chromium.launch({ args: [...(process.env.TRES ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--disable-gpu'])] }), p = await b.newPage({ viewport: { width: 270, height: 480 } });
   try {
     await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?g=${id}&rs=0.25&nocap=1&nofx=1`);
     await p.waitForFunction(() => window.OP && (OP.ready || OP.bootError), null, { timeout: 60000 });

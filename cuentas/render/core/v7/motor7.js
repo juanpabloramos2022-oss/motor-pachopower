@@ -60,11 +60,12 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
     return [lerp(b.cam0[0], b.cam1[0], u) + 8 * Math.sin(ph / cic(9.1)), lerp(b.cam0[1], b.cam1[1], u) + 6 * Math.sin(ph / cic(8.3)), lerp(b.cam0[2], b.cam1[2], u) * (1 + 0.012 * Math.sin(ph / cic(7.2)))]; };
   function escena(t, b, atm = true) {
     const lug = L[b.lugar], cam = camEn(t, b);
-    const S = { t, at: b.at, end: b.end, lt: t - b.at, cam, suelo: SUELO, cic, clave: lug.clave, beat: b };
+    const S = { t, at: b.at, end: b.end, lt: t - b.at, cam, suelo: SUELO, cic, clave: lug.clave, beat: b, ctx, RS, off3d: OFF.has('3d'), toma: b.toma };
     ctx.save(); ctx.fillStyle = lug.tono.dom; ctx.fillRect(-1, -1, W + 2, H + 2); ctx.restore();   // red de seguridad: ningún píxel conserva el fotograma anterior aunque una capa deje un hueco (pasó con la cámara alta: medido)
+    if (lug.tipo === '3d') lug.render(S);   // 7f: el fondo de la toma 3D se pega a pantalla completa; las piezas 2D van encima con la cámara del beat
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam[2], cam[2]); ctx.translate(-cam[0], -cam[1]);
     lug.capas.forEach((c, i) => { if (c.d <= 1) paralajeHorno(S, c, `${ID}|${b.lugar}|${i}`, RS); });
-    if (lug.vivo) lug.vivo(S); luz(S, lug.luz, `${ID}|${b.lugar}|luz`);
+    if (lug.vivo) lug.vivo(S); if (lug.tipo !== '3d') luz(S, lug.luz, `${ID}|${b.lugar}|luz`);
     const piezas = b.piezas, de = (capa) => piezas.filter((p) => p.capa === capa);
     if (!OFF.has('sombra')) for (const p of de('sujeto')) entrada(p, b, S, () => sombra(p.caja, p.base ?? SUELO, lug.clave));
     for (const p of de('media')) entrada(p, b, S, (S2) => p.dibuja(S2));
@@ -111,6 +112,7 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
     draw(t); return out;
   };
   OP.soloPieza = (id) => { SOLO = id || null; };
+  OP.gl = OP.gl || (() => null);   // 7f.3: lo reemplaza mundo3d.js al crear el renderizador
 
   // ---------- tanda 7e: puertas que miden lo que se ve (píxeles, no declaraciones) ----------
   // capa(id, t): lo que la pieza `id` aporta al fotograma en t = fotograma solo con ella − fotograma sin piezas (el fondo y su cámara se cancelan; etiqueta, fx y subtítulo son iguales en ambos)
