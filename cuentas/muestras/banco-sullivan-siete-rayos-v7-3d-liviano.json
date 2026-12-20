@@ -1,0 +1,82 @@
+{
+ "id": "sullivan-siete-rayos-v7",
+ "fecha": "2026-12-20T03:55:48.568Z",
+ "entorno": "contenedor (4 vCPU, sin GPU): Muse re-mide en la VM",
+ "off": null,
+ "n": 240,
+ "bench": {
+  "ms_fot_1080": {
+   "medio": 35.99,
+   "por_instante": [
+    32.5,
+    44.54,
+    30.95
+   ]
+  },
+  "horno_ms_fot_1080": {
+   "mb": 62.9,
+   "n": 15,
+   "aciertos": 2389,
+   "fallos": 15,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  },
+  "ms_fot_720": {
+   "medio": 18.79,
+   "por_instante": [
+    16.28,
+    23.4,
+    16.68
+   ]
+  },
+  "horno_ms_fot_720": {
+   "mb": 30.4,
+   "n": 15,
+   "aciertos": 2389,
+   "fallos": 15,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  }
+ },
+ "captura": {
+  "modo": "liviano",
+  "workers": 2,
+  "pared_s": 53.1,
+  "video_s": 48.998,
+  "base_sistema_mb": 524,
+  "pico_sistema_mb": 1603,
+  "pico_rss_total_mb": 2715,
+  "delta_sobre_base_mb": 1079,
+  "pico_rss_suma_por_grupo_mb": {
+   "chrome": 2360,
+   "ffmpeg": 212,
+   "node": 145
+  },
+  "pico_pss_suma_por_grupo_mb": {
+   "chrome": 977,
+   "ffmpeg": 203,
+   "node": 122
+  },
+  "pico_proceso_individual_mb": {
+   "chrome": 344,
+   "ffmpeg": 212,
+   "node": 142
+  },
+  "procesos_chrome_max": 22,
+  "muestreo": true,
+  "muestras": 211,
+  "mp4": "cuentas/render/build/sullivan-siete-rayos-v7/banco-liviano.mp4",
+  "ultima_linea": "150/2940 fotogramas\r300/2940 fotogramas\r450/2940 fotogramas\r600/2940 fotogramas\r750/2940 fotogramas\r900/2940 fotogramas\r1050/2940 fotogramas\r1200/2940 fotogramas\r1350/2940 fotogramas\r1500/2940 fotogramas\r1650/2940 fotogramas\r1800/2940 fotogramas\r1950/2940 fotogramas\r2100/2940 fotogramas\r2250/2940 fotogramas\r2400/2940 fotogramas\r2550/2940 fotogramas\r2700/2940 fotogramas\r2850/2940 fotogramas\r/home/user/motor-pachopower/cuentas/render/build/sullivan-siete-rayos-v7/banco-liviano.mp4 (2940 fotogramas, 2 workers, transporte jpeg, con data/mix.wav, 52.2 s)"
+ },
+ "horno": {
+  "formula": "puerta: pico_sistema ≤ 2850 y suma PSS ≤ 2850 (MB); RSS solo informativo; HORNO_MB fijo (horno.js)",
+  "pico_sistema_mb": 1603,
+  "suma_pss_mb": 1302,
+  "margen_mb": 1247,
+  "pico_rss_total_mb_informativo": 2715,
+  "workers": 2,
+  "veredicto": "OK"
+ }
+}

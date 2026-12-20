@@ -75,8 +75,8 @@ export function planificar7(G, E, T, { palabrasReales = false } = {}) {
     B.forEach((b, j) => { if (!es3(b)) return; const t = tomas[tomas.length - 1]; if (t && t.hasta === j - 1 && t.lugar === b.lugar) t.hasta = j; else tomas.push({ desde: j, hasta: j, lugar: b.lugar }); });
     for (const b of B) if (es3(b) && !(R3 && R3.lineas.includes(b.lid))) err('3d-sin-reparto', `${b.id}: beat 3D en una frase que el reparto no aprobó (${R3 ? 'aprobadas: ' + (R3.lineas.join(', ') || 'ninguna') : 'el guion no trae reparto3d: corre preparar.mjs'})`);
     tomas.forEach((t, k) => { const a = B[t.desde], z = B[t.hasta], dur = z.end - a.at;
-      if (dur < 6 || dur > 10) err('3d-duracion', `toma ${a.id}–${z.id}: dura ${dur.toFixed(2)} s (debe estar entre 6 y 10)`);
       if (t.desde === 0 || t.hasta === B.length - 1) err('3d-extremo', `toma ${a.id}–${z.id}: no puede incluir el primer ni el último beat (portada y costura del bucle son 2D)`);
+      if (dur < 6 || dur > 10) err('3d-duracion', `toma ${a.id}–${z.id}: dura ${dur.toFixed(2)} s (debe estar entre 6 y 10)`);
       if (a.trans === 'corte') err('3d-corte', `${a.id}: la toma 3D no puede entrar por corte seco (objeto, empuje o color)`);
       const sig = B[t.hasta + 1]; if (sig && sig.trans === 'corte') err('3d-corte', `${sig.id}: la toma 3D no puede salir por corte seco (objeto, empuje o color)`);
       for (let j = t.desde; j <= t.hasta; j++) for (const p of B[j].piezas) if (p.tipo === 'actor' && p.h && p.h / 1920 > 0.25 + 1e-9) err('3d-actor', `${B[j].id}: el actor «${p.id}» mide ${(100 * p.h / 1920).toFixed(1)} % del alto sobre un fondo 3D (máximo 25 %)`);

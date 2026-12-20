@@ -10,7 +10,7 @@ import { recorrido } from './camara3d.js';
 
 const MATERIA = { piedra: '#9A9AA6', madera: '#9A6B3F', metal: '#B8C0CC', oro: '#E3B93C' };
 const REC = {   // recorridos por defecto (unidades de mundo ≈ metros)
-  terreno: [{ tipo: 'travelling', dur: 0.5, de: [-12, 9, 98], a: [12, 8, 92], mira: [-4, 8, 0], mira1: [4, 8, 0] }, { tipo: 'bajada', dur: 0.5, de: [12, 8, 92], a: [7, 2.6, 56], mira: [4, 8, 0], mira1: [0, 7, 0] }],
+  terreno: [{ tipo: 'travelling', dur: 0.5, de: [-16, 11, 112], a: [16, 9, 104], mira: [-8, 9, -10], mira1: [8, 9, -10] }, { tipo: 'bajada', dur: 0.5, de: [16, 9, 104], a: [8, 2.6, 66], mira: [8, 9, -10], mira1: [0, 8, -12] }],
   monumento: [{ tipo: 'orbita', centro: [0, 0, 0], radio: 40, altura: 12, a0: -0.6, a1: 0.6, mira: [0, 7, 0] }],
   volumen: [{ tipo: 'subida', de: [0, 8, 70], a: [0, 40, 95], mira: [0, 6, 0] }],
 };
@@ -52,7 +52,7 @@ function pinos(esc, n, h) {   // pinos lejanos instanciados (dan paralaje y esca
 const FAB3 = {
   terreno: (o, h, bruma) => { const esc = base(h, bruma, 70); suelo3d(esc, '#C4D07A', '#A5BE7E'); pinos(esc, 90, { bruma });
     const n = o.rayos ?? 7, g = rayoGeo(2.2, 1), mat = new THREE.MeshLambertMaterial({ color: hex('#E9B93A'), flatShading: true });
-    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(g, mat), alto = 13 + 6 * rnd(i + 31); m.scale.set(1, alto, 1); m.position.set((i - (n - 1) / 2) * 4.7, 0, (i % 2) * 1.2); m.castShadow = true; esc.add(m); }
+    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(g, mat), alto = 13 + 6 * rnd(i + 31); m.scale.set(1, alto, 1); m.position.set((i - (n - 1) / 2) * 6.6 + (rnd(i + 51) - 0.5) * 2, 0, -((i * 3) % 5) * 6 - rnd(i + 61) * 3); m.castShadow = true; esc.add(m); }
     return { esc, suelo: '#9DB560' }; },
   monumento: (o, h, bruma) => { const esc = base(h, bruma, 40); suelo3d(esc, '#B4C46C', '#8FAE6E'); const c = hex(MATERIA[o.materia ?? 'piedra'] ?? MATERIA.piedra), mat = new THREE.MeshLambertMaterial({ color: c, flatShading: true }),
       plinto = new THREE.Mesh(new THREE.BoxGeometry(10, 3, 10), new THREE.MeshLambertMaterial({ color: hex(mezcla('#9A9AA6', bruma, 0.2)), flatShading: true })), torre = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.4, 13, 6), mat);

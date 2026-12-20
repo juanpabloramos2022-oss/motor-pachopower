@@ -9,7 +9,7 @@ export const RECORRIDOS = {
   /** bajada: baja hacia el suelo (la altura cae más rápido al final: se «posa») */
   bajada: (d) => { par(d, ['de', 'a', 'mira']); const m1 = d.mira1 || d.mira; return (u) => { const k = ease(u), p = lerp3(d.de, d.a, k), q = ease(u * u * 0.4 + u * 0.6); p[1] = d.de[1] + (d.a[1] - d.de[1]) * q; return { pos: p, mira: lerp3(d.mira, m1, k), fov: d.fov ?? 40 }; }; },
   /** subida: lo contrario (se eleva y se abre) */
-  subida: (d) => { par(d, ['de', 'a', 'mira']); const m1 = d.mira1 || d.mira; return (u) => { const k = ease(u), p = lerp3(d.de, d.a, k), q = ease(0.6 * u + 0.4 * Math.sqrt(u)); p[1] = d.de[1] + (d.a[1] - d.de[1]) * q; return { pos: p, mira: lerp3(d.mira, m1, k), fov: d.fov ?? 40 }; }; },
+  subida: (d) => { par(d, ['de', 'a', 'mira']); const m1 = d.mira1 || d.mira; return (u) => { const k = ease(u), p = lerp3(d.de, d.a, k), q = ease(0.5 * u + 0.5 * (1 - (1 - u) * (1 - u))); p[1] = d.de[1] + (d.a[1] - d.de[1]) * q; return { pos: p, mira: lerp3(d.mira, m1, k), fov: d.fov ?? 40 }; }; },
   /** órbita: gira alrededor de `centro` de a0 a a1 (rad) a `radio` y `altura` */
   orbita: (d) => { par(d, ['centro']); const r = d.radio ?? 40, h = d.altura ?? 10, a0 = d.a0 ?? 0, a1 = d.a1 ?? 1.2; return (u) => { const a = a0 + (a1 - a0) * ease(u); return { pos: [d.centro[0] + r * Math.sin(a), h, d.centro[2] + r * Math.cos(a)], mira: d.mira ?? d.centro, fov: d.fov ?? 40 }; }; },
 };

@@ -185,7 +185,7 @@ L('L08',
   ['fogata', 'primer-plano', 'corte', 'mil', (M) => ({ piezas: [marquesina('marquesina', { caja: M.caja(60, 900, 690, 300), texto: '1977' }), rayo('rayo', { caja: M.caja(790, 690, 100, 210), en: 'setenta' })], cumple: [{ que: 'fecha', en: 'mil novecientos setenta y siete' }] })]);
 // toma 3D (7f.10): el reparto marca L09–L10 como 3D; aquí son lugar3d('terreno') con travelling y bajada. La versión 2D vive en escenas-sullivan7-2d.js
 L('L09',
-  ['toma3d', 'monumental', 'objeto', undefined, (M) => ({ piezas: [clavar(contador('contador7', { caja: M.caja(300, 800, 560, 340), de: 0, a: 7, prefijo: '×', en: 'Siete', dur: 0.55 }), LUG.toma3d, [0, 12, 0], { dy: 0 })], cumple: [{ que: 'numero', en: 'Siete golpes' }] })],
+  ['toma3d', 'monumental', 'objeto', undefined, (M) => ({ piezas: [clavar(contador('contador7', { caja: M.caja(280, 800, 640, 390), de: 0, a: 7, prefijo: '×', en: 'Siete', dur: 0.55 }), LUG.toma3d, [-6, 12, -8], { dx: -110, dy: -200 })], cumple: [{ que: 'numero', en: 'Siete golpes' }] })],
   ['toma3d', 'aereo', 'corte', 'treinta', (M) => ({ piezas: [contador('contador', { caja: M.caja(150, 690, 600, 540), de: 0, a: 35, sufijo: 'AÑOS', odometro: true, en: 'treinta' })], cumple: [{ que: 'numero', en: 'treinta y cinco años' }] })]);
 L('L10',
   ['toma3d', 'general', 'corte', undefined, (M) => ({ piezas: [AV(M, 470, 300, 'curiosidad .7 @w:aire')], cumple: [{ que: 'lugar', en: 'aire libre' }], etiqueta: etiqueta('CAMPO ABIERTO', { en: 'aire libre' }) })],
@@ -204,4 +204,11 @@ L('L15',
   ['fogata', 'detalle', 'corte', 'vivió', (M) => ({ piezas: [AV(M, 470, 700, 'euforia .9 @w:vivio manos:arriba', { cumple: 'sujeto', en: 'vivió' })], cumple: [{ que: 'sujeto', en: 'vivió' }] })]);
 L('L16',
   ['bosque', 'detalle', 'objeto', undefined, (M) => ({ piezas: [marcas('marcas', { caja: FILA(M), apaga: true, t0: 0.45, cada: 0.22 }), lluvia('lluvia', { caja: LLUVIA(M, 190), en: 'ya', n: 1, xs: [0.86], sobre: 'protagonista' }), AV(M, 190, 560, 'curiosidad .5 @w:sabes')], cumple: [{ que: 'sujeto', en: 'sabes' }] })]);
+// pruebas de las puertas 3D (render/prueba-3d.mjs): ?romper3d=duracion|extremo|corte-entrada|corte-salida|actor-grande fuerza cada error [v7/3d-…] (lo lee este módulo, no el motor)
+{ const R3 = new URLSearchParams(location.search).get('romper3d') || '', B = (id, k) => planos[id].beats[k];
+  if (R3 === 'duracion') B('L10', 1).lugar = 'cielo';
+  if (R3 === 'extremo') B('L01', 0).lugar = 'toma3d';
+  if (R3 === 'corte-entrada') B('L09', 0).trans = 'corte';
+  if (R3 === 'corte-salida') B('L11', 0).trans = 'corte';
+  if (R3 === 'actor-grande') { const p = B('L10', 1).piezas.find((q) => q.id === 'protagonista'); p.h = 700; } }
 export default { piel: 'stick', fx: { grain: 0.07, tint: true, vignette: 0.26 }, mundo: { v: 7 }, lugares: LUG, planos };

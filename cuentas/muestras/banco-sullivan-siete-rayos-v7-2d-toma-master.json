@@ -1,0 +1,82 @@
+{
+ "id": "sullivan-siete-rayos-v7-2d",
+ "fecha": "2026-12-20T03:51:39.635Z",
+ "entorno": "contenedor (4 vCPU, sin GPU): Muse re-mide en la VM",
+ "off": null,
+ "n": 240,
+ "bench": {
+  "ms_fot_1080": {
+   "medio": 31.35,
+   "por_instante": [
+    29.94,
+    33.77,
+    30.34
+   ]
+  },
+  "horno_ms_fot_1080": {
+   "mb": 76.3,
+   "n": 18,
+   "aciertos": 2644,
+   "fallos": 18,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  },
+  "ms_fot_720": {
+   "medio": 15.89,
+   "por_instante": [
+    15.72,
+    16.78,
+    15.18
+   ]
+  },
+  "horno_ms_fot_720": {
+   "mb": 36.4,
+   "n": 18,
+   "aciertos": 2644,
+   "fallos": 18,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  }
+ },
+ "captura": {
+  "modo": "master",
+  "workers": 2,
+  "pared_s": 11.5,
+  "video_s": 6.116,
+  "base_sistema_mb": 553,
+  "pico_sistema_mb": 1567,
+  "pico_rss_total_mb": 2594,
+  "delta_sobre_base_mb": 1014,
+  "pico_rss_suma_por_grupo_mb": {
+   "chrome": 2148,
+   "ffmpeg": 350,
+   "node": 102
+  },
+  "pico_pss_suma_por_grupo_mb": {
+   "chrome": 780,
+   "ffmpeg": 341,
+   "node": 81
+  },
+  "pico_proceso_individual_mb": {
+   "chrome": 283,
+   "ffmpeg": 350,
+   "node": 102
+  },
+  "procesos_chrome_max": 22,
+  "muestreo": true,
+  "muestras": 45,
+  "mp4": "cuentas/render/build/sullivan-siete-rayos-v7-2d/banco-master-ventana.mp4",
+  "ultima_linea": "150/367 fotogramas\r300/367 fotogramas\r/home/user/motor-pachopower/cuentas/render/build/sullivan-siete-rayos-v7-2d/banco-master-ventana.mp4 (367 fotogramas, 2 workers, transporte jpeg, con data/mix.wav, 10.8 s)"
+ },
+ "horno": {
+  "formula": "puerta: pico_sistema ≤ 2850 y suma PSS ≤ 2850 (MB); RSS solo informativo; HORNO_MB fijo (horno.js)",
+  "pico_sistema_mb": 1567,
+  "suma_pss_mb": 1202,
+  "margen_mb": 1283,
+  "pico_rss_total_mb_informativo": 2594,
+  "workers": 2,
+  "veredicto": "OK"
+ }
+}

@@ -27,4 +27,5 @@ Motor de video por código. Responde en español claro y corto: qué cambió, ev
 - Protagonista persona/animal/cuerpo-órgano/objeto. Dato verificado con fuente primaria antes de producir.
 - Guion diálogo-atrapador: anomalía en las primeras 4 palabras, prohibido «¿Sabías que?», payoff tarde, sin spoiler. Una frase = escena o cambio visible.
 - Subtítulos verbatim contra la voz, una capa por beat, fundido 0,28 s alternando arriba/abajo, nunca tapan cara/protagonista/dato.
+- Tomas 3D (v7): son un ingrediente que decide el reparto (`cuentas.mjs reparto`), no un estilo; los personajes siguen siendo `person()` plano; Tall Tale 3D sigue descartado.
 - Bucle: termina «ahora ya sabes que…» + microgancho; la primera línea completa la frase al reiniciar, sin repetir la idea inicial. Cierre «ahora ya lo sabes».

@@ -42,7 +42,7 @@ export const CFG = {
   variacionMin: 0.15,     // coeficiente de variación mínimo de las duraciones
   capsCps: 22,            // caracteres por segundo máximos de un bloque de subtítulo
   // 7 · reparto 2D/3D (v7): costo medido en s de render por s de video, presupuesto por video en min, largo de toma en s
-  tres: { sLiviano: 51, sMaster: 115, minVideo: 25, toma: [6, 10], separacion: 15, minPuntos: 4 },
+  tres: { sLiviano: 1.8, sMaster: 2.8, minVideo: 25, toma: [6, 10], separacion: 15, minPuntos: 4 },
 };
 try { Object.assign(CFG, JSON.parse(fs.readFileSync(path.join(AQUI, 'cuentas.config.json'), 'utf8'))); } catch {}
 

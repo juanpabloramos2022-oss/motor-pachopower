@@ -9,8 +9,60 @@ Plan: `PLAN-V7.md`. Una tanda por sesión. Sin PR ni merge a main.
 | 7b motor v7 2D | **hecha** (ver abajo) |
 | 7c biblioteca de piezas y generador | **hecha** (ver abajo) |
 | 7d Sullivan v7 contra v6 (todo 2D) | **hecha** (ver abajo; falta la puerta final de Muse) |
-| 7e puertas que miden lo que se ve | **hecha** (ver abajo; v7 aún con 4 `ve` y 7 gestos en FAIL, ver «Hallazgos 7e») |
-| 7f 3D · 7g sonido · 7h historias · 7i producción | pendientes; siguiente: **7f** |
+| 7e puertas que miden lo que se ve | **hecha**; los 4 `ve` y los 7 gestos en FAIL se corrigieron después (ver «Cierre de 7e») |
+| 7f tomas 3D (three) | **hecha** (ver «Qué quedó en 7f») |
+| 7g sonido · 7h historias · 7i producción | pendientes; siguiente: **7g** |
+
+## Cierre de 7e (sin bajar topes)
+Topes intactos (≥ 15 % / ≥ 8 % / antes ≤ 3 % / costura ≤ 3,0 / cambio cada ≤ 3,0 s). Todo se arregló en el contenido de `escenas-sullivan7.js`, no en las puertas.
+- **Causa de los gestos en FAIL:** la figura ya venía actuando en la transición de entrada y la ventana medida (tras la transición, ±0,3/0,5 s de la palabra) no veía el cambio; en L03.1/L14.2 el gesto caía en la transición. Arreglo: emoción de más cuerpo (`curiosidad`/`asombro`/`susto` en vez de `alivio`), `manos:muestra/180|arriba|encoge`, `postura:inclinado|atras` y `timing:retrasada` donde la palabra cae dentro de la transición. L01.1 13,7 %, L02.1 12,1, L03.1 8,5, L03.2 13,2, L10.2 13,4, L14.1 12,2, L14.2 14,6 (los 17 gestos ≥ 8 %).
+- **`ve`:** L01 golpearon, L03 Roy Sullivan y L14 sobrevivir eran el mismo gesto (arreglados). L12 `nueve de cada diez`: `nDeCada` temblaba antes de la palabra (13 % antes); nueva opción `tiembla:false` (por defecto sigue `true`, la usa solo Sullivan): quietos e inclinados antes del golpe, golpe en 0,8 s → 20,6 % de cambio y 0,1 % antes. **38 de 38 `ve` con cambio medido.**
+- **Trébol (L02.1):** de 12–14 % a **26 % del recorte** y `principal: true` otra vez (puerta de tamaño ≥ 25 %); aparece a 0,2–0,5 s (antes 0,45–0,85: el beat medía con el trébol a medio crecer), inclinado 1 rad hacia afuera y 60 px más bajo para no tocar la etiqueta. `cara-tapada` OK, visto en 4 fotogramas (3,5 / 3,9 / 4,3 / 4,65 s): la cara queda libre.
+- **«Quietos ≤ 3 %»: RETIRADA como puerta, con medición** (`muestras/7f-quietos-medicion.json`). Sobre los MP4 livianos de v6 y v7 (97 pares de medios segundos): a eps 0,35 y 1 ambos 0 %; a eps 2 v6 1,0 % y v7 9,3 %; eps 3 7,2 % y 20,6 %; eps 5 20,6 % y 33,0 %; rachas ≥ 1,5 s igual o peor en v7. Ninguna definición por píxeles hace fallar a v6 y pasar a v7 (v7 tiene planos cortos con figuras pequeñas que cambian pocos píxeles). `densidad.mjs` sigue informando `quietos` pero ya no bloquea; la puerta de densidad es «cambio de plano cada ≤ 3,0 s»: v6 3,27 s FAIL, v7 (2D) 1,88 s OK, v7 con toma 3D 2,04 s OK (24 cambios; el hueco máximo de 6 s es la toma 3D: una cámara continua no es corte de escena para ffmpeg).
+- Regresión tras todo esto: md5 de `hoja.jpg` igual que antes en prueba6 `94233e37`, sullivan v6 `284dad72`, alto-por-la-mañana v6 `51d6a74c`, gardner v5 `2321733a`, punto-ciego v5 `0c711827`, prueba7 `68a19171` (6/6).
+
+## Qué quedó en 7f
+- **7f.1** `render/vendor/three/`: three **0.187.0** (npm pack, MIT) con `LICENSE` y `VERSION.txt` (sha256). **Discrepancia:** el paquete 0.187 ya no trae `three.module.min.js`; se copian `three.module.js` + `three.core.js` (sin min, ~2,1 MB). Sin npm ni CDN en la VM; no hay `package.json` ni dependencia nueva en el repo.
+- **7f.2** `TRES=1` cambia `--disable-gpu` por `--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist` en `capture-v2.mjs`, `hoja.mjs`, `medir.mjs`, `banco-v6.mjs`, `micro-6b.mjs`; sin `TRES` la línea es la de antes. **Hallazgo:** en este Chromium el WebGL de swiftshader funciona también con `--disable-gpu` (`ANGLE … SwiftShader`), así que la bandera no era imprescindible aquí. No lo sé para la VM de Muse. La escena de prueba, versión y flags de Muse no llegaron: usé la última estable (0.187.0) y swiftshader.
+- **7f.3–7f.6** `core/v7/tres/`: `mundo3d.js` (un `WebGLRenderer` por tamaño; `sombras: horneadas|vivas|no`, `shadowMap.autoUpdate=false` + `needsUpdate` una vez por escena; color sin gestión de color para que un hex salga igual que en 2D; `OP.gl()`; error `[v7/3d-sin-webgl]`), `lugares3d.js` (`lugar3d('terreno'|'monumento'|'volumen')`; `tipo:'3d'`, `tono`, `clave`, `render(S)`), `camara3d.js` (`travelling|bajada|subida|orbita` encadenables), `ancla3d.js` (`proyecta`, `clavar`). Cambios mínimos: `motor7.js` (si `lug.tipo==='3d'` pega el fondo a pantalla completa; `?off=3d` lo cambia por degradado del tono), `plano7.js` (lugar 3D sin capas; errores `[v7/3d-…]`), `lugares.js` (exporta `HORA` y `mezcla`), `preparar.mjs` (escribe `reparto3d` {líneas, maxS} en el `guion.json` de build, solo si el guion tiene contrato `ve`).
+- **7f.7** errores probados con `render/prueba-3d.mjs` (8/8): `3d-duracion`, `3d-extremo`, `3d-corte` (entrada y salida), `3d-actor`, `3d-sin-reparto`, `3d-presupuesto`, más el caso sin romper (sin errores). `3d-sin-webgl` probado a mano lanzando Chromium con `--disable-3d-apis --disable-webgl`: lanza el error con su mensaje. `3d-tomas` (≥ 15 s entre tomas, máx. 2) está escrito pero **no probado** (no hay video con dos tomas).
+- **7f.9** `micro-7f.mjs` → `muestras/micro-7f.json` (ms/fotograma de la capa 3D sola, 4 vCPU sin GPU): terreno a 720 / 1080: sombras vivas 16,7 / 38,0; horneadas 16,5 / 36,1; sin sombras 11,1 / 23,5; con antialias suma ~7 / ~17 ms; volumen de 5000 unidades 39,5 / 76,6; monumento 21,9 / 49,2. **Hallazgo:** hornear casi no ahorra (0,2 / 1,9 ms) porque lo caro es *recibir* sombra (PCF en el sombreador), no el pase de profundidad; quitar la sombra ahorra ~5 / ~13 ms. Dejé `horneadas` (la sombra ancla las rayas al piso) y sin antialias.
+- **Costo medido** (Sullivan v7 con toma 3D, 49 s, 2 workers, `banco-v6.mjs`; la toma sola con `--ventana=25.428,31.544`, opción nueva): video completo liviano 52,9 s (1,08 s/s), master 94,3 s (1,92 s/s); PSS 1302 / 1739 MB, pico sistema 1603 / 2040 MB (tope 2850: OK). Toma sola (6,116 s): 3D liviano 10,8 s (1,77 s/s) y master 16,9 s (2,76 s/s); 2D liviano 6,7 s (1,10) y master 11,5 s (1,88). O sea +0,67 s/s liviano y +0,88 s/s master por segundo de 3D sobre el 2D. `CFG.tres` pasó de 51 / 115 a **1,8 / 2,8** s por s (con arranque incluido, es un techo); el presupuesto de 25 min deja de limitar (326 s de 3D); mandan ahora las reglas de 6–10 s por toma y ≤ 2 tomas. Los 51/115 eran del v6 viejo, como ya decía 7d.
+- **7f.10** `escenas-sullivan7.js`: L09–L10 usa `lugar3d('terreno')` (travelling 50 % + bajada 50 %, 6,12 s), 7 rayas amarillas en abanico y en profundidad, pinos lejanos, luz clave por la derecha (la de la tarde 2D). Dentro de la toma los beats entran en `corte` (el mundo 3D es continuo; un `empuje` movería el fondo ya idéntico), la entrada es `objeto` y la salida `color`. 2D conservado: `escenas-sullivan7-2d.js` + `guiones/nuevo/sullivan-siete-rayos-v7-2d.json`. Piezas 2D encima: `×7` clavado (`clavar`) a un punto 3D sobre el abanico en L09.1, `35 AÑOS` en L09.2, etiqueta `CAMPO ABIERTO` y Roy (`person()`, 300 y 480 px = 15,6 y 25,0 % del alto) en L10. Se quitaron los `hitos` 2D de esos beats (los hace el 3D).
+- **7f.11** `CLAUDE.md`: una línea en «Canal».
+
+### Evidencia 7f (Sullivan v7 con toma 3D, MP4 liviano 720×1280, voz guía)
+| Verificación del plan | Resultado |
+|---|---|
+| Hoja de la toma | `muestras/7f-toma-hoja.jpg`: un fotograma cada 0,5 s + 2 de cada lado de cada costura. Mirada: la entrada (`objeto`) y la salida (`color`) se ven limpias; el abanico de 7 rayas se cuenta en L09.1; Roy chico en campo abierto en L10 |
+| Identidad | `check-identidad.py --mp4` con `decl` a mano (modo `stick`, cajas de Roy en L10.1/L10.2): ALERTA solo por lo no verificable sin registro; relleno ajeno ≤ 0,7 %, piel ≤ 0,8 %, blanco ≤ 2,4 %, tinta separada ≥ 380 |
+| Color del mundo | `mundo-color toma3d`: distancia 0,065 (≤ 0,15), 93 % cerca |
+| Costura con el 2D | salto de luminancia fotograma a fotograma ±0,5 s: entrada 0,093, salida 0,072 (≤ 0,25); luz clave por la derecha igual que las vecinas (`7f-medida-3d.json`); paso máximo del `×7` clavado 2,9 px por fotograma (≤ 40) |
+| Sin micropausa | `medir.mjs` sobre el MP4 (`--sin-motor --sin-identidad`): 0 micropausas, 0 fallos, 0 alertas; md5 por fotograma de 24,4 a 32,5 s (486 fotogramas): 0 repetidos |
+| Voz y subtítulo | `hoja.mjs`: veto OK, verbatim OK, cajas OK; `ve` 38/38; costura del bucle Δ0,53 |
+| Costo | arriba; PSS ≤ 2850 MB |
+| Determinismo | mismo `t` → mismos bytes aunque se dibuje otro `t` en medio |
+| Velocidad en los extremos de cada recorrido | travelling 15,0 / 15,0; bajada 11,3 / 15,6; subida 28,6 / 21,2; órbita 24,1 / 24,1 u/s (≠ 0) |
+| `?off=3d` | 24,0 → 8,9 ms/fotograma a 720 (−15,1) |
+| Comparación 2D contra 3D | `muestras/7f-toma-2d-vs-3d.jpg` (2D arriba, 3D abajo, mismos instantes). Mirada: **sí se nota** (el 3D da profundidad y cámara viva; el 2D las rayas en fila plana). Veredicto honesto: mejora la sensación de lugar y de escala; **no medí si retiene más** y el 3D cuesta +0,7–0,9 s por s. La toma se queda en 3D, pero la decisión de si vale el costo es de Pablo |
+
+### Discrepancias 7f
+1. three sin `.min` y sin `package.json` (ver 7f.1).
+2. Mensaje del plan «cada toma se revisa suelta (`capture-v2 … inicio fin`)»: se hizo con `banco-v6.mjs --ventana` (envoltorio de lo mismo, con memoria).
+3. `OP.cajas`/`veCambio` (7e) miden el 3D como parte del fondo (se cancela entre «con pieza» y «sin piezas»); ninguna puerta 7e mira el fondo 3D.
+4. Dentro de la toma los beats entran por `corte`: la regla «nunca corte seco» del plan se aplicó a la entrada y salida de la toma, no entre beats de la misma toma (justificado arriba).
+5. L10.1/L10.2 y L09 perdieron las hileras de `hitos` 2D (antes `principal`); ya no hay pieza principal en L09.1 (el número `×7` es ≥ 12 % del recorte, 15 %).
+6. `CFG.tres` cambió de 51/115 a 1,8/2,8: afecta a `cuentas.mjs reparto` de todos los guiones v7 (maxS 326 s); los guiones v5/v6 no usan `reparto`.
+7. Fuentes: la hilera de 7 rayas 3D está en las fuentes (7 golpes); su posición en abanico es composición, no dato.
+
+### No probado (7f)
+- **Master 1080×1920 con voz real y `puerta-entrega.py`: de Muse.** El costo y el ahorro de sombras son de este contenedor (swiftshader); con GPU o en la VM serán otros. El master completo sí se capturó aquí (94,3 s), pero no se miró fotograma a fotograma.
+- **Retención/lectura:** no sé si el 3D mejora la retención; solo se miró.
+- Dos tomas en un video, `3d-tomas`; `monumento` y `volumen` solo medidos en banco de la capa, **no** dentro de un video; `lugar3d` con `hora` distinta de `tarde`.
+- `medir.mjs` con motor (`OP.heroBox` no existe en v7) e identidad con registro (`instrumentarOP`): no corrió; la identidad es el modo MP4 heurístico.
+- El MP4 liviano final se midió con la escena final; el costo del master y de la toma (costos de arriba) se midieron una versión antes (solo cambió el desplazamiento de un rótulo 2D, sin efecto de costo esperable, pero no lo re-medí).
+- Con voz real cambian tiempos: la toma puede salir de 6–10 s (hoy 6,12 s, margen de 0,12 s sobre el mínimo): hay que re-verificar con `words.json`.
+- `apt install espeak-ng` hecho de nuevo en este contenedor (mbrola/mbrola-es2 no se hallaron: la voz guía salió igual).
 
 ## Qué quedó en 7e
 - `hoja.mjs` (v7): un fotograma por beat (en su instante medido) y tabla frase / `ve` / pieza / cambio / antes / estado (7e.1); `OP.veCambio()` (7e.2), `OP.actuacionPix()` (7e.3), `OP.costuraPix()` (7e.5) en `motor7.js`; `render/densidad.mjs` (7e.4). Evidencia guardada: `muestras/7e-sullivan-v7-hoja.jpg`, `7e-sullivan-v7-tabla.json`, `7e-densidad-sullivan-v6.json`, `7e-densidad-sullivan-v7.json`.
@@ -23,7 +75,7 @@ Plan: `PLAN-V7.md`. Una tanda por sesión. Sin PR ni merge a main.
 - **7e.3 gestos `@w`:** 10 de 17 pasan (≥ 8 %).
 - Regresión: md5 de `hoja.jpg` igual que en 7d en prueba6 `94233e37`, sullivan v6 `284dad72`, alto-por-la-mañana v6 `51d6a74c`, gardner v5 `2321733a`, punto-ciego v5 `0c711827` (5/5). prueba7 cambia (`a412c6f4` → `68a19171`) solo porque la hoja v7 ahora elige un fotograma por beat; con el `hoja.mjs` viejo y el motor nuevo da `a412c6f4`.
 
-### Hallazgos 7e (v7 no pasa todo; no los arreglé: es contenido de 7d)
+### Hallazgos 7e (resueltos después: ver «Cierre de 7e»)
 - `ve` en FAIL: L01 «golpearon» 7,8 % (<8); L03 «Roy Sullivan» 1,7 %; L14 «sobrevivir» 7,3 %; L12 «nueve de cada diez»: la pieza `nDeCada` tiembla antes del golpe (13 % antes de la palabra, tope 3 %) y cambia 14,5 % (<15).
 - Gestos en FAIL (silueta < 8 %): L01.1 golpearon 7,8; L02.1 suerte 5,8; L03.1 roy 1,7; L03.2 guardián 2,3; L10.2 caen 7,5; L14.1 sobrevivir 7,3; L14.2 recibir 0,9. Varios caen dentro de la transición de entrada del beat, donde la figura ya viene actuando y la medida (tras la transición) no ve el cambio.
 - **«Quietos ≤ 3 %» no discrimina:** con eps 0,35 ambos dan 0 %; con eps 2 v6 1 % y v7 9,3 %. Dejé eps 0,35 y solo «cambio cada» calibra. Decide Pablo si hay otra definición de «quieto».

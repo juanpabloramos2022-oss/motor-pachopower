@@ -1,0 +1,82 @@
+{
+ "id": "sullivan-siete-rayos-v7",
+ "fecha": "2026-12-20T03:49:05.956Z",
+ "entorno": "contenedor (4 vCPU, sin GPU): Muse re-mide en la VM",
+ "off": null,
+ "n": 240,
+ "bench": {
+  "ms_fot_1080": {
+   "medio": 36.17,
+   "por_instante": [
+    31.88,
+    44.75,
+    31.87
+   ]
+  },
+  "horno_ms_fot_1080": {
+   "mb": 62.9,
+   "n": 15,
+   "aciertos": 2389,
+   "fallos": 15,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  },
+  "ms_fot_720": {
+   "medio": 19.45,
+   "por_instante": [
+    17.6,
+    23.53,
+    17.24
+   ]
+  },
+  "horno_ms_fot_720": {
+   "mb": 30.4,
+   "n": 15,
+   "aciertos": 2389,
+   "fallos": 15,
+   "evicciones": 0,
+   "techoMB": 96,
+   "activo": true
+  }
+ },
+ "captura": {
+  "modo": "liviano",
+  "workers": 2,
+  "pared_s": 10.8,
+  "video_s": 6.116,
+  "base_sistema_mb": 530,
+  "pico_sistema_mb": 1314,
+  "pico_rss_total_mb": 2472,
+  "delta_sobre_base_mb": 783,
+  "pico_rss_suma_por_grupo_mb": {
+   "chrome": 2186,
+   "ffmpeg": 204,
+   "node": 83
+  },
+  "pico_pss_suma_por_grupo_mb": {
+   "chrome": 785,
+   "ffmpeg": 196,
+   "node": 62
+  },
+  "pico_proceso_individual_mb": {
+   "chrome": 227,
+   "ffmpeg": 204,
+   "node": 83
+  },
+  "procesos_chrome_max": 22,
+  "muestreo": true,
+  "muestras": 42,
+  "mp4": "cuentas/render/build/sullivan-siete-rayos-v7/banco-liviano-ventana.mp4",
+  "ultima_linea": "150/367 fotogramas\r300/367 fotogramas\r/home/user/motor-pachopower/cuentas/render/build/sullivan-siete-rayos-v7/banco-liviano-ventana.mp4 (367 fotogramas, 2 workers, transporte jpeg, con data/mix.wav, 9.8 s)"
+ },
+ "horno": {
+  "formula": "puerta: pico_sistema ≤ 2850 y suma PSS ≤ 2850 (MB); RSS solo informativo; HORNO_MB fijo (horno.js)",
+  "pico_sistema_mb": 1314,
+  "suma_pss_mb": 1043,
+  "margen_mb": 1536,
+  "pico_rss_total_mb_informativo": 2472,
+  "workers": 2,
+  "veredicto": "OK"
+ }
+}

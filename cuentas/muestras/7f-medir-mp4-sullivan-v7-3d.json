@@ -1,0 +1,28 @@
+{
+ "id": "sullivan-siete-rayos-v7",
+ "mp4": "banco-liviano.mp4",
+ "fotogramas": 2939,
+ "fps": 60,
+ "dur": 48.98,
+ "umbrales": {
+  "pausaS": 0.25,
+  "pausaEps": 0.02,
+  "saltoK": 3,
+  "saltoMin": 3,
+  "costuraMax": 3,
+  "cambioMin": 0.0015,
+  "pixDif": 24
+ },
+ "d_percentiles": {
+  "p05": 0.041,
+  "p50": 0.273,
+  "p95": 4.403,
+  "max": 165.55
+ },
+ "micropausas": [],
+ "mp4_costura_con_subtitulo": 5.17,
+ "fallos": [],
+ "alertas": [],
+ "mp4_picos_aislados": 26,
+ "veredicto": "OK"
+}

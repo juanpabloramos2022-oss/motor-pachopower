@@ -1,0 +1,69 @@
+{
+ "id": "sullivan-siete-rayos-v7",
+ "tomas": [
+  {
+   "toma": "L09.1–L10.2",
+   "desde": 25.428,
+   "hasta": 31.544,
+   "s": 6.12,
+   "saltoLumEntrada": 0.093,
+   "saltoLumSalida": 0.072,
+   "anclaPasoMaxPx": 2.9,
+   "anclaPorEncima": true,
+   "claveX": 980,
+   "claveVecinos": [
+    540,
+    900
+   ],
+   "mismoLadoLuz": true,
+   "determinista": true,
+   "camaraIni": [
+    -16,
+    11,
+    112
+   ],
+   "camaraFin": [
+    8,
+    2.6,
+    66
+   ]
+  }
+ ],
+ "velocidadExtremos": {
+  "travelling": {
+   "inicio": 15.04,
+   "fin": 15.04
+  },
+  "bajada": {
+   "inicio": 11.26,
+   "fin": 15.6
+  },
+  "subida": {
+   "inicio": 28.56,
+   "fin": 21.17
+  },
+  "orbita": {
+   "inicio": 24.07,
+   "fin": 24.07
+  }
+ },
+ "off3d": {
+  "con3d": {
+   "ms_por_fotograma": 24,
+   "color_medio": [
+    202,
+    178,
+    111
+   ]
+  },
+  "sin3d": {
+   "ms_por_fotograma": 8.9,
+   "color_medio": [
+    196,
+    179,
+    122
+   ]
+  },
+  "ahorro_ms": 15.1
+ }
+}

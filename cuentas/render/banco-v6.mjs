@@ -10,7 +10,7 @@ import { serve, RENDER } from './serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const a = process.argv.slice(2), id = a.find((x) => !x.startsWith('--')), flag = (k) => a.includes(k), val = (k, d) => { const x = a.find((y) => y.startsWith(k + '=')); return x ? x.slice(k.length + 1) : d; };
 if (!id) { console.log('uso: banco-v6.mjs <id> [--off=a,b] [--n=240] [--solo-bench] [--captura liviano|master] [--workers=N]'); process.exit(2); }
-const OFF = val('--off', ''), N = +val('--n', 240), ci = a.indexOf('--captura'), modo = ci >= 0 ? a[ci + 1] : null, WK = val('--workers', 'auto'), MU = path.join(RENDER, '..', 'muestras'), REPO = path.resolve(RENDER, '..', '..');
+const VENT = val('--ventana', '').split(',').map(Number).filter((x) => !isNaN(x)), OFF = val('--off', ''), N = +val('--n', 240), ci = a.indexOf('--captura'), modo = ci >= 0 ? a[ci + 1] : null, WK = val('--workers', 'auto'), MU = path.join(RENDER, '..', 'muestras'), REPO = path.resolve(RENDER, '..', '..');
 if (modo && !['liviano', 'master'].includes(modo)) { console.log('--captura: liviano|master'); process.exit(2); }
 const qOff = OFF ? `&off=${OFF}` : '';
 const R = { id, fecha: new Date().toISOString(), entorno: 'contenedor (4 vCPU, sin GPU): Muse re-mide en la VM', off: OFF || null, n: N };
@@ -45,9 +45,9 @@ function muestra() {
   return { sis, procs };
 }
 async function captura() {
-  const base = muestra().sis, salida = path.join(RENDER, 'build', id, `banco-${modo}.mp4`), rsq = modo === 'liviano' ? '&rs=0.6667' : '';
+  const base = muestra().sis, salida = path.join(RENDER, 'build', id, `banco-${modo}${VENT.length === 2 ? '-ventana' : ''}.mp4`), rsq = modo === 'liviano' ? '&rs=0.6667' : '';
   const env = { ...process.env, ROOT: path.join(RENDER, 'build', id), SERVE_MODULE: path.join(RENDER, 'serve.mjs'), QS: `&g=${id}${rsq}${qOff}`, FPS: '60' };
-  const args = [path.join(REPO, 'pipeline', 'capture-v2.mjs'), 'video', salida, ...(WK !== 'auto' ? [`--workers=${WK}`] : [])];
+  const args = [path.join(REPO, 'pipeline', 'capture-v2.mjs'), 'video', salida, ...(VENT.length === 2 ? [String(VENT[0]), String(VENT[1])] : []), ...(WK !== 'auto' ? [`--workers=${WK}`] : [])];
   const t0 = Date.now(), ch = spawn('node', args, { env, stdio: ['ignore', 'pipe', 'pipe'] }); let so = '', se = ''; ch.stdout.on('data', (d) => (so += d)); ch.stderr.on('data', (d) => (se += d));
   let picoSis = 0, picoGrupo = { chrome: 0, ffmpeg: 0, node: 0 }, picoGrupoPss = { chrome: 0, ffmpeg: 0, node: 0 }, maxProc = { chrome: 0, ffmpeg: 0, node: 0 }, nChrome = 0, n = 0, picoRssTotal = 0;
   const tm = flag('--sin-muestreo') ? null : setInterval(() => { const m = muestra(); n++; picoSis = Math.max(picoSis, m.sis); picoRssTotal = Math.max(picoRssTotal, m.procs.reduce((x, p) => x + p.rss, 0)); nChrome = Math.max(nChrome, m.procs.filter((p) => p.g === 'chrome').length);
@@ -55,7 +55,7 @@ async function captura() {
   const code = await new Promise((r) => ch.on('close', r)); if (tm) clearInterval(tm); const pared = (Date.now() - t0) / 1000;
   if (code) throw new Error(`capture-v2 salió con ${code}\n${se.slice(-600)}`);
   const w = (so.match(/(\d+) workers/) || [])[1], r1 = (x) => +x.toFixed(0), r2 = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, r1(v)]));
-  const dur = JSON.parse(fs.readFileSync(path.join(RENDER, 'build', id, 'timing.json'), 'utf8')).dur;
+  const dur = VENT.length === 2 ? +(VENT[1] - VENT[0]).toFixed(3) : JSON.parse(fs.readFileSync(path.join(RENDER, 'build', id, 'timing.json'), 'utf8')).dur;
   return { modo, workers: +w || null, pared_s: +pared.toFixed(1), video_s: dur, base_sistema_mb: r1(base), pico_sistema_mb: r1(picoSis), pico_rss_total_mb: r1(picoRssTotal), delta_sobre_base_mb: r1(picoSis - base), pico_rss_suma_por_grupo_mb: r2(picoGrupo), pico_pss_suma_por_grupo_mb: r2(picoGrupoPss), pico_proceso_individual_mb: r2(maxProc), procesos_chrome_max: nChrome, muestreo: !flag('--sin-muestreo'), muestras: n, mp4: path.relative(REPO, salida), ultima_linea: so.trim().split('\n').pop() };
 }
 

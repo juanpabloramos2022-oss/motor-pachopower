@@ -1,0 +1,26 @@
+{
+ "n": 60,
+ "nota": "ms por fotograma de la capa 3D sola (render three + drawImage + lectura de 1 px); ESTE contenedor, 4 vCPU sin GPU",
+ "res": {
+  "720": {
+   "terreno · sombras vivas · sin antialias": 16.7,
+   "terreno · sombras vivas · con antialias": 24.5,
+   "terreno · sombras horneadas · sin antialias": 16.5,
+   "terreno · sombras horneadas · con antialias": 23.2,
+   "terreno · sombras no · sin antialias": 11.1,
+   "terreno · sombras no · con antialias": 16.5,
+   "volumen 5000 · horneadas · sin antialias": 39.5,
+   "monumento · horneadas · sin antialias": 21.9
+  },
+  "1080": {
+   "terreno · sombras vivas · sin antialias": 38,
+   "terreno · sombras vivas · con antialias": 55.5,
+   "terreno · sombras horneadas · sin antialias": 36.1,
+   "terreno · sombras horneadas · con antialias": 53.4,
+   "terreno · sombras no · sin antialias": 23.5,
+   "terreno · sombras no · con antialias": 38.4,
+   "volumen 5000 · horneadas · sin antialias": 76.6,
+   "monumento · horneadas · sin antialias": 49.2
+  }
+ }
+}
