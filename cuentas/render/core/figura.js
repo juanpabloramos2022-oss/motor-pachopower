@@ -370,7 +370,7 @@ export function heroeStick(t, x, y, s, poseFn, o = {}) {
   const B = abrirBloque('heroe', { piel: 'stick', variante: 'canal' });
   person({ x, y: y - (p.lift || 0) * s, h, dir: d, glow: o.glow,
     arms: { L: brazo(atras), R: brazo(delante) }, legs: { L: pierna(atras), R: pierna(delante) },
-    look: [clamp(p.look?.[0] ?? d * 0.3, -1, 1), clamp(p.look?.[1] ?? 0, -1, 1)], mood: moodStick(p), lean: (p.lean || 0) * 57.3 * 0.6, blink: lid > 0.5 ? 1 : 0 });
+    look: [clamp(p.look?.[0] ?? d * 0.3, -1, 1), clamp(p.look?.[1] ?? 0, -1, 1)], mood: moodStick(p), lean: (p.lean || 0) * 57.3 * 0.6, blink: lid > 0.5 ? 1 : 0, hold: o.hold, sobre: o.sobre });
   cerrarBloque(B, { caja: { x: x - h * 0.34, y: y - h * 0.77 - h * 0.105 * 2.3, w: h * 0.68, h: h * 0.77 + h * 0.105 * 2.3 + 10 } });
   return J;
 }

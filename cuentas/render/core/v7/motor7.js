@@ -52,12 +52,13 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
   const hidden = (p) => OCULTAS.has(p.id) || (SOLO && SOLO !== p.id);
   function entrada(p, b, S, fn) {   // la pieza entra en su palabra: alfa y rebote suave de 0,35 s alrededor de su base
     if (hidden(p)) return; const t0 = b.tp[p.id]; if (S.t < t0) return; const tf = b.tf?.[p.id], sal = tf == null ? 1 : 1 - clamp((S.t - tf) / 0.15); if (sal <= 0) return;   // relevo: sale en 0,15 s cuando entra la siguiente
-    const u = t0 <= 1e-6 ? 1 : clamp((S.t - t0) / 0.35), cx = p.caja.x + p.caja.w / 2, by = p.base ?? SUELO, k = 0.82 + 0.18 * eob(u);   // lo que ya está en el fotograma 0 (gancho) nace completo: sin pop-in
+    const u = t0 <= 1e-6 || p.sinEntrada ? 1 : clamp((S.t - t0) / 0.35), cx = p.caja.x + p.caja.w / 2, by = p.base ?? SUELO, k = 0.82 + 0.18 * eob(u);   // lo que ya está en el fotograma 0 (gancho) nace completo: sin pop-in
     ctx.save(); ctx.globalAlpha *= eio(u) * sal; ctx.translate(cx, by); ctx.scale(k, k); ctx.translate(-cx, -by); fn({ ...S, tPieza: t0, u }); ctx.restore();
   }
+  const camEn = (t, b) => { const ph = TAU * t, u = eio(clamp((t - b.at) / Math.max(1e-3, b.end - b.at)));
+    return [lerp(b.cam0[0], b.cam1[0], u) + 8 * Math.sin(ph / cic(9.1)), lerp(b.cam0[1], b.cam1[1], u) + 6 * Math.sin(ph / cic(8.3)), lerp(b.cam0[2], b.cam1[2], u) * (1 + 0.012 * Math.sin(ph / cic(7.2)))]; };
   function escena(t, b, atm = true) {
-    const lug = L[b.lugar], ph = TAU * t, u = eio(clamp((t - b.at) / Math.max(1e-3, b.end - b.at)));
-    const cam = [lerp(b.cam0[0], b.cam1[0], u) + 8 * Math.sin(ph / cic(9.1)), lerp(b.cam0[1], b.cam1[1], u) + 6 * Math.sin(ph / cic(8.3)), lerp(b.cam0[2], b.cam1[2], u) * (1 + 0.012 * Math.sin(ph / cic(7.2)))];
+    const lug = L[b.lugar], cam = camEn(t, b);
     const S = { t, at: b.at, end: b.end, lt: t - b.at, cam, suelo: SUELO, cic, clave: lug.clave, beat: b };
     ctx.save(); ctx.fillStyle = lug.tono.dom; ctx.fillRect(-1, -1, W + 2, H + 2); ctx.restore();   // red de seguridad: ningún píxel conserva el fotograma anterior aunque una capa deje un hueco (pasó con la cámara alta: medido)
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam[2], cam[2]); ctx.translate(-cam[0], -cam[1]);
@@ -104,14 +105,14 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
   OP.cajas = (t) => {
     const j = beatEn(t), b = BT[j]; if (!CALIENTES.has(b.lugar)) { for (let k = 0; k < 8; k++) draw(t); CALIENTES.add(b.lugar); }   // MEDIDO: el canvas software de Chromium converge tras ~7 dibujos de un lugar (rasterizado perezoso de las capas horneadas); antes de eso dos dibujos iguales difieren en ~1000 px
     draw(t); const A = pix().slice(), out = [];
-    for (const p of b.piezas) { if (t < b.tp[p.id]) continue; OCULTAS.add(p.id); draw(t); const c = bbox(A, pix()); OCULTAS.delete(p.id); if (c) out.push({ id: p.id, tipo: p.tipo, principal: !!p.principal, caja: c, recorte: +recorte(c).toFixed(3) }); }
+    for (const p of b.piezas) { if (t < b.tp[p.id]) continue; OCULTAS.add(p.id); draw(t); const c = bbox(A, pix()); OCULTAS.delete(p.id); if (c) out.push({ id: p.id, tipo: p.tipo, principal: !!p.principal, sobre: p.sobre, caja: c, recorte: +recorte(c).toFixed(3) }); }
     if (b.etiqueta && t >= b.etiqueta.t) { const e = b.etiqueta; out.push({ id: 'etiqueta', tipo: 'etiqueta', caja: { x: Math.round(ETQ.x - e.w / 2 - 6), y: Math.round(ETQ.y - e.size * 0.78 - 6), w: Math.round(e.w + 12), h: Math.round(e.size * 1.56 + 12) }, size: e.size }); }   // la etiqueta la dibuja el motor con geometría conocida: su caja sale de la declaración, como la del subtítulo
     draw(t); return out;
   };
   OP.soloPieza = (id) => { SOLO = id || null; };
   const medir = () => {
     if (MEDIDAS) return MEDIDAS;
-    const sub = captionBox('top7', 2), beats = [], fails = [], veto = [];
+    const sub = captionBox('top7', 2), beats = [], fails = [], veto = [], caras = [];
     for (const b of BT) {
       const t = tMed(b), cs = OP.cajas(t), f = [], v = [], etq = cs.find((c) => c.tipo === 'etiqueta'), ps = cs.filter((c) => c.tipo !== 'etiqueta');
       for (const c of ps) {
@@ -122,11 +123,26 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
         if ((c.tipo === 'numero' || c.tipo === 'fecha') && c.recorte < 0.12) f.push(`[v7/tamano] ${b.id}: el ${c.tipo} «${c.id}» ocupa ${(100 * c.recorte).toFixed(1)} % del recorte 3:4 (mínimo 12 %)`);
       }
       if (etq) { if (overlapArea(etq.caja, sub) > 0) f.push(`[v7/solape] ${b.id}: la etiqueta toca el subtítulo`); for (const u of UI_ZONES) if (overlapArea(etq.caja, u) > 0) f.push(`[v7/solape] ${b.id}: la etiqueta toca la zona de UI ${u.id}`); if (etq.size < 54) f.push(`[v7/tamano] ${b.id}: el texto de la etiqueta mide ${etq.size} px (mínimo 54)`); }
-      for (let a = 0; a < ps.length; a++) for (let c = a + 1; c < ps.length; c++) { const s = overlapArea(ps[a].caja, ps[c].caja), m = Math.min(ps[a].caja.w * ps[a].caja.h, ps[c].caja.w * ps[c].caja.h); if (m && s / m > 0.15) f.push(`[v7/solape] ${b.id}: «${ps[a].id}» y «${ps[c].id}» se solapan ${Math.round(100 * s / m)} % (máximo 15 %)`); }
+      for (let a = 0; a < ps.length; a++) for (let c = a + 1; c < ps.length; c++) { if (ps[a].sobre === ps[c].id || ps[c].sobre === ps[a].id) continue; const s = overlapArea(ps[a].caja, ps[c].caja), m = Math.min(ps[a].caja.w * ps[a].caja.h, ps[c].caja.w * ps[c].caja.h); if (m && s / m > 0.15) f.push(`[v7/solape] ${b.id}: «${ps[a].id}» y «${ps[c].id}» se solapan ${Math.round(100 * s / m)} % (máximo 15 %)`); }
+      for (const m of caraLibre(b)) { caras.push(m); if (m.frac > 0.03) f.push(`[v7/cara-tapada] ${b.id}: «${m.pieza}» tapa la cara de «${m.actor}» (${(100 * m.frac).toFixed(1)} % de la cara a ${m.t.toFixed(2)} s; máximo 3 %)`); }
       beats.push({ id: b.id, t: +t.toFixed(2), cajas: cs, fails: f }); fails.push(...f); veto.push(...v);
     }
-    return (MEDIDAS = { beats, fails, veto });
+    return (MEDIDAS = { beats, fails, veto, caras });
   };
+  // El protagonista puede tocar o recibir objetos (sombrero, rayo, trébol en la mano): las piezas con `sobre: <actor>` no cuentan en el solape de 15 % contra ese actor,
+  // pero NO pueden tapar su cara: se mide en píxeles (con y sin esas piezas) dentro del círculo de la cara, en varios instantes de su vida.
+  function caraLibre(b) {
+    const out = [], sob = b.piezas.filter((p) => p.sobre); if (!sob.length) return out;
+    for (const p of sob) { const ac = b.piezas.find((q) => q.id === p.sobre && q.cara); if (!ac) continue;
+      const t0 = b.tp[p.id], ts = [0.1, 0.25, 0.45, 0.7].map((d) => t0 + d).filter((t) => t < b.end - 0.04 && t > b.at + (TD[b.trans] ?? 0) + 0.02); let peor = 0, tp = ts[0] ?? t0;
+      for (const t of ts) { if (!CALIENTES.has(b.lugar)) { for (let k = 0; k < 8; k++) draw(t); CALIENTES.add(b.lugar); }
+        draw(t); const A = pix().slice(); OCULTAS.add(p.id); draw(t); const B2 = pix(); OCULTAS.delete(p.id);
+        const cam = camEn(t, b), cr = ac.cara(), cx = ((cr.x - cam[0]) * cam[2] + W / 2) * RS, cy = ((cr.y - cam[1]) * cam[2] + H / 2) * RS, rr = cr.r * cam[2] * RS; let n = 0, d = 0;
+        for (let y = Math.floor(cy - rr); y <= cy + rr; y++) for (let x = Math.floor(cx - rr); x <= cx + rr; x++) { if (Math.hypot(x - cx, y - cy) > rr) continue; const i = (y * cv.width + x) * 4; n++; if (Math.abs(A[i] - B2[i]) + Math.abs(A[i + 1] - B2[i + 1]) + Math.abs(A[i + 2] - B2[i + 2]) > 150) d++; }
+        if (n && d / n > peor) { peor = d / n; tp = t; } }
+      draw(ts[0] ?? b.at); out.push({ beat: b.id, pieza: p.id, actor: ac.id, t: tp, frac: +peor.toFixed(3) }); }
+    return out;
+  }
   OP.medidas = () => medir();
   const lumFrame = () => { const d = pix(); let s = 0, n = 0; for (let i = 0; i < d.length; i += 16) { s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; n++; } return s / n / 255; };
   OP.saltos = () => {   // salto de luminancia de los velos de color y de los destellos (≤ 0,25)

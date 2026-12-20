@@ -45,6 +45,7 @@ export function person(o) {
   circle(hx, hy, r, P.ink);
   if (o.cap) { ctx.beginPath(); ctx.arc(hx, hy - r * 0.1, r * 1.03, Math.PI * 1.05, Math.PI * 1.95); ctx.lineWidth = r * 0.32; ctx.strokeStyle = o.cap; ctx.stroke(); rr(hx + d * r * 0.3 - (d < 0 ? r * 0.9 : 0), hy - r * 0.62, r * 0.9, r * 0.2, r * 0.1); ctx.fillStyle = o.cap; ctx.fill(); }
   ctx.filter = 'none'; face(hx + d * r * 0.22, hy, r, d, o);
+  if (o.sobre) o.sobre(hx, hy, r, d);   // v7: algo que lleva sobre la cabeza (sombrero); dentro del giro de lean, tras la cara
   ctx.restore();
 }
 function face(fx, fy, r, d, o) {

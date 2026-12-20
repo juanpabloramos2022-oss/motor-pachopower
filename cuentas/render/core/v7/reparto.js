@@ -9,6 +9,15 @@ import { heroeStick, heroeInsideOut, poseBase } from '../figura.js';
 import { accion, stickPose, insideOutPose, REPOSO } from '../acciones.js';
 import { compilar, conActuacion } from '../actuacion.js';
 import { T, lineWords } from '../timing.js';
+import { ctx, TAU } from '../lib.js';
+
+/** sombrero de guardabosques de radio de cabeza r, con el origen en el centro de la cabeza (aprobado por el dueño para la 7d: va SOBRE la cabeza). El ala queda por encima de la cara (círculo de cara 0,7 r). */
+export function dibujarSombrero(g, r) {
+  g.save(); g.lineJoin = 'round'; g.lineWidth = r * 0.11; g.strokeStyle = '#1C1C22'; g.fillStyle = '#6E7A3C';
+  g.beginPath(); g.roundRect(-r * 0.78, -r * 1.78, r * 1.56, r * 0.9, [r * 0.5, r * 0.5, r * 0.06, r * 0.06]); g.fill(); g.stroke();
+  g.fillStyle = '#4A5326'; g.fillRect(-r * 0.78, -r * 1.2, r * 1.56, r * 0.2); g.strokeRect(-r * 0.78, -r * 1.2, r * 1.56, r * 0.2);
+  g.fillStyle = '#6E7A3C'; g.beginPath(); g.ellipse(0, -r * 0.96, r * 1.5, r * 0.25, 0, 0, TAU); g.fill(); g.stroke(); g.restore();
+}
 
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
 // tiempo real de una palabra de la frase `linea` (índice). La clave `@w:100.000` o `@w:mil` toma la primera coincidencia.
@@ -20,7 +29,7 @@ export function tiempoPalabra(w, linea) {
 
 export function actor(id, o = {}) {
   const piel = o.piel ?? 'stick', h = o.h ?? 680, x = o.x ?? 300, base = o.base ?? 1500, dir = o.dir ?? 1, caja = { x: x - 0.25 * h, y: base - h * 1.04, w: 0.5 * h, h: h * 1.04 };
-  let S = null, pieza;
+  let S = null, pieza; const rc = 0.105 * h;
   const compilado = () => {   // se compila al primer dibujo: necesita los tiempos de la voz (T) y la frase a la que pertenece la pieza (la pone planificar7)
     if (S) return S;
     const beats = o.actua ? (Array.isArray(o.actua) ? o.actua : String(o.actua).split(';').map((s) => s.trim()).filter(Boolean)) : [];
@@ -30,11 +39,19 @@ export function actor(id, o = {}) {
   };
   pieza = {
     id, tipo: 'actor', capa: 'sujeto', principal: !!o.principal, cumple: o.cumple, en: o.en, fin: o.fin, texto: undefined, caja, base, x, h, piel, linea: null, dir,
+    /** cabeza y cara en MUNDO (sin la inclinación): la puerta de «no tapar la cara» y la trayectoria del sombrero salen de aquí */
+    cabeza: () => ({ x: x + dir * rc * 0.08, y: base - 0.77 * h - 1.12 * rc, r: rc }),
+    cara: () => ({ x: x + dir * rc * 0.3, y: base - 0.77 * h - 1.12 * rc, r: 0.7 * rc }),
     dibuja(Sx) {
       const t = Sx.t, s = h / 692;
       if (o.actua) {
         const A = compilado(), c = { heroX: x, ojo: [x, base - h * 0.9], els: () => ({}) }, pf = conActuacion(A, (tt) => poseBase(tt, { seed: o.semilla ?? 0 }), c);
-        if (piel === 'stick') heroeStick(t, x, base, s, pf, { dir, h });
+        if (piel === 'stick') {
+          const T0 = ctx.getTransform();   // v7: la mano (para lo que sostiene) y el sombrero sobre la cabeza salen de la pose real; la mano queda en MUNDO en pieza.mano
+          heroeStick(t, x, base, s, pf, { dir, h,
+            hold: (hx, hy) => { const P = T0.inverse().multiply(ctx.getTransform()).transformPoint({ x: hx, y: hy }); pieza.mano = [P.x, P.y]; },
+            sobre: o.sombrero ? (hx, hy, r) => { const tg = Sx.beat?.tp?.[o.sombrero]; if (tg != null && Sx.t >= tg) return; ctx.save(); ctx.translate(hx, hy); dibujarSombrero(ctx, r); ctx.restore(); } : undefined });
+        }
         else heroeInsideOut(t, x, base, s, pf, { luz: Sx.clave ? { x: Sx.clave.x, y: Sx.clave.y, color: Sx.clave.col } : undefined });
         return;
       }

@@ -30,7 +30,7 @@ function texto(tx, x, y, px, { fill = '#FFFFFF', maxW = 1e9, trazo = INK, lw = 0
 /** esqueleto común de pieza */
 function pieza(id, tipo, capa, o, cumple, extra) {
   const c = o.caja; if (!c) throw new Error(`[v7/pieza] «${id}» (${tipo}) sin caja`);
-  const p = { id, tipo, capa: o.capa ?? capa, caja: { ...c }, base: o.base ?? c.y + c.h, principal: !!o.principal, cumple: o.cumple ?? cumple, en: o.en, fin: o.fin, ...extra };
+  const p = { id, tipo, capa: o.capa ?? capa, caja: { ...c }, base: o.base ?? c.y + c.h, principal: !!o.principal, cumple: o.cumple ?? cumple, en: o.en, fin: o.fin, sobre: o.sobre, sinEntrada: o.sinEntrada, ...extra };
   p.dibujar = p.dibuja; return p;
 }
 
