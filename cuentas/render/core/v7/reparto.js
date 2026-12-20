@@ -38,7 +38,7 @@ export function actor(id, o = {}) {
     return S;
   };
   pieza = {
-    id, tipo: 'actor', capa: 'sujeto', principal: !!o.principal, cumple: o.cumple, en: o.en, fin: o.fin, texto: undefined, caja, base, x, h, piel, linea: null, dir,
+    id, tipo: 'actor', capa: 'sujeto', principal: !!o.principal, cumple: o.cumple, en: o.en, fin: o.fin, texto: undefined, actua: o.actua, caja, base, x, h, piel, linea: null, dir,
     /** cabeza y cara en MUNDO (sin la inclinación): la puerta de «no tapar la cara» y la trayectoria del sombrero salen de aquí */
     cabeza: () => ({ x: x + dir * rc * 0.08, y: base - 0.77 * h - 1.12 * rc, r: rc }),
     cara: () => ({ x: x + dir * rc * 0.3, y: base - 0.77 * h - 1.12 * rc, r: 0.7 * rc }),

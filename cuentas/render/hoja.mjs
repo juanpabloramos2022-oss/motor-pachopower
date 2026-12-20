@@ -50,6 +50,15 @@ try {
     for (const f of me.fails) { console.log('FAIL ' + f); bad7.push(f); }
     const sa = await p.evaluate(() => OP.saltos()); for (const x of sa) { console.log(`salto ${x.id} ${x.tipo}: luminancia ${x.lum} dif ${x.dif} (≤ 0,25)` + (x.ok ? '' : `  FAIL [v7/antidestello] ${x.id}`)); if (!x.ok) bad7.push(x.id); }
     const mc = await p.evaluate(() => OP.mundoColor()); for (const m of mc) console.log(`mundo-color ${m.lugar}: dom ${m.dom} media [${m.media}] dist ${m.dist} (≤ 0,15) cerca ${(100 * m.share).toFixed(0)} % (≥ 30)` + (m.ok ? '' : '  REVIEW [v7/mundo-color]: el color real no es el declarado'));
+    // tanda 7e: lo que se ve, medido en píxeles (7e.1 tabla frase / ve / pieza / estado · 7e.2 cambio de cada ve · 7e.3 actuación · 7e.5 costura)
+    const G7 = JSON.parse(fs.readFileSync(path.join(RENDER, 'build', id, 'guion.json'), 'utf8')), vc = await p.evaluate(() => OP.veCambio()), ap = await p.evaluate(() => OP.actuacionPix()), cp = await p.evaluate(() => OP.costuraPix());
+    console.log('\ntabla (7e.1): frase · ve (en) · pieza (beat) · cambio en su caja −0,3…+0,5 s de su palabra · antes de la palabra · estado');
+    for (const x of vc) console.log(`  ${x.linea} ${x.que.padEnd(8)} «${x.en}» ${x.t ?? '—'} s · ${x.pieza ? `${x.pieza}${x.porBeat ? ' (por beat)' : ''} (${x.beat})` : '—'} · ${x.cambio != null ? (100 * x.cambio).toFixed(1) + ' % (≥ ' + 100 * x.umbral + ')' : '—'} · ${x.antes != null ? (100 * x.antes).toFixed(1) + ' % (≤ 3)' + (x.antesVacuo ? ' [sin tramo previo]' : '') : '—'} · ${x.ok ? 'OK' : 'FAIL [v7/ve-cambio] ' + x.motivo}`);
+    for (const x of vc) if (!x.ok) bad7.push(`ve ${x.linea} ${x.en}`);
+    console.log(`ve con cambio medido: ${vc.filter((x) => x.ok).length} de ${vc.length}`);
+    for (const x of ap) { console.log(`actuación ${x.beat} ${x.actor} @w:${x.palabra} ${x.t ?? '—'} s: silueta ${x.cambio != null ? (100 * x.cambio).toFixed(1) + ' % (≥ 8)' : '—'}` + (x.ok ? '' : `  FAIL [v7/actuacion-pix] ${x.motivo}`)); if (!x.ok) bad7.push(`actuacion ${x.beat} ${x.palabra}`); }
+    console.log(`costura por píxeles (último → primer fotograma, sin subtítulo ni fx): Δ${cp} (≤ 3,0)` + (cp <= 3 ? '' : '  FAIL [v7/costura-pix]')); if (cp > 3) bad7.push('costura');
+    fs.writeFileSync(path.join(RENDER, 'build', id, 've-tabla.json'), JSON.stringify({ ve: vc, actuacion: ap, costura: cp }, null, 1));
     if (bad7.length) process.exitCode = 1;
   }
   // tanda 5: tamaño de subtítulo. fit < 0,82 = chunk tan largo que se encoge. FAIL solo en mundo v5; --fit-review (guiones migrados, cuyo texto no se toca) lo deja como REVIEW.
@@ -57,7 +66,7 @@ try {
   console.log(`fit mínimo de subtítulo: ${minFit}` + (bajos.length ? `  [${bajos.map((f) => `${f.s}s «${f.text}» ${f.fit}`).join(' | ')}]` : ''));
   if (bajos.length && pl[0].v >= 6) { console.log(`FAIL [v6/fit] chunks que encogen el texto (fit < 0,82): ${bajos.map((f) => f.s + 's').join(', ')}: parte el chunk con | en caps`); process.exitCode = 1; }
   else if (bajos.length && pl[0].v === 5) { if (a.includes('--fit-review')) console.log('REVIEW (diálogo): chunks largos en guion migrado, texto intacto'); else { console.log('FAIL fit: parte el chunk con | en caps'); process.exitCode = 1; } }
-  const ts = tsUser || (beats7 && a.includes('--momentos') ? beats7.flatMap((b) => [b.at + 0.2, Math.min(b.end - 0.1, b.at + Math.max(0.9, b.dur * 0.5)), b.end - 0.1]) : beats7 ? [0, ...beats7.slice(1).map((b) => Math.min(b.end - 0.1, Math.max(b.at + 0.9, (b.at + b.end) / 2))), dur - 0.05] : [0, ...pl.slice(1).map((x) => Math.min(x.end - 0.1, Math.max(x.kw + 0.7, (x.at + x.end) / 2))), dur - 0.05]);
+  const ts = tsUser || (beats7 && a.includes('--momentos') ? beats7.flatMap((b) => [b.at + 0.2, Math.min(b.end - 0.1, b.at + Math.max(0.9, b.dur * 0.5)), b.end - 0.1]) : beats7 ? beats7.map((b) => b.tm) : [0, ...pl.slice(1).map((x) => Math.min(x.end - 0.1, Math.max(x.kw + 0.7, (x.at + x.end) / 2))), dur - 0.05]);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hoja-'));
   for (const [k, t] of ts.entries()) {
     const d = await p.evaluate(([t]) => { OP.draw(t); const cv = document.getElementById('cv'), c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = 'rgba(0,0,0,0.7)'; c.fillRect(0, 0, 150, 44); c.fillStyle = '#fff'; c.font = '700 30px sans-serif'; c.fillText(t.toFixed(2), 10, 32); return cv.toDataURL('image/jpeg', 0.85); }, [t]);

@@ -174,7 +174,7 @@ L('L04',
 L('L05',
   ['cielo', 'medio', 'corte', undefined, (M) => ({ piezas: [nube('nube', { caja: M.caja(100, 700, 700, 260) }), roy(M, { x: M.x(300), h: M.h(500), hace: 'correr' })], cumple: [{ que: 'accion', en: 'buscaban' }], etiqueta: etiqueta('¿A PROPÓSITO?', { en: 'buscaban' }) })]);
 L('L06',
-  ['bosque', 'monumental', 'color', undefined, (M) => ({ piezas: [arbol('arbol', { caja: M.suelo(50, 340, 540) }), rayo('rayo', { caja: M.caja(120, 600, 140, 300), n: 3, en: 'caer' }), contador('contador', { caja: M.caja(300, 690, 570, 420), a: 3, prefijo: '×', en: 'varias veces', dur: 0.9 })], cumple: [{ que: 'objeto', en: 'mismo sitio' }, { que: 'numero', en: 'varias veces' }] })]);
+  ['bosque', 'monumental', 'color', undefined, (M) => ({ piezas: [arbol('arbol', { caja: M.suelo(50, 340, 540) }), rayo('rayo', { caja: M.caja(120, 600, 140, 300), n: 3, en: 'mismo sitio', cumple: 'objeto' }), contador('contador', { caja: M.caja(300, 690, 570, 420), a: 3, prefijo: '×', en: 'varias veces', dur: 0.9 })], cumple: [{ que: 'objeto', en: 'mismo sitio' }, { que: 'numero', en: 'varias veces' }] })]);
 L('L07',
   ['cielo', 'detalle', 'corte', undefined, (M) => ({ piezas: [AV(M, 170, 520, 'duda .7 @w:nunca'), cartel('cartel', { caja: M.suelo(340, 510, 600), texto: 'NUNCA REPITE', en: 'nunca' })], cumple: [{ que: 'etiqueta', en: 'nunca' }] })],
   ['estudio', 'medio', 'objeto', 'es', (M) => ({ piezas: [sello('sello', { caja: M.suelo(130, 620, 420), texto: 'MITO', principal: true, en: 'mito' })], cumple: [{ que: 'objeto', en: 'mito' }] })]);
@@ -191,15 +191,15 @@ L('L10',
 L('L11',
   ['cielo', 'medio', 'color', undefined, (M) => ({ piezas: [rayoQuieto('rayo', { caja: M.caja(560, 690, 200, 560), en: 'rayo' }), AV(M, 300, 640, 'susto .8 postura:encogido @w:rayo')], cumple: [{ que: 'sujeto', en: 'rayo' }], etiqueta: etiqueta('¿SIEMPRE MATA?', { en: 'mata siempre' }) })]);
 L('L12',
-  ['estudio', 'primer-plano', 'objeto', undefined, (M) => ({ piezas: [nDeCada('nDeCada', { caja: M.suelo(100, 760, 560), n: 9, de: 10, golpe: 0.55, principal: true })], cumple: [{ que: 'numero', en: 'nueve de cada diez' }], etiqueta: etiqueta('9 DE 10', { en: 'nueve' }) })]);
+  ['estudio', 'primer-plano', 'objeto', undefined, (M) => ({ piezas: [nDeCada('nDeCada', { caja: M.suelo(100, 760, 560), n: 9, de: 10, golpe: 0.9, principal: true })], cumple: [{ que: 'numero', en: 'nueve de cada diez' }], etiqueta: etiqueta('9 DE 10', { en: 'nueve' }) })]);
 L('L13',
   ['cielo', 'medio', 'corte', undefined, (M) => ({ piezas: [saludan('nueve', { n: 9, x: M.x(450), base: M.base, h: M.h(340), sep: M.h(74) })], cumple: [{ que: 'sujeto', en: 'siguen vivos' }] }), { push: 0.09 }]);
 L('L14',
   ['interior', 'medio', 'barrido', undefined, (M) => ({ piezas: [saludan('nueveA', { n: 4, x: M.x(170), base: M.base, h: M.h(300), sep: M.h(56), saluda: false }), saludan('nueveB', { n: 4, x: M.x(730), base: M.base, h: M.h(300), sep: M.h(56), saluda: false }), AV(M, 450, 560, 'alivio .7 @w:sobrevivir')], cumple: [{ que: 'sujeto', en: 'sobrevivir' }] })],
-  ['interior', 'primer-plano', 'empuje', 'recibir', (M) => ({ piezas: [marcas('marcas', { caja: FILAARRIBA(M), t0: 0.42, cada: 0.1, caen: true, en: 'recibir' }), AV(M, 170, 560, 'susto .8 @w:recibir'), contador('contador', { caja: M.caja(330, 900, 560, 420), a: 7, prefijo: '×', en: 'recibir', dur: 0.55 })], cumple: [{ que: 'numero', en: 'siete' }] })]);
+  ['interior', 'primer-plano', 'empuje', 'recibir', (M) => ({ piezas: [marcas('marcas', { caja: FILAARRIBA(M), t0: 0.12, cada: 0.1, caen: true, en: 'siete' }), AV(M, 170, 560, 'susto .8 @w:recibir'), contador('contador', { caja: M.caja(290, 900, 540, 420), a: 7, prefijo: '×', en: 'siete', dur: 0.55 })], cumple: [{ que: 'numero', en: 'siete' }] })]);
 L('L15',
   ['fogata', 'medio', 'corte', undefined, (M) => ({ piezas: [marcas('marcas', { caja: FILA(M), previas: 7 }), AV(M, 190, 560, 'curiosidad .6 @w:siete')], cumple: [{ que: 'numero', en: 'Siete rayos' }] })],
-  ['fogata', 'detalle', 'empuje', 'vivió', (M) => ({ piezas: [AV(M, 470, 700, 'alivio .8 @w:vivio', { cumple: 'sujeto', en: 'vivió' })], cumple: [{ que: 'sujeto', en: 'vivió' }] })]);
+  ['fogata', 'detalle', 'corte', 'vivió', (M) => ({ piezas: [AV(M, 470, 700, 'euforia .9 @w:vivio manos:arriba', { cumple: 'sujeto', en: 'vivió' })], cumple: [{ que: 'sujeto', en: 'vivió' }] })]);
 L('L16',
-  ['bosque', 'detalle', 'objeto', undefined, (M) => ({ piezas: [marcas('marcas', { caja: FILA(M), apaga: true, t0: 0.45, cada: 0.22 }), lluvia('lluvia', { caja: LLUVIA(M, 190), en: 'ya', n: 1, xs: [0.86], sobre: 'protagonista' }), roy(M, { x: M.x(190), h: M.h(560) })], cumple: [{ que: 'sujeto', en: 'sabes' }] })]);
+  ['bosque', 'detalle', 'objeto', undefined, (M) => ({ piezas: [marcas('marcas', { caja: FILA(M), apaga: true, t0: 0.45, cada: 0.22 }), lluvia('lluvia', { caja: LLUVIA(M, 190), en: 'ya', n: 1, xs: [0.86], sobre: 'protagonista' }), AV(M, 190, 560, 'curiosidad .5 @w:sabes')], cumple: [{ que: 'sujeto', en: 'sabes' }] })]);
 export default { piel: 'stick', fx: { grain: 0.07, tint: true, vignette: 0.26 }, mundo: { v: 7 }, lugares: LUG, planos };

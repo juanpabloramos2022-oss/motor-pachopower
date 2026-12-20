@@ -3,14 +3,14 @@
 // Orden de dibujo: cámara → lugar (capas d ≤ 1, vivo, luz v6) → sombras → piezas de capa media → sujetos con luz de borde → capa de frente y partículas → atmósfera → transición → fx → etiqueta → subtítulo.
 // `?off=` (se mide qué paga): borde, sombra, frente, particulas, trans, horno, luz, ahorros.
 import { W, H, ctx, clamp, lerp, eob, TAU, rnd } from '../lib.js';
-import { T } from '../timing.js';
+import { T, lineWords } from '../timing.js';
 import { buildCaptions, drawCaption, captionList, captionFits } from '../captions.js';
 import { grain, vinetaRapida, atmosphereRapida, atmosphere, channelTintRapido, channelTint, vignette } from '../fx.js';
 import { paralajeHorno } from '../../paralaje.js';
 import { hornoActivo, horno } from '../horno.js';
 import { luz, luzActiva } from '../luz.js';
 import { CAP_ZONES, captionBox, overlapArea, UI_ZONES } from '../caption-zone.js';
-import { planificar7, TRANS } from './plano7.js';
+import { planificar7, TRANS, buscarPalabra, norm, LEAD } from './plano7.js';
 import { sombra, sujeto, dibujarDestello, luminancia } from './luz7.js';
 import { SUELO } from './lugares.js';
 
@@ -110,6 +110,61 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
     draw(t); return out;
   };
   OP.soloPieza = (id) => { SOLO = id || null; };
+
+  // ---------- tanda 7e: puertas que miden lo que se ve (píxeles, no declaraciones) ----------
+  // capa(id, t): lo que la pieza `id` aporta al fotograma en t = fotograma solo con ella − fotograma sin piezas (el fondo y su cámara se cancelan; etiqueta, fx y subtítulo son iguales en ambos)
+  const calentar = (b, t) => { if (!CALIENTES.has(b.lugar)) { for (let k = 0; k < 8; k++) draw(t); CALIENTES.add(b.lugar); } };
+  const sinPiezas = (t) => { SOLO = '__ninguna__'; draw(t); return pix().slice(); };
+  const capaDe = (id, t, N0) => { SOLO = id; draw(t); const S1 = pix(), n = S1.length, R = new Int16Array(n); for (let i = 0; i < n; i++) R[i] = S1[i] - N0[i]; return R; };
+  const huellaCaja = (id, t, N0) => { SOLO = id; draw(t); const S1 = pix().slice(); return bbox(S1, N0); };   // caja REAL (CSS px) de la pieza en t, por celdas
+  const cambioEn = (Ra, Rb, c) => {   // fracción de píxeles de la caja `c` (CSS px) cuya capa cambia (suma de canales > 24)
+    const w = cv.width, x0 = Math.max(0, Math.floor((c.x - 8) * RS)), x1 = Math.min(w, Math.ceil((c.x + c.w + 8) * RS)), y0 = Math.max(0, Math.floor((c.y - 8) * RS)), y1 = Math.min(cv.height, Math.ceil((c.y + c.h + 8) * RS)); let n = 0, d = 0;
+    for (let y = y0; y < y1; y += 2) for (let x = x0; x < x1; x += 2) { const i = (y * w + x) * 4; n++; if (Math.abs(Ra[i] - Rb[i]) + Math.abs(Ra[i + 1] - Rb[i + 1]) + Math.abs(Ra[i + 2] - Rb[i + 2]) > 24) d++; }
+    return n ? d / n : 0;
+  };
+  const unionC = (a, b2) => (!a ? b2 : !b2 ? a : { x: Math.min(a.x, b2.x), y: Math.min(a.y, b2.y), w: Math.max(a.x + a.w, b2.x + b2.w) - Math.min(a.x, b2.x), h: Math.max(a.y + a.h, b2.y + b2.h) - Math.min(a.y, b2.y) });
+  /** cambio de la pieza `id` en el beat `b` alrededor del instante `tw` (su palabra): entre tw−0,3 y tw+0,5 s (recortado al beat y fuera de la transición de entrada) y lo que ya cambiaba antes de que la pieza entrara (tw−LEAD) */
+  function cambioPieza(b, id, tw) {
+    const j = BT.indexOf(b), repetida = j > 0 && BT[j - 1].piezas.some((q) => q.id === id), ini = b.at + (repetida ? (TD[b.trans] ?? 0) : 0) + 0.03, ta = Math.max(ini, tw - 0.3), tb = Math.min(b.end - 0.03, Math.max(tw + 0.5, ta + 0.35)); if (tb - ta < 0.2) return { ventana: [+ta.toFixed(2), +tb.toFixed(2)], cambio: 0, antes: 0, caja: null, sinVentana: true };
+    calentar(b, ta); const Na = sinPiezas(ta), Nb = sinPiezas(tb), Ra = capaDe(id, ta, Na), Rb = capaDe(id, tb, Nb), caja = unionC(huellaCaja(id, ta, Na), huellaCaja(id, tb, Nb));
+    if (!caja) return { ventana: [+ta.toFixed(2), +tb.toFixed(2)], cambio: 0, antes: 0, caja: null };
+    const tp = tw - LEAD - 0.02; let antes = 0, vacuo = true; if (tp - ta > 0.08) { vacuo = false; const Np = sinPiezas(tp), Rp = capaDe(id, tp, Np); antes = cambioEn(Ra, Rp, caja); }
+    return { ventana: [+ta.toFixed(2), +tb.toFixed(2)], cambio: +cambioEn(Ra, Rb, caja).toFixed(3), antes: +antes.toFixed(3), antesVacuo: vacuo, caja };
+  }
+  OP.veCambio = () => {   // cada `ve` del guion → pieza que lo cumple → píxeles que cambian en su caja alrededor de su palabra
+    const out = [];
+    G.lines.forEach((l, i) => { const ws = lineWords(i), bs = BT.filter((b) => b.linea === i);
+      for (const v of l.ve || []) { const w = buscarPalabra(v.en, ws); let hallado = null;
+        for (const b of bs) { const cum = (p) => p.cumple === v.que && norm(p.en || b.en || '') === norm(v.en); const p = b.piezas.find(cum);
+          if (p) { hallado = { b, id: p.id, tipo: p.tipo }; break; }
+          if (v.que === 'etiqueta' && b.etiqueta && norm(b.etiqueta.en || '') === norm(v.en)) { hallado = { b, id: 'etiqueta', tipo: 'etiqueta' }; break; }
+          if (b.cumple.some((c) => c.que === v.que && norm(c.en) === norm(v.en))) {   // cumplido «por beat»: la pieza que lo hace, por orden: actor (sujeto/acción, o el que actúa en esa palabra) → pieza de ese `que` → pieza con esa palabra → rótulo → la primera que no es actor
+            const w0 = norm(String(v.en).split(/\s+/)[0]), act = b.piezas.filter((x) => x.tipo === 'actor'), conW = act.find((x) => x.actua && [...String(x.actua).matchAll(/@w:(\S+)/g)].some((m) => norm(m[1]) === w0));
+            const q = (['sujeto', 'accion'].includes(v.que) ? conW || act[0] : conW) || b.piezas.find((x) => x.cumple === v.que && x.tipo !== 'actor') || b.piezas.find((x) => norm(x.en || '') === norm(v.en)) || (v.que === 'etiqueta' ? b.piezas.find((x) => x.texto) : null) || b.piezas.find((x) => x.tipo !== 'actor') || b.piezas[0];
+            hallado = { b, id: q.id, tipo: q.tipo, porBeat: true }; break; } }
+        const base = { linea: l.id, que: v.que, en: v.en, t: w ? +w.s.toFixed(2) : null };
+        if (!hallado || !w) { out.push({ ...base, pieza: null, ok: false, motivo: 'sin pieza' }); continue; }
+        const { b, id, tipo } = hallado, actorV = tipo === 'actor', umbral = actorV ? 0.08 : 0.15; let r;
+        if (id === 'etiqueta') { const e = b.etiqueta, ta = Math.max(b.at + (TD[b.trans] ?? 0) + 0.03, w.s - 0.3), tb = Math.min(b.end - 0.03, w.s + 0.5); calentar(b, ta);
+          const A = sinPiezas(ta), B2 = sinPiezas(tb), c = { x: ETQ.x - e.w / 2, y: ETQ.y - e.size * 0.78, w: e.w, h: e.size * 1.56 }; r = { ventana: [+ta.toFixed(2), +tb.toFixed(2)], cambio: +cambioEn(Int16Array.from(A), Int16Array.from(B2), c).toFixed(3), antes: 0, antesVacuo: true, caja: c }; }
+        else r = cambioPieza(b, id, w.s);
+        const m = []; if (r.cambio < umbral) m.push(`cambia ${(100 * r.cambio).toFixed(1)} % de su caja (mínimo ${100 * umbral} %)`); if (!actorV && r.antes > 0.03) m.push(`ya cambia ${(100 * r.antes).toFixed(1)} % antes de su palabra (máximo 3 %)`);
+        out.push({ ...base, beat: b.id, pieza: id, tipoPieza: actorV ? 'actor' : tipo, porBeat: !!hallado.porBeat, ventana: r.ventana, cambio: r.cambio, antes: r.antes, antesVacuo: r.antesVacuo, umbral, ok: m.length === 0, motivo: m.join('; ') }); } });
+    SOLO = null; draw(0.01); return out;
+  };
+  /** 7e.3: cada gesto `@w:palabra` de un actor cambia su silueta ≥ 8 % de su caja entre tw−0,3 y tw+0,5 s */
+  OP.actuacionPix = () => {
+    const out = [];
+    for (const b of BT) for (const p of b.piezas) { if (p.tipo !== 'actor' || !p.actua) continue;
+      const ws = lineWords(b.linea), gs = String(p.actua).split(';').map((x) => x.trim()).filter(Boolean).map((x) => (x.match(/@w:(\S+)/) || [])[1]).filter(Boolean);
+      for (const g of gs) { const w = buscarPalabra(g, ws) || ws.find((x) => norm(x.w) === norm(g)); if (!w) { out.push({ beat: b.id, actor: p.id, palabra: g, ok: false, motivo: 'palabra no hallada' }); continue; }
+        const r = cambioPieza(b, p.id, w.s); out.push({ beat: b.id, actor: p.id, palabra: g, t: +w.s.toFixed(2), ventana: r.ventana, cambio: r.cambio, ok: r.cambio >= 0.08, motivo: r.cambio >= 0.08 ? '' : `la silueta cambia ${(100 * r.cambio).toFixed(1)} % de su caja (mínimo 8 %)` }); } }
+    SOLO = null; draw(0.01); return out;
+  };
+  OP.costuraPix = () => {   // 7e.5: último y primer fotograma del mundo (sin subtítulo ni fx), diferencia media del canal rojo como medir.mjs
+    const f = SIN_FX, c = SIN_CAP; SIN_FX = true; SIN_CAP = true; calentar(BT[0], 0); draw(0); const A = pix().slice(); calentar(BT[BT.length - 1], T.dur - 0.02); draw(T.dur - 1 / 60); const B2 = pix(); let s = 0, n = 0; for (let i = 0; i < A.length; i += 4) { s += Math.abs(A[i] - B2[i]); n++; }
+    SIN_FX = f; SIN_CAP = c; return +(s / n).toFixed(2);
+  };
   const medir = () => {
     if (MEDIDAS) return MEDIDAS;
     const sub = captionBox('top7', 2), beats = [], fails = [], veto = [], caras = [];
@@ -164,7 +219,7 @@ export async function arrancar7({ G, E, OP, cv, RS, OFF, ID }) {
   OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
   OP.veto = () => { const m = medir(); return { ok: m.veto.length === 0, fails: m.veto, resolved: [] }; };
   OP.planos = () => G.lines.map((l, i) => { const bs = BT.filter((b) => b.linea === i); return { id: l.id, at: +bs[0].at.toFixed(3), end: +bs[bs.length - 1].end.toFixed(3), kw: +bs[0].at.toFixed(3), hilo: null, hace: null, cambio: null, cap: 'top7', hero: null, dataBox: null, v: 7, beats: bs.length }; });
-  OP.beats = () => BT.map((b) => ({ id: b.id, linea: b.lid, at: +b.at.toFixed(3), end: +b.end.toFixed(3), dur: +b.dur.toFixed(2), lugar: b.lugar, encuadre: b.encuadre, trans: b.trans, piezas: b.piezas.map((p) => p.id), etiqueta: b.etiqueta ? b.etiqueta.texto : null, destellos: b.destellos.length }));
+  OP.beats = () => BT.map((b) => ({ tm: +tMed(b).toFixed(2), id: b.id, linea: b.lid, at: +b.at.toFixed(3), end: +b.end.toFixed(3), dur: +b.dur.toFixed(2), lugar: b.lugar, encuadre: b.encuadre, trans: b.trans, piezas: b.piezas.map((p) => p.id), etiqueta: b.etiqueta ? b.etiqueta.texto : null, destellos: b.destellos.length }));
   OP.resumen = () => resumen; OP.avisos = () => avisos;
   OP.fits = () => captionFits({ size: ZONA.size });
   OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
