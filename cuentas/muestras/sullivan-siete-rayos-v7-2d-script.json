@@ -1,0 +1,558 @@
+{
+ "id": "sullivan-siete-rayos-v7-2d",
+ "title": "Siete rayos",
+ "escenas": "sullivan7-2d",
+ "contrato": "ve",
+ "piel": "stick",
+ "protagonista": "persona: Roy Sullivan (Stick person() cabeza tinta)",
+ "caption_style": "karaoke",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "VOZ-3 frase por frase (en la muestra: voz guía mbrola, NO es VOZ-3)",
+ "ficha": {
+  "creencia": "Un rayo mata a quien alcanza, y nunca cae dos veces en el mismo sitio.",
+  "fuerza": "Según Guinness, Roy Sullivan recibió siete rayos entre 1942 y 1977 y sobrevivió a todos.",
+  "pieza": "Casi todos los golpeados por un rayo sobreviven.",
+  "citable": "Siete rayos, y vivió para contarlo."
+ },
+ "sources": [
+  "Guinness World Records: Roy Sullivan, 7 rayos entre 1942 y 1977, guardabosques del Parque Nacional Shenandoah (Virginia); sobrevivió a todos. Se dice «según Guinness»; NO se afirma fuente del NPS (no hallada).",
+  "NWS «Lightning myths» weather.gov/safety/lightning-myths: «un rayo nunca cae dos veces en el mismo sitio» es un mito.",
+  "NWS guía de seguridad contra rayos weather.gov/media/pah/WeatherEducation/lightningsafety.pdf: «only about 10% of people that are struck are actually killed. 90% survive».",
+  "CDC cdc.gov/lightning/data-research/index.html: «almost 90% of all lightning strike victims survive».",
+  "No verificado y por eso NO dicho: sombrero quemado, detalles de cada golpe, causa de su muerte."
+ ],
+ "cuentas": {
+  "preguntas": {
+   "suerte": "¿Fue pura suerte?",
+   "sobrevive": "¿Cómo se sobrevive a un rayo?",
+   "sitio": "¿Un rayo cae dos veces en el mismo sitio?"
+  },
+  "spoiler": [
+   "nueve",
+   "sobreviven"
+  ],
+  "hilo": {
+   "que": "una chispa que se vuelve marcas (los golpes), una nube y un nueve de diez; vuelve a la chispa del fotograma 0",
+   "carga": "chispa → marcas 1,3,5,7 → nube → nueve → chispa"
+  },
+  "huella": {
+   "gancho": "cifra-extrema-humana",
+   "promesa": "mira-si-fue-y-como",
+   "bucles": "pregunta-al-espectador",
+   "hilo": "chispa-que-cuenta",
+   "mundo": "tormenta-virginia-stick",
+   "payoff": "dato-contraintuitivo",
+   "arco": "cronologia-con-giro"
+  }
+ },
+ "portada_t": 4,
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Siete rayos golpearon al mismo hombre.",
+   "abre": [
+    "suerte"
+   ],
+   "hilo": "chispa",
+   "hace": "firme",
+   "caps": "Siete rayos | golpearon | al *mismo hombre.",
+   "ve": [
+    {
+     "que": "numero",
+     "en": "Siete",
+     "nota": "caen 7 rayos y se encienden 7 marcas"
+    },
+    {
+     "que": "accion",
+     "en": "golpearon",
+     "plano": "detalle",
+     "nota": "Roy desde arriba bajo la tormenta"
+    },
+    {
+     "que": "sujeto",
+     "en": "hombre",
+     "plano": "medio",
+     "nota": "el rayo le cae, destello"
+    },
+    {
+     "que": "etiqueta",
+     "en": "Siete",
+     "texto": "7 RAYOS, 1 HOMBRE"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 0.25,
+   "end": 2.831,
+   "kw": 0
+  },
+  {
+   "id": "L02",
+   "text": "Veamos si fue suerte, y cómo se sobrevive a un rayo.",
+   "promesa": true,
+   "abre": [
+    "sobrevive"
+   ],
+   "hilo": "chispa",
+   "hace": "señala",
+   "caps": "Veamos si fue *suerte, | y cómo se sobrevive | a un rayo.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "suerte",
+     "nota": "trébol gigante que Roy sostiene"
+    },
+    {
+     "que": "etiqueta",
+     "en": "suerte",
+     "texto": "¿SUERTE?"
+    },
+    {
+     "que": "sujeto",
+     "en": "sobrevive",
+     "plano": "medio",
+     "nota": "Roy humeante"
+    },
+    {
+     "que": "etiqueta",
+     "en": "sobrevive",
+     "texto": "¿CÓMO SOBREVIVIÓ?"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 3.011,
+   "end": 6.292,
+   "kw": 2.891
+  },
+  {
+   "id": "L03",
+   "text": "Roy Sullivan era guardián de un parque en Virginia.",
+   "premio": 2,
+   "hilo": "marcas1",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Roy *Sullivan era | guardián de | un parque | en Virginia.",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "Roy Sullivan",
+     "plano": "primero",
+     "nota": "primer plano con placa de nombre"
+    },
+    {
+     "que": "objeto",
+     "en": "guardián",
+     "nota": "le cae el sombrero; cartel de madera PARQUE"
+    },
+    {
+     "que": "lugar",
+     "en": "Virginia",
+     "nota": "aéreo del bosque"
+    },
+    {
+     "que": "etiqueta",
+     "en": "Virginia",
+     "texto": "VIRGINIA"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 6.472,
+   "end": 9.479,
+   "kw": 6.352
+  },
+  {
+   "id": "L04",
+   "text": "Según Guinness, el primero cayó en mil novecientos cuarenta y dos.",
+   "premio": 1,
+   "hilo": "marcas1",
+   "hace": "reposo",
+   "caps": "Según Guinness, | el primero cayó | en *mil novecientos | cuarenta y dos.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "Guinness",
+     "nota": "libro que se abre, sello RÉCORD"
+    },
+    {
+     "que": "fecha",
+     "en": "mil novecientos cuarenta y dos",
+     "nota": "marquesina 1942"
+    },
+    {
+     "que": "accion",
+     "en": "cayó",
+     "plano": "medio",
+     "nota": "cae el rayo 1, marca 1 de 7"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 9.659,
+   "end": 13.26,
+   "kw": 9.539
+  },
+  {
+   "id": "L05",
+   "text": "¿Será que los rayos lo buscaban?",
+   "abre": [
+    "sitio"
+   ],
+   "hilo": "marcas3",
+   "hace": "manos-arriba",
+   "caps": "¿Será que | los rayos | lo *buscaban?",
+   "ve": [
+    {
+     "que": "accion",
+     "en": "buscaban",
+     "plano": "medio",
+     "nota": "nube que persigue a Roy corriendo"
+    },
+    {
+     "que": "etiqueta",
+     "en": "buscaban",
+     "texto": "¿A PROPÓSITO?"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 13.44,
+   "end": 15.808,
+   "kw": 13.32
+  },
+  {
+   "id": "L06",
+   "text": "Un rayo puede caer varias veces en el mismo sitio.",
+   "premio": 2,
+   "paga": {
+    "sitio": "parcial"
+   },
+   "hilo": "marcas3",
+   "hace": "encoge",
+   "caps": "Un rayo puede | caer *varias veces | en el mismo sitio.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "mismo sitio",
+     "nota": "árbol enorme, sin héroe"
+    },
+    {
+     "que": "numero",
+     "en": "varias veces",
+     "nota": "3 rayos en el mismo punto, contador ×1 ×2 ×3"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 15.988,
+   "end": 18.995,
+   "kw": 15.868
+  },
+  {
+   "id": "L07",
+   "text": "Eso de que nunca repite es un mito.",
+   "premio": 1,
+   "hilo": "marcas5",
+   "hace": "señala",
+   "caps": "Eso de que *nunca | repite es un mito.",
+   "paga": {
+    "sitio": "total"
+   },
+   "ve": [
+    {
+     "que": "etiqueta",
+     "en": "nunca",
+     "texto": "NUNCA REPITE"
+    },
+    {
+     "que": "objeto",
+     "en": "mito",
+     "nota": "cae el sello MITO"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 19.175,
+   "end": 21.862,
+   "kw": 19.055
+  },
+  {
+   "id": "L08",
+   "text": "El séptimo golpe llegó en mil novecientos setenta y siete.",
+   "premio": 1,
+   "hilo": "marcas7",
+   "hace": "tambalea",
+   "caps": "El séptimo golpe | llegó en | *mil novecientos | setenta y siete.",
+   "ve": [
+    {
+     "que": "objeto",
+     "en": "séptimo",
+     "nota": "se enciende la marca 7"
+    },
+    {
+     "que": "fecha",
+     "en": "mil novecientos setenta y siete",
+     "nota": "marquesina 1977"
+    },
+    {
+     "que": "accion",
+     "en": "llegó",
+     "plano": "medio",
+     "nota": "rayo 7"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 22.042,
+   "end": 25.368,
+   "kw": 21.922
+  },
+  {
+   "id": "L09",
+   "text": "Siete golpes en treinta y cinco años.",
+   "premio": 2,
+   "hilo": "marcas7",
+   "hace": "cabecea",
+   "caps": "Siete golpes | en *treinta y cinco | años.",
+   "ve": [
+    {
+     "que": "numero",
+     "en": "Siete golpes",
+     "volumen": true,
+     "camara": "cruzar",
+     "nota": "recorrido sobre pradera inmensa con 7 rayos clavados como hitos"
+    },
+    {
+     "que": "numero",
+     "en": "treinta y cinco años",
+     "nota": "odómetro 0→35 AÑOS"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 25.548,
+   "end": 28.023,
+   "kw": 25.428
+  },
+  {
+   "id": "L10",
+   "text": "Trabajaba al aire libre, justo donde caen los rayos.",
+   "premio": 2,
+   "paga": {
+    "suerte": "parcial"
+   },
+   "hilo": "nube",
+   "hace": "firme",
+   "emocion": "determined",
+   "caps": "Trabajaba | al aire libre, | justo donde | caen los *rayos.",
+   "ve": [
+    {
+     "que": "lugar",
+     "en": "aire libre",
+     "camara": "bajar",
+     "plano": "lejano",
+     "nota": "la cámara baja hasta Roy diminuto en campo abierto, rayos lejanos"
+    },
+    {
+     "que": "etiqueta",
+     "en": "aire libre",
+     "texto": "CAMPO ABIERTO"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 28.203,
+   "end": 31.484,
+   "kw": 28.083
+  },
+  {
+   "id": "L11",
+   "text": "Aun así, ¿un rayo no mata siempre?",
+   "premio": 1,
+   "reabre": [
+    "sobrevive"
+   ],
+   "hilo": "nube",
+   "hace": "bosteza",
+   "gap_ms": 350,
+   "caps": "Aun así, | ¿un rayo | no *mata siempre?",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "rayo",
+     "plano": "medio",
+     "nota": "Roy encogido ante un rayo detenido"
+    },
+    {
+     "que": "etiqueta",
+     "en": "mata siempre",
+     "texto": "¿SIEMPRE MATA?"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 31.664,
+   "end": 34.306,
+   "kw": 31.544
+  },
+  {
+   "id": "L12",
+   "text": "Sobreviven nueve de cada diez personas golpeadas.",
+   "premio": 3,
+   "payoff": true,
+   "paga": {
+    "sobrevive": "total",
+    "suerte": "total"
+   },
+   "hilo": "nueve",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "gap_ms": 180,
+   "caps": "Sobreviven *nueve | de cada diez | personas golpeadas.",
+   "ve": [
+    {
+     "que": "numero",
+     "en": "nueve de cada diez",
+     "nota": "sin héroe: 10 figuras, cae el rayo, se levantan 9"
+    },
+    {
+     "que": "etiqueta",
+     "en": "nueve",
+     "texto": "9 DE 10"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 34.656,
+   "end": 37.663,
+   "kw": 34.536
+  },
+  {
+   "id": "L13",
+   "text": "Casi todos siguen vivos.",
+   "premio": 2,
+   "hilo": "nueve",
+   "hace": "reposo",
+   "caps": "Casi todos | siguen *vivos.",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "siguen vivos",
+     "plano": "medio",
+     "nota": "los 9 saludan, empuje de cámara"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 37.843,
+   "end": 39.998,
+   "kw": 37.723
+  },
+  {
+   "id": "L14",
+   "text": "Lo raro no fue sobrevivir, fue recibir siete.",
+   "premio": 2,
+   "hilo": "nueve",
+   "hace": "señala",
+   "caps": "Lo raro no fue | sobrevivir, | fue recibir *siete.",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "sobrevivir",
+     "plano": "medio",
+     "nota": "Roy entre los 9"
+    },
+    {
+     "que": "numero",
+     "en": "siete",
+     "nota": "le caen las 7 marcas, ×7"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 40.178,
+   "end": 43.247,
+   "kw": 40.058
+  },
+  {
+   "id": "L15",
+   "text": "Siete rayos, y vivió para contarlo.",
+   "cierre": true,
+   "hilo": "chispa",
+   "hace": "manos-arriba",
+   "emocion": "happy",
+   "caps": "Siete rayos, | y vivió | para *contarlo.",
+   "ve": [
+    {
+     "que": "numero",
+     "en": "Siete rayos",
+     "nota": "7 marcas encima"
+    },
+    {
+     "que": "sujeto",
+     "en": "vivió",
+     "plano": "medio",
+     "nota": "fogata: Roy contando"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 43.427,
+   "end": 46.069,
+   "kw": 43.307
+  },
+  {
+   "id": "L16",
+   "text": "Ahora ya sabes que...",
+   "hilo": "chispa",
+   "hace": "firme",
+   "caps": "Ahora ya *sabes que...",
+   "ve": [
+    {
+     "que": "sujeto",
+     "en": "sabes",
+     "plano": "detalle",
+     "vuelve": "L01",
+     "nota": "vuelve al beat 1 de L01"
+    }
+   ],
+   "hero": null,
+   "dataBox": null,
+   "capZone": "top7",
+   "start": 46.249,
+   "end": 48.298,
+   "kw": 46.129
+  }
+ ],
+ "portada_titulo": "Siete rayos",
+ "reparto3d": {
+  "lineas": [
+   "L09",
+   "L10"
+  ],
+  "maxS": 9.04
+ },
+ "dur": 48.998,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ]
+}

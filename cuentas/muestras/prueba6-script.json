@@ -1,0 +1,244 @@
+{
+ "id": "prueba6",
+ "title": "Prueba motor v6",
+ "escenas": "prueba6",
+ "piel": "stick",
+ "protagonista": "persona: Stick de prueba (no es un video)",
+ "caption_style": "karaoke",
+ "lead": 0.25,
+ "outro": 0.7,
+ "voice": "voz guía mbrola, prueba técnica",
+ "portada_t": 3.9,
+ "sources": [
+  "prueba técnica del motor, sin datos"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Esto es una prueba del motor.",
+   "caps": "Esto es una *prueba | del motor.",
+   "hilo": "pt",
+   "hace": "firme",
+   "hero": {
+    "x": 72,
+    "y": 354,
+    "w": 517,
+    "h": 828
+   },
+   "dataBox": {
+    "x": 590,
+    "y": 370,
+    "w": 290,
+    "h": 600
+   },
+   "capZone": "bottom",
+   "start": 0.25,
+   "end": 2.618,
+   "kw": 1.304
+  },
+  {
+   "id": "L02",
+   "text": "Mira el objeto grande de la derecha.",
+   "caps": "Mira el *objeto | grande de | la derecha.",
+   "hilo": "pt",
+   "hace": "señala",
+   "hero": {
+    "x": 66,
+    "y": 579,
+    "w": 523,
+    "h": 838
+   },
+   "dataBox": {
+    "x": 591,
+    "y": 596,
+    "w": 293,
+    "h": 607
+   },
+   "capZone": "top",
+   "start": 2.798,
+   "end": 5.486,
+   "kw": 3.315
+  },
+  {
+   "id": "L03",
+   "text": "Aquí el objeto ocupa gran parte del cuadro.",
+   "caps": "Aquí el *objeto | ocupa gran parte | del cuadro.",
+   "hilo": "pt2",
+   "hace": "manos-arriba",
+   "hero": {
+    "x": -38,
+    "y": 437,
+    "w": 468,
+    "h": 749
+   },
+   "dataBox": {
+    "x": 355,
+    "y": 226,
+    "w": 490,
+    "h": 922
+   },
+   "capZone": "bottom",
+   "start": 5.666,
+   "end": 8.566,
+   "kw": 6.146
+  },
+  {
+   "id": "L04",
+   "text": "Ahora aparece algo monumental.",
+   "caps": "Ahora aparece | algo *monumental.",
+   "hilo": "pt2",
+   "hace": "señala",
+   "hero": {
+    "x": 134,
+    "y": 1272,
+    "w": 128,
+    "h": 212
+   },
+   "dataBox": {
+    "x": 386,
+    "y": 569,
+    "w": 430,
+    "h": 904
+   },
+   "capZone": "top",
+   "start": 8.746,
+   "end": 11.433,
+   "kw": 10.457
+  },
+  {
+   "id": "L05",
+   "text": "El héroe vuelve a escala normal.",
+   "caps": "El *héroe vuelve | a escala normal.",
+   "hilo": "pt",
+   "hace": "mira-arriba",
+   "hero": {
+    "x": 66,
+    "y": 347,
+    "w": 523,
+    "h": 838
+   },
+   "dataBox": {
+    "x": 591,
+    "y": 363,
+    "w": 293,
+    "h": 607
+   },
+   "capZone": "bottom",
+   "start": 11.613,
+   "end": 14.088,
+   "kw": 11.749
+  },
+  {
+   "id": "L06",
+   "text": "Vista desde arriba no hay héroe.",
+   "caps": "Vista desde *arriba | no hay héroe.",
+   "hilo": "pt2",
+   "hace": "encoge",
+   "hero": null,
+   "dataBox": {
+    "x": 340,
+    "y": 569,
+    "w": 522,
+    "h": 904
+   },
+   "capZone": "top",
+   "start": 14.268,
+   "end": 16.742,
+   "kw": 15.051
+  },
+  {
+   "id": "L07",
+   "text": "Seguimos desde arriba un momento más.",
+   "caps": "Seguimos desde *arriba | un momento más.",
+   "hilo": "pt2",
+   "hace": "firme",
+   "hero": null,
+   "dataBox": {
+    "x": 340,
+    "y": 245,
+    "w": 522,
+    "h": 904
+   },
+   "capZone": "bottom",
+   "start": 16.922,
+   "end": 19.61,
+   "kw": 17.838
+  },
+  {
+   "id": "L08",
+   "text": "Regresamos al primer mundo.",
+   "caps": "Regresamos | al primer *mundo.",
+   "hilo": "pt",
+   "hace": "señala",
+   "hero": {
+    "x": 66,
+    "y": 579,
+    "w": 523,
+    "h": 838
+   },
+   "dataBox": {
+    "x": 591,
+    "y": 596,
+    "w": 293,
+    "h": 607
+   },
+   "capZone": "top",
+   "start": 19.79,
+   "end": 22.052,
+   "kw": 21.391
+  },
+  {
+   "id": "L09",
+   "text": "Todo cierra igual que empezó.",
+   "caps": "Todo *cierra | igual que empezó.",
+   "hilo": "pt2",
+   "hace": "manos-arriba",
+   "hero": {
+    "x": 66,
+    "y": 347,
+    "w": 523,
+    "h": 838
+   },
+   "dataBox": {
+    "x": 591,
+    "y": 363,
+    "w": 293,
+    "h": 607
+   },
+   "capZone": "bottom",
+   "start": 22.232,
+   "end": 24.6,
+   "kw": 22.605
+  },
+  {
+   "id": "L10",
+   "text": "Ahora ya sabes que...",
+   "caps": "Ahora ya *sabes que...",
+   "hilo": "pt",
+   "hace": "firme",
+   "hero": {
+    "x": 72,
+    "y": 354,
+    "w": 517,
+    "h": 828
+   },
+   "dataBox": {
+    "x": 590,
+    "y": 370,
+    "w": 290,
+    "h": 600
+   },
+   "capZone": "bottom",
+   "start": 24.78,
+   "end": 26.828,
+   "kw": 25.813
+  }
+ ],
+ "portada_titulo": "Un objeto enorme",
+ "dur": 27.528,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ]
+}
