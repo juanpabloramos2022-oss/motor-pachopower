@@ -8,7 +8,47 @@ Plan: `PLAN-V7.md`. Una tanda por sesión. Sin PR ni merge a main.
 | 7a Contrato «se ve» y reparto (sin render) | **hecha** |
 | 7b motor v7 2D | **hecha** (ver abajo) |
 | 7c biblioteca de piezas y generador | **hecha** (ver abajo) |
-| 7d Sullivan v7 · 7e puertas · 7f 3D · 7g sonido · 7h historias · 7i producción | pendientes; siguiente: **7d** |
+| 7d Sullivan v7 contra v6 (todo 2D) | **hecha** (ver abajo; falta la puerta final de Muse) |
+| 7e puertas · 7f 3D · 7g sonido · 7h historias · 7i producción | pendientes; siguiente: **7e** |
+
+## Qué quedó en 7d
+- `render/escenas-sullivan7.js`: reescrito **a mano** (ya no es salida de `nacer7`, que se niega a pisarlo). 27 beats, 6 lugares, 16 frases, mismos texto y wav (voz guía estirada al modelo VOZ-3) que v6. Piezas propias en el archivo: `marcas`, `lluvia`, `trebol`, `humo`, `placa`, `sombrero`, `nube`, `arbol`, `hitos`, `rayoQuieto`, `saludan`; el resto sale de `core/v7/piezas.js`.
+- Muestras: `muestras/7d-sullivan-v6-vs-v7-master.jpg` y `-liviano.jpg` (12 fotogramas de cada MP4, v6 arriba y v7 abajo), `banco-sullivan-siete-rayos-v{6,7}-{liviano,master}.json`.
+
+### Evidencia 7d
+- `hoja.mjs sullivan-siete-rayos-v7 --fit-review`: sin FAIL ni `[v7/…]`; veto de subtítulos OK. 27 beats, mediana 1,65 s, corte 8/26, objeto 6. Saltos de luminancia ≤ 0,08 (tope 0,25); mundo-color ≤ 0,108 (tope 0,15).
+- Primera pasada: 38 FAIL (solape, tamaño, riel de UI). Todos resueltos moviendo composición, salvo las decisiones de abajo.
+- `cuentas.mjs check` v7: REVIEW (mismos 2 avisos de v6: L13 3,71 síl/s; variación 0,14), completitud 11/11. `reparto`: L09–L10 3D, 16,9 min de 25.
+- Regresión: md5 de `hoja.jpg` igual en el commit base (worktree) y ahora, 6/6: prueba6 `94233e37…`, sullivan v6 `284dad72…`, alto-por-la-mañana v6 `51d6a74c…`, gardner v5 `2321733a…`, punto-ciego v5 `0c711827…`, prueba7 `a412c6f4…`.
+- MP4 (`banco-v6.mjs --captura`, 2 workers, 4 vCPU sin GPU, 49,0 s de video, 2939 fotogramas, 60 fps, aac 48 kHz; master 1080×1920, liviano 720×1280 verificados con ffprobe):
+| | ms/fot 1080 | ms/fot 720 | pared liviano | pared master | pico sistema (liv/mast) | PSS (liv/mast) |
+|---|---|---|---|---|---|---|
+| v6 | 27,7–29,4 | 13,7–14,2 | 46,4 s (0,95 s/s) | 84,7 s (1,73 s/s) | 1227 / 1458 MB | 962 / 1191 MB |
+| v7 | 32,9–35,2 | 16,4–16,9 | 44,9 s (0,92 s/s) | 85,7 s (1,75 s/s) | 1436 / 1819 MB | 1155 / 1562 MB |
+  Puerta de memoria (≤ 2850 MB): OK en los cuatro. Los costos del plan (51 y 115 s/s) son de v6 viejo; hoy v6 y v7 rinden parecido.
+- Costura del bucle: fotogramas 0 y último del master miran igual (7 marcas apagadas, chispa, Roy quieto); cambia solo el subtítulo.
+
+## Discrepancias 7d
+1. **Beats 27, pero en 49,0 s, no 58 s** (la voz guía/modelo dura 49 s; el plan decía 58).
+2. **Solape ≤ 15 % entre cajas reales** obliga a que los rayos caigan **junto** a Roy (columna derecha), no sobre él; el destello (`destello`) hace el golpe. Lo mismo: el trébol está al lado de Roy, no «sostenido»; el grupo de L14 son 4+Roy+4 (dos piezas) en vez de Roy dentro de un grupo.
+3. **Sombrero (L03):** cae al **suelo** junto a Roy, no sobre su cabeza. `acciones.js` dice que gorro/casco/corona esperan muestra aprobada por Pablo; no lo puse en el cuerpo del Stick. **Decide Pablo.**
+4. **`marcas` y `hitos` tipadas `objeto`** (cumplen `numero`): son figuras contables, no texto; la regla del 12 % del recorte para números no se les aplica. Si Pablo quiere el 12 %, hay que agrandarlas (la fila ya ocupa 650 px de ancho). Los números reales (`contador`, odómetro) sí cumplen ≥ 12 %.
+5. **Hitos de 1942 a 1977 sin años intermedios:** las fuentes solo dan 1942 y 1977.
+6. **L07:** «NUNCA REPITE» es el texto del cartel de madera (satisface `etiqueta` por `cumple` de beat) para no duplicar texto; sin etiqueta del motor en ese beat.
+7. **Etiquetas renombradas de 7a** (¿A PROPÓSITO?, ¿SIEMPRE MATA?, CAMPO ABIERTO) usadas tal cual; el guion gráfico del plan sigue con los nombres viejos.
+8. **L10.2:** quité el rayo que había añadido; «dónde caen los rayos» lo cuentan los hitos lejanos. La cámara «baja hasta Roy» es aéreo → general → medio, sin movimiento propio.
+9. **L05:** Roy corre en el sitio (acción `correr`) y la nube lo sigue; no hay fondo que se desplace.
+10. **L16 / costura:** la lluvia de L16 es un solo rayo en «ya»; ids idénticos a L01.1 (`marcas`, `lluvia`, `protagonista`).
+11. Corrección durante la prueba: en L04.2 se encendían 4 marcas; añadí `hasta` y ahora solo 1 de 7 (visto en el MP4).
+12. `banco-v6.mjs` v6 master dio 137,6 s la primera vez por procesos sobrantes de la corrida anterior; la cifra de arriba es de una corrida limpia.
+
+## No probado (7d)
+- **Puerta final** (`puerta-entrega.py`), VOZ-3 real y `words.json`: de Muse. Con voz real hay que rehacer beats y tiempos (`[v7/sin-words]` sigue REVIEW); la mediana 1,65 s deja margen, pero beats de 0,97 s (L03.3) y 1,03 s (L07.2, L09.1) están cerca del mínimo 0,8.
+- Costo 3D, medidas de `densidad.mjs`/`medir.mjs` y volumen `ebur128`: son 7e/7f. El MP4 lleva la mezcla de voz guía, no se midió sonido.
+- Fotogramas del MP4 mirados: 12 por video y 3 de costura; no los 2939. Beats con transiciones (barrido, empuje, objeto, color) vistos solo en hoja y en esos fotogramas, no en movimiento.
+- Los dibujos propios (trébol, nube, árbol, hitos) no se midieron en banco por separado; el costo es el de la captura completa.
+- `grupo()` y actor `insideOut` siguen sin ejercitarse (7d usa `saludan`, propio).
+- Instalé `espeak-ng`, `mbrola`, `mbrola-es2` con apt en el contenedor (no son del proyecto).
 
 ## Qué quedó en 7c
 - `core/v7/piezas.js` (7c.1): 13 piezas con contrato (`contador`+odómetro, `marquesina`, `calendario`, `lineaTiempo`, `termometro`, `barra`, `nDeCada`, `sello`, `cartel`, `libro`, `burbuja`, `onomatopeya`, `rayo`) y `etiqueta()` (valida 7a). Objetos con `materia`.
