@@ -11,7 +11,39 @@ Plan: `PLAN-V7.md`. Una tanda por sesión. Sin PR ni merge a main.
 | 7d Sullivan v7 contra v6 (todo 2D) | **hecha** (ver abajo; falta la puerta final de Muse) |
 | 7e puertas que miden lo que se ve | **hecha**; los 4 `ve` y los 7 gestos en FAIL se corrigieron después (ver «Cierre de 7e») |
 | 7f tomas 3D (three) | **hecha** (ver «Qué quedó en 7f») |
-| 7g sonido · 7h historias · 7i producción | pendientes; siguiente: **7g** |
+| 7g sonido | **hecha** (ver «Qué quedó en 7g»; la puerta pasa, pero con margen mínimo) |
+| 7h historias · 7i producción | pendientes; siguiente: **7h** |
+
+## Qué quedó en 7g
+- **7g.1** `render/sonido7.mjs` (nuevo, sin dependencias): `pop`, `tic`, `ding`, `barrido`, `golpe`, `trueno`, `latido`, `viento` y `cama()` (acorde La menor, 220–523 Hz, pulso de 1,1 Hz), Float32 a 48 kHz, ruido con semilla fija.
+- **7g.2** `preparar.mjs`, solo con `contrato: "ve"` (los demás siguen por la rama de antes): tres buses escritos en `build/<id>/data/` (`bus-voz.wav`, `bus-efectos.wav`, `bus-cama.wav`). Efectos: uno por cada `ve` en su palabra (`numero→tic`, `accion→golpe`, `sujeto/objeto/etiqueta→pop`, `lugar→barrido`, `fecha→ding`; dos en la misma palabra se separan 60 ms), `barrido` suave en cada cambio de frase, `latido` antes de una reapertura, `ding` en el payoff, y en las frases del reparto 3D `trueno` de entrada + `viento` mientras dura. Cama bajo la voz con `sidechaincompress` (voz entra al sidechain; la cama baja de −38 a −48 LUFS). La mezcla pasa por compresor + limitador de pico + saturador `atan` y se normaliza en dos pasadas (pasada 1 mide, pasada 2 aplica y re-mide **sobre el mismo AAC 192k de `capture-v2.mjs`**; barrido de ganancia 0–30 dB y afinado a 0,25 dB).
+- **7g.3** puerta de audio en `preparar.mjs`: imprime y guarda `data/puerta-audio.json`; sale con código 1 si falla (solo v7). Modo suelto: `preparar.mjs guion.json --puerta-mp4 video.mp4` (mide el MP4 y lee del JSON la diferencia voz/resto).
+
+### Evidencia 7g (Sullivan v7, voz guía, 49,0 s)
+| Verificación | Resultado |
+|---|---|
+| Puerta sobre `mix.wav` pasado por AAC 192k (`muestras/7g-puerta-audio-sullivan-v7.json`) | PASS: **−10,2 LUFS** (−10,5…−9,5), pico real **−1,2 dBTP** (≤ −1), voz **15,6 LU** sobre efectos+cama (≥ 12), **0** silencios > 0,25 s |
+| Puerta sobre el **MP4 liviano real** 720×1280 (`banco-v6.mjs --captura liviano`; `muestras/7g-puerta-audio-mp4-sullivan-v7.json`) | PASS: −10,2 LUFS, −1,2 dBTP, 15,6 LU, 0 silencios; ffprobe: h264 720×1280 + aac 48 kHz 2 canales, 48,998 s |
+| Buses (LUFS integrado, antes de normalizar) | voz −19,8; efectos −34,5; cama con duck −47,8; efectos+cama −35,4 |
+| Efectos colocados | 38 por los `ve` + 15 `barrido` de cambio de frase + 1 `latido` + 1 `ding` de payoff + `trueno` y `viento` en L09–L10 |
+| Mezcla de guiones sin contrato | md5 de `data/mix.wav` idéntico a antes en los 5: prueba6 `cdc6b93c`, sullivan v6 `21b9bad0`, alto-por-la-mañana v6 `446c6acd`, gardner v5 `36b33f07`, punto-ciego v5 `e8d20c03` (5/5) |
+| Determinismo v7 | dos corridas → mismo md5 `9e926ab3…` |
+| `prueba7` | PASS de audio (−9,9 LUFS, −1,3 dBTP, 16,4 LU) |
+
+### Discrepancias 7g
+1. **El plan pedía «normalización en dos pasadas» y no dice cómo.** `loudnorm` (dos pasadas, lineal) **no sirve** aquí: la voz guía tiene ~17 dB entre pico y sonoridad y cae a modo dinámico (−15 LUFS); `alimiter` solo tampoco (queda en −12,4 a pico −1,3). Con limitador + saturador `atan` el mejor que medí es **~10 dB** entre sonoridad y pico real en el AAC (−10 LUFS con ≤ −1 dBTP pide ≤ 9). Por eso se cumple, pero **con 0,2 dB de margen en cada lado** (−10,2 y −1,2) y con la voz **saturada a propósito**; cualquier cambio de voz puede sacarla del rango.
+2. **El pico se mide en el AAC, no en el WAV:** el mismo `mix.wav` da −1,4 dBTP en WAV y **0 dBTP** en el MP4 (AAC suma ~1,3 dB). Una puerta sobre el WAV habría dado PASS con el MP4 fallando; la hice sobre el AAC.
+3. La cama queda a −47,8 LUFS tras el duck (muy baja: casi inaudible bajo la voz; se oye en los huecos). El plan fija −12 dB «bajo la voz» y la puerta pide 12 LU de voz sobre efectos+cama, no un nivel mínimo de cama.
+4. `trueno`+`viento` en L09–L10 y `latido` en reaperturas son elección mía (el plan solo dice «viento para tomas 3D»); `trueno` de entrada fue añadido por el tema (rayos).
+5. `preparar.mjs` de v7 tarda ~2,5 min (barrido de ~30 codificaciones AAC); los demás guiones, igual que antes.
+
+### No probado (7g)
+- **Cómo suena** (plan: lo oye Pablo): ni la saturación de la voz, ni la mezcla de efectos, ni la cama, ni si los efectos caen en el sitio correcto del video. Solo medí niveles, silencios y tiempos.
+- **Voz VOZ-3 real y `words.json`**: con voz real cambian la sonoridad, el pico y la posición de cada efecto; hay que re-correr `preparar.mjs` y la puerta. Sin `words.json` los efectos van en la palabra por reparto de sílabas.
+- **Puerta final de Muse** (`puerta-entrega.py`, `sonido/mezcla.py`): no está en el repo; no sé si mide igual.
+- Master 1080×1920 y los otros guiones v7 (solo `sullivan-siete-rayos-v7` y `prueba7`); `hoja.mjs` no se re-corrió (7g no toca el video; md5 de `hoja.jpg` sin re-medir).
+- `ebur128` de ffmpeg 6.1; otras versiones pueden dar décimas distintas.
+- Instalé `espeak-ng`, `mbrola`, `mbrola-es2` con apt (contenedor nuevo, no son del proyecto).
 
 ## Cierre de 7e (sin bajar topes)
 Topes intactos (≥ 15 % / ≥ 8 % / antes ≤ 3 % / costura ≤ 3,0 / cambio cada ≤ 3,0 s). Todo se arregló en el contenido de `escenas-sullivan7.js`, no en las puertas.

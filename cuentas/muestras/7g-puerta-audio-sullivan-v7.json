@@ -1,0 +1,43 @@
+{
+ "archivo": "mix.wav → AAC 192k (como el MP4)",
+ "lufs": -10.2,
+ "pico": -1.2,
+ "voz_sobre_resto_LU": 15.6,
+ "silencios": [],
+ "puerta": "PASS",
+ "checks": [
+  "OK   volumen −10,5…−9,5 LUFS: -10.2 LUFS",
+  "OK   pico real ≤ −1 dB: -1.2 dBTP",
+  "OK   voz ≥ 12 LU sobre efectos+cama: 15.6 LU",
+  "OK   0 silencios > 0,25 s: 0"
+ ],
+ "saturador": {
+  "gan_dB": 17.75,
+  "pasada1": {
+   "lufs": -11.9,
+   "pico": 4.8
+  },
+  "mp4": {
+   "lufs": -10.2,
+   "pico": -1.2
+  }
+ },
+ "buses": {
+  "voz": {
+   "lufs": -19.8,
+   "pico": -0.9
+  },
+  "efectos": {
+   "lufs": -34.5,
+   "pico": -14.3
+  },
+  "cama_con_duck": {
+   "lufs": -47.8,
+   "pico": -23.8
+  },
+  "efectos_mas_cama": {
+   "lufs": -35.4,
+   "pico": -14.1
+  }
+ }
+}
